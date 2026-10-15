@@ -18,7 +18,7 @@
           <div class="flex items-center gap-2">
             <h1 class="text-xl sm:text-2xl font-black text-white drop-shadow-sm">{{ b2bStore.currentAgent?.companyName || 'وكيل سياحي معتمد' }}</h1>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
-              {{ b2bStore.currentAgent?.status || 'معتمد' }}
+              {{ agentStatusLabel(b2bStore.currentAgent?.status) }}
             </span>
           </div>
           <div class="text-xs text-slate-300 flex flex-wrap gap-4 mt-1 font-medium">
@@ -199,9 +199,9 @@
               <td class="py-4 px-6">
                 <span
                   class="px-2.5 py-1 rounded-full text-[10px] font-bold"
-                  :class="booking.status === 'مؤكد' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
+                  :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
                 >
-                  {{ booking.status }}
+                  {{ bookingStatusLabel(booking.status) }}
                 </span>
               </td>
               <td class="py-4 px-6">
@@ -290,6 +290,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
+import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
 import { quoteB2B, netUnitPrice, formatKwd } from '../../utils/pricing'
 import { packagesData } from '../../data/travelData'
 

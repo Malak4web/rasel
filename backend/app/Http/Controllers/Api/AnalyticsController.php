@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\AgentStatus;
+use App\Enums\BookingStatus;
 use App\Http\Controllers\Controller;
 use App\Models\B2bAgent;
 use App\Models\Booking;
@@ -20,10 +22,10 @@ class AnalyticsController extends Controller
     {
         $totalBookings = Booking::count();
         $totalRevenue = (float) Booking::sum('total_price_kwd');
-        $activeAgents = B2bAgent::where('status', 'معتمد')->count();
+        $activeAgents = B2bAgent::where('status', AgentStatus::Approved)->count();
         $packagesCount = Package::count();
         $destinationsCount = Destination::count();
-        $pendingBookings = Booking::where('status', 'قيد المراجعة')->count();
+        $pendingBookings = Booking::where('status', BookingStatus::Pending)->count();
 
         return $this->successResponse([
             'total_bookings' => $totalBookings,

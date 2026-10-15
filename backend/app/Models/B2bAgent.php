@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\AgentStatus;
 use App\Exceptions\InsufficientWalletBalanceException;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -118,5 +120,16 @@ class B2bAgent extends Model
                 'reference_booking_id' => $referenceBookingId,
             ]);
         });
+    }
+
+    /**
+     * Stored as a code ("pending"); legacy Arabic labels are still accepted on write and normalized.
+     */
+    protected function status(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => $value === null ? null : AgentStatus::from($value),
+            set: fn (mixed $value) => $value instanceof AgentStatus ? $value->value : AgentStatus::from(AgentStatus::normalize($value))->value,
+        );
     }
 }

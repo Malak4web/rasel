@@ -467,13 +467,13 @@
             <!-- Status Filter Pills -->
             <div class="flex items-center gap-1.5 flex-wrap">
               <button
-                v-for="st in ['الكل', 'قيد المراجعة', 'مؤكد', 'مكتمل', 'ملغي']"
+                v-for="st in ['الكل', 'pending', 'confirmed', 'completed', 'cancelled']"
                 :key="st"
                 @click="bookingStatusFilter = st"
                 class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all"
                 :class="bookingStatusFilter === st ? 'bg-slate-900 text-white font-black shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
               >
-                {{ st }}
+                {{ st === 'الكل' ? st : bookingStatusLabel(st) }}
               </button>
             </div>
 
@@ -529,34 +529,34 @@
                       <span
                         class="px-2.5 py-1 rounded-full text-[11px] font-bold inline-block"
                         :class="{
-                          'bg-amber-100 text-amber-800 border border-amber-200': b.status === 'قيد المراجعة',
-                          'bg-emerald-100 text-emerald-800 border border-emerald-200': b.status === 'مؤكد',
-                          'bg-blue-100 text-blue-800 border border-blue-200': b.status === 'مكتمل',
-                          'bg-red-100 text-red-800 border border-red-200': b.status === 'ملغي'
+                          'bg-amber-100 text-amber-800 border border-amber-200': b.status === 'pending',
+                          'bg-emerald-100 text-emerald-800 border border-emerald-200': b.status === 'confirmed',
+                          'bg-blue-100 text-blue-800 border border-blue-200': b.status === 'completed',
+                          'bg-red-100 text-red-800 border border-red-200': b.status === 'cancelled'
                         }"
                       >
-                        {{ b.status }}
+                        {{ bookingStatusLabel(b.status) }}
                       </span>
                     </td>
                     <td class="p-4 text-center">
                       <div class="flex items-center justify-center gap-1.5">
                         <button
-                          v-if="b.status !== 'مؤكد'"
-                          @click="changeInquiryStatus(b.id, 'مؤكد')"
+                          v-if="b.status !== 'confirmed'"
+                          @click="changeInquiryStatus(b.id, 'confirmed')"
                           class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200"
                         >
                           تأكيد ✓
                         </button>
                         <button
-                          v-if="b.status === 'مؤكد'"
-                          @click="changeInquiryStatus(b.id, 'مكتمل')"
+                          v-if="b.status === 'confirmed'"
+                          @click="changeInquiryStatus(b.id, 'completed')"
                           class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[10px] font-bold border border-blue-200"
                         >
                           إكمال
                         </button>
                         <button
-                          v-if="b.status !== 'ملغي'"
-                          @click="changeInquiryStatus(b.id, 'ملغي')"
+                          v-if="b.status !== 'cancelled'"
+                          @click="changeInquiryStatus(b.id, 'cancelled')"
                           class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 text-[10px] font-bold border border-red-200"
                         >
                           إلغاء ✕
@@ -618,9 +618,9 @@
                       <div class="space-y-1">
                         <span
                           class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-block"
-                          :class="b.status === 'مؤكد' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-200'"
+                          :class="b.status === 'confirmed' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-200'"
                         >
-                          {{ b.status }}
+                          {{ bookingStatusLabel(b.status) }}
                         </span>
                         <div class="text-[10px] text-slate-500 font-medium">{{ b.paymentStatus }}</div>
                       </div>
@@ -628,15 +628,15 @@
                     <td class="p-4 text-center">
                       <div class="flex items-center justify-center gap-1.5">
                         <button
-                          v-if="b.status !== 'مؤكد'"
-                          @click="changeB2BBookingStatus(b.id, 'مؤكد')"
+                          v-if="b.status !== 'confirmed'"
+                          @click="changeB2BBookingStatus(b.id, 'confirmed')"
                           class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200"
                         >
                           تأكيد ✓
                         </button>
                         <button
-                          v-if="b.status === 'مؤكد'"
-                          @click="changeB2BBookingStatus(b.id, 'مكتمل')"
+                          v-if="b.status === 'confirmed'"
+                          @click="changeB2BBookingStatus(b.id, 'completed')"
                           class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[10px] font-bold border border-blue-200"
                         >
                           إكمال
@@ -766,25 +766,25 @@
                   الكل ({{ b2bStore.registeredAgents.length }})
                 </button>
                 <button
-                  @click="b2bStatusFilter = 'معتمد'"
+                  @click="b2bStatusFilter = 'approved'"
                   class="px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap"
-                  :class="b2bStatusFilter === 'معتمد' ? 'bg-emerald-500 text-white shadow font-black' : 'text-slate-600 hover:text-slate-900'"
+                  :class="b2bStatusFilter === 'approved' ? 'bg-emerald-500 text-white shadow font-black' : 'text-slate-600 hover:text-slate-900'"
                 >
-                  معتمد ومفعل ({{ b2bStore.registeredAgents.filter(a => a.status === 'معتمد').length }})
+                  معتمد ومفعل ({{ b2bStore.registeredAgents.filter(a => a.status === 'approved').length }})
                 </button>
                 <button
-                  @click="b2bStatusFilter = 'قيد المراجعة'"
+                  @click="b2bStatusFilter = 'pending'"
                   class="px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap"
-                  :class="b2bStatusFilter === 'قيد المراجعة' ? 'bg-amber-400 text-slate-950 shadow font-black' : 'text-slate-600 hover:text-slate-900'"
+                  :class="b2bStatusFilter === 'pending' ? 'bg-amber-400 text-slate-950 shadow font-black' : 'text-slate-600 hover:text-slate-900'"
                 >
-                  معلق ({{ b2bStore.registeredAgents.filter(a => a.status === 'قيد المراجعة').length }})
+                  معلق ({{ b2bStore.registeredAgents.filter(a => a.status === 'pending').length }})
                 </button>
                 <button
-                  @click="b2bStatusFilter = 'موقوف'"
+                  @click="b2bStatusFilter = 'suspended'"
                   class="px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap"
-                  :class="b2bStatusFilter === 'موقوف' ? 'bg-red-500 text-white shadow font-black' : 'text-slate-600 hover:text-slate-900'"
+                  :class="b2bStatusFilter === 'suspended' ? 'bg-red-500 text-white shadow font-black' : 'text-slate-600 hover:text-slate-900'"
                 >
-                  موقوف / مرفوض ({{ b2bStore.registeredAgents.filter(a => a.status === 'موقوف' || a.status === 'مرفوض').length }})
+                  موقوف / مرفوض ({{ b2bStore.registeredAgents.filter(a => a.status === 'suspended' || a.status === 'rejected').length }})
                 </button>
               </div>
 
@@ -875,31 +875,31 @@
                       <div class="flex flex-col items-center gap-1">
                         <span
                           class="px-2.5 py-0.5 rounded-full text-[10px] font-black"
-                          :class="a.status === 'معتمد' 
+                          :class="a.status === 'approved' 
                             ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' 
-                            : (a.status === 'قيد المراجعة' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-red-100 text-red-800 border border-red-200')"
+                            : (a.status === 'pending' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-red-100 text-red-800 border border-red-200')"
                         >
-                          {{ a.status }}
+                          {{ agentStatusLabel(a.status) }}
                         </span>
 
                         <div class="flex items-center gap-1 text-[9px]">
                           <button
-                            v-if="a.status !== 'معتمد'"
-                            @click="changeAgentStatus(a.id, 'معتمد')"
+                            v-if="a.status !== 'approved'"
+                            @click="changeAgentStatus(a.id, 'approved')"
                             class="text-emerald-700 hover:underline font-bold"
                           >
                             [تفعيل]
                           </button>
                           <button
-                            v-if="a.status !== 'موقوف'"
-                            @click="changeAgentStatus(a.id, 'موقوف')"
+                            v-if="a.status !== 'suspended'"
+                            @click="changeAgentStatus(a.id, 'suspended')"
                             class="text-red-600 hover:underline font-bold"
                           >
                             [إيقاف]
                           </button>
                           <button
-                            v-if="a.status !== 'قيد المراجعة'"
-                            @click="changeAgentStatus(a.id, 'قيد المراجعة')"
+                            v-if="a.status !== 'pending'"
+                            @click="changeAgentStatus(a.id, 'pending')"
                             class="text-amber-700 hover:underline font-bold"
                           >
                             [تعليق]
@@ -2648,7 +2648,7 @@
             </div>
             <div class="pt-2 border-t border-slate-100 flex justify-between text-xs font-black text-slate-900">
               <span>حالة الحجز والسداد:</span>
-              <span class="text-emerald-700">{{ selectedB2BVoucher.status }} • {{ selectedB2BVoucher.paymentStatus }}</span>
+              <span class="text-emerald-700">{{ bookingStatusLabel(selectedB2BVoucher.status) }} • {{ selectedB2BVoucher.paymentStatus }}</span>
             </div>
           </div>
         </div>
@@ -2664,6 +2664,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { allowedTabsFor } from '../../utils/adminTabs'
+import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
 import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useAnalyticsStore } from '../../stores/analyticsStore'
@@ -2903,7 +2904,7 @@ const filteredB2BBookings = computed(() => {
 
 const changeB2BBookingStatus = async (bookingId, newStatus) => {
   await b2bStore.updateBookingStatus(bookingId, newStatus)
-  notifyStore.notify(`تم تحديث حالة حجز الوكيل (${bookingId}) إلى ${newStatus}`, 'success', 3500, 'حجوزات B2B')
+  notifyStore.notify(`تم تحديث حالة حجز الوكيل (${bookingId}) إلى ${bookingStatusLabel(newStatus)}`, 'success', 3500, 'حجوزات B2B')
 }
 
 const viewB2BVoucher = (booking) => {
@@ -2916,12 +2917,12 @@ const printB2BVoucher = () => {
 }
 
 const pendingAgents = computed(() => {
-  return b2bStore.registeredAgents.filter(a => a.status === 'قيد المراجعة')
+  return b2bStore.registeredAgents.filter(a => a.status === 'pending')
 })
 
 const changeInquiryStatus = async (id, newStatus) => {
   await bookingStore.updateInquiryStatus(id, newStatus)
-  notifyStore.notify(`تم تحديث حالة الحجز (${id}) إلى ${newStatus}`, 'success', 3500, 'إدارة الحجوزات')
+  notifyStore.notify(`تم تحديث حالة الحجز (${id}) إلى ${bookingStatusLabel(newStatus)}`, 'success', 3500, 'إدارة الحجوزات')
 }
 
 const approveAgentHandler = async (agentId, tier, commissionRate) => {
@@ -2937,9 +2938,9 @@ const approveAgentHandler = async (agentId, tier, commissionRate) => {
 const filteredAgents = computed(() => {
   return b2bStore.registeredAgents.filter(a => {
     if (b2bStatusFilter.value !== 'الكل') {
-      if (b2bStatusFilter.value === 'معتمد' && a.status !== 'معتمد') return false
-      if (b2bStatusFilter.value === 'قيد المراجعة' && a.status !== 'قيد المراجعة') return false
-      if (b2bStatusFilter.value === 'موقوف' && a.status !== 'موقوف' && a.status !== 'مرفوض') return false
+      if (b2bStatusFilter.value === 'approved' && a.status !== 'approved') return false
+      if (b2bStatusFilter.value === 'pending' && a.status !== 'pending') return false
+      if (b2bStatusFilter.value === 'suspended' && a.status !== 'suspended' && a.status !== 'rejected') return false
     }
     if (b2bSearchQuery.value) {
       const q = b2bSearchQuery.value.toLowerCase()
@@ -3025,7 +3026,7 @@ watch(activeTab, (tab) => {
 
 const changeAgentStatus = async (agentId, status) => {
   const result = await b2bStore.updateAgentStatus(agentId, status)
-  notifyStore.notify(result.success ? `تم تحديث حالة الحساب إلى (${status})` : result.message, result.success ? 'success' : 'error', 3500, 'حالة الحساب')
+  notifyStore.notify(result.success ? `تم تحديث حالة الحساب إلى (${agentStatusLabel(status)})` : result.message, result.success ? 'success' : 'error', 3500, 'حالة الحساب')
 }
 
 const deleteAgentHandler = (agent) => {
@@ -3122,7 +3123,7 @@ const openAgentDrawer = (agent = null) => {
       tier: agent.tier || 'Gold Partner',
       commissionRate: agent.commissionRate || 15,
       walletBalanceKWD: agent.walletBalanceKWD || 0,
-      status: agent.status || 'معتمد'
+      status: agent.status || 'approved'
     }
   } else {
     drawerMode.value = 'add'
@@ -3139,7 +3140,7 @@ const openAgentDrawer = (agent = null) => {
       tier: 'Gold Partner',
       commissionRate: 15,
       walletBalanceKWD: 500,
-      status: 'معتمد'
+      status: 'approved'
     }
   }
   activeDrawer.value = 'agent'

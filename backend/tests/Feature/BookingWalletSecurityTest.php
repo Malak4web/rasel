@@ -138,7 +138,7 @@ class BookingWalletSecurityTest extends TestCase
             'payment_status' => 'مدفوع',
         ]))->assertStatus(201);
 
-        $this->assertSame('قيد المراجعة', $res->json('data.status'));
+        $this->assertSame('pending', $res->json('data.status'));
         $this->assertNotSame('مدفوع', $res->json('data.payment_status'));
     }
 
@@ -160,7 +160,7 @@ class BookingWalletSecurityTest extends TestCase
         $this->actingAs($staff, 'sanctum')
             ->postJson('/api/v1/admin/bookings', $this->bookingPayload(['status' => 'مؤكد']))
             ->assertStatus(201)
-            ->assertJsonPath('data.status', 'مؤكد');
+            ->assertJsonPath('data.status', 'confirmed');
     }
 
     public function test_package_can_be_referenced_by_slug(): void
@@ -186,7 +186,7 @@ class BookingWalletSecurityTest extends TestCase
                 'total_price_kwd' => 800,
             ])->assertStatus(201);
 
-        $this->assertSame('قيد المراجعة', $res->json('data.status'));
+        $this->assertSame('pending', $res->json('data.status'));
         $this->assertEqualsWithDelta(1000, (float) $agent->fresh()->wallet_balance_kwd, 0.0005);
     }
 
@@ -245,7 +245,7 @@ class BookingWalletSecurityTest extends TestCase
             ->postJson('/api/v1/customer/bookings', $this->bookingPayload(['payment_method' => 'wallet']))
             ->assertStatus(201);
 
-        $this->assertSame('قيد المراجعة', $res->json('data.status'));
+        $this->assertSame('pending', $res->json('data.status'));
         $this->assertEqualsWithDelta(1, (float) $agent->fresh()->wallet_balance_kwd, 0.0005);
         $this->assertSame(0, WalletTransaction::where('b2b_agent_id', $agent->id)->count());
     }
@@ -259,7 +259,7 @@ class BookingWalletSecurityTest extends TestCase
         $res = $this->actingAs($this->agentUser($agent), 'sanctum')
             ->postJson('/api/v1/customer/bookings', $this->bookingPayload(['payment_method' => 'wallet']))
             ->assertStatus(201)
-            ->assertJsonPath('data.status', 'مؤكد');
+            ->assertJsonPath('data.status', 'confirmed');
 
         $tx = WalletTransaction::where('b2b_agent_id', $agent->id)->sole();
         $this->assertSame($res->json('data.id'), $tx->reference_booking_id);

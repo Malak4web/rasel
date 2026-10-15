@@ -243,7 +243,7 @@ class ControllersAndResourcesTest extends TestCase
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.customer_name', 'محمد العجمي')
             ->assertJsonPath('data.is_b2b', false)
-            ->assertJsonPath('data.status', 'قيد المراجعة');
+            ->assertJsonPath('data.status', 'pending');
 
         $this->assertStringStartsWith('INQ-', $res->json('data.booking_code'));
 
@@ -306,7 +306,7 @@ class ControllersAndResourcesTest extends TestCase
         $res->assertStatus(201)
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.is_b2b', true)
-            ->assertJsonPath('data.status', 'مؤكد')
+            ->assertJsonPath('data.status', 'confirmed')
             ->assertJsonPath('data.payment_status', 'مدفوع من المحفظة');
         $this->assertEqualsWithDelta($expectedTotal, $res->json('data.total_price_kwd'), 0.0005);
         $this->assertEqualsWithDelta($expectedNet, $res->json('data.net_price_kwd'), 0.0005);

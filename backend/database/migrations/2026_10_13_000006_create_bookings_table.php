@@ -24,7 +24,7 @@ return new class extends Migration
             $table->decimal('total_price_kwd', 10, 3);
             $table->decimal('net_price_kwd', 10, 3)->nullable();
             $table->decimal('agent_profit_kwd', 10, 3)->nullable();
-            $table->enum('status', ['مؤكد', 'قيد المراجعة', 'ملغي'])->default('قيد المراجعة');
+            $table->enum('status', ['مؤكد', 'قيد المراجعة', 'ملغي'])->default('قيد المراجعة'); // converted to codes by 2026_10_15_000003
             $table->string('payment_status', 100)->nullable();
             $table->string('payment_method', 100)->nullable();
             $table->text('notes')->nullable();

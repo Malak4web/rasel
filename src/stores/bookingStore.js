@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { bookingsApi } from '../services/api.js'
+import { toBookingStatus } from '../utils/statuses.js'
 
 const initialInquiries = [
   {
@@ -13,7 +14,7 @@ const initialInquiries = [
     travelersCount: 4,
     travelDate: '2026-11-05',
     totalPriceKWD: 580,
-    status: 'مؤكد',
+    status: 'confirmed',
     date: '2026-10-12 14:30',
     notes: 'يفضل غرفة مطلة على البحر وطابق علوي'
   },
@@ -26,7 +27,7 @@ const initialInquiries = [
     travelersCount: 2,
     travelDate: '2026-11-12',
     totalPriceKWD: 440,
-    status: 'قيد المراجعة',
+    status: 'pending',
     date: '2026-10-13 09:15',
     notes: 'طلب استقبال VIP بسيارة مرسيدس'
   },
@@ -39,7 +40,7 @@ const initialInquiries = [
     travelersCount: 3,
     travelDate: '2026-11-25',
     totalPriceKWD: 510,
-    status: 'قيد المراجعة',
+    status: 'pending',
     date: '2026-10-13 11:40',
     notes: 'رحلة عائلية مع أطفال'
   }
@@ -62,7 +63,7 @@ export const useBookingStore = defineStore('booking', () => {
   })
 
   const pendingCount = computed(() => {
-    return recentInquiries.value.filter(i => i.status === 'قيد المراجعة').length
+    return recentInquiries.value.filter(i => i.status === 'pending').length
   })
 
   const openBookingModal = (pkg = null) => {
@@ -89,7 +90,7 @@ export const useBookingStore = defineStore('booking', () => {
       travelDate: b.travel_date || b.travelDate || '',
       totalPriceKWD: Number(b.total_price_kwd || b.totalPriceKWD) || 0,
       netPriceKWD: Number(b.net_price_kwd || b.netPriceKWD) || 0,
-      status: b.status || 'قيد المراجعة',
+      status: toBookingStatus(b.status) || 'pending',
       paymentStatus: b.payment_status || b.paymentStatus || '',
       date: b.created_at?.substring(0, 16) || new Date().toISOString().substring(0, 16),
       notes: b.notes || 'طلب مباشر من الموقع'
@@ -162,7 +163,7 @@ export const useBookingStore = defineStore('booking', () => {
 
     const newInquiry = {
       id: `INQ-${Math.floor(1000 + Math.random() * 9000)}`,
-      status: 'قيد المراجعة',
+      status: 'pending',
       totalPriceKWD: inquiryData.totalPriceKWD || 150 * (inquiryData.travelersCount || 1),
       date: new Date().toISOString().replace('T', ' ').substring(0, 16),
       notes: inquiryData.notes || 'طلب مباشر من الموقع الإلكتروني',

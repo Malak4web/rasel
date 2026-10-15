@@ -39,7 +39,7 @@ class BookingRefundTest extends TestCase
         $id = $this->actingAs($this->agencyUser, 'sanctum')->postJson('/api/v1/customer/bookings', [
             'package_id' => Package::first()->id, 'customer_name' => 'Traveller', 'customer_phone' => '1',
             'guests_count' => 2, 'payment_method' => 'wallet',
-        ])->assertStatus(201)->assertJsonPath('data.status', 'مؤكد')->json('data.id');
+        ])->assertStatus(201)->assertJsonPath('data.status', 'confirmed')->json('data.id');
 
         return Booking::findOrFail($id);
     }

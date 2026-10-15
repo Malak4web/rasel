@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { b2bApi, bookingsApi } from '../services/api.js'
+import { toAgentStatus, toBookingStatus } from '../utils/statuses.js'
 
 export const useB2BStore = defineStore('b2b', () => {
   // Server data only, kept in memory: nothing about another account survives in this browser's storage.
@@ -21,7 +22,7 @@ export const useB2BStore = defineStore('b2b', () => {
   const loading = ref(false)
 
   const pendingAgentsCount = computed(() => {
-    return registeredAgents.value.filter(a => a.status === 'قيد المراجعة').length
+    return registeredAgents.value.filter(a => a.status === 'pending').length
   })
 
   // Normalize API Agent resource to frontend state
@@ -39,7 +40,7 @@ export const useB2BStore = defineStore('b2b', () => {
       city: raw.city || 'مدينة الكويت',
       phone: raw.phone || '',
       email: raw.email || '',
-      status: raw.status || 'معتمد',
+      status: toAgentStatus(raw.status) || 'pending',
       tier: raw.tier || 'Gold Partner',
       commissionRate: Number(raw.commissionRate !== undefined ? raw.commissionRate : raw.commission_rate) || 15,
       walletBalanceKWD: Number(raw.walletBalanceKWD !== undefined ? raw.walletBalanceKWD : raw.wallet_balance_kwd) || 0,
@@ -119,7 +120,7 @@ export const useB2BStore = defineStore('b2b', () => {
           regularTotalKWD: Number(b.total_price_kwd || b.totalPriceKWD) || 0,
           agentNetTotalKWD: Number(b.net_price_kwd || b.netPriceKWD) || 0,
           agentProfitKWD: Number(b.agent_profit_kwd || b.agentProfitKWD) || (Number(b.total_price_kwd || 0) - Number(b.net_price_kwd || 0)),
-          status: b.status || 'مؤكد',
+          status: toBookingStatus(b.status) || 'pending',
           paymentStatus: b.payment_status || b.paymentStatus || 'مدفوع من المحفظة',
           createdAt: b.created_at?.substring(0, 16) || new Date().toISOString().substring(0, 16)
         }))
@@ -219,7 +220,7 @@ export const useB2BStore = defineStore('b2b', () => {
   // POST /admin/b2b-agents. An opening balance is sent once and recorded by the server as a ledger credit.
   const addAgent = async (agentData) => {
     try {
-      const payload = toAgentPayload({ tier: 'Standard', status: 'معتمد', ...agentData })
+      const payload = toAgentPayload({ tier: 'Standard', status: 'approved', ...agentData })
       if (Number(agentData.walletBalanceKWD) > 0) payload.wallet_balance_kwd = Number(agentData.walletBalanceKWD)
       const res = await b2bApi.create(payload)
       const created = normalizeAgent(res.data?.data || res.data)
@@ -316,7 +317,7 @@ export const useB2BStore = defineStore('b2b', () => {
   }
 
   const updateAgentTier = async (agentId, newTier, newRate) =>
-    updateAgent(agentId, { tier: newTier, commissionRate: Number(newRate), status: 'معتمد' })
+    updateAgent(agentId, { tier: newTier, commissionRate: Number(newRate), status: 'approved' })
 
   const deleteAgent = async (agentId) => {
     try {
@@ -360,7 +361,7 @@ export const useB2BStore = defineStore('b2b', () => {
           regularTotalKWD: Number(created.total_price_kwd) || 0,
           agentNetTotalKWD: Number(created.net_price_kwd) || 0,
           agentProfitKWD: Number(created.agent_profit_kwd) || 0,
-          status: created.status,
+          status: toBookingStatus(created.status),
           paymentStatus: created.payment_status,
           createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
         }

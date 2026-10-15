@@ -59,9 +59,9 @@
                 <h1 class="text-xl sm:text-2xl font-black text-slate-900">{{ currentAgent.companyName }}</h1>
                 <span
                   class="px-2.5 py-0.5 rounded-full text-xs font-black"
-                  :class="currentAgent.status === 'معتمد' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-200'"
+                  :class="currentAgent.status === 'approved' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-200'"
                 >
-                  {{ currentAgent.status === 'معتمد' ? 'حساب معتمد ومفعل ✓' : currentAgent.status }}
+                  {{ currentAgent.status === 'approved' ? 'حساب معتمد ومفعل ✓' : agentStatusLabel(currentAgent.status) }}
                 </span>
                 <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-bold border border-purple-200">
                   {{ currentAgent.tier }}
@@ -245,9 +245,9 @@
                 <td class="py-4 px-4">
                   <span
                     class="px-2.5 py-1 rounded-full text-[10px] font-bold"
-                    :class="booking.status === 'مؤكد' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
+                    :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
                   >
-                    {{ booking.status }}
+                    {{ bookingStatusLabel(booking.status) }}
                   </span>
                 </td>
                 <td class="py-4 px-4 text-center">
@@ -642,6 +642,7 @@ import { useB2BStore } from '../../stores/b2bStore'
 import { usePackagesStore } from '../../stores/packagesStore'
 import { useNotificationStore } from '../../stores/notificationStore'
 import { quoteB2B, netUnitPrice, formatKwd } from '../../utils/pricing'
+import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -739,11 +740,11 @@ const submitBooking = async () => {
   const currentWallet = Number(currentAgent.value?.walletBalanceKWD) || 0
   const netRequired = calculatedNetRequired.value
   let paymentStatus = 'مدفوع من المحفظة'
-  let bookingStatus = 'مؤكد'
+  let bookingStatus = 'confirmed'
 
   if (currentWallet < netRequired) {
     paymentStatus = 'في انتظار التحويل البنكي'
-    bookingStatus = 'قيد المراجعة'
+    bookingStatus = 'pending'
     notifyStore.notify(`رصيد المحفظة المتاح (${currentWallet} د.ك) أقل من المطلوب (${netRequired} د.ك). تم تسجيل الحجز بانتظار السداد أو شحن المحفظة.`, 'warning', 5000, 'تنبيه الرصيد')
   }
 
@@ -765,7 +766,7 @@ const submitBooking = async () => {
     return
   }
   const newBooking = result.booking
-  notifyStore.notify(`تم تسجيل الحجز برقم (${newBooking.id}) — الحالة: ${newBooking.status}`, 'success', 4000, 'حجز جديد')
+  notifyStore.notify(`تم تسجيل الحجز برقم (${newBooking.id}) — الحالة: ${bookingStatusLabel(newBooking.status)}`, 'success', 4000, 'حجز جديد')
   showNewBookingModal.value = false
   viewVoucher(newBooking)
 }

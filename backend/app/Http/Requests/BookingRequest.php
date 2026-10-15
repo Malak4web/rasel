@@ -2,8 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\BookingStatus;
 use App\Models\Package;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class BookingRequest extends FormRequest
 {
@@ -88,6 +91,10 @@ class BookingRequest extends FormRequest
             $merge['package_id'] = Package::where('slug', $packageRef)->value('id') ?? $packageRef;
         }
 
+        if ($this->has('status')) {
+            $merge['status'] = BookingStatus::normalize($this->input('status'));
+        }
+
         if (! empty($merge)) {
             $this->merge($merge);
         }
@@ -96,7 +103,7 @@ class BookingRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -114,13 +121,13 @@ class BookingRequest extends FormRequest
                 'notes' => 'nullable|string',
                 'is_b2b' => 'nullable|boolean',
                 'b2b_agent_id' => 'nullable|exists:b2b_agents,id',
-                'status' => 'nullable|in:مؤكد,قيد المراجعة,ملغي',
+                'status' => ['nullable', Rule::enum(BookingStatus::class)],
                 'payment_status' => 'nullable|string|max:100',
             ];
         }
 
         return [
-            'status' => 'sometimes|in:مؤكد,قيد المراجعة,ملغي',
+            'status' => ['sometimes', Rule::enum(BookingStatus::class)],
             'notes' => 'nullable|string',
             'payment_status' => 'nullable|string|max:100',
             'net_price_kwd' => 'nullable|numeric|min:0',

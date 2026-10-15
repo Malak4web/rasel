@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\AgentStatus;
 use App\Models\B2bAgent;
 use App\Models\User;
 use App\Models\WalletTransaction;
@@ -39,7 +40,7 @@ class B2bRegistrationAndLedgerTest extends TestCase
     {
         $this->postJson('/api/v1/b2b/register', $this->registration(['status' => 'معتمد']))->assertStatus(201);
 
-        $this->assertSame('قيد المراجعة', B2bAgent::where('email', 'newagency@test.local')->value('status'));
+        $this->assertSame(AgentStatus::Pending, B2bAgent::where('email', 'newagency@test.local')->value('status'));
     }
 
     public function test_registration_ignores_commission_tier_and_agent_code(): void

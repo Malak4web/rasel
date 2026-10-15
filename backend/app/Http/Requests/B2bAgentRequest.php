@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\AgentStatus;
 use App\Models\B2bAgent;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -43,6 +45,10 @@ class B2bAgentRequest extends FormRequest
             $merge['commission_rate'] = $this->commissionRate;
         }
 
+        if ($this->has('status')) {
+            $merge['status'] = AgentStatus::normalize($this->input('status'));
+        }
+
         if (! empty($merge)) {
             $this->merge($merge);
         }
@@ -51,7 +57,7 @@ class B2bAgentRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -73,7 +79,7 @@ class B2bAgentRequest extends FormRequest
                 'tier' => 'nullable|string|max:50',
                 'commission_rate' => 'nullable|numeric|min:1|max:60',
                 'wallet_balance_kwd' => 'nullable|numeric|min:0',
-                'status' => 'nullable|in:معتمد,قيد المراجعة,موقوف,مرفوض',
+                'status' => ['nullable', Rule::enum(AgentStatus::class)],
             ];
         }
 
@@ -89,7 +95,7 @@ class B2bAgentRequest extends FormRequest
             'tier' => 'nullable|string|max:50',
             'commission_rate' => 'nullable|numeric|min:1|max:60',
             // wallet_balance_kwd is intentionally absent: balances change only through ledger entries (adjustWallet).
-            'status' => 'nullable|in:معتمد,قيد المراجعة,موقوف,مرفوض',
+            'status' => ['nullable', Rule::enum(AgentStatus::class)],
         ];
     }
 }

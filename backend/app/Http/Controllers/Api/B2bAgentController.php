@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\AgentStatus;
 use App\Exceptions\InsufficientWalletBalanceException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\B2bAgentRequest;
@@ -30,7 +31,7 @@ class B2bAgentController extends Controller
         $query = B2bAgent::query();
 
         if ($request->filled('status') && $request->status !== 'الكل') {
-            $query->where('status', $request->status);
+            $query->where('status', AgentStatus::normalize($request->status));
         }
 
         if ($request->boolean('trashed')) {
@@ -134,7 +135,7 @@ class B2bAgentController extends Controller
                 'city' => $data['city'] ?? null,
                 'license_number' => $data['license_number'] ?? null,
                 'cr_number' => $data['cr_number'] ?? null,
-                'status' => 'قيد المراجعة',
+                'status' => AgentStatus::Pending,
             ]);
 
             User::create([

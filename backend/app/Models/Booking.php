@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\BookingStatus;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -111,7 +113,7 @@ class Booking extends Model
     public static function generateCode(string $prefix, int $maxAttempts = 10): string
     {
         for ($attempt = 0; $attempt < $maxAttempts; $attempt++) {
-            $code = $prefix . strtoupper(Str::random(8));
+            $code = $prefix.strtoupper(Str::random(8));
 
             if (! static::where('booking_code', $code)->exists()) {
                 return $code;
@@ -119,5 +121,16 @@ class Booking extends Model
         }
 
         throw new RuntimeException("Unable to generate a unique booking code after {$maxAttempts} attempts.");
+    }
+
+    /**
+     * Stored as a code ("pending"); legacy Arabic labels are still accepted on write and normalized.
+     */
+    protected function status(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => $value === null ? null : BookingStatus::from($value),
+            set: fn (mixed $value) => $value instanceof BookingStatus ? $value->value : BookingStatus::from(BookingStatus::normalize($value))->value,
+        );
     }
 }

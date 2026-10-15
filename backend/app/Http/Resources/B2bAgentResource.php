@@ -39,7 +39,9 @@ class B2bAgentResource extends JsonResource
             'totalBookings' => (int) $this->total_bookings,
             'total_revenue_kwd' => (float) $this->total_revenue_kwd,
             'totalRevenueKWD' => (float) $this->total_revenue_kwd,
-            'status' => $this->status,
+            // Language-neutral code ("confirmed"); the label is for display only.
+            'status' => $this->status?->value,
+            'status_label' => $this->status ? ['ar' => $this->status->label('ar'), 'en' => $this->status->label('en')] : null,
             'wallet_transactions' => WalletTransactionResource::collection($this->whenLoaded('walletTransactions')),
             'walletTransactions' => WalletTransactionResource::collection($this->whenLoaded('walletTransactions')),
             'created_at' => $this->created_at?->toISOString(),

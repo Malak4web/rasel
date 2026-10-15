@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\AgentStatus;
+use App\Enums\BookingStatus;
 use App\Exceptions\InsufficientWalletBalanceException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BookingRequest;
@@ -13,6 +15,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class BookingController extends Controller
 {
@@ -26,7 +29,7 @@ class BookingController extends Controller
         $query = Booking::with(['package', 'b2bAgent']);
 
         if ($request->filled('status') && $request->status !== 'الكل') {
-            $query->where('status', $request->status);
+            $query->where('status', BookingStatus::normalize($request->status));
         }
 
         if ($request->has('is_b2b')) {
@@ -92,7 +95,7 @@ class BookingController extends Controller
         } elseif ($user?->agent_id) {
             $agent = $user->agent;
 
-            if ($agent && $agent->status !== 'معتمد') {
+            if ($agent && $agent->status !== AgentStatus::Approved) {
                 return $this->errorResponse('B2B agent account is not approved.', 403, null, 'B2B_AGENT_NOT_APPROVED');
             }
         }
@@ -143,7 +146,7 @@ class BookingController extends Controller
             'is_b2b' => $agent !== null,
             'b2b_agent_id' => $agent?->id,
             'user_id' => $user?->id,
-            'status' => $isStaff ? ($data['status'] ?? 'قيد المراجعة') : 'قيد المراجعة',
+            'status' => $isStaff ? ($data['status'] ?? BookingStatus::Pending->value) : BookingStatus::Pending->value,
             'payment_status' => $isStaff ? ($data['payment_status'] ?? 'في انتظار التحويل') : 'في انتظار التحويل',
             'payment_method' => match (true) {
                 $payWithWallet => 'wallet',
@@ -161,13 +164,13 @@ class BookingController extends Controller
             if ($payWithWallet) {
                 try {
                     $agent->debitWallet($netPrice, "سداد حجز {$booking->booking_code} ({$agent->company_name})", $booking->id);
-                    $booking->update(['status' => 'مؤكد', 'payment_status' => 'مدفوع من المحفظة']);
+                    $booking->update(['status' => BookingStatus::Confirmed, 'payment_status' => 'مدفوع من المحفظة']);
                 } catch (InsufficientWalletBalanceException) {
                     $booking->update(['payment_status' => 'في انتظار التحويل (رصيد المحفظة غير كافٍ)']);
                 }
             }
 
-            if ($booking->status === 'مؤكد' && $agent) {
+            if ($booking->status === BookingStatus::Confirmed && $agent) {
                 $agent->increment('total_bookings');
                 $agent->increment('total_revenue_kwd', $totalPrice);
             }
@@ -199,19 +202,25 @@ class BookingController extends Controller
 
         // Prices are fixed when the booking is created (and may already have been charged to a wallet),
         // so only the workflow fields are editable here.
+        $request->merge(['status' => BookingStatus::normalize($request->input('status'))]);
+        if ($request->input('status') === null) {
+            $request->request->remove('status');
+        }
+
         $fields = $request->validate([
-            'status' => 'sometimes|in:مؤكد,قيد المراجعة,ملغي',
+            'status' => ['sometimes', Rule::enum(BookingStatus::class)],
             'notes' => 'nullable|string',
             'payment_status' => 'nullable|string|max:100',
         ]);
 
-        $wasCancelled = $booking->status === 'ملغي';
-        $wasConfirmed = $booking->status === 'مؤكد';
+        $wasCancelled = $booking->status === BookingStatus::Cancelled;
+        // Completed trips also counted in the agency's stats
+        $wasConfirmed = in_array($booking->status, [BookingStatus::Confirmed, BookingStatus::Completed], true);
 
         DB::transaction(function () use ($booking, $fields, $wasCancelled, $wasConfirmed) {
             $booking->update($fields);
 
-            if (! $wasCancelled && $booking->status === 'ملغي') {
+            if (! $wasCancelled && $booking->status === BookingStatus::Cancelled) {
                 if ($booking->refundWalletPayment('إلغاء الحجز')) {
                     $booking->update(['payment_status' => 'مسترد للمحفظة']);
                 }
@@ -245,7 +254,7 @@ class BookingController extends Controller
             if ($booking->refundWalletPayment('حذف الحجز')) {
                 $booking->update(['payment_status' => 'مسترد للمحفظة']);
             }
-            if ($booking->status === 'مؤكد') {
+            if (in_array($booking->status, [BookingStatus::Confirmed, BookingStatus::Completed], true)) {
                 $this->reverseAgentStats($booking);
             }
             $booking->delete();

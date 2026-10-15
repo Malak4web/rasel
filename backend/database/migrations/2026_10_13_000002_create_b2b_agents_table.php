@@ -27,7 +27,7 @@ return new class extends Migration
             $table->decimal('wallet_balance_kwd', 10, 3)->default(0.000);
             $table->integer('total_bookings')->default(0);
             $table->decimal('total_revenue_kwd', 12, 3)->default(0.000);
-            $table->enum('status', ['معتمد', 'قيد المراجعة', 'موقوف', 'مرفوض'])->default('قيد المراجعة');
+            $table->enum('status', ['معتمد', 'قيد المراجعة', 'موقوف', 'مرفوض'])->default('قيد المراجعة'); // converted to codes by 2026_10_15_000003
             $table->timestamps();
         });
     }
