@@ -1,0 +1,91 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class B2bAgentRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Prepare inputs for validation.
+     */
+    protected function prepareForValidation(): void
+    {
+        $merge = [];
+
+        if ($this->has('companyName') && ! $this->has('company_name')) {
+            $merge['company_name'] = $this->companyName;
+        }
+
+        if ($this->has('contactPerson') && ! $this->has('contact_person')) {
+            $merge['contact_person'] = $this->contactPerson;
+        }
+
+        if ($this->has('licenseNumber') && ! $this->has('license_number')) {
+            $merge['license_number'] = $this->licenseNumber;
+        }
+
+        if ($this->has('crNumber') && ! $this->has('cr_number')) {
+            $merge['cr_number'] = $this->crNumber;
+        }
+
+        if ($this->has('commissionRate') && ! $this->has('commission_rate')) {
+            $merge['commission_rate'] = $this->commissionRate;
+        }
+
+        if (! empty($merge)) {
+            $this->merge($merge);
+        }
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        $id = $this->route('id') ?? $this->route('b2b_agent');
+
+        if ($this->isMethod('POST')) {
+            return [
+                'agent_code' => 'nullable|string|max:50|unique:b2b_agents,agent_code',
+                'company_name' => 'required|string|max:255',
+                'contact_person' => 'required|string|max:255',
+                'email' => 'required|email|max:191|unique:b2b_agents,email',
+                'phone' => 'required|string|max:50',
+                'country' => 'nullable|string|max:100',
+                'city' => 'nullable|string|max:100',
+                'license_number' => 'nullable|string|max:100',
+                'cr_number' => 'nullable|string|max:100',
+                'tier' => 'nullable|string|max:50',
+                'commission_rate' => 'nullable|numeric|min:1|max:60',
+                'wallet_balance_kwd' => 'nullable|numeric|min:0',
+                'status' => 'nullable|in:معتمد,قيد المراجعة,موقوف,مرفوض',
+            ];
+        }
+
+        return [
+            'company_name' => 'sometimes|required|string|max:255',
+            'contact_person' => 'sometimes|required|string|max:255',
+            'email' => 'nullable|email|max:191|unique:b2b_agents,email,' . $id,
+            'phone' => 'sometimes|required|string|max:50',
+            'country' => 'nullable|string|max:100',
+            'city' => 'nullable|string|max:100',
+            'license_number' => 'nullable|string|max:100',
+            'cr_number' => 'nullable|string|max:100',
+            'tier' => 'nullable|string|max:50',
+            'commission_rate' => 'nullable|numeric|min:1|max:60',
+            'wallet_balance_kwd' => 'nullable|numeric|min:0',
+            'status' => 'nullable|in:معتمد,قيد المراجعة,موقوف,مرفوض',
+        ];
+    }
+}

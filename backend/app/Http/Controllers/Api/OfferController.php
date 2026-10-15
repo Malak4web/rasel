@@ -1,0 +1,123 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\OfferRequest;
+use App\Http\Resources\OfferResource;
+use App\Models\Offer;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class OfferController extends Controller
+{
+    use ApiResponseTrait;
+
+    /**
+     * Display a listing of offers.
+     */
+    public function index(Request $request): JsonResponse
+    {
+        $query = Offer::query();
+
+        if (! $request->boolean('all')) {
+            $query->where('is_active', true);
+        }
+
+        $offers = $query->latest('id')->get();
+
+        return $this->successResponse(
+            OfferResource::collection($offers),
+            'Offers retrieved successfully.'
+        );
+    }
+
+    /**
+     * Display the specified offer.
+     */
+    public function show(string $idOrSlug): JsonResponse
+    {
+        $offer = Offer::where('slug', $idOrSlug)
+            ->orWhere('id', is_numeric($idOrSlug) ? (int) $idOrSlug : 0)
+            ->first();
+
+        if (! $offer) {
+            return $this->errorResponse('Offer not found.', 404);
+        }
+
+        return $this->successResponse(
+            new OfferResource($offer),
+            'Offer retrieved successfully.'
+        );
+    }
+
+    /**
+     * Store a newly created offer.
+     */
+    public function store(OfferRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        if (empty($data['slug'])) {
+            $baseSlug = Str::slug($data['title_en'] ?? $data['title_ar'] ?? 'offer');
+            $slug = $baseSlug;
+            $counter = 1;
+            while (Offer::where('slug', $slug)->exists()) {
+                $slug = "{$baseSlug}-{$counter}";
+                $counter++;
+            }
+            $data['slug'] = $slug;
+        }
+
+        $offer = Offer::create($data);
+
+        return $this->successResponse(
+            new OfferResource($offer),
+            'Offer created successfully.',
+            201
+        );
+    }
+
+    /**
+     * Update the specified offer.
+     */
+    public function update(OfferRequest $request, string $id): JsonResponse
+    {
+        $offer = Offer::where('id', is_numeric($id) ? (int) $id : 0)
+            ->orWhere('slug', $id)
+            ->first();
+
+        if (! $offer) {
+            return $this->errorResponse('Offer not found.', 404);
+        }
+
+        $offer->update($request->validated());
+
+        return $this->successResponse(
+            new OfferResource($offer->fresh()),
+            'Offer updated successfully.'
+        );
+    }
+
+    /**
+     * Remove the specified offer.
+     */
+    public function destroy(string $id): JsonResponse
+    {
+        $offer = Offer::where('id', is_numeric($id) ? (int) $id : 0)
+            ->orWhere('slug', $id)
+            ->first();
+
+        if (! $offer) {
+            return $this->errorResponse('Offer not found.', 404);
+        }
+
+        $offer->delete();
+
+        return $this->successResponse(
+            null,
+            'Offer deleted successfully.'
+        );
+    }
+}

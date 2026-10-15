@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class DestinationRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        $id = $this->route('id') ?? $this->route('destination');
+
+        if ($this->isMethod('POST')) {
+            return [
+                'name_ar' => 'required|string|max:255',
+                'name_en' => 'required|string|max:255',
+                'slug' => 'nullable|string|max:191|unique:destinations,slug',
+                'country_ar' => 'required|string|max:255',
+                'country_en' => 'required|string|max:255',
+                'title_ar' => 'nullable|string|max:255',
+                'title_en' => 'nullable|string|max:255',
+                'cover_image' => 'nullable|string|max:500',
+                'description_ar' => 'nullable|string',
+                'description_en' => 'nullable|string',
+                'is_featured' => 'nullable|boolean',
+                'packages_count' => 'nullable|integer',
+            ];
+        }
+
+        // PUT/PATCH
+        return [
+            'name_ar' => 'sometimes|required|string|max:255',
+            'name_en' => 'sometimes|required|string|max:255',
+            'slug' => 'nullable|string|max:191|unique:destinations,slug,' . $id,
+            'country_ar' => 'sometimes|required|string|max:255',
+            'country_en' => 'sometimes|required|string|max:255',
+            'title_ar' => 'nullable|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'cover_image' => 'nullable|string|max:500',
+            'description_ar' => 'nullable|string',
+            'description_en' => 'nullable|string',
+            'is_featured' => 'nullable|boolean',
+            'packages_count' => 'nullable|integer',
+        ];
+    }
+}

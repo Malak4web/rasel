@@ -1,0 +1,180 @@
+<?php
+
+use App\Http\Controllers\Api\AnalyticsController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\B2bAgentController;
+use App\Http\Controllers\Api\BlogPostController;
+use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\DestinationController;
+use App\Http\Controllers\Api\FaqController;
+use App\Http\Controllers\Api\OfferController;
+use App\Http\Controllers\Api\PackageController;
+use App\Http\Controllers\Api\PageSeoSettingController;
+use App\Http\Controllers\Api\ReviewController;
+use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\WalletTransactionController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+
+    // =========================================================================
+    // 1. Authentication Routes
+    // =========================================================================
+    Route::post('/auth/login', [AuthController::class, 'login']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
+        Route::get('/auth/me', [AuthController::class, 'me']);
+    });
+
+    // =========================================================================
+    // 2. Public Catalog & Inquiries Routes
+    // =========================================================================
+    Route::get('/destinations', [DestinationController::class, 'index']);
+    Route::get('/destinations/{slug}', [DestinationController::class, 'show']);
+
+    Route::get('/packages', [PackageController::class, 'index']);
+    Route::get('/packages/{slug}', [PackageController::class, 'show']);
+
+    Route::get('/offers', [OfferController::class, 'index']);
+    Route::get('/offers/{slug}', [OfferController::class, 'show']);
+
+    Route::get('/blog-posts', [BlogPostController::class, 'index']);
+    Route::get('/blog-posts/{slug}', [BlogPostController::class, 'show']);
+
+    Route::get('/reviews', [ReviewController::class, 'index']);
+    Route::post('/reviews', [ReviewController::class, 'store']);
+
+    Route::get('/faqs', [FaqController::class, 'index']);
+    Route::get('/faqs/{id}', [FaqController::class, 'show']);
+
+    Route::get('/seo/{identifier}', [PageSeoSettingController::class, 'showByRoute']);
+
+    // Public inquiries & booking submissions
+    Route::post('/bookings', [BookingController::class, 'store']);
+    Route::post('/inquiries', [BookingController::class, 'store']);
+
+    // Public B2B agent self-registration
+    Route::post('/b2b/register', [B2bAgentController::class, 'store']);
+
+    // =========================================================================
+    // 3. Customer & B2B Portal Routes (role: customer)
+    // =========================================================================
+    Route::prefix('customer')->middleware(['auth:sanctum', 'role:customer'])->group(function () {
+        Route::get('/profile', [B2bAgentController::class, 'profile']);
+        Route::get('/b2b-profile', [B2bAgentController::class, 'profile']);
+        Route::get('/wallet', [WalletTransactionController::class, 'customerTransactions']);
+        Route::get('/bookings', [BookingController::class, 'customerBookings']);
+        Route::post('/bookings', [BookingController::class, 'store']);
+        Route::post('/wallet/topup', [B2bAgentController::class, 'adjustWallet']);
+    });
+
+    // Direct B2B route aliases for customer portal
+    Route::prefix('b2b')->middleware(['auth:sanctum', 'role:customer'])->group(function () {
+        Route::get('/profile', [B2bAgentController::class, 'profile']);
+        Route::get('/wallet', [WalletTransactionController::class, 'customerTransactions']);
+        Route::get('/bookings', [BookingController::class, 'customerBookings']);
+        Route::post('/bookings', [BookingController::class, 'store']);
+    });
+
+    // =========================================================================
+    // 4. Admin Management Routes (Strict RBAC Isolation)
+    // =========================================================================
+    Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
+
+        // --- 4.1: Super Admin Only (Users & RBAC Management) ---
+        Route::middleware('role:super_admin')->group(function () {
+            Route::get('/users', [UserController::class, 'index']);
+            Route::get('/users/{id}', [UserController::class, 'show']);
+            Route::post('/users', [UserController::class, 'store']);
+            Route::put('/users/{id}', [UserController::class, 'update']);
+            Route::delete('/users/{id}', [UserController::class, 'destroy']);
+        });
+
+        // --- 4.2: Operational Analytics (super_admin, operations_manager, seo_specialist) ---
+        Route::middleware('role:super_admin,operations_manager,seo_specialist')->group(function () {
+            Route::get('/analytics', [AnalyticsController::class, 'index']);
+            Route::get('/analytics/dashboard', [AnalyticsController::class, 'index']);
+        });
+
+        // --- 4.3: Bookings Management (super_admin, operations_manager, booking_agent) ---
+        Route::middleware('role:super_admin,operations_manager,booking_agent')->group(function () {
+            Route::get('/bookings', [BookingController::class, 'index']);
+            Route::get('/bookings/{id}', [BookingController::class, 'show']);
+            Route::post('/bookings', [BookingController::class, 'store']);
+            Route::put('/bookings/{id}', [BookingController::class, 'update']);
+            Route::patch('/bookings/{id}/status', [BookingController::class, 'update']);
+            Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
+        });
+
+        // --- 4.4: B2B Agents & Wallets (super_admin, operations_manager) ---
+        Route::middleware('role:super_admin,operations_manager')->group(function () {
+            Route::get('/b2b-agents', [B2bAgentController::class, 'index']);
+            Route::post('/b2b-agents', [B2bAgentController::class, 'store']);
+            Route::get('/b2b-agents/{id}', [B2bAgentController::class, 'show']);
+            Route::put('/b2b-agents/{id}', [B2bAgentController::class, 'update']);
+            Route::patch('/b2b-agents/{id}', [B2bAgentController::class, 'update']);
+            Route::put('/b2b-agents/{id}/commission', [B2bAgentController::class, 'updateCommission']);
+            Route::patch('/b2b-agents/{id}/commission', [B2bAgentController::class, 'updateCommission']);
+            Route::post('/b2b-agents/{id}/wallet', [B2bAgentController::class, 'adjustWallet']);
+            Route::delete('/b2b-agents/{id}', [B2bAgentController::class, 'destroy']);
+
+            Route::get('/wallet-transactions', [WalletTransactionController::class, 'index']);
+        });
+
+        // --- 4.5: Packages Management (super_admin, operations_manager, content_editor) ---
+        Route::middleware('role:super_admin,operations_manager,content_editor')->group(function () {
+            Route::get('/packages', [PackageController::class, 'index']);
+            Route::post('/packages', [PackageController::class, 'store']);
+            Route::get('/packages/{id}', [PackageController::class, 'show']);
+            Route::put('/packages/{id}', [PackageController::class, 'update']);
+            Route::delete('/packages/{id}', [PackageController::class, 'destroy']);
+        });
+
+        // --- 4.6: Content Catalogs (super_admin, content_editor) ---
+        Route::middleware('role:super_admin,content_editor')->group(function () {
+            // Destinations
+            Route::get('/destinations', [DestinationController::class, 'index']);
+            Route::post('/destinations', [DestinationController::class, 'store']);
+            Route::get('/destinations/{id}', [DestinationController::class, 'show']);
+            Route::put('/destinations/{id}', [DestinationController::class, 'update']);
+            Route::delete('/destinations/{id}', [DestinationController::class, 'destroy']);
+
+            // Offers
+            Route::get('/offers', [OfferController::class, 'index']);
+            Route::post('/offers', [OfferController::class, 'store']);
+            Route::get('/offers/{id}', [OfferController::class, 'show']);
+            Route::put('/offers/{id}', [OfferController::class, 'update']);
+            Route::delete('/offers/{id}', [OfferController::class, 'destroy']);
+
+            // Blog Posts
+            Route::get('/blog-posts', [BlogPostController::class, 'index']);
+            Route::post('/blog-posts', [BlogPostController::class, 'store']);
+            Route::get('/blog-posts/{id}', [BlogPostController::class, 'show']);
+            Route::put('/blog-posts/{id}', [BlogPostController::class, 'update']);
+            Route::delete('/blog-posts/{id}', [BlogPostController::class, 'destroy']);
+
+            // Reviews (moderation & management)
+            Route::get('/reviews', [ReviewController::class, 'adminIndex']);
+            Route::post('/reviews', [ReviewController::class, 'store']);
+            Route::put('/reviews/{id}', [ReviewController::class, 'update']);
+            Route::patch('/reviews/{id}/toggle-approval', [ReviewController::class, 'toggleApproval']);
+            Route::delete('/reviews/{id}', [ReviewController::class, 'destroy']);
+
+            // FAQs
+            Route::get('/faqs', [FaqController::class, 'index']);
+            Route::post('/faqs', [FaqController::class, 'store']);
+            Route::get('/faqs/{id}', [FaqController::class, 'show']);
+            Route::put('/faqs/{id}', [FaqController::class, 'update']);
+            Route::delete('/faqs/{id}', [FaqController::class, 'destroy']);
+        });
+
+        // --- 4.7: SEO Settings (super_admin, seo_specialist) ---
+        Route::middleware('role:super_admin,seo_specialist')->group(function () {
+            Route::get('/seo', [PageSeoSettingController::class, 'index']);
+            Route::get('/seo/pages', [PageSeoSettingController::class, 'index']);
+            Route::put('/seo/pages/{identifier}', [PageSeoSettingController::class, 'update']);
+            Route::put('/seo/global', [PageSeoSettingController::class, 'updateGlobal']);
+        });
+    });
+});
