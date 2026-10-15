@@ -15,6 +15,7 @@ export const useB2BStore = defineStore('b2b', () => {
       registeredAgents.value = []
       b2bBookings.value = []
       currentAgent.value = null
+      topupRequests.value = []
     })
   }
   const loading = ref(false)
@@ -268,6 +269,46 @@ export const useB2BStore = defineStore('b2b', () => {
   const topUpWallet = (agentId, amount, note = '') => adjustWallet(agentId, { type: 'credit', amount, description: note })
   const topupWallet = topUpWallet
 
+  // ---------------------------------------------------------------- Wallet top-up requests
+  const topupRequests = ref([])
+
+  const fetchTopupRequests = async ({ admin = false, status } = {}) => {
+    try {
+      const res = admin ? await b2bApi.getAllTopupRequests(status ? { status } : {}) : await b2bApi.getTopupRequests()
+      topupRequests.value = res.data?.data || []
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, 'تعذر تحميل طلبات الشحن.')
+    }
+  }
+
+  // Customer: the balance does not change here; staff credit it after verifying the transfer.
+  const requestTopup = async ({ amount, transferReference, notes = '' }) => {
+    try {
+      const res = await b2bApi.requestTopup({ amount_kwd: Number(amount), transfer_reference: transferReference, notes })
+      topupRequests.value.unshift(res.data?.data)
+      return { success: true, request: res.data?.data }
+    } catch (err) {
+      return apiFailure(err, 'تعذر إرسال طلب الشحن.')
+    }
+  }
+
+  const reviewTopup = async (id, approve, reviewNote = '') => {
+    try {
+      const res = approve ? await b2bApi.approveTopup(id, { review_note: reviewNote }) : await b2bApi.rejectTopup(id, { review_note: reviewNote })
+      const updated = res.data?.data
+      const idx = topupRequests.value.findIndex(r => r.id === id)
+      if (idx !== -1) topupRequests.value[idx] = updated
+      if (approve && updated?.agent_code) {
+        const agent = findAgent(updated.agent_code)
+        if (agent) agent.walletBalanceKWD = Number(res.data?.wallet_balance_kwd)
+      }
+      return { success: true, request: updated }
+    } catch (err) {
+      return apiFailure(err, 'تعذر مراجعة طلب الشحن.')
+    }
+  }
+
   const updateAgentStatus = async (agentId, newStatus, newRate = null) => {
     const fields = { status: newStatus }
     if (newRate !== null) fields.commissionRate = Number(newRate)
@@ -364,6 +405,10 @@ export const useB2BStore = defineStore('b2b', () => {
     topUpWallet,
     topupWallet,
     adjustWallet,
+    topupRequests,
+    fetchTopupRequests,
+    requestTopup,
+    reviewTopup,
     updateAgentStatus,
     updateAgentTier,
     deleteAgent,

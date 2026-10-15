@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\PackageController;
 use App\Http\Controllers\Api\PageSeoSettingController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\WalletTopupRequestController;
 use App\Http\Controllers\Api\WalletTransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -66,7 +67,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/wallet', [WalletTransactionController::class, 'customerTransactions']);
         Route::get('/bookings', [BookingController::class, 'customerBookings']);
         Route::post('/bookings', [BookingController::class, 'store']);
-        Route::post('/wallet/topup', [B2bAgentController::class, 'adjustWallet']);
+        // No payment gateway yet: agencies file a bank-transfer top-up request that staff approve.
+        Route::get('/wallet/topup-requests', [WalletTopupRequestController::class, 'customerIndex']);
+        Route::post('/wallet/topup-requests', [WalletTopupRequestController::class, 'store']);
     });
 
     // Direct B2B route aliases for customer portal
@@ -120,6 +123,10 @@ Route::prefix('v1')->group(function () {
             Route::delete('/b2b-agents/{id}', [B2bAgentController::class, 'destroy']);
 
             Route::get('/wallet-transactions', [WalletTransactionController::class, 'index']);
+
+            Route::get('/wallet-topup-requests', [WalletTopupRequestController::class, 'adminIndex']);
+            Route::post('/wallet-topup-requests/{id}/approve', [WalletTopupRequestController::class, 'approve']);
+            Route::post('/wallet-topup-requests/{id}/reject', [WalletTopupRequestController::class, 'reject']);
         });
 
         // --- 4.5: Packages Management (super_admin, operations_manager, content_editor) ---

@@ -666,6 +666,21 @@
         <!-- ==================== TAB 3: B2B PARTNERS & CLIENT MANAGEMENT ==================== -->
         <section v-if="activeTab === 'b2b'" class="space-y-6 animate-fadeIn">
           <!-- Pending Requests Banner (if any) -->
+          <!-- Bank-transfer top-up requests waiting for verification -->
+          <div v-if="pendingTopups.length > 0" class="bg-emerald-50 border border-emerald-300 p-6 rounded-3xl space-y-3">
+            <h3 class="font-bold text-slate-900 text-base">طلبات شحن محافظ بانتظار التحقق من التحويل ({{ pendingTopups.length }})</h3>
+            <div v-for="r in pendingTopups" :key="r.id" class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-emerald-200 text-xs">
+              <div class="space-y-0.5">
+                <div class="font-bold text-slate-900">{{ r.company_name }} <span class="font-mono text-slate-500">({{ r.agent_code }})</span></div>
+                <div class="text-slate-600">المبلغ: <strong class="font-mono">{{ r.amount_kwd }} د.ك</strong> · مرجع التحويل: <span class="font-mono">{{ r.transfer_reference }}</span></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button @click="reviewTopupHandler(r, true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">اعتماد وإضافة الرصيد</button>
+                <button @click="reviewTopupHandler(r, false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">رفض</button>
+              </div>
+            </div>
+          </div>
+
           <div v-if="pendingAgents.length > 0" class="bg-amber-50 border border-amber-300 p-6 rounded-3xl space-y-4 shadow-xs">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -3000,6 +3015,24 @@ const saveWalletBalance = async () => {
   walletReasonInput.value = ''
   showWalletModal.value = false
 }
+
+const pendingTopups = computed(() => b2bStore.topupRequests.filter(r => r.status === 'pending'))
+
+const reviewTopupHandler = async (request, approve) => {
+  const result = await b2bStore.reviewTopup(request.id, approve)
+  if (!result.success) {
+    notifyStore.notify(result.message, 'error', 5000, 'طلبات الشحن')
+    return
+  }
+  notifyStore.notify(
+    approve ? `تم اعتماد شحن ${request.amount_kwd} د.ك لـ ${request.company_name} وإضافته لكشف الحساب` : `تم رفض طلب الشحن (${request.transfer_reference})`,
+    approve ? 'success' : 'info', 4000, 'طلبات الشحن'
+  )
+}
+
+watch(activeTab, (tab) => {
+  if (tab === 'b2b' && authStore.can('b2b.manage')) b2bStore.fetchTopupRequests({ admin: true, status: 'pending' })
+}, { immediate: true })
 
 const changeAgentStatus = async (agentId, status) => {
   const result = await b2bStore.updateAgentStatus(agentId, status)

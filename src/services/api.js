@@ -89,6 +89,12 @@ export const b2bApi = {
   register: (data) => apiClient.post('/b2b/register', data),
   getProfile: () => apiClient.get('/customer/b2b-profile'),
   getWallet: () => apiClient.get('/customer/wallet'),
+  // Bank-transfer top-up requests (no payment gateway): customers file them, staff approve them
+  getTopupRequests: () => apiClient.get('/customer/wallet/topup-requests'),
+  requestTopup: (data) => apiClient.post('/customer/wallet/topup-requests', data),
+  getAllTopupRequests: (params) => apiClient.get('/admin/wallet-topup-requests', { params }),
+  approveTopup: (id, data = {}) => apiClient.post(`/admin/wallet-topup-requests/${id}/approve`, data),
+  rejectTopup: (id, data = {}) => apiClient.post(`/admin/wallet-topup-requests/${id}/reject`, data),
   getAll: (params) => apiClient.get('/admin/b2b-agents', { params }),
   getById: (id) => apiClient.get(`/admin/b2b-agents/${id}`),
   create: (data) => apiClient.post('/admin/b2b-agents', data),

@@ -599,17 +599,34 @@
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 space-y-1">
-            <div class="font-bold text-slate-800">طريقة الدفع:</div>
-            <div>• بوابة KNET الفورية للبطاقات الكويتية</div>
-            <div>• تحويل بنكي على حساب شركة رسيل في بنك الكويت الوطني</div>
+            <div class="font-bold text-slate-800">طريقة الدفع: تحويل بنكي</div>
+            <div>حوّل المبلغ على حساب شركة رسيل، ثم أدخل رقم مرجع التحويل. يُضاف الرصيد بعد تحقق الإدارة من التحويل.</div>
           </div>
+
+          <div class="space-y-1.5">
+            <label for="topup-reference" class="block font-bold text-slate-700">رقم مرجع التحويل البنكي *</label>
+            <input id="topup-reference" v-model="topupReference" type="text" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono text-sm" placeholder="TRX-123456" />
+          </div>
+
+          <div v-if="topupError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-bold">{{ topupError }}</div>
 
           <button
             @click="handleTopupSubmit"
-            class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all"
+            :disabled="topupSubmitting"
+            class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-bold text-xs shadow-md transition-all"
           >
-            تأكيد العملية وشحن {{ topupAmount }} د.ك فوراُ ✓
+            إرسال طلب شحن {{ topupAmount }} د.ك للمراجعة
           </button>
+
+          <div v-if="b2bStore.topupRequests.length" class="pt-2 space-y-1.5">
+            <div class="font-bold text-slate-800">طلبات الشحن السابقة</div>
+            <div v-for="r in b2bStore.topupRequests" :key="r.id" class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="font-mono">{{ r.amount_kwd }} د.ك · {{ r.transfer_reference }}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" :class="{ 'bg-amber-100 text-amber-800': r.status === 'pending', 'bg-emerald-100 text-emerald-800': r.status === 'approved', 'bg-red-100 text-red-800': r.status === 'rejected' }">
+                {{ { pending: 'قيد المراجعة', approved: 'تمت الإضافة', rejected: 'مرفوض' }[r.status] }}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -661,6 +678,7 @@ onMounted(async () => {
     await Promise.all([
       b2bStore.fetchB2bProfile(),
       b2bStore.fetchCustomerBookings(),
+      b2bStore.fetchTopupRequests(),
       packagesStore.fetchPackages()
     ])
   } catch (err) {
@@ -768,9 +786,30 @@ const printVoucher = () => {
   window.print()
 }
 
+const topupReference = ref('')
+const topupError = ref('')
+const topupSubmitting = ref(false)
+
+// Files a bank-transfer top-up request; the balance changes only after staff approve it.
 const handleTopupSubmit = async () => {
-  await b2bStore.topupWallet(currentAgent.value.id, topupAmount.value)
-  notifyStore.notify(`تم شحن المحفظة بمبلغ ${topupAmount.value} د.ك بنجاح! الرصيد الحالي: ${currentAgent.value.walletBalanceKWD} د.ك`, 'success', 4500, 'شحن المحفظة')
+  topupError.value = ''
+  if (!(Number(topupAmount.value) >= 1)) {
+    topupError.value = 'أدخل مبلغاً صحيحاً.'
+    return
+  }
+  if (!topupReference.value.trim()) {
+    topupError.value = 'رقم مرجع التحويل مطلوب.'
+    return
+  }
+  topupSubmitting.value = true
+  const result = await b2bStore.requestTopup({ amount: topupAmount.value, transferReference: topupReference.value.trim() })
+  topupSubmitting.value = false
+  if (!result.success) {
+    topupError.value = result.message
+    return
+  }
+  notifyStore.notify(`تم إرسال طلب شحن ${topupAmount.value} د.ك. سيُضاف الرصيد بعد تحقق الإدارة من التحويل.`, 'success', 5000, 'شحن المحفظة')
+  topupReference.value = ''
   showTopupModal.value = false
 }
 
