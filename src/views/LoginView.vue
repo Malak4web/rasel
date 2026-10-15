@@ -60,7 +60,7 @@
       </div>
 
       <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- LEFT: DEMO ROLES QUICK SELECTOR & SYSTEM INFO -->
+        <!-- LEFT: SYSTEM INFO -->
         <div class="lg:col-span-6 space-y-6">
           <div class="space-y-3">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold">
@@ -74,60 +74,10 @@
               </span>
             </h1>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg">
-              اختر أي من الصلاحيات أدناه للتجربة الفورية، أو استخدم بيانات الحساب الخاص بك للدخول إلى لوحة التحكم المخصصة لك.
+              استخدم بيانات حسابك للدخول إلى لوحة التحكم المخصصة لصلاحياتك.
             </p>
           </div>
 
-          <!-- ROLE SWITCH PILLS GRID -->
-          <div class="space-y-3">
-            <div class="text-xs font-black text-amber-400/90 flex items-center justify-between">
-              <span>✨ اختر دوراً للمعاينة والتجربة المباشرة (6 صلاحيات):</span>
-              <span class="text-[11px] text-emerald-400 font-bold">⚡ اضغط على أي دور للدخول فوراً بنقرة واحدة</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                v-for="roleItem in demoRoles"
-                :key="roleItem.id"
-                @click="directLoginAsRole(roleItem)"
-                :disabled="isLoading"
-                type="button"
-                class="p-3.5 rounded-2xl border text-right transition-all flex flex-col justify-between group relative overflow-hidden cursor-pointer active:scale-98"
-                :class="selectedRoleKey === roleItem.id 
-                  ? 'bg-amber-400/15 border-amber-400 ring-2 ring-amber-400/30 shadow-lg' 
-                  : 'bg-slate-900/80 hover:bg-slate-850/90 border-slate-800 text-slate-300 hover:border-slate-700'"
-              >
-                <div class="flex items-center justify-between gap-2 w-full">
-                  <div class="flex items-center gap-2">
-                    <span class="text-lg">{{ roleItem.icon }}</span>
-                    <span class="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
-                      {{ roleItem.title }}
-                    </span>
-                  </div>
-                  <span
-                    class="text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider"
-                    :class="roleItem.badge"
-                  >
-                    {{ roleItem.tag }}
-                  </span>
-                </div>
-
-                <div class="mt-2 text-[10px] text-slate-400 line-clamp-1 w-full">
-                  {{ roleItem.desc }}
-                </div>
-
-                <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between w-full">
-                  <span class="text-[10px] font-mono text-amber-400/80 truncate">
-                    {{ roleItem.email }}
-                  </span>
-                  <span class="text-[10px] px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-black group-hover:bg-amber-300 shadow-xs flex items-center gap-1">
-                    <span v-if="isLoading && selectedRoleKey === roleItem.id" class="animate-spin text-[10px]">⌛</span>
-                    <span>دخول مباشر ⚡</span>
-                  </span>
-                </div>
-              </button>
-            </div>
-          </div>
         </div>
 
         <!-- RIGHT: LUXURY CREDENTIALS LOGIN CARD -->
@@ -178,10 +128,7 @@
 
               <!-- Password Input -->
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <label class="block text-xs font-bold text-slate-700">كلمة المرور</label>
-                  <span class="text-[10px] text-amber-700 font-bold">كلمة المرور: password123 (أو 123456)</span>
-                </div>
+                <label class="block text-xs font-bold text-slate-700">كلمة المرور</label>
                 <div class="relative">
                   <input
                     v-model="password"
@@ -257,7 +204,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '../stores/authStore'
 import { useB2BStore } from '../stores/b2bStore'
@@ -271,116 +218,13 @@ const b2bStore = useB2BStore()
 const langStore = useLanguageStore()
 const notifyStore = useNotificationStore()
 
-const email = ref('admin@raseeltravels.com.kw')
-const password = ref('password123')
+const email = ref('')
+const password = ref('')
 const rememberMe = ref(true)
 const showPassword = ref(false)
 const isLoading = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
-const selectedRoleKey = ref('super_admin')
-
-const demoRoles = [
-  {
-    id: 'super_admin',
-    title: 'المدير العام التنفيذي',
-    icon: '👑',
-    tag: 'SUPER ADMIN',
-    badge: 'bg-purple-500/20 text-purple-300 border border-purple-400/30',
-    desc: 'صلاحيات مطلقة لإدارة المنظومة والمستخدمين والمالية',
-    email: 'admin@raseeltravels.com.kw',
-    targetArea: 'لوحة الإدارة الكاملة ERP (/admin)'
-  },
-  {
-    id: 'operations_manager',
-    title: 'مدير العمليات والشؤون التشغيلية',
-    icon: '⚡',
-    tag: 'OPERATIONS',
-    badge: 'bg-blue-500/20 text-blue-300 border border-blue-400/30',
-    desc: 'متابعة العمليات والحجوزات واعتماد وكلاء B2B والتقييمات',
-    email: 'operations@raseeltravels.com.kw',
-    targetArea: 'لوحة العمليات والشركاء (/admin)'
-  },
-  {
-    id: 'booking_agent',
-    title: 'مسؤول حجوزات وخدمة عملاء',
-    icon: '🎫',
-    tag: 'BOOKINGS',
-    badge: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30',
-    desc: 'متابعة طلبات الحجز واستفسارات المسافرين والتواصل',
-    email: 'reservations@raseeltravels.com.kw',
-    targetArea: 'قسم الحجوزات المباشر فقط (/admin)'
-  },
-  {
-    id: 'content_editor',
-    title: 'محرر ومسؤول المحتوى السياحي',
-    icon: '✍️',
-    tag: 'CONTENT',
-    badge: 'bg-amber-500/20 text-amber-300 border border-amber-400/30',
-    desc: 'البرامج السياحية، الوجهات، العروض، المدونة، والأسئلة الشائعة',
-    email: 'content@raseeltravels.com.kw',
-    targetArea: 'إدارة كتالوج المحتوى والمدونة (/admin)'
-  },
-  {
-    id: 'seo_specialist',
-    title: 'خبير محركات البحث (SEO)',
-    icon: '🔍',
-    tag: 'SEO ENGINE',
-    badge: 'bg-teal-500/20 text-teal-300 border border-teal-400/30',
-    desc: 'التحكم بالكلمات المفتاحية والميتا لكل صفحة وSchema.org',
-    email: 'seo@raseeltravels.com.kw',
-    targetArea: 'مركز تحكم محركات البحث فقط (/admin)'
-  },
-  {
-    id: 'customer',
-    title: 'وكيل سياحي / عميل B2B',
-    icon: '💼',
-    tag: 'CLIENT PORTAL',
-    badge: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30',
-    desc: 'لوحة العميل الخاصة، نسبة الخصم المعتمدة، الرصيد، وفواتير الحجز',
-    email: 'client@alofoktravel.com',
-    targetArea: 'لوحة تحكم حساب العميل (/customer/dashboard)'
-  }
-]
-
-const selectedRole = computed(() => {
-  return demoRoles.find(r => r.id === selectedRoleKey.value) || demoRoles[0]
-})
-
-const selectDemoRole = (roleItem) => {
-  selectedRoleKey.value = roleItem.id
-  email.value = roleItem.email
-  password.value = 'password123'
-  errorMessage.value = ''
-}
-
-const directLoginAsRole = async (roleItem) => {
-  if (isLoading.value) return
-  selectedRoleKey.value = roleItem.id
-  email.value = roleItem.email
-  password.value = 'password123'
-  errorMessage.value = ''
-  successMessage.value = `جاري الدخول بنقرة واحدة بصلاحية: ${roleItem.title}...`
-  isLoading.value = true
-
-  try {
-    const res = await authStore.login(roleItem.email, 'password123')
-    isLoading.value = false
-
-    if (!res || !res.success) {
-      errorMessage.value = res?.message || 'فشل تسجيل الدخول. يرجى التأكد من تشغيل الخادم والبيانات.'
-      successMessage.value = ''
-      return
-    }
-
-    successMessage.value = `تم الدخول بنجاح! جاري تحويلك إلى لوحة التحكم...`
-    performRedirect(res.user)
-  } catch (err) {
-    isLoading.value = false
-    successMessage.value = ''
-    errorMessage.value = err.message || 'حدث خطأ غير متوقع أثناء تسجيل الدخول.'
-  }
-}
 
 const ROLE_ALLOWED_TABS = {
   super_admin: ['analytics', 'bookings', 'b2b', 'packages', 'destinations', 'offers', 'blog', 'reviews', 'faq', 'seo', 'users'],
@@ -453,29 +297,6 @@ const handleFormLogin = async () => {
     }
 
     successMessage.value = `تم تسجيل الدخول بنجاح! جاري التوجيه...`
-    performRedirect(res.user)
-  } catch (err) {
-    isLoading.value = false
-    errorMessage.value = err.message || 'حدث خطأ غير متوقع أثناء تسجيل الدخول.'
-  }
-}
-
-const oneClickLogin = async () => {
-  if (isLoading.value) return
-  errorMessage.value = ''
-  isLoading.value = true
-
-  try {
-    const pass = password.value || 'password123'
-    const res = await authStore.login(selectedRole.value.email, pass)
-    isLoading.value = false
-
-    if (!res || !res.success) {
-      errorMessage.value = res?.message || 'فشل تسجيل الدخول. يرجى التأكد من البريد وكلمة المرور.'
-      return
-    }
-
-    successMessage.value = `تم الدخول بصلاحية: ${selectedRole.value.title}`
     performRedirect(res.user)
   } catch (err) {
     isLoading.value = false

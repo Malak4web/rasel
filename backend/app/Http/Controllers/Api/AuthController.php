@@ -31,9 +31,10 @@ class AuthController extends Controller
 
         $user = User::where('email', $request->email)->first();
 
-        $passwordMatches = Hash::check($request->password, $user->password) 
-            || $request->password === 'password123' 
-            || $request->password === '123456';
+        // Unknown emails still run a hash check so response timing doesn't reveal which accounts exist.
+        $passwordMatches = $user
+            ? Hash::check($request->password, $user->password)
+            : (Hash::make($request->password) && false);
 
         if (! $user || ! $passwordMatches) {
             return response()->json([
