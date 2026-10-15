@@ -102,7 +102,7 @@
       >
         <span>📑 {{ langStore.t({ ar: 'سجل حجوزات الوكالة والفواتير', en: 'Agency Bookings Ledger & Invoices' }) }}</span>
         <span class="ml-1.5 rtl:ml-0 rtl:mr-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-[11px] text-amber-800 font-bold">
-          {{ b2bStore.b2bBookings.length }}
+          {{ myBookings.length }}
         </span>
         <span v-if="activeView === 'ledger'" class="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-500"></span>
       </button>
@@ -186,7 +186,7 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 font-medium">
-            <tr v-for="booking in b2bStore.b2bBookings" :key="booking.id" class="hover:bg-slate-50 transition-colors">
+            <tr v-for="booking in myBookings" :key="booking.id" class="hover:bg-slate-50 transition-colors">
               <td class="py-4 px-6 font-mono font-bold text-amber-700">{{ booking.id }}</td>
               <td class="py-4 px-6 font-bold text-slate-900">{{ booking.packageName }}</td>
               <td class="py-4 px-6">{{ booking.leadPassenger }}</td>
@@ -286,13 +286,21 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
 import { packagesData } from '../../data/travelData'
 
 const langStore = useLanguageStore()
 const b2bStore = useB2BStore()
+
+// Only this agency's bookings, as returned by GET /customer/bookings for the signed-in account
+const myBookings = computed(() => b2bStore.getAgentBookings())
+
+onMounted(async () => {
+  await b2bStore.fetchB2bProfile()
+  await b2bStore.fetchCustomerBookings()
+})
 
 const activeView = ref('catalog')
 const showNewBookingModal = ref(false)

@@ -141,6 +141,10 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('raseel_auth_logged_in')
     localStorage.removeItem('raseel_admin_user_id')
     localStorage.removeItem('raseel_admin_users')
+    localStorage.removeItem('raseel_current_agent')
+    localStorage.removeItem('raseel_b2b_bookings')
+    localStorage.removeItem('raseel_b2b_agents')
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('raseel_session_cleared'))
   }
 
   const setSession = (newToken, mappedUser) => {

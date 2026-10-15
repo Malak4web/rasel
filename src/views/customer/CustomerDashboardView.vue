@@ -650,7 +650,7 @@ const currentAgent = computed(() => {
     )
     if (found) return found
   }
-  return b2bStore.currentAgent || b2bStore.registeredAgents[0] || {}
+  return b2bStore.currentAgent || {}
 })
 
 onMounted(async () => {
@@ -668,15 +668,8 @@ onMounted(async () => {
   }
 })
 
-// Agent bookings list
-const agentBookingsList = computed(() => {
-  const aid = String(currentAgent.value?.id || currentAgent.value?.agentCode || '')
-  const numId = String(currentAgent.value?.numericId || '')
-  return b2bStore.b2bBookings.filter(b => 
-    String(b.agentId) === aid || 
-    (numId && String(b.agentId) === numId)
-  )
-})
+// Agent bookings list: GET /customer/bookings is already scoped to the signed-in agency by the server
+const agentBookingsList = computed(() => b2bStore.b2bBookings)
 
 const filteredAgentBookings = computed(() => {
   if (!bookingSearch.value) return agentBookingsList.value

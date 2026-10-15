@@ -3,185 +3,21 @@ import { ref, computed } from 'vue'
 import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { b2bApi, bookingsApi } from '../services/api.js'
 
-const initialAgents = [
-  {
-    id: 'AGT-901',
-    companyName: 'وكالة الأفق للسياحة والسفر',
-    licenseNumber: 'TR-KW-44912',
-    crNumber: 'CR-883019',
-    country: 'الكويت',
-    city: 'مدينة الكويت - العاصمة',
-    contactPerson: 'خالد المنصور',
-    phone: '+965 22441188',
-    email: 'client@alofoktravel.com',
-    status: 'معتمد',
-    tier: 'Gold Partner',
-    commissionRate: 15,
-    walletBalanceKWD: 1450,
-    totalBookings: 28,
-    totalRevenueKWD: 4890,
-    createdAt: '2025-01-20'
-  },
-  {
-    id: 'AGT-902',
-    companyName: 'شركة مسار العالم للسفريات',
-    licenseNumber: 'TR-SA-11029',
-    crNumber: 'CR-402918',
-    country: 'السعودية',
-    city: 'الرياض',
-    contactPerson: 'عبدالعزيز الزهراني',
-    phone: '+966 501122334',
-    email: 'b2b@masarworld.sa',
-    status: 'معتمد',
-    tier: 'Silver Partner',
-    commissionRate: 12,
-    walletBalanceKWD: 820,
-    totalBookings: 14,
-    totalRevenueKWD: 2650,
-    createdAt: '2025-03-11'
-  },
-  {
-    id: 'AGT-903',
-    companyName: 'مكتب الدانة للسياحة والرحلات',
-    licenseNumber: 'TR-KW-99120',
-    crNumber: 'CR-102948',
-    country: 'الكويت',
-    city: 'حولي',
-    contactPerson: 'سالم الكندري',
-    phone: '+965 99001122',
-    email: 'aldana@tours.kw',
-    status: 'قيد المراجعة',
-    tier: 'Standard',
-    commissionRate: 10,
-    walletBalanceKWD: 0,
-    totalBookings: 0,
-    totalRevenueKWD: 0,
-    createdAt: '2026-10-10'
-  },
-  {
-    id: 'AGT-904',
-    companyName: 'مجموعة الفهد لخدمات السفر الفاخر',
-    licenseNumber: 'TR-AE-55201',
-    crNumber: 'CR-772910',
-    country: 'الإمارات',
-    city: 'دبي',
-    contactPerson: 'فهد الشامسي',
-    phone: '+971 501234567',
-    email: 'fahad@alfahadtravel.ae',
-    status: 'معتمد',
-    tier: 'Platinum VIP',
-    commissionRate: 20,
-    walletBalanceKWD: 3200,
-    totalBookings: 42,
-    totalRevenueKWD: 8900,
-    createdAt: '2025-02-14'
-  },
-  {
-    id: 'AGT-905',
-    companyName: 'شركة النورس الدولية للرحلات',
-    licenseNumber: 'TR-KW-33109',
-    crNumber: 'CR-554109',
-    country: 'الكويت',
-    city: 'الفروانية',
-    contactPerson: 'مبارك العجمي',
-    phone: '+965 98765432',
-    email: 'info@al-nawras.kw',
-    status: 'موقوف',
-    tier: 'Standard',
-    commissionRate: 8,
-    walletBalanceKWD: 120,
-    totalBookings: 3,
-    totalRevenueKWD: 450,
-    createdAt: '2025-08-01'
-  }
-]
-
-const initialB2BBookings = [
-  {
-    id: 'B2B-8801',
-    agentId: 'AGT-901',
-    agentCompany: 'وكالة الأفق للسياحة والسفر',
-    packageName: 'رحلة شرم الشيخ الفاخرة - 5 أيام',
-    leadPassenger: 'عمر فهد السعد',
-    passengersCount: 4,
-    travelDate: '2026-11-10',
-    regularTotalKWD: 580,
-    agentNetTotalKWD: 493,
-    agentProfitKWD: 87,
-    status: 'مؤكد',
-    paymentStatus: 'مدفوع من المحفظة',
-    createdAt: '2026-10-10 11:20'
-  },
-  {
-    id: 'B2B-8802',
-    agentId: 'AGT-901',
-    agentCompany: 'وكالة الأفق للسياحة والسفر',
-    packageName: 'سحر إسطنبول والبوسفور - 7 أيام',
-    leadPassenger: 'جاسم محمد التميمي',
-    passengersCount: 2,
-    travelDate: '2026-11-20',
-    regularTotalKWD: 440,
-    agentNetTotalKWD: 374,
-    agentProfitKWD: 66,
-    status: 'قيد المراجعة',
-    paymentStatus: 'في انتظار التحويل',
-    createdAt: '2026-10-12 16:45'
-  },
-  {
-    id: 'B2B-8803',
-    agentId: 'AGT-901',
-    agentCompany: 'وكالة الأفق للسياحة والسفر',
-    packageName: 'عطلة البوسنة وسراييفو الطبيعية - 6 أيام',
-    leadPassenger: 'عبدالرحمن العتيبي',
-    passengersCount: 3,
-    travelDate: '2026-12-05',
-    regularTotalKWD: 750,
-    agentNetTotalKWD: 637,
-    agentProfitKWD: 113,
-    status: 'مؤكد',
-    paymentStatus: 'مدفوع من المحفظة',
-    createdAt: '2026-10-13 10:15'
-  },
-  {
-    id: 'B2B-8804',
-    agentId: 'AGT-902',
-    agentCompany: 'شركة مسار العالم للسفريات',
-    packageName: 'جورجيا وتبليسي الساحرة - 5 أيام',
-    leadPassenger: 'سلطان القحطاني',
-    passengersCount: 2,
-    travelDate: '2026-11-15',
-    regularTotalKWD: 390,
-    agentNetTotalKWD: 343,
-    agentProfitKWD: 47,
-    status: 'مؤكد',
-    paymentStatus: 'مدفوع',
-    createdAt: '2026-10-09 14:30'
-  }
-]
-
 export const useB2BStore = defineStore('b2b', () => {
-  const registeredAgents = ref(getStored('raseel_b2b_agents', initialAgents))
-  const b2bBookings = ref(getStored('raseel_b2b_bookings', initialB2BBookings))
-  const currentAgent = ref(getStored('raseel_current_agent', initialAgents[0]))
+  // Server data only, kept in memory: nothing about another account survives in this browser's storage.
+  const registeredAgents = ref([])
+  const b2bBookings = ref([])
+  const currentAgent = ref(null)
+
+  // Signing out (or a 401) wipes whatever the previous account loaded.
+  if (typeof window !== 'undefined') {
+    window.addEventListener('raseel_session_cleared', () => {
+      registeredAgents.value = []
+      b2bBookings.value = []
+      currentAgent.value = null
+    })
+  }
   const loading = ref(false)
-
-  onSync('raseel_b2b_agents', (newList) => {
-    if (Array.isArray(newList)) {
-      registeredAgents.value = newList
-      if (currentAgent.value) {
-        const found = newList.find(a => a.id === currentAgent.value.id || a.agentCode === currentAgent.value.id)
-        if (found) currentAgent.value = { ...found }
-      }
-    }
-  })
-
-  onSync('raseel_b2b_bookings', (newList) => {
-    if (Array.isArray(newList)) b2bBookings.value = newList
-  })
-
-  onSync('raseel_current_agent', (updated) => {
-    if (updated && (updated.id || updated.agentCode)) currentAgent.value = updated
-  })
 
   const pendingAgentsCount = computed(() => {
     return registeredAgents.value.filter(a => a.status === 'قيد المراجعة').length
@@ -228,7 +64,6 @@ export const useB2BStore = defineStore('b2b', () => {
           normalized.commissionRate = Number(payload.commission_rate)
         }
         currentAgent.value = normalized
-        setStored('raseel_current_agent', currentAgent.value)
 
         // Sync into registeredAgents
         const idx = registeredAgents.value.findIndex(a => a.id === normalized.id || a.agentCode === normalized.agentCode)
@@ -237,7 +72,6 @@ export const useB2BStore = defineStore('b2b', () => {
         } else {
           registeredAgents.value.push(normalized)
         }
-        setStored('raseel_b2b_agents', registeredAgents.value)
         return currentAgent.value
       }
     } catch (err) {
@@ -254,9 +88,8 @@ export const useB2BStore = defineStore('b2b', () => {
     try {
       const res = await b2bApi.getAll()
       const list = res.data?.data || res.data
-      if (Array.isArray(list) && list.length > 0) {
+      if (Array.isArray(list)) {
         registeredAgents.value = list.map(normalizeAgent)
-        setStored('raseel_b2b_agents', registeredAgents.value)
       }
       return registeredAgents.value
     } catch (err) {
@@ -272,11 +105,11 @@ export const useB2BStore = defineStore('b2b', () => {
     try {
       const res = await bookingsApi.customerBookings()
       const list = res.data?.data || res.data
-      if (Array.isArray(list) && list.length > 0) {
+      if (Array.isArray(list)) {
         b2bBookings.value = list.map(b => ({
           id: b.booking_code || b.bookingCode || `B2B-${b.id}`,
           numericId: b.id,
-          agentId: b.b2b_agent_id || b.b2bAgentId || currentAgent.value?.id || 'AGT-901',
+          agentId: currentAgent.value?.id || b.b2b_agent_id || b.b2bAgentId,
           agentCompany: currentAgent.value?.companyName || 'وكيل معتمد',
           packageName: b.package_name || b.packageName || b.package?.title?.ar || 'برنامج سياحي فاخر',
           leadPassenger: b.customer_name || b.customerName || '',
@@ -289,11 +122,10 @@ export const useB2BStore = defineStore('b2b', () => {
           paymentStatus: b.payment_status || b.paymentStatus || 'مدفوع من المحفظة',
           createdAt: b.created_at?.substring(0, 16) || new Date().toISOString().substring(0, 16)
         }))
-        setStored('raseel_b2b_bookings', b2bBookings.value)
       }
       return b2bBookings.value
     } catch (err) {
-      console.warn('Could not fetch customer bookings from API, using cached data:', err.message)
+      console.warn('Could not fetch customer bookings from API:', err.message)
       return b2bBookings.value
     }
   }
@@ -303,15 +135,15 @@ export const useB2BStore = defineStore('b2b', () => {
     const agent = registeredAgents.value.find(a => a.id === agentId || a.agentCode === agentId)
     if (agent) {
       currentAgent.value = { ...agent }
-      setStored('raseel_current_agent', currentAgent.value)
       return currentAgent.value
     }
     return null
   }
 
+  // Without an id: the signed-in agency's own list (already scoped by the server). With an id: admin-side filter.
   const getAgentBookings = (agentId) => {
-    const id = agentId || currentAgent.value?.id || currentAgent.value?.agentCode
-    return b2bBookings.value.filter(b => b.agentId === id || String(b.agentId) === String(id))
+    if (!agentId) return b2bBookings.value
+    return b2bBookings.value.filter(b => String(b.agentId) === String(agentId))
   }
 
   // Live API: Register Agent via POST /api/v1/b2b/register
@@ -358,7 +190,6 @@ export const useB2BStore = defineStore('b2b', () => {
       const created = normalizeAgent(res.data?.data || res.data)
       if (created) {
         registeredAgents.value.unshift(created)
-        setStored('raseel_b2b_agents', registeredAgents.value)
         return created
       }
     } catch (err) {
@@ -377,7 +208,6 @@ export const useB2BStore = defineStore('b2b', () => {
       ...agentData
     }
     registeredAgents.value.unshift(newAgent)
-    setStored('raseel_b2b_agents', registeredAgents.value)
     return newAgent
   }
 
@@ -388,9 +218,7 @@ export const useB2BStore = defineStore('b2b', () => {
       Object.assign(registeredAgents.value[idx], updatedData)
       if (currentAgent.value && (currentAgent.value.id === agentId || currentAgent.value.agentCode === agentId)) {
         Object.assign(currentAgent.value, updatedData)
-        setStored('raseel_current_agent', currentAgent.value)
       }
-      setStored('raseel_b2b_agents', registeredAgents.value)
     }
 
     try {
@@ -490,10 +318,8 @@ export const useB2BStore = defineStore('b2b', () => {
     const idx = registeredAgents.value.findIndex(a => a.id === agentId || a.agentCode === agentId)
     if (idx !== -1) {
       registeredAgents.value.splice(idx, 1)
-      setStored('raseel_b2b_agents', registeredAgents.value)
       if (currentAgent.value && (currentAgent.value.id === agentId || currentAgent.value.agentCode === agentId)) {
         currentAgent.value = registeredAgents.value[0] || null
-        setStored('raseel_current_agent', currentAgent.value)
       }
       return true
     }
@@ -502,8 +328,8 @@ export const useB2BStore = defineStore('b2b', () => {
 
   // Live API: Create B2B Booking via POST /api/v1/bookings
   const createB2BBooking = async (bookingData) => {
-    const agent = currentAgent.value || registeredAgents.value[0]
-    const agentId = agent?.id || 'AGT-901'
+    const agent = currentAgent.value
+    const agentId = agent?.id
 
     // Agency, price, status and payment status are decided by the server, never sent from here.
     const payload = {
@@ -537,7 +363,6 @@ export const useB2BStore = defineStore('b2b', () => {
           createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
         }
         b2bBookings.value.unshift(mapped)
-        setStored('raseel_b2b_bookings', b2bBookings.value)
 
         // Mirror the debit the server actually made (it is the source of truth for the balance)
         if (created.payment_status === 'مدفوع من المحفظة') {
@@ -560,7 +385,6 @@ export const useB2BStore = defineStore('b2b', () => {
       ...bookingData
     }
     b2bBookings.value.unshift(newBooking)
-    setStored('raseel_b2b_bookings', b2bBookings.value)
 
     if (agent) {
       const isWalletPayment = newBooking.paymentStatus === 'مدفوع من المحفظة' || newBooking.paymentStatus === 'مدفوع'
@@ -584,7 +408,6 @@ export const useB2BStore = defineStore('b2b', () => {
     if (booking) {
       booking.status = newStatus
       if (paymentStatus) booking.paymentStatus = paymentStatus
-      setStored('raseel_b2b_bookings', b2bBookings.value)
       return booking
     }
     return null
