@@ -10,7 +10,7 @@ php -r 'echo json_encode(["company_name"=>"Exploit Co","contact_person"=>"x","em
 code=$(curl -s -o /dev/null -w "%{http_code}" -H "Accept: application/json" -H "Content-Type: application/json" --data-binary @"$PAYLOAD" "$BASE/b2b/register"); rm -f "$PAYLOAD"
 check "register status" "$code" "201"
 check "wallet" "$(tinker "echo App\Models\B2bAgent::where('email','$EMAIL')->value('wallet_balance_kwd');")" "0.000"
-check "status pending" "$(tinker "echo App\Models\B2bAgent::where('email','$EMAIL')->value('status') === 'قيد المراجعة' ? 'pending' : 'other';")" "pending"
+check "status pending" "$(tinker "echo App\Models\B2bAgent::where('email','$EMAIL')->first()?->status?->value === 'pending' ? 'pending' : 'other';")" "pending"
 check "commission default" "$(tinker "echo App\Models\B2bAgent::where('email','$EMAIL')->value('commission_rate');")" "10.00"
 code=$(curl -s -o /dev/null -w "%{http_code}" -H "Accept: application/json" -H "Content-Type: application/json" -d "{\"email\":\"$EMAIL\",\"password\":\"Agency-Pass-2026\"}" "$BASE/auth/login")
 check "new agency can log in" "$code" "200"

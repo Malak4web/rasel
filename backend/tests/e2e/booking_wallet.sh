@@ -23,7 +23,7 @@ body=$(curl -s "${H[@]}" --data-binary @"$PAYLOAD" "$BASE/bookings"); rm -f "$PA
 price=$(echo "$body" | php -r '$j=json_decode(stream_get_contents(STDIN),true); echo $j["data"]["total_price_kwd"]>0?"catalog":"zero";')
 status=$(echo "$body" | php -r '$j=json_decode(stream_get_contents(STDIN),true); echo $j["data"]["status"];')
 check "price comes from catalog" "$price" "catalog"
-check "status forced to pending" "$status" "قيد المراجعة"
+check "status forced to pending" "$status" "pending"
 
 echo "== FIN-01: 8 parallel wallet bookings, balance covers only one"
 tinker '$u=App\Models\User::firstOrNew(["email"=>"e2e-agent@test.local"]); $u->fill(["name"=>"e2e","role"=>"customer","agent_id"=>App\Models\B2bAgent::where("agent_code","AGT-901")->value("id"),"active"=>true,"password"=>Hash::make("E2e-Pass-123")])->save();' >/dev/null
@@ -35,7 +35,7 @@ for i in $(seq 1 8); do
   curl -s -o "$TMP/$i.json" "${H[@]}" -H "Authorization: Bearer $TOKEN" -d "{\"customer_name\":\"race $i\",\"customer_phone\":\"1\",\"package_id\":\"$SLUG\",\"guests_count\":1,\"payment_method\":\"wallet\"}" "$BASE/customer/bookings" &
 done
 wait
-confirmed=$(for f in "$TMP"/*.json; do php -r 'echo (json_decode(file_get_contents($argv[1]),true)["data"]["status"] ?? "") === "مؤكد" ? "1".PHP_EOL : "";' "$f"; done | wc -l | tr -d " ")
+confirmed=$(for f in "$TMP"/*.json; do php -r 'echo (json_decode(file_get_contents($argv[1]),true)["data"]["status"] ?? "") === "confirmed" ? "1".PHP_EOL : "";' "$f"; done | wc -l | tr -d " ")
 check "bookings confirmed out of 8" "$confirmed" "1"
 check "debit ledger rows" "$(tinker 'echo App\Models\B2bAgent::where("agent_code","AGT-901")->first()->walletTransactions()->where("type","debit")->count();')" "1"
 check "balance = start - one net price" "$(tinker "echo number_format(App\Models\B2bAgent::where('agent_code','AGT-901')->value('wallet_balance_kwd'),3,'.','');")" "$(php -r "echo number_format(round($NET*1.5,3)-$NET,3,'.','');")"
