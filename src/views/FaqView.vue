@@ -43,7 +43,7 @@
       <div
         v-for="(faq, index) in filteredFaqs"
         :key="index"
-        class="bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all shadow-xs"
+        class="bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all shadow-sm"
         :class="activeIndex === index ? 'border-amber-400 ring-1 ring-amber-400/30' : 'hover:border-slate-300'"
       >
         <button
@@ -72,7 +72,7 @@
       <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'هل لديك سؤال آخر لم تجد إجابته هنا؟', en: 'Have another question not covered here?' }) }}</h3>
       <p class="text-xs text-slate-600 font-medium">{{ langStore.t({ ar: 'مستشارونا جاهزون للإجابة عليك فوراً عبر الهاتف أو الواتساب.', en: 'Our travel team is ready to assist you right away via hotline or WhatsApp.' }) }}</p>
       <div class="pt-2 flex justify-center gap-4">
-        <router-link to="/contact" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-xs">
+        <router-link to="/contact" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-sm">
           {{ langStore.t({ ar: 'تواصل معنا الآن', en: 'Contact Us Now' }) }}
         </router-link>
       </div>

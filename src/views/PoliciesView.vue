@@ -32,21 +32,21 @@
       <button
         @click="activeTab = 'cancellation'"
         class="px-4 py-2.5 rounded-xl transition-all"
-        :class="activeTab === 'cancellation' ? 'bg-amber-400 text-slate-950 font-black shadow-xs' : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'"
+        :class="activeTab === 'cancellation' ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'"
       >
         {{ langStore.t({ ar: 'سياسة الإلغاء والاسترداد', en: 'Cancellation & Refund' }) }}
       </button>
       <button
         @click="activeTab = 'terms'"
         class="px-4 py-2.5 rounded-xl transition-all"
-        :class="activeTab === 'terms' ? 'bg-amber-400 text-slate-950 font-black shadow-xs' : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'"
+        :class="activeTab === 'terms' ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'"
       >
         {{ langStore.t({ ar: 'الشروط والأحكام العامة', en: 'Terms & Conditions' }) }}
       </button>
       <button
         @click="activeTab = 'privacy'"
         class="px-4 py-2.5 rounded-xl transition-all"
-        :class="activeTab === 'privacy' ? 'bg-amber-400 text-slate-950 font-black shadow-xs' : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'"
+        :class="activeTab === 'privacy' ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'"
       >
         {{ langStore.t({ ar: 'سياسة الخصوصية وأمان البيانات', en: 'Privacy & Data Protection' }) }}
       </button>

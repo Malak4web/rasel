@@ -246,13 +246,13 @@
     <div
       v-if="sidebarOpen"
       @click="sidebarOpen = false"
-      class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs lg:hidden"
+      class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm lg:hidden"
     ></div>
 
     <!-- MAIN ADMIN CONTENT AREA -->
     <div class="flex-1 flex flex-col min-w-0 min-h-screen">
       <!-- DESKTOP TOP BAR -->
-      <header class="hidden lg:flex bg-white border-b border-slate-200 px-8 py-4 items-center justify-between sticky top-0 z-30 shadow-xs">
+      <header class="hidden lg:flex bg-white border-b border-slate-200 px-8 py-4 items-center justify-between sticky top-0 z-30 shadow-sm">
         <div class="flex items-center gap-4">
           <div>
             <h1 class="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
@@ -299,7 +299,7 @@
           <router-link
             to="/"
             target="_blank"
-            class="px-3.5 py-2 rounded-xl bg-slate-950 text-white hover:bg-slate-800 text-xs font-bold transition-colors shadow-xs flex items-center gap-1.5"
+            class="px-3.5 py-2 rounded-xl bg-slate-950 text-white hover:bg-slate-800 text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5"
           >
             <span>الموقع العام</span>
             <span class="text-amber-400">↗</span>
@@ -454,7 +454,7 @@
                 :key="st"
                 @click="bookingStatusFilter = st"
                 class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all"
-                :class="bookingStatusFilter === st ? 'bg-slate-900 text-white font-black shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+                :class="bookingStatusFilter === st ? 'bg-slate-900 text-white font-black shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
               >
                 {{ st === 'الكل' ? st : bookingStatusLabel(st) }}
               </button>
@@ -664,7 +664,7 @@
             </div>
           </div>
 
-          <div v-if="pendingAgents.length > 0" class="bg-amber-50 border border-amber-300 p-6 rounded-3xl space-y-4 shadow-xs">
+          <div v-if="pendingAgents.length > 0" class="bg-amber-50 border border-amber-300 p-6 rounded-3xl space-y-4 shadow-sm">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-xl">🔔</span>
@@ -700,7 +700,7 @@
                 <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                   <button
                     @click="approveAgentHandler(ag.id, 'Gold Partner', 15)"
-                    class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-xs"
+                    class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-sm"
                   >
                     اعتماد كشريك ذهبي (15%) ✓
                   </button>
@@ -788,7 +788,7 @@
                   v-model="b2bSearchQuery"
                   type="text"
                   placeholder="بحث باسم الوكيل، المسؤول، الهاتف، أو الترخيص..."
-                  class="w-full sm:w-72 px-4 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-hidden focus:border-amber-400"
+                  class="w-full sm:w-72 px-4 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                 />
               </div>
             </div>
@@ -1062,7 +1062,7 @@
               <div>
                 <div class="h-40 relative">
                   <img :src="dest.image" :alt="langStore.t(dest.name)" class="w-full h-full object-cover" />
-                  <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-xs text-amber-300 text-[10px] font-bold">
+                  <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-sm text-amber-300 text-[10px] font-bold">
                     📍 {{ langStore.t(dest.name) }}
                   </span>
                 </div>
@@ -1559,7 +1559,7 @@
             <div
               v-for="role in Object.values(authStore.ROLES)"
               :key="role.id"
-              class="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-xs"
+              class="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-sm"
             >
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" :class="role.badgeClass">
                 {{ role.nameAr.split(' ')[0] }}
@@ -1652,7 +1652,7 @@
       <!-- Backdrop -->
       <div
         @click="closeDrawer"
-        class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity animate-fadeIn"
+        class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity animate-fadeIn"
       ></div>
 
       <!-- Slide-Over Panel (From the Left / Side) -->
@@ -1660,7 +1660,7 @@
         <!-- Drawer Header -->
         <div class="p-6 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-amber-400 flex items-center justify-center text-slate-950 text-xl font-black shadow-xs">
+            <div class="w-10 h-10 rounded-2xl bg-amber-400 flex items-center justify-center text-slate-950 text-xl font-black shadow-sm">
               {{ drawerMeta.icon }}
             </div>
             <div>
@@ -1904,7 +1904,7 @@
                 type="button"
                 @click="packageSubTab = 'basic'"
                 class="flex-1 py-2 px-3 rounded-xl transition-all whitespace-nowrap text-center"
-                :class="packageSubTab === 'basic' ? 'bg-amber-400 text-slate-950 font-black shadow-xs' : 'text-slate-600 hover:text-slate-950'"
+                :class="packageSubTab === 'basic' ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'text-slate-600 hover:text-slate-950'"
               >
                 📌 البيانات والأسعار
               </button>
@@ -1912,7 +1912,7 @@
                 type="button"
                 @click="packageSubTab = 'media'"
                 class="flex-1 py-2 px-3 rounded-xl transition-all whitespace-nowrap text-center"
-                :class="packageSubTab === 'media' ? 'bg-amber-400 text-slate-950 font-black shadow-xs' : 'text-slate-600 hover:text-slate-950'"
+                :class="packageSubTab === 'media' ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'text-slate-600 hover:text-slate-950'"
               >
                 🖼️ الصور والمعرض
               </button>
@@ -1920,7 +1920,7 @@
                 type="button"
                 @click="packageSubTab = 'features'"
                 class="flex-1 py-2 px-3 rounded-xl transition-all whitespace-nowrap text-center"
-                :class="packageSubTab === 'features' ? 'bg-amber-400 text-slate-950 font-black shadow-xs' : 'text-slate-600 hover:text-slate-950'"
+                :class="packageSubTab === 'features' ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'text-slate-600 hover:text-slate-950'"
               >
                 ✨ المشمولات والمستثنيات
               </button>
@@ -1928,7 +1928,7 @@
                 type="button"
                 @click="packageSubTab = 'itinerary'"
                 class="flex-1 py-2 px-3 rounded-xl transition-all whitespace-nowrap text-center"
-                :class="packageSubTab === 'itinerary' ? 'bg-amber-400 text-slate-950 font-black shadow-xs' : 'text-slate-600 hover:text-slate-950'"
+                :class="packageSubTab === 'itinerary' ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'text-slate-600 hover:text-slate-950'"
               >
                 📅 خط السير اليومي
               </button>
@@ -2046,7 +2046,7 @@
                 <input v-model="drawerData.coverImage" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" />
                 <div v-if="drawerData.coverImage" class="rounded-2xl overflow-hidden border border-slate-200 h-44 relative shadow-inner">
                   <img :src="drawerData.coverImage" alt="Cover Preview" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/60 text-white text-[10px] backdrop-blur-xs">معاينة الغلاف الرئيسي</span>
+                  <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/60 text-white text-[10px] backdrop-blur-sm">معاينة الغلاف الرئيسي</span>
                 </div>
               </div>
 
@@ -2068,7 +2068,7 @@
                   <button
                     type="button"
                     @click="addGalleryPhoto"
-                    class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs whitespace-nowrap shadow-xs"
+                    class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs whitespace-nowrap shadow-sm"
                   >
                     إضافة للصورة ➕
                   </button>
@@ -2079,7 +2079,7 @@
                   <div
                     v-for="(imgUrl, idx) in drawerData.gallery"
                     :key="idx"
-                    class="relative rounded-xl overflow-hidden border border-slate-200 h-28 group bg-white shadow-xs"
+                    class="relative rounded-xl overflow-hidden border border-slate-200 h-28 group bg-white shadow-sm"
                   >
                     <img :src="imgUrl" alt="Gallery Photo" class="w-full h-full object-cover" />
                     <button
@@ -2118,7 +2118,7 @@
                   <button
                     type="button"
                     @click="addIncludedItem"
-                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs whitespace-nowrap shadow-xs"
+                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs whitespace-nowrap shadow-sm"
                   >
                     إضافة ميزة ➕
                   </button>
@@ -2128,7 +2128,7 @@
                   <div
                     v-for="(item, idx) in drawerData.includedAr"
                     :key="idx"
-                    class="flex items-center gap-2 bg-white p-2 rounded-xl border border-emerald-200 shadow-xs"
+                    class="flex items-center gap-2 bg-white p-2 rounded-xl border border-emerald-200 shadow-sm"
                   >
                     <span class="text-emerald-600 font-black">•</span>
                     <input
@@ -2166,7 +2166,7 @@
                   <button
                     type="button"
                     @click="addExcludedItem"
-                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs whitespace-nowrap shadow-xs"
+                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs whitespace-nowrap shadow-sm"
                   >
                     إضافة بند ➕
                   </button>
@@ -2176,7 +2176,7 @@
                   <div
                     v-for="(item, idx) in drawerData.excludedAr"
                     :key="idx"
-                    class="flex items-center gap-2 bg-white p-2 rounded-xl border border-rose-200 shadow-xs"
+                    class="flex items-center gap-2 bg-white p-2 rounded-xl border border-rose-200 shadow-sm"
                   >
                     <span class="text-rose-500 font-black">•</span>
                     <input
@@ -2208,7 +2208,7 @@
                 <button
                   type="button"
                   @click="addItineraryDay"
-                  class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-xs"
+                  class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-sm"
                 >
                   ➕ إضافة يوم جديد
                 </button>
@@ -2421,7 +2421,7 @@
     <!-- ==================== LUXURY CONFIRMATION MODAL (بدل confirm المتصفح) ==================== -->
     <div
       v-if="confirmDialog.show"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
       <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
         <div class="w-16 h-16 mx-auto rounded-2xl bg-red-100 text-red-600 border border-red-200 flex items-center justify-center text-2xl shadow-inner">
@@ -2453,7 +2453,7 @@
     <!-- ==================== COMMISSION ADJUST MODAL ==================== -->
     <div
       v-if="showCommissionModal && selectedAgentForCommission"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
       <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -2531,7 +2531,7 @@
     <!-- ==================== WALLET TOP-UP / EDIT MODAL ==================== -->
     <div
       v-if="showWalletModal && selectedAgentForWallet"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
       <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -2616,7 +2616,7 @@
     <!-- ==================== B2B VOUCHER & INVOICE MODAL ==================== -->
     <div
       v-if="showB2BVoucherModal && selectedB2BVoucher"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
       <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto space-y-6 border border-slate-200 text-slate-900 printable-voucher">
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">

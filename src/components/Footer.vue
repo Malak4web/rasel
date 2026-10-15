@@ -18,9 +18,9 @@
           </p>
 
           <div class="pt-2 flex flex-wrap gap-2 text-xs">
-            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold shadow-xs">✨ {{ companyInfo.experienceYears }} {{ langStore.t({ ar: 'خبرة سياحية', en: 'Years Experience' }) }}</span>
-            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold shadow-xs">👥 {{ companyInfo.clientsCount }} {{ langStore.t({ ar: 'عميل سعيد', en: 'Happy Clients' }) }}</span>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold shadow-xs">🛡️ {{ langStore.t({ ar: 'وكالة معتمدة ومرخصة', en: 'Certified Agency' }) }}</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold shadow-sm">✨ {{ companyInfo.experienceYears }} {{ langStore.t({ ar: 'خبرة سياحية', en: 'Years Experience' }) }}</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 font-semibold shadow-sm">👥 {{ companyInfo.clientsCount }} {{ langStore.t({ ar: 'عميل سعيد', en: 'Happy Clients' }) }}</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold shadow-sm">🛡️ {{ langStore.t({ ar: 'وكالة معتمدة ومرخصة', en: 'Certified Agency' }) }}</span>
           </div>
         </div>
 
@@ -73,10 +73,10 @@
             </div>
 
             <div class="pt-2 flex items-center gap-3">
-              <a :href="companyInfo.instagramUrl" target="_blank" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-700 hover:text-amber-600 hover:border-amber-400 transition-all">
+              <a :href="companyInfo.instagramUrl" target="_blank" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:text-amber-600 hover:border-amber-400 transition-all">
                 📸
               </a>
-              <a :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '')" target="_blank" class="w-9 h-9 rounded-xl bg-emerald-500 text-white shadow-xs flex items-center justify-center hover:bg-emerald-600 transition-all">
+              <a :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '')" target="_blank" class="w-9 h-9 rounded-xl bg-emerald-500 text-white shadow-sm flex items-center justify-center hover:bg-emerald-600 transition-all">
                 💬
               </a>
             </div>

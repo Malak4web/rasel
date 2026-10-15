@@ -8,7 +8,7 @@
 
       <!-- Modal Header -->
       <div class="text-center pb-6 border-b border-slate-100">
-        <div class="inline-flex p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 mb-3 text-2xl shadow-xs">
+        <div class="inline-flex p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 mb-3 text-2xl shadow-sm">
           ✈️
         </div>
         <h3 class="text-xl font-bold text-slate-900">

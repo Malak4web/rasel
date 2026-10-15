@@ -10,7 +10,7 @@
           class="w-full h-full object-cover object-center scale-105"
         />
         <!-- Soft gradient overlay ensuring 100% crisp readability and bright luxury vibe -->
-        <div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/88 to-slate-50/98 backdrop-blur-[1.5px]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-slate-50/95 backdrop-blur-[1.5px]"></div>
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-200/30 via-transparent to-transparent pointer-events-none"></div>
       </div>
 
@@ -407,7 +407,7 @@
             <h3 class="text-xl font-black text-white group-hover:text-amber-300 transition-colors drop-shadow">
               {{ langStore.t(dest.name) }}
             </h3>
-            <p class="text-xs text-slate-100 font-medium line-clamp-2 drop-shadow-xs">
+            <p class="text-xs text-slate-100 font-medium line-clamp-2 drop-shadow-sm">
               {{ langStore.t(dest.description) }}
             </p>
           </div>

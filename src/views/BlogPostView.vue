@@ -25,8 +25,8 @@
           <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black shadow-md">
             {{ langStore.t(post.category) }}
           </span>
-          <span class="text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-xs">📅 {{ post.date }}</span>
-          <span class="text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-xs">⏱️ {{ post.readTime }}</span>
+          <span class="text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-sm">📅 {{ post.date }}</span>
+          <span class="text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-sm">⏱️ {{ post.readTime }}</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-md">

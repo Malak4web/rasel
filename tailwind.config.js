@@ -6,7 +6,15 @@ export default {
   ],
   theme: {
     extend: {
+      // Values the markup uses that are not in the default v3 scale
+      spacing: {
+        13: '3.25rem',
+        18: '4.5rem',
+      },
       colors: {
+        slate: {
+          850: '#172032',
+        },
         brand: {
           50: '#FFFDF5',
           100: '#FEF9E7',

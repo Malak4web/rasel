@@ -35,7 +35,7 @@
         class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 space-y-8 shadow-sm hover:shadow-md transition-shadow"
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-5 h-72 sm:h-80 rounded-2xl overflow-hidden shadow-xs">
+          <div class="lg:col-span-5 h-72 sm:h-80 rounded-2xl overflow-hidden shadow-sm">
             <img :src="dest.image" :alt="langStore.t(dest.name)" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </div>
 
@@ -78,7 +78,7 @@
             <div
               v-for="pkg in getPackagesForDestination(dest.id)"
               :key="pkg.id"
-              class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between hover:border-amber-400 hover:bg-white transition-all shadow-xs"
+              class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between hover:border-amber-400 hover:bg-white transition-all shadow-sm"
             >
               <div class="space-y-1">
                 <div class="font-bold text-slate-900 text-xs line-clamp-1">{{ langStore.t(pkg.title) }}</div>
@@ -88,7 +88,7 @@
 
               <router-link
                 :to="'/packages/' + pkg.slug"
-                class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-all shadow-xs"
+                class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-all shadow-sm"
               >
                 {{ langStore.t({ ar: 'عرض', en: 'View' }) }}
               </router-link>

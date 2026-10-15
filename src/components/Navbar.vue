@@ -51,7 +51,7 @@
             >
               <span>👤</span>
               <span class="text-amber-300 font-bold max-w-[120px] truncate">{{ authStore.currentUser?.name.split(' ')[0] }}</span>
-              <span class="text-[10px] px-1.5 py-0.2 rounded-full" :class="authStore.currentRole.badgeClass">
+              <span class="text-[10px] px-1.5 py-0.5 rounded-full" :class="authStore.currentRole.badgeClass">
                 {{ authStore.currentRole.nameAr }}
               </span>
             </router-link>

@@ -69,7 +69,7 @@
           <div class="text-amber-700 font-bold">02. {{ langStore.t({ ar: 'اعتماد الحساب', en: 'Account Approval' }) }}</div>
           <div class="text-slate-500 text-[11px]">{{ langStore.t({ ar: 'تفعيل الحساب وتحديد الأسعار', en: 'Pricing tier & rates activated' }) }}</div>
         </div>
-        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 space-y-1 shadow-xs">
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 space-y-1 shadow-sm">
           <div class="text-amber-900 font-bold">03. {{ langStore.t({ ar: 'التصفح والاختيار', en: 'Browse & Select' }) }}</div>
           <div class="text-amber-700 text-[11px] font-semibold">{{ langStore.t({ ar: 'عرض أسعار الوكلاء الصافية', en: 'View wholesale net rates' }) }}</div>
         </div>
@@ -122,7 +122,7 @@
           class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 shadow-sm hover:border-amber-400 hover:shadow-xl transition-all flex flex-col justify-between"
         >
           <div class="space-y-3">
-            <div class="h-44 rounded-2xl overflow-hidden relative shadow-xs">
+            <div class="h-44 rounded-2xl overflow-hidden relative shadow-sm">
               <img :src="pkg.coverImage" :alt="langStore.t(pkg.title)" class="w-full h-full object-cover" />
               <div class="absolute top-2.5 right-2.5 rtl:right-2.5 rtl:left-auto px-2.5 py-1 rounded-lg bg-emerald-500 text-white font-black text-[10px] shadow">
                 {{ langStore.t({ ar: 'خصم الوكيل ' + (b2bStore.currentAgent?.commissionRate || 15) + '%', en: 'Agent Discount ' + (b2bStore.currentAgent?.commissionRate || 15) + '%' }) }}
@@ -166,7 +166,7 @@
           <p class="text-xs text-slate-500 font-medium">{{ langStore.t({ ar: 'متابعة لحظية لحالة الحجوزات وإصدار الفسوح والفواتير', en: 'Real-time booking manifest and billing status' }) }}</p>
         </div>
 
-        <button @click="showNewBookingModal = true" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow-xs">
+        <button @click="showNewBookingModal = true" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow-sm">
           + {{ langStore.t({ ar: 'حجز جديد', en: 'New Booking' }) }}
         </button>
       </div>

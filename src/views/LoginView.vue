@@ -120,7 +120,7 @@
                     required
                     dir="ltr"
                     placeholder="example@raseeltravels.com.kw"
-                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:bg-white focus:outline-hidden text-slate-900 text-xs font-medium transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:bg-white focus:outline-none text-slate-900 text-xs font-medium transition-all"
                   />
                   <span class="absolute left-3 top-3 text-slate-400 text-sm">✉️</span>
                 </div>
@@ -136,7 +136,7 @@
                     required
                     dir="ltr"
                     placeholder="••••••••"
-                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:bg-white focus:outline-hidden text-slate-900 text-xs font-medium transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:bg-white focus:outline-none text-slate-900 text-xs font-medium transition-all"
                   />
                   <button
                     type="button"

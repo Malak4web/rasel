@@ -1,7 +1,7 @@
 <template>
   <div v-if="pkg" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
     <!-- Quick Admin Action Bar (staff who can edit packages only) -->
-    <div v-if="canManage" class="p-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3 text-xs shadow-xs">
+    <div v-if="canManage" class="p-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm">
       <div class="flex items-center gap-2.5 text-slate-900 font-bold">
         <span class="p-1 rounded-lg bg-amber-400 text-slate-950 font-black">⚙️</span>
         <span>{{ langStore.t({ ar: 'لوحة إدارة هذا البرنامج السياحي:', en: 'Package Quick Management:' }) }}</span>
@@ -50,13 +50,13 @@
           <span v-if="pkg.badge" class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-md">
             {{ langStore.t(pkg.badge) }}
           </span>
-          <span class="text-xs text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-xs">
+          <span class="text-xs text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-sm">
             ★ {{ pkg.rating || 5.0 }} ({{ pkg.reviewsCount || 1 }} {{ langStore.t({ ar: 'تقييم معتمد', en: 'Verified Reviews' }) }})
           </span>
-          <span class="text-xs text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-xs">
+          <span class="text-xs text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-sm">
             📍 {{ langStore.t(pkg.destinationName) }}
           </span>
-          <span class="text-xs text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-xs">
+          <span class="text-xs text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-sm">
             ⏳ {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }} / {{ pkg.durationNights }} {{ langStore.t({ ar: 'ليالي', en: 'Nights' }) }}
           </span>
         </div>
@@ -78,7 +78,7 @@
           @click="openLightbox(pkg.coverImage)"
         >
           <img :src="pkg.coverImage" :alt="packageTitleString" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-slate-950/70 text-white text-xs font-bold backdrop-blur-xs flex items-center gap-1.5 shadow-md">
+          <div class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-slate-950/70 text-white text-xs font-bold backdrop-blur-sm flex items-center gap-1.5 shadow-md">
             <span>📷</span>
             <span>{{ langStore.t({ ar: 'الصورة الرئيسية للوجهة', en: 'Cover Photo' }) }}</span>
           </div>
@@ -106,7 +106,7 @@
       </div>
 
       <!-- Additional Gallery Carousel / Thumbnails Strip if 2+ photos -->
-      <div v-if="allGalleryPhotos.length > 1" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+      <div v-if="allGalleryPhotos.length > 1" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
         <div class="flex items-center justify-between text-xs text-slate-700 font-bold">
           <span class="flex items-center gap-2">
             <span>🖼️</span>
@@ -115,7 +115,7 @@
           </span>
           <span class="text-slate-400 font-normal text-[11px]">{{ langStore.t({ ar: 'انقر على أي صورة لتكبيرها', en: 'Click any photo to enlarge' }) }}</span>
         </div>
-        <div class="flex items-center gap-3 overflow-x-auto pb-1 pt-1 scrollbar-thin">
+        <div class="flex items-center gap-3 overflow-x-auto pb-1 pt-1 ">
           <div
             v-for="(photo, pIdx) in allGalleryPhotos"
             :key="pIdx"
@@ -235,10 +235,10 @@
             <div
               v-for="(day, dIdx) in itineraryItems"
               :key="day.day || dIdx"
-              class="bg-white p-6 rounded-2xl border border-slate-200 space-y-2 shadow-xs hover:border-amber-400 transition-colors"
+              class="bg-white p-6 rounded-2xl border border-slate-200 space-y-2 shadow-sm hover:border-amber-400 transition-colors"
             >
               <div class="flex items-center gap-3">
-                <span class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs shadow-xs">
+                <span class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs shadow-sm">
                   {{ langStore.t({ ar: 'اليوم ' + (day.day || (dIdx + 1)), en: 'Day ' + (day.day || (dIdx + 1)) }) }}
                 </span>
                 <h4 class="text-base font-bold text-slate-900">

@@ -44,7 +44,7 @@
             </span>
           </div>
 
-          <div class="absolute bottom-4 left-4 rtl:left-4 rtl:right-auto text-[11px] font-bold text-slate-900 bg-white/95 px-3 py-1 rounded-xl shadow-xs backdrop-blur-md">
+          <div class="absolute bottom-4 left-4 rtl:left-4 rtl:right-auto text-[11px] font-bold text-slate-900 bg-white/95 px-3 py-1 rounded-xl shadow-sm backdrop-blur-md">
             ⏰ {{ langStore.t({ ar: 'ساري حتى: ' + offer.validUntil, en: 'Valid until: ' + offer.validUntil }) }}
           </div>
         </div>

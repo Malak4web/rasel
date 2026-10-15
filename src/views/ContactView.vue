@@ -145,7 +145,7 @@
           </p>
 
           <!-- Clean Map Embed -->
-          <div class="h-60 rounded-2xl overflow-hidden border border-slate-200 shadow-xs relative">
+          <div class="h-60 rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d111244.64694936353!2d47.90481284897095!3d29.375858999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf9c83ce45d983%3A0x6d9f826071efdb2b!2sKuwait%20City!5e0!3m2!1sen!2skw!4v1700000000000!5m2!1sen!2skw"
               width="100%"

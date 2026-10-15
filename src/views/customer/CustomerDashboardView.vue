@@ -103,7 +103,7 @@
         <!-- HIGHLIGHT METRIC CARDS (COMMISSION & WALLET) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <!-- Card 1: Custom Assigned Discount / Commission Percentage -->
-          <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-50 to-amber-100/60 border border-amber-300/80 space-y-3 relative overflow-hidden shadow-xs">
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-50 to-amber-100/60 border border-amber-300/80 space-y-3 relative overflow-hidden shadow-sm">
             <div class="flex items-center justify-between">
               <span class="text-xs font-black uppercase text-amber-900 tracking-wide">نسبة الخصم والعمولة المعتمدة</span>
               <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">حصرية لحسابك</span>
@@ -120,7 +120,7 @@
           </div>
 
           <!-- Card 2: Wallet Balance -->
-          <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/50 border border-emerald-300/80 space-y-3 shadow-xs">
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/50 border border-emerald-300/80 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
               <span class="text-xs font-black uppercase text-emerald-900 tracking-wide">رصيد المحفظة الائتمانية</span>
               <button @click="showTopupModal = true" class="text-[10px] text-emerald-700 hover:text-emerald-900 font-black underline">
@@ -139,7 +139,7 @@
           </div>
 
           <!-- Card 3: Total Bookings & Earned Profits -->
-          <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-300/80 space-y-3 shadow-xs">
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-300/80 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
               <span class="text-xs font-black uppercase text-slate-700 tracking-wide">إجمالي الحجوزات الصادرة</span>
               <span class="text-xs font-mono font-bold text-slate-500">{{ agentBookingsList.length }} حجز</span>
@@ -209,7 +209,7 @@
               v-model="bookingSearch"
               type="text"
               placeholder="بحث برقم الحجز أو اسم المسافر..."
-              class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 w-64 focus:outline-hidden focus:border-amber-400"
+              class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 w-64 focus:outline-none focus:border-amber-400"
             />
           </div>
         </div>
@@ -253,7 +253,7 @@
                 <td class="py-4 px-4 text-center">
                   <button
                     @click="viewVoucher(booking)"
-                    class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-2xs"
+                    class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-sm"
                   >
                     <span>🧾</span>
                     <span>عرض القسيمة والفاتورة</span>
@@ -286,10 +286,10 @@
           <div
             v-for="pkg in packagesStore.packages"
             :key="pkg.id"
-            class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 shadow-xs hover:border-amber-400 hover:shadow-lg transition-all flex flex-col justify-between"
+            class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 shadow-sm hover:border-amber-400 hover:shadow-lg transition-all flex flex-col justify-between"
           >
             <div class="space-y-3">
-              <div class="h-44 rounded-2xl overflow-hidden relative shadow-xs">
+              <div class="h-44 rounded-2xl overflow-hidden relative shadow-sm">
                 <img :src="pkg.coverImage" :alt="pkg.title?.ar || pkg.title" class="w-full h-full object-cover" />
                 <div class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[10px] shadow">
                   خصم الشريك {{ currentAgent.commissionRate }}%
@@ -325,7 +325,7 @@
 
               <button
                 @click="openNewBookingModal(pkg)"
-                class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-xs transition-all"
+                class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-sm transition-all"
               >
                 إدخال حجز للمسافر الآن ⚡
               </button>
@@ -424,7 +424,7 @@
     </main>
 
     <!-- ==================== MODAL 1: NEW BOOKING ENGINE ==================== -->
-    <div v-if="showNewBookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
+    <div v-if="showNewBookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto space-y-6 border border-slate-200">
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div>
@@ -496,7 +496,7 @@
     </div>
 
     <!-- ==================== MODAL 2: OFFICIAL VOUCHER & INVOICE ==================== -->
-    <div v-if="showVoucherModal && activeVoucher" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
+    <div v-if="showVoucherModal && activeVoucher" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto space-y-6 border border-slate-200 text-slate-900 printable-voucher">
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center gap-3">
@@ -579,7 +579,7 @@
     </div>
 
     <!-- ==================== MODAL 3: TOPUP WALLET REQUEST ==================== -->
-    <div v-if="showTopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
+    <div v-if="showTopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 border border-slate-200 text-slate-900">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
           <h3 class="text-base font-black text-slate-900">شحن رصيد المحفظة الائتمانية</h3>
