@@ -35,7 +35,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">
             📍 {{ langStore.t({ ar: 'تصفية حسب الوجهة', en: 'Destination' }) }}
           </label>
-          <select v-model="selectedDestination" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+          <select v-model="filters.destination" data-testid="filter-destination" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
             <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
             <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
               {{ langStore.t(dest.name) }}
@@ -48,20 +48,17 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">
             ⏳ {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
           </label>
-          <select v-model="selectedDuration" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-            <option value="all">{{ langStore.t({ ar: 'الكل (أي مدة)', en: 'All Durations' }) }}</option>
-            <option value="4">{{ langStore.t({ ar: '4 أيام (عطلات سريعة)', en: '4 Days' }) }}</option>
-            <option value="5">{{ langStore.t({ ar: '5 أيام (متوسطة)', en: '5 Days' }) }}</option>
-            <option value="6">{{ langStore.t({ ar: '6 - 7 أيام (أسبوع كامل)', en: '6 - 7 Days' }) }}</option>
+          <select v-model="filters.duration" data-testid="filter-duration" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+            <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
           </select>
         </div>
 
         <!-- Max Price Filter -->
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">
-            💰 {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold">{{ maxPrice }} د.ك</span>
+            💰 {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold">{{ filters.maxPrice }} د.ك</span>
           </label>
-          <input type="range" min="50" max="1500" step="25" v-model.number="maxPrice" class="w-full accent-amber-500 mt-2" />
+          <input type="range" min="50" :max="MAX_PRICE" step="25" v-model.number="filters.maxPrice" class="w-full accent-amber-500 mt-2" />
         </div>
 
         <!-- Sort By -->
@@ -69,7 +66,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">
             ⚡ {{ langStore.t({ ar: 'ترتيب حسب', en: 'Sort By' }) }}
           </label>
-          <select v-model="sortBy" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+          <select v-model="filters.sort" data-testid="filter-sort" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
             <option value="featured">{{ langStore.t({ ar: 'الأكثر شعبية وتميزاً', en: 'Popularity' }) }}</option>
             <option value="price-asc">{{ langStore.t({ ar: 'السعر: من الأقل للأعلى', en: 'Price: Low to High' }) }}</option>
             <option value="price-desc">{{ langStore.t({ ar: 'السعر: من الأعلى للأقل', en: 'Price: High to Low' }) }}</option>
@@ -177,11 +174,13 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { reactive, computed, onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
 import { useDestinationsStore } from '../stores/destinationsStore'
+import { DURATION_OPTIONS, MAX_PRICE, defaultFilters, filtersFromQuery, filtersToQuery, filterPackages } from '../utils/packageFilters'
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
@@ -196,36 +195,15 @@ onMounted(() => {
 
 const destinationsData = computed(() => destStore.destinations)
 
-const selectedDestination = ref('all')
-const selectedDuration = ref('all')
-const maxPrice = ref(1500)
-const sortBy = ref('featured')
+const route = useRoute()
+const router = useRouter()
 
-const resetFilters = () => {
-  selectedDestination.value = 'all'
-  selectedDuration.value = 'all'
-  maxPrice.value = 1500
-  sortBy.value = 'featured'
-}
+// Filters start from the URL (e.g. coming from the home search box) and are written back to it
+const filters = reactive(filtersFromQuery(route.query))
+watch(filters, () => router.replace({ query: filtersToQuery(filters) }), { deep: true })
+watch(() => route.query, (q) => Object.assign(filters, filtersFromQuery(q)))
 
-const filteredPackages = computed(() => {
-  let list = packagesStore.packages.filter(pkg => {
-    if (selectedDestination.value !== 'all' && pkg.destinationId !== selectedDestination.value) return false
-    if (selectedDuration.value === '4' && pkg.durationDays !== 4) return false
-    if (selectedDuration.value === '5' && pkg.durationDays !== 5) return false
-    if (selectedDuration.value === '6' && pkg.durationDays < 6) return false
-    if (pkg.priceKWD > maxPrice.value) return false
-    return true
-  })
+const resetFilters = () => Object.assign(filters, defaultFilters())
 
-  if (sortBy.value === 'price-asc') {
-    list.sort((a, b) => a.priceKWD - b.priceKWD)
-  } else if (sortBy.value === 'price-desc') {
-    list.sort((a, b) => b.priceKWD - a.priceKWD)
-  } else if (sortBy.value === 'rating') {
-    list.sort((a, b) => b.rating - a.rating)
-  }
-
-  return list
-})
+const filteredPackages = computed(() => filterPackages(packagesStore.packages, filters))
 </script>

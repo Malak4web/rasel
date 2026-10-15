@@ -52,13 +52,13 @@
 
         <!-- QUICK SEARCH BOX (Crisp White Card with Soft Shadow) -->
         <div class="mt-8 max-w-5xl mx-auto bg-white p-6 sm:p-7 rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200 text-right rtl:text-right ltr:text-left">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Filter 1: Destination -->
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-2">
                 📍 {{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}
               </label>
-              <select v-model="searchFilter.destination" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+              <select v-model="searchFilter.destination" data-testid="home-destination" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
                 <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
                 <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
                   {{ langStore.t(dest.name) }}
@@ -71,29 +71,15 @@
               <label class="block text-xs font-bold text-slate-700 mb-2">
                 ⏳ {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
               </label>
-              <select v-model="searchFilter.duration" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-                <option value="all">{{ langStore.t({ ar: 'أي مدة', en: 'Any Duration' }) }}</option>
-                <option value="short">{{ langStore.t({ ar: 'عطلات قصيرة (3 - 5 أيام)', en: 'Short (3 - 5 Days)' }) }}</option>
-                <option value="long">{{ langStore.t({ ar: 'أسبوع فأكثر (6+ أيام)', en: 'Week+ (6+ Days)' }) }}</option>
+              <select v-model="searchFilter.duration" data-testid="home-duration" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+                <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
               </select>
             </div>
 
-            <!-- Filter 3: Travel Type -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2">
-                🌴 {{ langStore.t({ ar: 'نوع الرحلة', en: 'Trip Type' }) }}
-              </label>
-              <select v-model="searchFilter.type" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-                <option value="all">{{ langStore.t({ ar: 'جميع الأنواع', en: 'All Types' }) }}</option>
-                <option value="family">{{ langStore.t({ ar: 'عائلات وأطفال', en: 'Family Vacations' }) }}</option>
-                <option value="honeymoon">{{ langStore.t({ ar: 'شهر عسل واستجمام', en: 'Honeymoon & Leisure' }) }}</option>
-                <option value="adventure">{{ langStore.t({ ar: 'سفاري ومغامرات', en: 'Safari & Adventure' }) }}</option>
-              </select>
-            </div>
 
             <!-- Search Action -->
             <div class="flex items-end">
-              <router-link to="/packages" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-amber-400/20">
+              <router-link :to="{ path: '/packages', query: filtersToQuery(searchFilter) }" data-testid="home-search" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-amber-400/20">
                 <span>🔍</span>
                 <span>{{ langStore.t({ ar: 'عرض الرحلات المتاحة', en: 'Find Packages' }) }}</span>
               </router-link>
@@ -506,6 +492,7 @@ import { usePackagesStore } from '../stores/packagesStore'
 import { useDestinationsStore } from '../stores/destinationsStore'
 import { useReviewsStore } from '../stores/reviewsStore'
 import { companyInfo } from '../data/travelData.js'
+import { DURATION_OPTIONS, filtersToQuery } from '../utils/packageFilters'
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
@@ -523,11 +510,8 @@ onMounted(() => {
 const destinationsData = computed(() => destStore.destinations)
 const reviewsData = computed(() => reviewsStore.reviews.filter(r => r.approved !== false))
 
-const searchFilter = ref({
-  destination: 'all',
-  duration: 'all',
-  type: 'all'
-})
+// The search box only builds the /packages URL; the packages page does the filtering
+const searchFilter = ref({ destination: 'all', duration: 'all' })
 
 const featuredPackages = computed(() => {
   return packagesStore.packages.filter(p => p.featured)
