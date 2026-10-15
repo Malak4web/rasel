@@ -59,7 +59,7 @@
                 <button
                   @click="notifyStore.remove(toast.id)"
                   class="text-slate-400 hover:text-amber-400 text-xs font-bold p-1 rounded-lg hover:bg-slate-900 transition-colors"
-                 aria-label="إغلاق">
+                 :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })">
                   <span aria-hidden="true">✕</span>
                 </button>
               </div>
@@ -86,7 +86,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLanguageStore } from './stores/languageStore'
 import { useNotificationStore } from './stores/notificationStore'
@@ -101,4 +101,10 @@ const notifyStore = useNotificationStore()
 
 // Pages with layout: 'app' render their own header, so the public Navbar/Footer/widgets stay out
 const showPublicChrome = computed(() => route.meta.layout !== 'app')
+
+// Pages with their own layout take the title from the route; switching language re-titles them right away
+// (public pages get their title from the SEO settings on navigation)
+watch(() => langStore.currentLang, () => {
+  if (route.meta.layout === 'app' && route.meta.title) document.title = langStore.t(route.meta.title)
+})
 </script>

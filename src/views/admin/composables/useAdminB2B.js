@@ -1,5 +1,6 @@
 import { ref, computed, watch } from 'vue'
 import { agentStatusLabel } from '../../../utils/statuses'
+import { tr } from '../../../i18n'
 
 // Admin dashboard: b2b (split out of AdminDashboardView.vue)
 export function useAdminB2B(ctx) {
@@ -33,10 +34,10 @@ export function useAdminB2B(ctx) {
   const approveAgentHandler = async (agentId, tier, commissionRate) => {
     const result = await b2bStore.updateAgentTier(agentId, tier, commissionRate)
     if (!result.success) {
-      notifyStore.notify(result.message, 'error', 5000, 'بوابة الوكلاء B2B')
+      notifyStore.notify(result.message, 'error', 5000, tr('بوابة الوكلاء B2B', 'B2B Agents Portal'))
       return
     }
-    notifyStore.notify(`تم اعتماد الوكيل بنجاح وترقيته إلى ${tier} بنسبة ${commissionRate}%`, 'success', 4000, 'بوابة الوكلاء B2B')
+    notifyStore.notify(tr(`تم اعتماد الوكيل بنجاح وترقيته إلى ${tier} بنسبة ${commissionRate}%`, `Agent approved and upgraded to ${tier} at ${commissionRate}%`), 'success', 4000, tr('بوابة الوكلاء B2B', 'B2B Agents Portal'))
   }
 
   // B2B Full Admin Management Handlers
@@ -70,10 +71,10 @@ export function useAdminB2B(ctx) {
     if (selectedAgentForCommission.value) {
       const result = await b2bStore.adjustCommissionRate(selectedAgentForCommission.value.id, tempCommissionRate.value)
       if (!result.success) {
-        notifyStore.notify(result.message, 'error', 5000, 'التحكم في النسب')
+        notifyStore.notify(result.message, 'error', 5000, tr('التحكم في النسب', 'Commission Control'))
         return
       }
-      notifyStore.notify(`تم تحديث النسبة المخصصة لـ (${selectedAgentForCommission.value.companyName}) إلى ${tempCommissionRate.value}% بنجاح`, 'success', 3500, 'التحكم في النسب')
+      notifyStore.notify(tr(`تم تحديث النسبة المخصصة لـ (${selectedAgentForCommission.value.companyName}) إلى ${tempCommissionRate.value}% بنجاح`, `Custom rate for (${selectedAgentForCommission.value.companyName}) updated to ${tempCommissionRate.value}%`), 'success', 3500, tr('التحكم في النسب', 'Commission Control'))
     }
     showCommissionModal.value = false
   }
@@ -90,11 +91,11 @@ export function useAdminB2B(ctx) {
     if (!agent) return
     const amount = Number(walletAmountInput.value)
     if (!(amount > 0)) {
-      notifyStore.notify('أدخل مبلغاً أكبر من صفر', 'warning', 3500, 'رصيد المحفظة')
+      notifyStore.notify(tr('أدخل مبلغاً أكبر من صفر', 'Enter an amount greater than zero'), 'warning', 3500, tr('رصيد المحفظة', 'Wallet Balance'))
       return
     }
     if (!walletReasonInput.value.trim()) {
-      notifyStore.notify('سبب الحركة مطلوب لكشف الحساب', 'warning', 3500, 'رصيد المحفظة')
+      notifyStore.notify(tr('سبب الحركة مطلوب لكشف الحساب', 'A reason is required for the account statement'), 'warning', 3500, tr('رصيد المحفظة', 'Wallet Balance'))
       return
     }
     const result = await b2bStore.adjustWallet(agent.id, {
@@ -103,10 +104,10 @@ export function useAdminB2B(ctx) {
       description: walletReasonInput.value.trim()
     })
     if (!result.success) {
-      notifyStore.notify(result.message, 'error', 5000, 'رصيد المحفظة')
+      notifyStore.notify(result.message, 'error', 5000, tr('رصيد المحفظة', 'Wallet Balance'))
       return
     }
-    notifyStore.notify(`تم تسجيل الحركة. الرصيد الحالي للوكيل (${agent.companyName}): ${result.balance} د.ك`, 'success', 4000, 'رصيد المحفظة')
+    notifyStore.notify(tr(`تم تسجيل الحركة. الرصيد الحالي للوكيل (${agent.companyName}): ${result.balance} د.ك`, `Transaction recorded. Current balance for (${agent.companyName}): ${result.balance} KWD`), 'success', 4000, tr('رصيد المحفظة', 'Wallet Balance'))
     walletReasonInput.value = ''
     showWalletModal.value = false
   }
@@ -116,7 +117,7 @@ export function useAdminB2B(ctx) {
   const loadAgentDocuments = async (agent) => {
     const result = await b2bStore.fetchAgentDocuments(agent.id)
     if (!result.success) {
-      notifyStore.notify(result.message, 'error', 5000, 'مستندات الوكالة')
+      notifyStore.notify(result.message, 'error', 5000, tr('مستندات الوكالة', 'Agency Documents'))
       return
     }
     agentDocuments.value = { ...agentDocuments.value, [agent.id]: result.documents }
@@ -124,7 +125,7 @@ export function useAdminB2B(ctx) {
 
   const downloadDocument = async (doc) => {
     const result = await b2bStore.downloadAgentDocument(doc)
-    if (!result.success) notifyStore.notify(result.message, 'error', 5000, 'مستندات الوكالة')
+    if (!result.success) notifyStore.notify(result.message, 'error', 5000, tr('مستندات الوكالة', 'Agency Documents'))
   }
 
   const pendingTopups = computed(() => b2bStore.topupRequests.filter(r => r.status === 'pending'))
@@ -132,27 +133,27 @@ export function useAdminB2B(ctx) {
   const reviewTopupHandler = async (request, approve) => {
     const result = await b2bStore.reviewTopup(request.id, approve)
     if (!result.success) {
-      notifyStore.notify(result.message, 'error', 5000, 'طلبات الشحن')
+      notifyStore.notify(result.message, 'error', 5000, tr('طلبات الشحن', 'Top-up Requests'))
       return
     }
     notifyStore.notify(
-      approve ? `تم اعتماد شحن ${request.amount_kwd} د.ك لـ ${request.company_name} وإضافته لكشف الحساب` : `تم رفض طلب الشحن (${request.transfer_reference})`,
-      approve ? 'success' : 'info', 4000, 'طلبات الشحن'
+      approve ? tr(`تم اعتماد شحن ${request.amount_kwd} د.ك لـ ${request.company_name} وإضافته لكشف الحساب`, `Top-up of ${request.amount_kwd} KWD for ${request.company_name} approved and added to the account statement`) : tr(`تم رفض طلب الشحن (${request.transfer_reference})`, `Top-up request (${request.transfer_reference}) rejected`),
+      approve ? 'success' : 'info', 4000, tr('طلبات الشحن', 'Top-up Requests')
     )
   }
 
   const changeAgentStatus = async (agentId, status) => {
     const result = await b2bStore.updateAgentStatus(agentId, status)
-    notifyStore.notify(result.success ? `تم تحديث حالة الحساب إلى (${agentStatusLabel(status)})` : result.message, result.success ? 'success' : 'error', 3500, 'حالة الحساب')
+    notifyStore.notify(result.success ? tr(`تم تحديث حالة الحساب إلى (${agentStatusLabel(status)})`, `Account status updated to (${agentStatusLabel(status)})`) : result.message, result.success ? 'success' : 'error', 3500, tr('حالة الحساب', 'Account Status'))
   }
 
   const deleteAgentHandler = (agent) => {
     triggerDeleteConfirm(
-      `حذف حساب (${agent.companyName})`,
-      `هل أنت متأكد من رغبتك في حذف هذا الحساب نهائياً من النظام؟ لا يمكن التراجع عن هذه الخطوة.`,
+      tr(`حذف حساب (${agent.companyName})`, `Delete account (${agent.companyName})`),
+      tr(`هل أنت متأكد من رغبتك في حذف هذا الحساب نهائياً من النظام؟ لا يمكن التراجع عن هذه الخطوة.`, `Are you sure you want to permanently delete this account from the system? This cannot be undone.`),
       async () => {
         const result = await b2bStore.deleteAgent(agent.id)
-        notifyStore.notify(result.success ? `تم حذف حساب (${agent.companyName}) من المنظومة بنجاح` : result.message, result.success ? 'info' : 'error', 4000)
+        notifyStore.notify(result.success ? tr(`تم حذف حساب (${agent.companyName}) من المنظومة بنجاح`, `Account (${agent.companyName}) deleted from the system`) : result.message, result.success ? 'info' : 'error', 4000)
       }
     )
   }

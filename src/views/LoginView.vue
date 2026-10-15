@@ -13,7 +13,7 @@
           to="/"
           class="text-xs font-bold text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-850/80 border border-slate-700/60"
         >
-          <span>الموقع العام</span>
+          <span>{{ langStore.t({ ar: 'الموقع العام', en: 'Main Website' }) }}</span>
           <span class="text-amber-400">↗</span>
         </router-link>
 
@@ -36,8 +36,8 @@
         <div class="flex items-center gap-3">
           <span class="text-2xl">✨</span>
           <div>
-            <div class="text-xs font-black text-emerald-300">أنت مسجل الدخول حالياً بحساب: {{ authStore.currentUser?.name }}</div>
-            <div class="text-[11px] text-slate-300 font-medium">الصلاحية الحالية: {{ authStore.currentRole.nameAr }} ({{ authStore.currentUser?.email }})</div>
+            <div class="text-xs font-black text-emerald-300">{{ langStore.t({ ar: 'أنت مسجل الدخول حالياً بحساب:', en: 'You are currently signed in as:' }) }} {{ authStore.currentUser?.name }}</div>
+            <div class="text-[11px] text-slate-300 font-medium">{{ langStore.t({ ar: 'الصلاحية الحالية:', en: 'Current role:' }) }} {{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }} ({{ authStore.currentUser?.email }})</div>
           </div>
         </div>
         <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -46,7 +46,7 @@
             type="button"
             class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-black text-xs hover:bg-emerald-300 shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <span>الدخول فوراً لمساحة العمل</span>
+            <span>{{ langStore.t({ ar: 'الدخول فوراً لمساحة العمل', en: 'Go to My Workspace' }) }}</span>
             <span>⚡</span>
           </button>
           <button
@@ -54,7 +54,7 @@
             type="button"
             class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
           >
-            تسجيل الخروج
+            {{ langStore.t({ ar: 'تسجيل الخروج', en: 'Sign Out' }) }}
           </button>
         </div>
       </div>
@@ -65,16 +65,16 @@
           <div class="space-y-3">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold">
               <span>🛡️</span>
-              <span>نظام الدخول الموحد وفق الصلاحيات (RBAC)</span>
+              <span>{{ langStore.t({ ar: 'نظام الدخول الموحد وفق الصلاحيات (RBAC)', en: 'Unified Role-Based Sign-In (RBAC)' }) }}</span>
             </div>
             <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-              بوابة تسجيل الدخول <br class="hidden sm:inline" />
+              {{ langStore.t({ ar: 'بوابة تسجيل الدخول', en: 'Sign-In Portal' }) }} <br class="hidden sm:inline" />
               <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500">
-                لشركة رسيل للسياحة والسفر
+                {{ langStore.t({ ar: 'لشركة رسيل للسياحة والسفر', en: 'Raseel Travel & Tourism' }) }}
               </span>
             </h1>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg">
-              استخدم بيانات حسابك للدخول إلى لوحة التحكم المخصصة لصلاحياتك.
+              {{ langStore.t({ ar: 'استخدم بيانات حسابك للدخول إلى لوحة التحكم المخصصة لصلاحياتك.', en: 'Use your account credentials to access the dashboard for your role.' }) }}
             </p>
           </div>
 
@@ -87,8 +87,8 @@
               <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shadow-inner">
                 🔐
               </div>
-              <h2 class="text-xl font-black text-slate-900">تسجيل الدخول للمنظومة</h2>
-              <p class="text-xs text-slate-500 font-medium">أدخل بياناتك للانتقال إلى مساحة العمل الخاصة بك</p>
+              <h2 class="text-xl font-black text-slate-900">{{ langStore.t({ ar: 'تسجيل الدخول للمنظومة', en: 'Sign In to the System' }) }}</h2>
+              <p class="text-xs text-slate-500 font-medium">{{ langStore.t({ ar: 'أدخل بياناتك للانتقال إلى مساحة العمل الخاصة بك', en: 'Enter your details to access your workspace' }) }}</p>
             </div>
 
             <!-- Error Banner -->
@@ -112,7 +112,7 @@
             <form @submit.prevent="handleFormLogin" class="space-y-4">
               <!-- Email Input -->
               <div class="space-y-1.5">
-                <label for="login-field-1" class="block text-xs font-bold text-slate-700">البريد الإلكتروني</label>
+                <label for="login-field-1" class="block text-xs font-bold text-slate-700">{{ langStore.t({ ar: 'البريد الإلكتروني', en: 'Email' }) }}</label>
                 <div class="relative">
                   <input id="login-field-1"
                     v-model="email"
@@ -128,7 +128,7 @@
 
               <!-- Password Input -->
               <div class="space-y-1.5">
-                <label for="login-field-2" class="block text-xs font-bold text-slate-700">كلمة المرور</label>
+                <label for="login-field-2" class="block text-xs font-bold text-slate-700">{{ langStore.t({ ar: 'كلمة المرور', en: 'Password' }) }}</label>
                 <div class="relative">
                   <input id="login-field-2"
                     v-model="password"
@@ -143,7 +143,7 @@
                     @click="showPassword = !showPassword"
                     class="absolute left-3 top-3 text-slate-400 hover:text-slate-600 text-xs font-bold"
                   >
-                    {{ showPassword ? 'إخفاء' : 'عرض' }}
+                    {{ showPassword ? langStore.t({ ar: 'إخفاء', en: 'Hide' }) : langStore.t({ ar: 'عرض', en: 'Show' }) }}
                   </button>
                 </div>
               </div>
@@ -156,14 +156,14 @@
                     type="checkbox"
                     class="rounded-md border-slate-300 text-amber-500 focus:ring-amber-400"
                   />
-                  <span class="font-medium">تذكر بياناتي</span>
+                  <span class="font-medium">{{ langStore.t({ ar: 'تذكر بياناتي', en: 'Remember me' }) }}</span>
                 </label>
                 <button
                   type="button"
-                  @click="notifyStore.notify('لإعادة ضبط كلمة المرور، يرجى التواصل مع الإدارة الفنية (+965 22284645)', 'info', 4000, 'استعادة الحساب')"
+                  @click="notifyStore.notify(langStore.t({ ar: 'لإعادة ضبط كلمة المرور، يرجى التواصل مع الإدارة الفنية (+965 22284645)', en: 'To reset your password, please contact technical support (+965 22284645)' }), 'info', 4000, langStore.t({ ar: 'استعادة الحساب', en: 'Account Recovery' }))"
                   class="text-amber-700 hover:text-amber-800 font-bold text-[11px]"
                 >
-                  نسيت كلمة المرور؟
+                  {{ langStore.t({ ar: 'نسيت كلمة المرور؟', en: 'Forgot password?' }) }}
                 </button>
               </div>
 
@@ -174,21 +174,21 @@
                 class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <span v-if="isLoading" class="animate-spin text-sm">⌛</span>
-                <span>{{ isLoading ? 'جاري التحقق والدخول...' : 'تسجيل الدخول' }}</span>
+                <span>{{ isLoading ? langStore.t({ ar: 'جاري التحقق والدخول...', en: 'Verifying and signing in...' }) : langStore.t({ ar: 'تسجيل الدخول', en: 'Sign In' }) }}</span>
                 <span v-if="!isLoading">←</span>
               </button>
             </form>
 
             <div class="pt-4 border-t border-slate-100 space-y-3 text-center">
               <div class="text-xs text-slate-600">
-                وكالة سياحية جديدة وترغب بالانضمام؟
+                {{ langStore.t({ ar: 'وكالة سياحية جديدة وترغب بالانضمام؟', en: 'New travel agency looking to join?' }) }}
               </div>
               <router-link
                 to="/b2b/register"
                 class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
               >
                 <span>💼</span>
-                <span>تقديم طلب تسجيل وكيل سياحي B2B جديد</span>
+                <span>{{ langStore.t({ ar: 'تقديم طلب تسجيل وكيل سياحي B2B جديد', en: 'Apply as a New B2B Travel Agent' }) }}</span>
               </router-link>
             </div>
           </div>
@@ -198,7 +198,7 @@
 
     <!-- FOOTER -->
     <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-slate-800/80">
-      جميع الحقوق محفوظة © {{ new Date().getFullYear() }} شركة رسيل للسياحة والسفر ذ.م.م - دولة الكويت
+      {{ langStore.t({ ar: 'جميع الحقوق محفوظة', en: 'All rights reserved' }) }} © {{ new Date().getFullYear() }} {{ langStore.t({ ar: 'شركة رسيل للسياحة والسفر ذ.م.م - دولة الكويت', en: 'Raseel Travel & Tourism Co. W.L.L. - State of Kuwait' }) }}
     </footer>
   </div>
 </template>
@@ -211,6 +211,7 @@ import { useB2BStore } from '../stores/b2bStore'
 import { useLanguageStore } from '../stores/languageStore'
 import { useNotificationStore } from '../stores/notificationStore'
 import { allowedTabsFor } from '../utils/adminTabs'
+import { tr } from '../i18n'
 
 const router = useRouter()
 const route = useRoute()
@@ -238,7 +239,7 @@ const performRedirect = (user) => {
     if (user.agentId) {
       b2bStore.setCurrentAgent(user.agentId)
     }
-    notifyStore.notify(`مرحباً بك في لوحة تحكم حسابك الخاصة! تم تفعيل نسبة خصم الوكيل.`, 'success', 3500, user.name)
+    notifyStore.notify(tr(`مرحباً بك في لوحة تحكم حسابك الخاصة! تم تفعيل نسبة خصم الوكيل.`, `Welcome to your account dashboard! Your agent discount rate is active.`), 'success', 3500, user.name)
     targetUrl = '/customer/dashboard'
   } else if (user) {
     // Staff / Admin roles: verify allowed landing tab
@@ -260,7 +261,7 @@ const performRedirect = (user) => {
     } else {
       targetUrl = `/admin?tab=${defaultTab}`
     }
-    notifyStore.notify(`مرحباً بك، ${user.name}!`, 'success', 3000)
+    notifyStore.notify(tr(`مرحباً بك، ${user.name}!`, `Welcome, ${user.name}!`), 'success', 3000)
   }
 
   // Instant replacement with fallback
@@ -286,15 +287,15 @@ const handleFormLogin = async () => {
     isLoading.value = false
 
     if (!res || !res.success) {
-      errorMessage.value = res?.message || 'فشل تسجيل الدخول. يرجى التأكد من البريد وكلمة المرور.'
+      errorMessage.value = res?.message || tr('فشل تسجيل الدخول. يرجى التأكد من البريد وكلمة المرور.', 'Sign-in failed. Please check your email and password.')
       return
     }
 
-    successMessage.value = `تم تسجيل الدخول بنجاح! جاري التوجيه...`
+    successMessage.value = tr(`تم تسجيل الدخول بنجاح! جاري التوجيه...`, `Signed in successfully! Redirecting...`)
     performRedirect(res.user)
   } catch (err) {
     isLoading.value = false
-    errorMessage.value = err.message || 'حدث خطأ غير متوقع أثناء تسجيل الدخول.'
+    errorMessage.value = err.message || tr('حدث خطأ غير متوقع أثناء تسجيل الدخول.', 'An unexpected error occurred while signing in.')
   }
 }
 

@@ -19,13 +19,13 @@
           @click="executeConfirmAction"
           class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-md"
         >
-          تأكيد الحذف
+          {{ langStore.t({ ar: 'تأكيد الحذف', en: 'Confirm delete' }) }}
         </button>
         <button
           @click="confirmDialog.show = false"
           class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs"
         >
-          تراجع
+          {{ langStore.t({ ar: 'تراجع', en: 'Cancel' }) }}
         </button>
       </div>
     </div>
@@ -36,5 +36,5 @@
 // Admin modal (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
 
-const { confirmDialog, executeConfirmAction } = useAdmin()
+const { langStore, confirmDialog, executeConfirmAction } = useAdmin()
 </script>

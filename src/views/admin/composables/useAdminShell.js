@@ -1,5 +1,6 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { allowedTabsFor } from '../../../utils/adminTabs'
+import { tr } from '../../../i18n'
 
 // Admin dashboard: shell (split out of AdminDashboardView.vue)
 export function useAdminShell(ctx) {
@@ -84,24 +85,24 @@ export function useAdminShell(ctx) {
   // Tab Headers Dictionary
   const currentTabTitle = computed(() => {
     const map = {
-      analytics: { icon: '📊', title: 'مؤشرات الأداء والتحليلات', subtitle: 'نظرة شاملة على حركة الزيارات، نمو المبيعات ومصادر الوصول' },
-      bookings: { icon: '📋', title: 'إدارة الحجوزات والاستفسارات', subtitle: 'متابعة وتأكيد طلبات المسافرين والتواصل الفوري عبر الواتساب' },
-      b2b: { icon: '💼', title: 'بوابة وكلاء وشركاء B2B والعملاء', subtitle: 'التحكم الكامل في نسب الخصم والعمولات، شحن المحافظ وتحديث الحسابات' },
-      packages: { icon: '📦', title: 'كتالوج البرامج والرحلات السياحية', subtitle: 'إضافة وتعديل باقات السفر وأسعارها بالدينار الكويتي' },
-      destinations: { icon: '🌍', title: 'إدارة الوجهات السياحية', subtitle: 'إضافة الوجهات العالمية وتحديد الوجهات المميزة' },
-      offers: { icon: '🏷️', title: 'العروض والخصومات الخاصة', subtitle: 'إدارة عروض المواسم والتخفيضات الحصرية' },
-      blog: { icon: '✍️', title: 'المدونة وأدلة السفر', subtitle: 'نشر مقالات السفر والأدلة السياحية المعززة للـ SEO' },
-      reviews: { icon: '⭐', title: 'التقييمات وتجارب العملاء', subtitle: 'مراجعة واعتماد تجارب المسافرين في الصفحة الرئيسية' },
-      faq: { icon: '❓', title: 'الأسئلة الشائعة (FAQ)', subtitle: 'إدارة إجابات استفسارات المسافرين وسياسات الحجز' },
-      seo: { icon: '🌐', title: 'مركز التحكم الشامل في الـ SEO', subtitle: 'ضبط الميتا لكل صفحة، Schema.org ومحاكي نتائج بحث جوجل' },
-      users: { icon: '👥', title: 'المستخدمين وفصل الصلاحيات (RBAC)', subtitle: 'إدارة حسابات الفريق والصلاحيات وتأمين المنظومة' }
+      analytics: { icon: '📊', title: tr('مؤشرات الأداء والتحليلات', 'Performance & Analytics'), subtitle: tr('نظرة شاملة على حركة الزيارات، نمو المبيعات ومصادر الوصول', 'A complete overview of traffic, sales growth and acquisition channels') },
+      bookings: { icon: '📋', title: tr('إدارة الحجوزات والاستفسارات', 'Bookings & Inquiries'), subtitle: tr('متابعة وتأكيد طلبات المسافرين والتواصل الفوري عبر الواتساب', 'Track and confirm traveler requests and reach out instantly on WhatsApp') },
+      b2b: { icon: '💼', title: tr('بوابة وكلاء وشركاء B2B والعملاء', 'B2B Agents, Partners & Clients Portal'), subtitle: tr('التحكم الكامل في نسب الخصم والعمولات، شحن المحافظ وتحديث الحسابات', 'Full control over discounts, commissions, wallet funding and account updates') },
+      packages: { icon: '📦', title: tr('كتالوج البرامج والرحلات السياحية', 'Tour Packages & Trips Catalog'), subtitle: tr('إضافة وتعديل باقات السفر وأسعارها بالدينار الكويتي', 'Add and edit travel packages and their prices in KWD') },
+      destinations: { icon: '🌍', title: tr('إدارة الوجهات السياحية', 'Destinations'), subtitle: tr('إضافة الوجهات العالمية وتحديد الوجهات المميزة', 'Add worldwide destinations and choose featured ones') },
+      offers: { icon: '🏷️', title: tr('العروض والخصومات الخاصة', 'Special Offers & Discounts'), subtitle: tr('إدارة عروض المواسم والتخفيضات الحصرية', 'Manage seasonal offers and exclusive deals') },
+      blog: { icon: '✍️', title: tr('المدونة وأدلة السفر', 'Blog & Travel Guides'), subtitle: tr('نشر مقالات السفر والأدلة السياحية المعززة للـ SEO', 'Publish SEO-optimized travel articles and guides') },
+      reviews: { icon: '⭐', title: tr('التقييمات وتجارب العملاء', 'Reviews & Customer Experiences'), subtitle: tr('مراجعة واعتماد تجارب المسافرين في الصفحة الرئيسية', 'Review and approve traveler experiences shown on the homepage') },
+      faq: { icon: '❓', title: tr('الأسئلة الشائعة (FAQ)', 'Frequently Asked Questions (FAQ)'), subtitle: tr('إدارة إجابات استفسارات المسافرين وسياسات الحجز', 'Manage answers to traveler questions and booking policies') },
+      seo: { icon: '🌐', title: tr('مركز التحكم الشامل في الـ SEO', 'SEO Control Center'), subtitle: tr('ضبط الميتا لكل صفحة، Schema.org ومحاكي نتائج بحث جوجل', 'Per-page meta tags, Schema.org and a Google search results preview') },
+      users: { icon: '👥', title: tr('المستخدمين وفصل الصلاحيات (RBAC)', 'Users & Role-Based Access (RBAC)'), subtitle: tr('إدارة حسابات الفريق والصلاحيات وتأمين المنظومة', 'Manage team accounts and permissions and keep the system secure') }
     }
     return map[activeTab.value] || map.analytics
   })
 
   const selectTab = (tab) => {
     if (!isTabAllowed(tab)) {
-      notifyStore.notify('غير مصرح لحسابك بعرض هذا القسم وفق صلاحياتك الحالية', 'warning', 3000)
+      notifyStore.notify(tr('غير مصرح لحسابك بعرض هذا القسم وفق صلاحياتك الحالية', 'Your account is not allowed to view this section with its current permissions'), 'warning', 3000)
       return
     }
     activeTab.value = tab
@@ -113,7 +114,7 @@ export function useAdminShell(ctx) {
 
   const handleLogout = () => {
     authStore.logout()
-    notifyStore.notify('تم تسجيل الخروج بنجاح', 'info', 3000)
+    notifyStore.notify(tr('تم تسجيل الخروج بنجاح', 'Signed out successfully'), 'info', 3000)
     router.push('/login')
   }
 

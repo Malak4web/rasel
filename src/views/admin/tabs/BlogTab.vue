@@ -2,15 +2,15 @@
   <section class="space-y-6 animate-fadeIn">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">إدارة المدونة وأدلة السفر</h2>
-        <p class="text-xs text-slate-500">نشر المقالات السياحية المحسنة للـ SEO وأدلة المسافرين</p>
+        <h2 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'إدارة المدونة وأدلة السفر', en: 'Blog & travel guides' }) }}</h2>
+        <p class="text-xs text-slate-500">{{ langStore.t({ ar: 'نشر المقالات السياحية المحسنة للـ SEO وأدلة المسافرين', en: 'Publish SEO-optimized travel articles and traveler guides' }) }}</p>
       </div>
 
       <button
         @click="openBlogDrawer()"
         class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md flex items-center gap-2"
       >
-        <span>➕ كتابة مقال سياحي جديد</span>
+        <span>{{ langStore.t({ ar: '➕ كتابة مقال سياحي جديد', en: '➕ Write new article' }) }}</span>
       </button>
     </div>
 
@@ -40,7 +40,7 @@
             target="_blank"
             class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
           >
-            معاينة ↗
+            {{ langStore.t({ ar: 'معاينة ↗', en: 'Preview ↗' }) }}
           </router-link>
 
           <div class="flex items-center gap-1.5">
@@ -48,13 +48,13 @@
               @click="openBlogDrawer(post)"
               class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold border border-amber-200"
             >
-              تعديل ✏️
+              {{ langStore.t({ ar: 'تعديل ✏️', en: 'Edit ✏️' }) }}
             </button>
             <button
-              @click="triggerDeleteConfirm('حذف المقال', `هل أنت متأكد من حذف المقال (${langStore.t(post.title)})؟`, () => blogStore.deletePost(post.id))"
+              @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف المقال', en: 'Delete article' }), langStore.t({ ar: `هل أنت متأكد من حذف المقال (${langStore.t(post.title)})؟`, en: `Are you sure you want to delete the article (${langStore.t(post.title)})?` }), () => blogStore.deletePost(post.id))"
               class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold border border-red-200"
             >
-              حذف
+              {{ langStore.t({ ar: 'حذف', en: 'Delete' }) }}
             </button>
           </div>
         </div>

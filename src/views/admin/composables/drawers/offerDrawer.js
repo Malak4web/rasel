@@ -1,3 +1,5 @@
+import { tr } from '../../../../i18n'
+
 // Admin dashboard: offer (split out of AdminDashboardView.vue)
 export function useOfferDrawer(ctx) {
   const { offersStore, notifyStore, enOr, activeDrawer, drawerMode, drawerTargetId, drawerData } = ctx
@@ -38,7 +40,7 @@ export function useOfferDrawer(ctx) {
   // Saves the offer drawer; returns false to keep the drawer open (validation or server error)
   const saveOffer = async (d) => {
     if (!d.titleAr) {
-      notifyStore.notify('يرجى كتابة عنوان العرض الترويجي للمتابعة', 'warning', 3500, 'حقل مطلوب')
+      notifyStore.notify(tr('يرجى كتابة عنوان العرض الترويجي للمتابعة', 'Please enter the promotional offer title to continue'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
     if (drawerMode.value === 'edit') {
@@ -54,10 +56,10 @@ export function useOfferDrawer(ctx) {
         image: d.image
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'العروض الترويجية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('العروض الترويجية', 'Promotional Offers'))
         return false
       }
-      notifyStore.notify(`تم تحديث العرض (${d.titleAr}) بنجاح`, 'success', 3500, 'العروض الترويجية')
+      notifyStore.notify(tr(`تم تحديث العرض (${d.titleAr}) بنجاح`, `Offer (${d.titleAr}) updated successfully`), 'success', 3500, tr('العروض الترويجية', 'Promotional Offers'))
     } else {
       const saved = await offersStore.addOffer({
         title: { ar: d.titleAr, en: enOr(d, 'title', d.titleAr) },
@@ -71,10 +73,10 @@ export function useOfferDrawer(ctx) {
         image: d.image
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'العروض الترويجية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('العروض الترويجية', 'Promotional Offers'))
         return false
       }
-      notifyStore.notify(`تمت إضافة العرض الترويجي الجديد بنجاح`, 'success', 3500, 'العروض الترويجية')
+      notifyStore.notify(tr(`تمت إضافة العرض الترويجي الجديد بنجاح`, `New promotional offer added successfully`), 'success', 3500, tr('العروض الترويجية', 'Promotional Offers'))
     }
     return true
   }

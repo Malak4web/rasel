@@ -9,14 +9,14 @@
         <div class="h-11 px-3 py-1 bg-slate-950 rounded-2xl border border-amber-500/40 flex items-center shadow-inner">
           <img src="/logo.png" alt="Raseel Travels" class="h-8 w-auto object-contain" />
         </div>
-        <button @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white p-1" aria-label="إغلاق">
+        <button @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white p-1" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })">
           <span aria-hidden="true">✕</span>
         </button>
       </div>
 
       <div class="mt-3 flex items-center justify-between">
         <span class="text-[10px] uppercase tracking-wider text-amber-400 font-black">
-          لوحة الإدارة المركزية • ERP
+          {{ langStore.t({ ar: 'لوحة الإدارة المركزية • ERP', en: 'Central admin dashboard • ERP' }) }}
         </span>
         <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-black border border-emerald-500/30">
           ONLINE
@@ -29,7 +29,7 @@
           <img :src="authStore.currentUser?.avatar" alt="Avatar" class="w-10 h-10 rounded-xl object-cover border border-amber-400/50" />
           <div class="overflow-hidden">
             <div class="text-xs font-bold text-white truncate max-w-[120px]">{{ authStore.currentUser?.name }}</div>
-            <div class="text-[10px] text-amber-300 truncate font-medium">{{ authStore.currentRole.nameAr }}</div>
+            <div class="text-[10px] text-amber-300 truncate font-medium">{{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }}</div>
           </div>
         </div>
       </div>
@@ -39,7 +39,7 @@
     <nav class="flex-1 overflow-y-auto p-4 space-y-6 text-xs font-medium">
       <!-- GROUP 1: OVERVIEW -->
       <div v-if="isTabAllowed('analytics')" class="space-y-1">
-        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">الرئيسية والتحليلات</div>
+        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">{{ langStore.t({ ar: 'الرئيسية والتحليلات', en: 'Overview & analytics' }) }}</div>
         <button
           @click="selectTab('analytics')"
           class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all"
@@ -47,14 +47,14 @@
         >
           <div class="flex items-center gap-2.5">
             <span>📊</span>
-            <span>مؤشرات الأداء والتحليلات</span>
+            <span>{{ langStore.t({ ar: 'مؤشرات الأداء والتحليلات', en: 'KPIs & analytics' }) }}</span>
           </div>
         </button>
       </div>
 
       <!-- GROUP 2: OPERATIONS & BOOKINGS -->
       <div v-if="isTabAllowed('bookings') || isTabAllowed('b2b')" class="space-y-1">
-        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">العمليات والحجوزات</div>
+        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">{{ langStore.t({ ar: 'العمليات والحجوزات', en: 'Operations & bookings' }) }}</div>
         
         <button
           v-if="isTabAllowed('bookings')"
@@ -64,7 +64,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>📋</span>
-            <span>الحجوزات والاستفسارات</span>
+            <span>{{ langStore.t({ ar: 'الحجوزات والاستفسارات', en: 'Bookings & inquiries' }) }}</span>
           </div>
           <span v-if="bookingStore.pendingCount > 0" class="px-2 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-black animate-pulse">
             {{ bookingStore.pendingCount }}
@@ -79,7 +79,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>💼</span>
-            <span>وكلاء وشركاء B2B</span>
+            <span>{{ langStore.t({ ar: 'وكلاء وشركاء B2B', en: 'B2B agents & partners' }) }}</span>
           </div>
           <span v-if="b2bStore.pendingAgentsCount > 0" class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">
             {{ b2bStore.pendingAgentsCount }}
@@ -89,7 +89,7 @@
 
       <!-- GROUP 3: CATALOG & CONTENT CRUD -->
       <div v-if="isTabAllowed('packages') || isTabAllowed('destinations') || isTabAllowed('offers') || isTabAllowed('blog') || isTabAllowed('reviews') || isTabAllowed('faq')" class="space-y-1">
-        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">إدارة محتوى الموقع (CRUD)</div>
+        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">{{ langStore.t({ ar: 'إدارة محتوى الموقع (CRUD)', en: 'Site content management (CRUD)' }) }}</div>
         
         <button
           v-if="isTabAllowed('packages')"
@@ -99,7 +99,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>📦</span>
-            <span>البرامج والرحلات السياحية</span>
+            <span>{{ langStore.t({ ar: 'البرامج والرحلات السياحية', en: 'Tour packages & trips' }) }}</span>
           </div>
           <span class="text-[10px] text-slate-400">({{ packagesStore.packages.length }})</span>
         </button>
@@ -112,7 +112,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>🌍</span>
-            <span>الوجهات السياحية</span>
+            <span>{{ langStore.t({ ar: 'الوجهات السياحية', en: 'Destinations' }) }}</span>
           </div>
           <span class="text-[10px] text-slate-400">({{ destStore.destinations.length }})</span>
         </button>
@@ -125,7 +125,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>🏷️</span>
-            <span>العروض والخصومات</span>
+            <span>{{ langStore.t({ ar: 'العروض والخصومات', en: 'Offers & discounts' }) }}</span>
           </div>
           <span class="text-[10px] text-slate-400">({{ offersStore.offers.length }})</span>
         </button>
@@ -138,7 +138,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>✍️</span>
-            <span>المدونة وأدلة السفر</span>
+            <span>{{ langStore.t({ ar: 'المدونة وأدلة السفر', en: 'Blog & travel guides' }) }}</span>
           </div>
           <span class="text-[10px] text-slate-400">({{ blogStore.posts.length }})</span>
         </button>
@@ -151,7 +151,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>⭐</span>
-            <span>التقييمات وتجارب العملاء</span>
+            <span>{{ langStore.t({ ar: 'التقييمات وتجارب العملاء', en: 'Reviews & testimonials' }) }}</span>
           </div>
           <span class="text-[10px] text-slate-400">({{ reviewsStore.reviews.length }})</span>
         </button>
@@ -164,7 +164,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>❓</span>
-            <span>الأسئلة الشائعة</span>
+            <span>{{ langStore.t({ ar: 'الأسئلة الشائعة', en: 'FAQ' }) }}</span>
           </div>
           <span class="text-[10px] text-slate-400">({{ faqStore.faqs.length }})</span>
         </button>
@@ -172,7 +172,7 @@
 
       <!-- GROUP 4: SEO ENGINE -->
       <div v-if="isTabAllowed('seo')" class="space-y-1">
-        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">الأرشفة والظهور الرقمي</div>
+        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">{{ langStore.t({ ar: 'الأرشفة والظهور الرقمي', en: 'Indexing & online visibility' }) }}</div>
         
         <button
           @click="selectTab('seo')"
@@ -181,7 +181,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>🌐</span>
-            <span>مركز التحكم الشامل في الـ SEO</span>
+            <span>{{ langStore.t({ ar: 'مركز التحكم الشامل في الـ SEO', en: 'SEO control center' }) }}</span>
           </div>
           <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[9px] font-black">Google</span>
         </button>
@@ -189,7 +189,7 @@
 
       <!-- GROUP 5: SECURITY & RBAC -->
       <div v-if="isTabAllowed('users')" class="space-y-1">
-        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">الأمان وإدارة الصلاحيات</div>
+        <div class="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">{{ langStore.t({ ar: 'الأمان وإدارة الصلاحيات', en: 'Security & permissions' }) }}</div>
         
         <button
           @click="selectTab('users')"
@@ -198,7 +198,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span>👥</span>
-            <span>المستخدمين وفصل الصلاحيات</span>
+            <span>{{ langStore.t({ ar: 'المستخدمين وفصل الصلاحيات', en: 'Users & roles' }) }}</span>
           </div>
           <span class="px-1.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-[9px] font-black">RBAC</span>
         </button>
@@ -212,7 +212,7 @@
         target="_blank"
         class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-200 text-xs font-bold transition-all border border-slate-800"
       >
-        <span>زيارة الموقع العام</span>
+        <span>{{ langStore.t({ ar: 'زيارة الموقع العام', en: 'Visit public site' }) }}</span>
         <span class="text-amber-400">↗</span>
       </router-link>
 
@@ -224,5 +224,5 @@
 // Admin navigation sidebar (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
 
-const { b2bStore, bookingStore, packagesStore, destStore, offersStore, blogStore, reviewsStore, faqStore, authStore, sidebarOpen, isTabAllowed, activeTab, selectTab } = useAdmin()
+const { langStore, b2bStore, bookingStore, packagesStore, destStore, offersStore, blogStore, reviewsStore, faqStore, authStore, sidebarOpen, isTabAllowed, activeTab, selectTab } = useAdmin()
 </script>

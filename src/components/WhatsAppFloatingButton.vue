@@ -29,8 +29,9 @@ import { companyInfo } from '../data/travelData'
 const langStore = useLanguageStore()
 
 const defaultMessage = computed(() => {
-  return langStore.currentLang === 'ar'
-    ? 'مرحباً شركة رسيل للسياحة، أود الاستفسار عن باقات السفر المتاحة وتفاصيل الحجز.'
-    : 'Hello Raseel Travels, I would like to inquire about available travel packages and booking details.'
+  return langStore.t({
+    ar: 'مرحباً شركة رسيل للسياحة، أود الاستفسار عن باقات السفر المتاحة وتفاصيل الحجز.',
+    en: 'Hello Raseel Travels, I would like to inquire about available travel packages and booking details.'
+  })
 })
 </script>

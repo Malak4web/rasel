@@ -1,3 +1,5 @@
+import { tr } from '../../../../i18n'
+
 // Admin dashboard: blog (split out of AdminDashboardView.vue)
 export function useBlogDrawer(ctx) {
   const { blogStore, notifyStore, enOr, activeDrawer, drawerMode, drawerTargetId, drawerData } = ctx
@@ -36,7 +38,7 @@ export function useBlogDrawer(ctx) {
   // Saves the blog drawer; returns false to keep the drawer open (validation or server error)
   const saveBlog = async (d) => {
     if (!d.titleAr) {
-      notifyStore.notify('يرجى كتابة عنوان المقال السياحي للمتابعة', 'warning', 3500, 'حقل مطلوب')
+      notifyStore.notify(tr('يرجى كتابة عنوان المقال السياحي للمتابعة', 'Please enter the article title to continue'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
     if (drawerMode.value === 'edit') {
@@ -51,10 +53,10 @@ export function useBlogDrawer(ctx) {
         content: { ar: d.content, en: enOr(d, 'content', d.content) }
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'المدونة السياحية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('المدونة السياحية', 'Travel Blog'))
         return false
       }
-      notifyStore.notify(`تم تحديث المقال بالمدونة بنجاح`, 'success', 3500, 'المدونة السياحية')
+      notifyStore.notify(tr(`تم تحديث المقال بالمدونة بنجاح`, `Blog article updated successfully`), 'success', 3500, tr('المدونة السياحية', 'Travel Blog'))
     } else {
       const saved = await blogStore.addPost({
         title: { ar: d.titleAr, en: enOr(d, 'title', d.titleAr) },
@@ -67,10 +69,10 @@ export function useBlogDrawer(ctx) {
         content: { ar: d.content, en: enOr(d, 'content', d.content) }
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'المدونة السياحية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('المدونة السياحية', 'Travel Blog'))
         return false
       }
-      notifyStore.notify(`تم نشر المقال الجديد بالمدونة بنجاح`, 'success', 3500, 'المدونة السياحية')
+      notifyStore.notify(tr(`تم نشر المقال الجديد بالمدونة بنجاح`, `New blog article published successfully`), 'success', 3500, tr('المدونة السياحية', 'Travel Blog'))
     }
     return true
   }

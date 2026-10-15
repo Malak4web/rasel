@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { tr } from '../../../i18n'
 
 // Admin dashboard: feedback (split out of AdminDashboardView.vue)
 export function useAdminFeedback(ctx) {
@@ -20,7 +21,7 @@ export function useAdminFeedback(ctx) {
       notifyStore.notify(successMessage, type, 3500, title)
       return true
     }
-    notifyStore.notify(result?.message || 'تعذر تنفيذ العملية.', 'error', 5000, title)
+    notifyStore.notify(result?.message || tr('تعذر تنفيذ العملية.', 'The operation could not be completed.'), 'error', 5000, title)
     return false
   }
 
@@ -42,7 +43,7 @@ export function useAdminFeedback(ctx) {
     if (confirmDialog.value.action) {
       const result = await confirmDialog.value.action()
       // Callbacks that already notify themselves return nothing
-      if (result !== undefined) report(result, 'تم حذف السجل من النظام', 'تأكيد الحذف', 'warning')
+      if (result !== undefined) report(result, tr('تم حذف السجل من النظام', 'The record was deleted from the system'), tr('تأكيد الحذف', 'Delete confirmed'), 'warning')
     }
     confirmDialog.value.show = false
   }

@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
 import { bookingStatusLabel } from '../../../utils/statuses'
+import { tr } from '../../../i18n'
 
 // Admin dashboard: bookings (split out of AdminDashboardView.vue)
 export function useAdminBookings(ctx) {
@@ -51,7 +52,7 @@ export function useAdminBookings(ctx) {
   })
 
   const changeB2BBookingStatus = async (bookingId, newStatus) => {
-    report(await b2bStore.updateBookingStatus(bookingId, newStatus), `تم تحديث حالة حجز الوكيل (${bookingId}) إلى ${bookingStatusLabel(newStatus)}`, 'حجوزات B2B')
+    report(await b2bStore.updateBookingStatus(bookingId, newStatus), tr(`تم تحديث حالة حجز الوكيل (${bookingId}) إلى ${bookingStatusLabel(newStatus)}`, `Agent booking (${bookingId}) status updated to ${bookingStatusLabel(newStatus)}`), tr('حجوزات B2B', 'B2B Bookings'))
   }
 
   const viewB2BVoucher = (booking) => {
@@ -64,7 +65,7 @@ export function useAdminBookings(ctx) {
   }
 
   const changeInquiryStatus = async (id, newStatus) => {
-    report(await bookingStore.updateInquiryStatus(id, newStatus), `تم تحديث حالة الحجز (${id}) إلى ${bookingStatusLabel(newStatus)}`, 'إدارة الحجوزات')
+    report(await bookingStore.updateInquiryStatus(id, newStatus), tr(`تم تحديث حالة الحجز (${id}) إلى ${bookingStatusLabel(newStatus)}`, `Booking (${id}) status updated to ${bookingStatusLabel(newStatus)}`), tr('إدارة الحجوزات', 'Bookings Management'))
   }
 
   return { bookingSection, bookingStatusFilter, bookingSearch, selectedB2BVoucher, showB2BVoucherModal, filteredInquiries, filteredB2BBookings, changeB2BBookingStatus, viewB2BVoucher, printB2BVoucher, changeInquiryStatus }

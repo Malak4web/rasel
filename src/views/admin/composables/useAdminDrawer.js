@@ -1,4 +1,5 @@
 import { ref, computed } from 'vue'
+import { tr } from '../../../i18n'
 
 // Admin dashboard: drawer (split out of AdminDashboardView.vue)
 export function useAdminDrawer(ctx) {
@@ -18,51 +19,51 @@ export function useAdminDrawer(ctx) {
     const map = {
       destination: {
         icon: '🌍',
-        title: isEdit ? 'تعديل بيانات الوجهة السياحية' : 'إضافة وجهة سياحية جديدة',
-        subtitle: 'التحكم في الوجهة المعروضة في الكتالوج والصورة والوصف'
+        title: isEdit ? tr('تعديل بيانات الوجهة السياحية', 'Edit Destination') : tr('إضافة وجهة سياحية جديدة', 'Add New Destination'),
+        subtitle: tr('التحكم في الوجهة المعروضة في الكتالوج والصورة والوصف', 'Manage the destination shown in the catalog, its image and description')
       },
       offer: {
         icon: '🏷️',
-        title: isEdit ? 'تعديل بيانات العرض الترويجي' : 'إضافة عرض ترويجي جديد',
-        subtitle: 'تحديد الأسعار المخفضة ونسب الخصم والشارات الترويجية'
+        title: isEdit ? tr('تعديل بيانات العرض الترويجي', 'Edit Promotional Offer') : tr('إضافة عرض ترويجي جديد', 'Add New Promotional Offer'),
+        subtitle: tr('تحديد الأسعار المخفضة ونسب الخصم والشارات الترويجية', 'Set discounted prices, discount rates and promo badges')
       },
       blog: {
         icon: '✍️',
-        title: isEdit ? 'تعديل المقال السياحي' : 'كتابة ونشر مقال سياحي جديد',
-        subtitle: 'مقالات وأدلة سفر محسنة للظهور في محركات البحث'
+        title: isEdit ? tr('تعديل المقال السياحي', 'Edit Travel Article') : tr('كتابة ونشر مقال سياحي جديد', 'Write & Publish a New Travel Article'),
+        subtitle: tr('مقالات وأدلة سفر محسنة للظهور في محركات البحث', 'Search-engine optimized travel articles and guides')
       },
       review: {
         icon: '⭐',
-        title: isEdit ? 'تعديل تقييم العميل' : 'إضافة تقييم عميل جديد',
-        subtitle: 'توثيق آراء وتجارب المسافرين في الصفحة الرئيسية'
+        title: isEdit ? tr('تعديل تقييم العميل', 'Edit Customer Review') : tr('إضافة تقييم عميل جديد', 'Add New Customer Review'),
+        subtitle: tr('توثيق آراء وتجارب المسافرين في الصفحة الرئيسية', 'Showcase traveler feedback and experiences on the homepage')
       },
       faq: {
         icon: '❓',
-        title: isEdit ? 'تعديل السؤال الشائع' : 'إضافة سؤال وجواب جديد',
-        subtitle: 'إجابات واضحة لاستفسارات المسافرين حول الخدمات'
+        title: isEdit ? tr('تعديل السؤال الشائع', 'Edit FAQ') : tr('إضافة سؤال وجواب جديد', 'Add New Question & Answer'),
+        subtitle: tr('إجابات واضحة لاستفسارات المسافرين حول الخدمات', 'Clear answers to traveler questions about our services')
       },
       package: {
         icon: '📦',
-        title: isEdit ? 'تعديل البرنامج السياحي' : 'إضافة برنامج سياحي جديد',
-        subtitle: 'تحديد تفاصيل الرحلة، الليالي، والأسعار بالدينار الكويتي'
+        title: isEdit ? tr('تعديل البرنامج السياحي', 'Edit Tour Package') : tr('إضافة برنامج سياحي جديد', 'Add New Tour Package'),
+        subtitle: tr('تحديد تفاصيل الرحلة، الليالي، والأسعار بالدينار الكويتي', 'Set trip details, nights and prices in KWD')
       },
       user: {
         icon: '👥',
-        title: isEdit ? 'تعديل بيانات المستخدم الإداري' : 'إضافة مستخدم إداري جديد',
-        subtitle: 'تحديد البريد والدور والصلاحيات ضمن نظام RBAC'
+        title: isEdit ? tr('تعديل بيانات المستخدم الإداري', 'Edit Admin User') : tr('إضافة مستخدم إداري جديد', 'Add New Admin User'),
+        subtitle: tr('تحديد البريد والدور والصلاحيات ضمن نظام RBAC', 'Set email, role and permissions within the RBAC system')
       },
       agent: {
         icon: '💼',
-        title: isEdit ? 'تعديل بيانات الوكيل / العميل' : 'إضافة وكيل / عميل سياحي جديد',
-        subtitle: 'التحكم في بيانات الشريك، الترخيص، نسبة الخصم المعتمدة ورصيد المحفظة'
+        title: isEdit ? tr('تعديل بيانات الوكيل / العميل', 'Edit Agent / Client') : tr('إضافة وكيل / عميل سياحي جديد', 'Add New Agent / Travel Client'),
+        subtitle: tr('التحكم في بيانات الشريك، الترخيص، نسبة الخصم المعتمدة ورصيد المحفظة', 'Manage partner details, license, approved discount rate and wallet balance')
       },
       pageSeo: {
         icon: '🌐',
-        title: 'تعديل سيو الصفحة المخصص',
-        subtitle: 'ضبط عنوان الميتا والوصف والكلمات المفتاحية للفهرسة'
+        title: tr('تعديل سيو الصفحة المخصص', 'Edit Custom Page SEO'),
+        subtitle: tr('ضبط عنوان الميتا والوصف والكلمات المفتاحية للفهرسة', 'Set the meta title, description and keywords for indexing')
       }
     }
-    return map[activeDrawer.value] || { icon: '✨', title: 'إدارة البيانات', subtitle: '' }
+    return map[activeDrawer.value] || { icon: '✨', title: tr('إدارة البيانات', 'Data Management'), subtitle: '' }
   })
 
   const closeDrawer = () => {

@@ -58,7 +58,12 @@ export const useOffersStore = defineStore('offers', () => {
     api: offersApi,
     normalize: normalizeOffer,
     prepare: prepareOfferPayload,
-    labels: { fetch: 'تعذر تحميل العروض.', create: 'تعذر إضافة العرض.', update: 'تعذر تحديث العرض.', remove: 'تعذر حذف العرض.' }
+    labels: {
+      fetch: { ar: 'تعذر تحميل العروض.', en: 'Could not load offers.' },
+      create: { ar: 'تعذر إضافة العرض.', en: 'Could not add the offer.' },
+      update: { ar: 'تعذر تحديث العرض.', en: 'Could not update the offer.' },
+      remove: { ar: 'تعذر حذف العرض.', en: 'Could not delete the offer.' }
+    }
   })
 
   return {

@@ -47,12 +47,12 @@
             <router-link
               to="/login"
               class="whitespace-nowrap flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 hover:border-amber-400 text-xs font-bold transition-all"
-              title="تبديل الحساب أو فحص الصلاحيات"
+              :title="langStore.t({ ar: 'تبديل الحساب أو فحص الصلاحيات', en: 'Switch account or check permissions' })"
             >
               <span>👤</span>
               <span class="text-amber-300 font-bold max-w-[120px] truncate">{{ authStore.currentUser?.name.split(' ')[0] }}</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded-full" :class="authStore.currentRole.badgeClass">
-                {{ authStore.currentRole.nameAr }}
+                {{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }}
               </span>
             </router-link>
 
@@ -60,9 +60,9 @@
             <button
               @click="authStore.logout()"
               class="text-slate-400 hover:text-red-300 text-xs px-1.5 py-0.5 transition-colors"
-              title="تسجيل الخروج"
+              :title="langStore.t({ ar: 'تسجيل الخروج', en: 'Sign out' })"
             >
-              خروج
+              {{ langStore.t({ ar: 'خروج', en: 'Sign out' }) }}
             </button>
           </template>
 
@@ -230,7 +230,7 @@
           to="/login"
           class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-amber-400/10 text-amber-300 text-xs font-bold border border-amber-400/30"
         >
-          🔐 {{ authStore.isLoggedIn ? 'تبديل الدور' : 'تسجيل الدخول' }}
+          🔐 {{ authStore.isLoggedIn ? langStore.t({ ar: 'تبديل الدور', en: 'Switch role' }) : langStore.t({ ar: 'تسجيل الدخول', en: 'Sign in' }) }}
         </router-link>
       </div>
 

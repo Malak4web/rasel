@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { authApi, usersApi } from '../services/api.js'
+import { tr } from '../i18n'
 
 // Display labels per role. What each role may do comes from the server (user.permissions).
 export const ROLES = {
@@ -10,42 +11,42 @@ export const ROLES = {
     nameAr: 'المدير العام التنفيذي (Super Admin)',
     nameEn: 'Super Administrator',
     badgeClass: 'bg-purple-100 text-purple-800 border-purple-200',
-    description: 'صلاحيات مطلقة لإدارة جميع أقسام المنظومة، المستخدمين، المالية، والسيو.'
+    get description () { return tr('صلاحيات مطلقة لإدارة جميع أقسام المنظومة، المستخدمين، المالية، والسيو.', 'Full authority over every section of the system: users, finance and SEO.') }
   },
   operations_manager: {
     id: 'operations_manager',
     nameAr: 'مدير العمليات والشؤون التشغيلية',
     nameEn: 'Operations Manager',
     badgeClass: 'bg-blue-100 text-blue-800 border-blue-200',
-    description: 'إدارة وتأكيد الحجوزات، اعتماد وكلاء B2B، ومتابعة الأداء التشغيلي.'
+    get description () { return tr('إدارة وتأكيد الحجوزات، اعتماد وكلاء B2B، ومتابعة الأداء التشغيلي.', 'Manage and confirm bookings, approve B2B agents and monitor operational performance.') }
   },
   booking_agent: {
     id: 'booking_agent',
     nameAr: 'مسؤول حجوزات وخدمة عملاء',
     nameEn: 'Reservations Specialist',
     badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    description: 'متابعة استفسارات العملاء، تأكيد الحجوزات، والتواصل الفوري عبر الواتساب.'
+    get description () { return tr('متابعة استفسارات العملاء، تأكيد الحجوزات، والتواصل الفوري عبر الواتساب.', 'Follow up on customer inquiries, confirm bookings and reply instantly on WhatsApp.') }
   },
   content_editor: {
     id: 'content_editor',
     nameAr: 'محرر ومسؤول المحتوى السياحي',
     nameEn: 'Content Editor',
     badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
-    description: 'إضافة وتعديل البرامج السياحية، الوجهات، العروض، المدونة، والأسئلة الشائعة.'
+    get description () { return tr('إضافة وتعديل البرامج السياحية، الوجهات، العروض، المدونة، والأسئلة الشائعة.', 'Add and edit travel packages, destinations, offers, blog posts and FAQs.') }
   },
   seo_specialist: {
     id: 'seo_specialist',
     nameAr: 'خبير محركات البحث والأرشفة (SEO)',
     nameEn: 'SEO Specialist',
     badgeClass: 'bg-teal-100 text-teal-800 border-teal-200',
-    description: 'التحكم بالكلمات المفتاحية، الميتا تاج لكل صفحة، Schema.org وخريطة الموقع.'
+    get description () { return tr('التحكم بالكلمات المفتاحية، الميتا تاج لكل صفحة، Schema.org وخريطة الموقع.', 'Manage keywords, per-page meta tags, Schema.org and the sitemap.') }
   },
   customer: {
     id: 'customer',
     nameAr: 'وكيل سياحي / عميل معتمد (B2B Client)',
     nameEn: 'Customer / B2B Partner Agent',
     badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    description: 'لوحة تحكم خاصة بالعميل والوكيل، متابعة الحجوزات ونسب الخصم الخاصة والمحفظة.'
+    get description () { return tr('لوحة تحكم خاصة بالعميل والوكيل، متابعة الحجوزات ونسب الخصم الخاصة والمحفظة.', 'A dedicated dashboard for customers and agents to track bookings, special discounts and the wallet.') }
   }
 }
 
@@ -73,7 +74,7 @@ export const mapApiUser = (apiUser, apiAgent = null) => {
     active: Boolean(apiUser.active),
     // Granted by the server (backend/config/permissions.php); the ROLES table above is only for labels.
     permissions: Array.isArray(apiUser.permissions) ? apiUser.permissions : [],
-    lastLogin: apiUser.last_login_at ? apiUser.last_login_at.replace('T', ' ').substring(0, 16) : 'لم يسجل دخول بعد',
+    lastLogin: apiUser.last_login_at ? apiUser.last_login_at.replace('T', ' ').substring(0, 16) : tr('لم يسجل دخول بعد', 'Never signed in'),
     createdAt: apiUser.created_at ? apiUser.created_at.substring(0, 10) : ''
   }
 }
@@ -146,16 +147,16 @@ export const useAuthStore = defineStore('auth', () => {
       const mapped = mapApiUser({ ...(payload.user || payload.data?.user), permissions: payload.permissions || payload.data?.permissions }, payload.data?.agent)
 
       if (!issuedToken || !mapped) {
-        return { success: false, message: 'استجابة غير متوقعة من الخادم.' }
+        return { success: false, message: tr('استجابة غير متوقعة من الخادم.', 'Unexpected response from the server.') }
       }
 
       setSession(issuedToken, mapped)
       return { success: true, user: mapped, token: issuedToken }
     } catch (err) {
       if (!err.response) {
-        return { success: false, message: 'تعذر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.' }
+        return { success: false, message: tr('تعذر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.', 'Could not reach the server. Check your connection and try again.') }
       }
-      return apiError(err, 'فشل تسجيل الدخول. يرجى التأكد من البريد وكلمة المرور.')
+      return apiError(err, tr('فشل تسجيل الدخول. يرجى التأكد من البريد وكلمة المرور.', 'Sign-in failed. Please check your email and password.'))
     }
   }
 
@@ -207,7 +208,7 @@ export const useAuthStore = defineStore('auth', () => {
       users.value = (res.data?.data || []).map(u => mapApiUser(u))
       return { success: true }
     } catch (err) {
-      return apiError(err, 'تعذر تحميل المستخدمين.')
+      return apiError(err, tr('تعذر تحميل المستخدمين.', 'Could not load users.'))
     }
   }
 
@@ -226,7 +227,7 @@ export const useAuthStore = defineStore('auth', () => {
       users.value.unshift(created)
       return { success: true, user: created }
     } catch (err) {
-      return apiError(err, 'تعذر إنشاء المستخدم.')
+      return apiError(err, tr('تعذر إنشاء المستخدم.', 'Could not create the user.'))
     }
   }
 
@@ -238,24 +239,24 @@ export const useAuthStore = defineStore('auth', () => {
       if (idx !== -1) users.value[idx] = updated
       return { success: true, user: updated }
     } catch (err) {
-      return apiError(err, 'تعذر تحديث المستخدم.')
+      return apiError(err, tr('تعذر تحديث المستخدم.', 'Could not update the user.'))
     }
   }
 
   const toggleUserActive = async (id) => {
     const target = users.value.find(u => u.id === id)
-    if (!target) return { success: false, message: 'المستخدم غير موجود.' }
+    if (!target) return { success: false, message: tr('المستخدم غير موجود.', 'User not found.') }
     return updateUser(id, { active: !target.active })
   }
 
   const deleteUser = async (id) => {
-    if (id === currentUserId.value) return { success: false, message: 'لا يمكنك حذف حسابك.' }
+    if (id === currentUserId.value) return { success: false, message: tr('لا يمكنك حذف حسابك.', 'You cannot delete your own account.') }
     try {
       await usersApi.delete(id)
       users.value = users.value.filter(u => u.id !== id)
       return { success: true }
     } catch (err) {
-      return apiError(err, 'تعذر حذف المستخدم.')
+      return apiError(err, tr('تعذر حذف المستخدم.', 'Could not delete the user.'))
     }
   }
 

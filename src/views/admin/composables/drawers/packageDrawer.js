@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { tr } from '../../../../i18n'
 
 // Admin dashboard: package (split out of AdminDashboardView.vue)
 export function usePackageDrawer(ctx) {
@@ -237,7 +238,7 @@ export function usePackageDrawer(ctx) {
   // Saves the package drawer; returns false to keep the drawer open (validation or server error)
   const savePackage = async (d) => {
     if (!d.titleAr) {
-      notifyStore.notify('يرجى كتابة عنوان البرنامج السياحي للمتابعة', 'warning', 3500, 'حقل مطلوب')
+      notifyStore.notify(tr('يرجى كتابة عنوان البرنامج السياحي للمتابعة', 'Please enter the tour package title to continue'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
     const matchedDest = destStore.destinations.find(dst => 
@@ -288,17 +289,17 @@ export function usePackageDrawer(ctx) {
     if (drawerMode.value === 'edit') {
       const saved = await packagesStore.updatePackage(drawerTargetId.value, payload)
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'البرامج السياحية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('البرامج السياحية', 'Tour Packages'))
         return false
       }
-      notifyStore.notify(`تم تحديث البرنامج السياحي بكافة تفاصيله بنجاح`, 'success', 3500, 'البرامج السياحية')
+      notifyStore.notify(tr(`تم تحديث البرنامج السياحي بكافة تفاصيله بنجاح`, `Tour package and all its details updated successfully`), 'success', 3500, tr('البرامج السياحية', 'Tour Packages'))
     } else {
       const saved = await packagesStore.addPackage(payload)
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'البرامج السياحية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('البرامج السياحية', 'Tour Packages'))
         return false
       }
-      notifyStore.notify(`تم نشر البرنامج السياحي الجديد مع كامل خط السير والمميزات`, 'success', 3500, 'البرامج السياحية')
+      notifyStore.notify(tr(`تم نشر البرنامج السياحي الجديد مع كامل خط السير والمميزات`, `New tour package published with its full itinerary and highlights`), 'success', 3500, tr('البرامج السياحية', 'Tour Packages'))
     }
     return true
   }

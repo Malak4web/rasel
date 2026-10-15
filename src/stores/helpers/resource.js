@@ -1,16 +1,26 @@
 import { ref } from 'vue'
+import { tr } from '../../i18n'
+import { useLanguageStore } from '../languageStore'
 
 // Shared result shape for every store mutation: { success: true, item? } or { success: false, message, errors }.
 export const apiFailure = (err, fallback) => ({
   success: false,
   message: err?.response
     ? (err.response.data?.message || fallback)
-    : 'تعذر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.',
+    : tr('تعذر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.', 'Could not reach the server. Check your connection and try again.'),
   errors: err?.response?.data?.errors || {},
   status: err?.response?.status ?? null
 })
 
 const unwrap = (res) => res?.data?.data ?? res?.data
+
+// Labels may be plain strings, { ar, en } objects or functions; they are resolved when the message is
+// produced, so it follows the language chosen at that moment.
+const resolveLabel = (label) => {
+  if (typeof label === 'function') return label()
+  if (label && typeof label === 'object') return useLanguageStore().t(label)
+  return label
+}
 
 /**
  * Server-backed collection for a catalog resource (packages, offers, posts, ...).
@@ -36,7 +46,7 @@ export function useResource ({ api, normalize = (x) => x, prepare = (x) => x, la
       loaded.value = true
       return { success: true, items: items.value }
     } catch (err) {
-      const failure = apiFailure(err, labels.fetch || 'تعذر تحميل البيانات.')
+      const failure = apiFailure(err, resolveLabel(labels.fetch) || tr('تعذر تحميل البيانات.', 'Could not load data.'))
       error.value = failure.message
       return failure
     } finally {
@@ -54,7 +64,7 @@ export function useResource ({ api, normalize = (x) => x, prepare = (x) => x, la
       if (item && indexOf(item.id) === -1) items.value.push(item)
       return item
     } catch (err) {
-      if (err?.response?.status !== 404) error.value = apiFailure(err, labels.fetch || 'تعذر تحميل البيانات.').message
+      if (err?.response?.status !== 404) error.value = apiFailure(err, resolveLabel(labels.fetch) || tr('تعذر تحميل البيانات.', 'Could not load data.')).message
       return null
     }
   }
@@ -65,7 +75,7 @@ export function useResource ({ api, normalize = (x) => x, prepare = (x) => x, la
       items.value.unshift(item)
       return { success: true, item }
     } catch (err) {
-      return apiFailure(err, labels.create || 'تعذر الحفظ.')
+      return apiFailure(err, resolveLabel(labels.create) || tr('تعذر الحفظ.', 'Could not save.'))
     }
   }
 
@@ -78,7 +88,7 @@ export function useResource ({ api, normalize = (x) => x, prepare = (x) => x, la
       if (at !== -1) items.value[at] = item
       return { success: true, item }
     } catch (err) {
-      return apiFailure(err, labels.update || 'تعذر حفظ التعديلات.')
+      return apiFailure(err, resolveLabel(labels.update) || tr('تعذر حفظ التعديلات.', 'Could not save changes.'))
     }
   }
 
@@ -88,7 +98,7 @@ export function useResource ({ api, normalize = (x) => x, prepare = (x) => x, la
       items.value = items.value.filter(i => !(String(i.id) === String(id) || (i.slug && i.slug === id)))
       return { success: true }
     } catch (err) {
-      return apiFailure(err, labels.remove || 'تعذر الحذف.')
+      return apiFailure(err, resolveLabel(labels.remove) || tr('تعذر الحذف.', 'Could not delete.'))
     }
   }
 

@@ -58,9 +58,9 @@
 
           <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
             <div>
-              <div class="text-xs text-slate-400 line-through">{{ offer.originalPriceKWD }} د.ك</div>
+              <div class="text-xs text-slate-400 line-through">{{ offer.originalPriceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</div>
               <div class="text-2xl font-black text-amber-600 font-display">
-                {{ offer.offerPriceKWD || offer.dealPriceKWD }} <span class="text-xs font-bold text-slate-700">د.ك</span>
+                {{ offer.offerPriceKWD || offer.dealPriceKWD }} <span class="text-xs font-bold text-slate-700">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
               </div>
             </div>
 

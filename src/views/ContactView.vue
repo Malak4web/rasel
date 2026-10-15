@@ -147,7 +147,7 @@
           <!-- Clean Map Embed -->
           <div class="h-60 rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative">
             <iframe
-              title="موقع شركة رسيل على الخريطة"
+              :title="langStore.t({ ar: 'موقع شركة رسيل على الخريطة', en: 'Raseel Travels location on the map' })"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d111244.64694936353!2d47.90481284897095!3d29.375858999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf9c83ce45d983%3A0x6d9f826071efdb2b!2sKuwait%20City!5e0!3m2!1sen!2skw!4v1700000000000!5m2!1sen!2skw"
               width="100%"
               height="100%"
@@ -171,6 +171,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
+import { tr } from '../i18n'
 import { useBookingStore } from '../stores/bookingStore'
 import { useNotificationStore } from '../stores/notificationStore'
 import { companyInfo } from '../data/travelData'
@@ -210,7 +211,7 @@ const submitContact = async () => {
     return
   }
   reference.value = result.reference
-  notifyStore.notify(`تم إرسال رسالتك بنجاح! رقم المرجع: ${result.reference}`, 'success')
+  notifyStore.notify(tr(`تم إرسال رسالتك بنجاح! رقم المرجع: ${result.reference}`, `Your message was sent successfully! Reference: ${result.reference}`), 'success')
   sentSuccess.value = true
 }
 </script>

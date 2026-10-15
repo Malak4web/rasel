@@ -56,7 +56,7 @@
         <!-- Max Price Filter -->
         <div>
           <label for="packages-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">
-            💰 {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold">{{ filters.maxPrice }} د.ك</span>
+            💰 {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold">{{ filters.maxPrice }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
           </label>
           <input id="packages-field-3" type="range" min="50" :max="MAX_PRICE" step="25" v-model.number="filters.maxPrice" class="w-full accent-amber-500 mt-2" />
         </div>
@@ -137,7 +137,7 @@
             <div>
               <div class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'يبدأ من', en: 'Starts from' }) }}</div>
               <div class="text-2xl font-black text-amber-600 font-display">
-                {{ pkg.priceKWD }} <span class="text-xs font-bold text-slate-600">د.ك</span>
+                {{ pkg.priceKWD }} <span class="text-xs font-bold text-slate-600">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
               </div>
             </div>
 

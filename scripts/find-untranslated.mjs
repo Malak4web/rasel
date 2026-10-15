@@ -12,7 +12,8 @@ const ARABIC = /[؀-ۿ][؀-ۿ\s،؟.!?:()0-9%\-]{2,}/g
 // Already translated: the Arabic side of { ar: '...', en: '...' } and tr('ar', 'en')
 const TRANSLATED = [/ar:\s*(["'`])(?:\\.|(?!\1).)*\1/g, /\btr\(\s*(["'`])(?:\\.|(?!\1).)*\1/g]
 // Not UI text: comments, and Arabic legacy values the code compares against (status normalisation)
-const IGNORE = [/\/\/[^\n]*/g, /<!--[\s\S]*?-->/g, /\/\*[\s\S]*?\*\//g]
+// (a // right after ':' is a URL, not a comment)
+const IGNORE = [/(?<!:)\/\/[^\n]*/g, /<!--[\s\S]*?-->/g, /\/\*[\s\S]*?\*\//g]
 
 let total = 0
 const rows = []

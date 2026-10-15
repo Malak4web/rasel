@@ -37,7 +37,7 @@
         <h3 class="text-2xl font-bold text-slate-900">{{ langStore.t({ ar: 'تم إرسال طلبك للإدارة بنجاح!', en: 'Booking Request Submitted!' }) }}</h3>
         <p class="text-sm text-slate-600 max-w-md mx-auto">
           {{ langStore.t({
-            ar: 'رقم المرجع: ' + refId + ' - سنقوم بالتواصل معك في غضون دقائق قليلة لمراجعة تفاصيل الرحلة.',
+            ar: `رقم المرجع: ${refId} - سنقوم بالتواصل معك في غضون دقائق قليلة لمراجعة تفاصيل الرحلة.`,
             en: 'Reference #' + refId + ' - We will be in touch shortly to review your journey details.'
           }) }}
         </p>
@@ -118,6 +118,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
+import { tr } from '../i18n'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
 
@@ -161,7 +162,7 @@ const submitForm = async () => {
   }
   refId.value = result.reference
   submitted.value = true
-  notifyStore.notify(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.reference}`, 'success')
+  notifyStore.notify(tr(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.reference}`, `Booking request sent successfully! Reference: ${result.reference}`), 'success')
 }
 
 const resetForm = () => {

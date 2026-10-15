@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { b2bApi, bookingsApi } from '../services/api.js'
 import { toAgentStatus, toBookingStatus } from '../utils/statuses.js'
+import { tr } from '../i18n'
 
 export const useB2BStore = defineStore('b2b', () => {
   // Server data only, kept in memory: nothing about another account survives in this browser's storage.
@@ -175,7 +176,7 @@ export const useB2BStore = defineStore('b2b', () => {
       return { success: true, agent: normalizeAgent(res.data?.data || res.data?.agent) }
     } catch (err) {
       const data = err.response?.data
-      return { success: false, message: data?.message || 'تعذر إرسال الطلب، تحقق من الاتصال وحاول مرة أخرى.', errors: data?.errors || {} }
+      return { success: false, message: data?.message || tr('تعذر إرسال الطلب، تحقق من الاتصال وحاول مرة أخرى.', 'Could not send the request. Check your connection and try again.'), errors: data?.errors || {} }
     }
   }
 
@@ -234,7 +235,7 @@ export const useB2BStore = defineStore('b2b', () => {
       registeredAgents.value.unshift(created)
       return { success: true, agent: created }
     } catch (err) {
-      return apiFailure(err, 'تعذر إنشاء حساب الوكيل.')
+      return apiFailure(err, tr('تعذر إنشاء حساب الوكيل.', 'Could not create the agent account.'))
     }
   }
 
@@ -244,7 +245,7 @@ export const useB2BStore = defineStore('b2b', () => {
       const res = await b2bApi.update(apiIdFor(agentId), toAgentPayload(fields))
       return { success: true, agent: applyServerAgent(res.data?.data || res.data) }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحديث بيانات الوكيل.')
+      return apiFailure(err, tr('تعذر تحديث بيانات الوكيل.', 'Could not update the agent details.'))
     }
   }
 
@@ -253,7 +254,7 @@ export const useB2BStore = defineStore('b2b', () => {
       const res = await b2bApi.updateCommission(apiIdFor(agentId), Number(newRate))
       return { success: true, agent: applyServerAgent(res.data?.data || res.data) }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحديث نسبة العمولة.')
+      return apiFailure(err, tr('تعذر تحديث نسبة العمولة.', 'Could not update the commission rate.'))
     }
   }
 
@@ -270,7 +271,7 @@ export const useB2BStore = defineStore('b2b', () => {
       })
       return { success: true, agent: applyServerAgent(res.data?.data), balance: Number(res.data?.wallet_balance_kwd) }
     } catch (err) {
-      return apiFailure(err, 'تعذر تنفيذ حركة المحفظة.')
+      return apiFailure(err, tr('تعذر تنفيذ حركة المحفظة.', 'Could not process the wallet transaction.'))
     }
   }
 
@@ -283,7 +284,7 @@ export const useB2BStore = defineStore('b2b', () => {
       const res = await b2bApi.getDocuments(apiIdFor(agentId))
       return { success: true, documents: res.data?.data || [] }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحميل مستندات الوكالة.')
+      return apiFailure(err, tr('تعذر تحميل مستندات الوكالة.', 'Could not load the agency documents.'))
     }
   }
 
@@ -298,7 +299,7 @@ export const useB2BStore = defineStore('b2b', () => {
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر تنزيل المستند.')
+      return apiFailure(err, tr('تعذر تنزيل المستند.', 'Could not download the document.'))
     }
   }
 
@@ -311,7 +312,7 @@ export const useB2BStore = defineStore('b2b', () => {
       topupRequests.value = res.data?.data || []
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحميل طلبات الشحن.')
+      return apiFailure(err, tr('تعذر تحميل طلبات الشحن.', 'Could not load wallet recharge requests.'))
     }
   }
 
@@ -322,7 +323,7 @@ export const useB2BStore = defineStore('b2b', () => {
       topupRequests.value.unshift(res.data?.data)
       return { success: true, request: res.data?.data }
     } catch (err) {
-      return apiFailure(err, 'تعذر إرسال طلب الشحن.')
+      return apiFailure(err, tr('تعذر إرسال طلب الشحن.', 'Could not send the wallet recharge request.'))
     }
   }
 
@@ -338,7 +339,7 @@ export const useB2BStore = defineStore('b2b', () => {
       }
       return { success: true, request: updated }
     } catch (err) {
-      return apiFailure(err, 'تعذر مراجعة طلب الشحن.')
+      return apiFailure(err, tr('تعذر مراجعة طلب الشحن.', 'Could not review the wallet recharge request.'))
     }
   }
 
@@ -357,7 +358,7 @@ export const useB2BStore = defineStore('b2b', () => {
       registeredAgents.value = registeredAgents.value.filter(a => !(a.id === agentId || a.agentCode === agentId))
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر حذف حساب الوكيل.')
+      return apiFailure(err, tr('تعذر حذف حساب الوكيل.', 'Could not delete the agent account.'))
     }
   }
 
@@ -404,9 +405,9 @@ export const useB2BStore = defineStore('b2b', () => {
         return { success: true, booking: mapped }
       }
     } catch (err) {
-      return apiFailure(err, 'تعذر تسجيل الحجز. لم يتم خصم أي مبلغ.')
+      return apiFailure(err, tr('تعذر تسجيل الحجز. لم يتم خصم أي مبلغ.', 'Could not register the booking. No amount was charged.'))
     }
-    return { success: false, message: 'استجابة غير متوقعة من الخادم.' }
+    return { success: false, message: tr('استجابة غير متوقعة من الخادم.', 'Unexpected response from the server.') }
   }
 
   const toB2BBooking = (b) => ({
@@ -433,7 +434,7 @@ export const useB2BStore = defineStore('b2b', () => {
       b2bBookings.value = (res.data?.data || []).map(toB2BBooking)
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحميل حجوزات الوكلاء.')
+      return apiFailure(err, tr('تعذر تحميل حجوزات الوكلاء.', 'Could not load agent bookings.'))
     }
   }
 
@@ -447,7 +448,7 @@ export const useB2BStore = defineStore('b2b', () => {
       if (idx !== -1) b2bBookings.value[idx] = { ...b2bBookings.value[idx], ...updated }
       return { success: true, booking: updated }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحديث حالة الحجز.')
+      return apiFailure(err, tr('تعذر تحديث حالة الحجز.', 'Could not update the booking status.'))
     }
   }
 

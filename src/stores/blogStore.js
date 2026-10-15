@@ -63,7 +63,12 @@ export const useBlogStore = defineStore('blog', () => {
     api: blogApi,
     normalize: normalizePost,
     prepare: preparePostPayload,
-    labels: { fetch: 'تعذر تحميل المقالات.', create: 'تعذر نشر المقال.', update: 'تعذر تحديث المقال.', remove: 'تعذر حذف المقال.' }
+    labels: {
+      fetch: { ar: 'تعذر تحميل المقالات.', en: 'Could not load articles.' },
+      create: { ar: 'تعذر نشر المقال.', en: 'Could not publish the article.' },
+      update: { ar: 'تعذر تحديث المقال.', en: 'Could not update the article.' },
+      remove: { ar: 'تعذر حذف المقال.', en: 'Could not delete the article.' }
+    }
   })
 
   return {

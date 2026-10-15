@@ -43,7 +43,12 @@ export const useFaqStore = defineStore('faq', () => {
     api: faqApi,
     normalize: normalizeFaq,
     prepare: prepareFaqPayload,
-    labels: { fetch: 'تعذر تحميل الأسئلة الشائعة.', create: 'تعذر إضافة السؤال.', update: 'تعذر تحديث السؤال.', remove: 'تعذر حذف السؤال.' }
+    labels: {
+      fetch: { ar: 'تعذر تحميل الأسئلة الشائعة.', en: 'Could not load FAQs.' },
+      create: { ar: 'تعذر إضافة السؤال.', en: 'Could not add the question.' },
+      update: { ar: 'تعذر تحديث السؤال.', en: 'Could not update the question.' },
+      remove: { ar: 'تعذر حذف السؤال.', en: 'Could not delete the question.' }
+    }
   })
 
   return {

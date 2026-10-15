@@ -264,8 +264,8 @@
             <div class="text-xs text-slate-500 font-medium">{{ langStore.t({ ar: 'السعر للشخص في غرفة مزدوجة', en: 'Price per person in double room' }) }}</div>
             <div class="text-3xl font-black text-amber-600 font-display mt-1 flex flex-wrap items-baseline gap-2">
               <span>{{ pkg.priceKWD }}</span>
-              <span class="text-sm font-bold text-slate-800">د.ك</span>
-              <span class="text-xs text-slate-400 font-normal">({{ pkg.priceUSD }} $ / {{ pkg.priceEGP }} ج.م)</span>
+              <span class="text-sm font-bold text-slate-800">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+              <span class="text-xs text-slate-400 font-normal">({{ pkg.priceUSD }} $ / {{ pkg.priceEGP }} {{ langStore.t({ ar: 'ج.م', en: 'EGP' }) }})</span>
             </div>
             <div class="text-[11px] text-emerald-700 mt-1 font-bold">
               ✓ {{ langStore.t({ ar: 'شامل كافة الرسوم والضرائب والانتقالات', en: 'Taxes, transfers & service included' }) }}
@@ -280,7 +280,7 @@
             </div>
             <p class="text-[11px] text-slate-700 font-medium">
               {{ langStore.t({
-                ar: 'احصل على خصم فوري ' + (pkg.b2bDiscountPercent || 15) + '% وعمولة نقدية عند الحجز عبر بوابة B2B.',
+                ar: `احصل على خصم فوري ${pkg.b2bDiscountPercent || 15}% وعمولة نقدية عند الحجز عبر بوابة B2B.`,
                 en: 'Get an instant ' + (pkg.b2bDiscountPercent || 15) + '% B2B discount when booking via Partner Portal.'
               }) }}
             </p>
@@ -299,7 +299,7 @@
             </button>
 
             <a
-              :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent('مرحباً، أود الاستفسار وحجز برنامج: ' + packageTitleString)"
+              :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(langStore.t({ ar: 'مرحباً، أود الاستفسار وحجز برنامج: ' + packageTitleString, en: 'Hello, I would like to inquire about and book the package: ' + packageTitleString }))"
               target="_blank"
               class="w-full py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-2 transition-all"
             >
@@ -364,7 +364,7 @@
             v-for="(img, idx) in allGalleryPhotos"
             :key="idx"
             @click="activeLightboxImg = img"
-            :aria-label="`صورة ${idx + 1} من ${allGalleryPhotos.length}`"
+            :aria-label="langStore.t({ ar: `صورة ${idx + 1} من ${allGalleryPhotos.length}`, en: `Photo ${idx + 1} of ${allGalleryPhotos.length}` })"
             :aria-current="activeLightboxImg === img ? 'true' : undefined"
             class="shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-all"
             :class="activeLightboxImg === img ? 'border-amber-400 scale-105' : 'border-white/30 opacity-60 hover:opacity-100'"

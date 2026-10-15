@@ -1,3 +1,5 @@
+import { tr } from '../../../../i18n'
+
 // Admin dashboard: review (split out of AdminDashboardView.vue)
 export function useReviewDrawer(ctx) {
   const { reviewsStore, notifyStore, enOr, activeDrawer, drawerMode, drawerTargetId, drawerData } = ctx
@@ -36,7 +38,7 @@ export function useReviewDrawer(ctx) {
   // Saves the review drawer; returns false to keep the drawer open (validation or server error)
   const saveReview = async (d) => {
     if (!d.name) {
-      notifyStore.notify('يرجى كتابة اسم العميل للمتابعة', 'warning', 3500, 'حقل مطلوب')
+      notifyStore.notify(tr('يرجى كتابة اسم العميل للمتابعة', 'Please enter the customer name to continue'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
     if (drawerMode.value === 'edit') {
@@ -48,10 +50,10 @@ export function useReviewDrawer(ctx) {
         comment: { ar: d.comment, en: enOr(d, 'comment', d.comment) }
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'تقييمات العملاء')
+        notifyStore.notify(saved.message, 'error', 5000, tr('تقييمات العملاء', 'Customer Reviews'))
         return false
       }
-      notifyStore.notify(`تم تحديث تقييم العميل بنجاح`, 'success', 3500, 'تقييمات العملاء')
+      notifyStore.notify(tr(`تم تحديث تقييم العميل بنجاح`, `Customer review updated successfully`), 'success', 3500, tr('تقييمات العملاء', 'Customer Reviews'))
     } else {
       const saved = await reviewsStore.addReview({
         name: d.name,
@@ -62,10 +64,10 @@ export function useReviewDrawer(ctx) {
         avatar: d.avatar
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'تقييمات العملاء')
+        notifyStore.notify(saved.message, 'error', 5000, tr('تقييمات العملاء', 'Customer Reviews'))
         return false
       }
-      notifyStore.notify(`تمت إضافة تقييم العميل الجديد بنجاح`, 'success', 3500, 'تقييمات العملاء')
+      notifyStore.notify(tr(`تمت إضافة تقييم العميل الجديد بنجاح`, `New customer review added successfully`), 'success', 3500, tr('تقييمات العملاء', 'Customer Reviews'))
     }
     return true
   }

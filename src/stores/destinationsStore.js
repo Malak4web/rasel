@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { destinationsApi } from '../services/api.js'
 import { useResource } from './helpers/resource.js'
+import { tr } from '../i18n'
 
 // Destinations come from the API only (no bundled sample data, no localStorage copy).
 export const useDestinationsStore = defineStore('destinations', () => {
@@ -30,12 +31,17 @@ export const useDestinationsStore = defineStore('destinations', () => {
   const resource = useResource({
     api: destinationsApi,
     prepare: prepareDestinationPayload,
-    labels: { fetch: 'تعذر تحميل الوجهات.', create: 'تعذر إضافة الوجهة.', update: 'تعذر تحديث الوجهة.', remove: 'تعذر حذف الوجهة.' }
+    labels: {
+      fetch: { ar: 'تعذر تحميل الوجهات.', en: 'Could not load destinations.' },
+      create: { ar: 'تعذر إضافة الوجهة.', en: 'Could not add the destination.' },
+      update: { ar: 'تعذر تحديث الوجهة.', en: 'Could not update the destination.' },
+      remove: { ar: 'تعذر حذف الوجهة.', en: 'Could not delete the destination.' }
+    }
   })
 
   const togglePopular = async (id) => {
     const item = resource.find(id)
-    if (!item) return { success: false, message: 'الوجهة غير موجودة.' }
+    if (!item) return { success: false, message: tr('الوجهة غير موجودة.', 'Destination not found.') }
     return resource.update(id, { popular: !item.popular })
   }
 

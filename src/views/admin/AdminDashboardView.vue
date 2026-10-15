@@ -3,7 +3,7 @@
     <!-- MOBILE TOP BAR -->
     <header class="lg:hidden bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-850 shadow-md z-40">
       <div class="flex items-center gap-3">
-        <button @click="sidebarOpen = !sidebarOpen" :aria-expanded="sidebarOpen" :aria-label="sidebarOpen ? 'إغلاق القائمة' : 'فتح القائمة'" class="p-2 rounded-xl bg-slate-900 text-amber-400 hover:bg-slate-800 transition-colors">
+        <button @click="sidebarOpen = !sidebarOpen" :aria-expanded="sidebarOpen" :aria-label="sidebarOpen ? langStore.t({ ar: 'إغلاق القائمة', en: 'Close menu' }) : langStore.t({ ar: 'فتح القائمة', en: 'Open menu' })" class="p-2 rounded-xl bg-slate-900 text-amber-400 hover:bg-slate-800 transition-colors">
           <span class="text-xl" aria-hidden="true">☰</span>
         </button>
         <div class="h-9 px-2.5 py-1 bg-slate-950 rounded-xl border border-amber-500/30 flex items-center">
@@ -17,7 +17,7 @@
           {{ authStore.currentUser?.name.split(' ')[0] }}
         </span>
         <button @click="handleLogout" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-100 text-[11px] font-black">
-          خروج
+          {{ langStore.t({ ar: 'خروج', en: 'Log out' }) }}
         </button>
       </div>
     </header>
@@ -50,23 +50,23 @@
           <!-- Kuwait Time -->
           <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 font-semibold font-mono">
             <span>🇰🇼</span>
-            <span>الكويت (GMT+3): <strong>{{ kuwaitTime }}</strong></span>
+            <span>{{ langStore.t({ ar: 'الكويت (GMT+3):', en: 'Kuwait (GMT+3):' }) }} <strong>{{ kuwaitTime }}</strong></span>
           </div>
 
           <!-- Current account (switching accounts requires signing in again) -->
           <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
-            <span>الحساب الحالي:</span>
+            <span>{{ langStore.t({ ar: 'الحساب الحالي:', en: 'Current account:' }) }}</span>
             <span class="px-2 py-0.5 rounded-md bg-amber-200 text-slate-950 font-black text-[10px]">
-              {{ authStore.currentUser?.name }} ({{ authStore.currentRole.nameAr }})
+              {{ authStore.currentUser?.name }} ({{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }})
             </span>
           </div>
 
           <!-- Notification indicator -->
           <div class="relative">
             <button
-              @click="notifyStore.notify('نظام المزامنة الفوري متصل ومحدث بالكامل', 'success', 3500, 'حالة النظام')"
+              @click="notifyStore.notify(langStore.t({ ar: 'نظام المزامنة الفوري متصل ومحدث بالكامل', en: 'Real-time sync is connected and fully up to date' }), 'success', 3500, langStore.t({ ar: 'حالة النظام', en: 'System status' }))"
               class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-sm transition-colors"
-              title="مركز التنبيهات"
+              :title="langStore.t({ ar: 'مركز التنبيهات', en: 'Notification center' })"
             >
               🔔
             </button>
@@ -84,7 +84,7 @@
             target="_blank"
             class="px-3.5 py-2 rounded-xl bg-slate-950 text-white hover:bg-slate-800 text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5"
           >
-            <span>الموقع العام</span>
+            <span>{{ langStore.t({ ar: 'الموقع العام', en: 'Public site' }) }}</span>
             <span class="text-amber-400">↗</span>
           </router-link>
 
@@ -94,9 +94,9 @@
           <button
             @click="handleLogout"
             class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition-colors border border-red-200"
-            title="تسجيل الخروج"
+            :title="langStore.t({ ar: 'تسجيل الخروج', en: 'Log out' })"
           >
-            خروج
+            {{ langStore.t({ ar: 'خروج', en: 'Log out' }) }}
           </button>
         </div>
       </header>
@@ -107,10 +107,10 @@
           🔒
         </div>
         <div class="space-y-2">
-          <h2 class="text-2xl font-black text-slate-900">غير مصرح بالوصول لهذا القسم</h2>
+          <h2 class="text-2xl font-black text-slate-900">{{ langStore.t({ ar: 'غير مصرح بالوصول لهذا القسم', en: 'You are not authorized to access this section' }) }}</h2>
           <p class="text-sm text-slate-600 max-w-lg mx-auto">
-            دورك الحالي <strong>({{ authStore.currentRole.nameAr }})</strong> لا يمتلك الصلاحية الكافية لعرض أو تعديل بيانات هذا القسم. الصلاحية مخصصة للـ 
-            <span class="font-bold text-amber-700">Super Admin</span> أو المسؤول المعتمد.
+            {{ langStore.t({ ar: 'دورك الحالي', en: 'Your current role' }) }} <strong>({{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }})</strong> {{ langStore.t({ ar: 'لا يمتلك الصلاحية الكافية لعرض أو تعديل بيانات هذا القسم. الصلاحية مخصصة للـ', en: 'does not have sufficient permission to view or edit this section. Access is reserved for the' }) }} 
+            <span class="font-bold text-amber-700">Super Admin</span> {{ langStore.t({ ar: 'أو المسؤول المعتمد.', en: 'or an authorized manager.' }) }}
           </p>
         </div>
         <div class="pt-4 flex justify-center gap-3">
@@ -118,7 +118,7 @@
             @click="goToAllowedHome"
             class="px-6 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs"
           >
-            العودة للقسم المصرح به
+            {{ langStore.t({ ar: 'العودة للقسم المصرح به', en: 'Back to an authorized section' }) }}
           </button>
         </div>
       </div>

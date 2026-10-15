@@ -7,7 +7,7 @@ vi.mock('../../src/stores/authStore', () => ({
   useAuthStore: () => ({ isLoggedIn: false, currentUser: null, currentRole: {}, login, logout: vi.fn() }),
 }))
 vi.mock('../../src/stores/b2bStore', () => ({ useB2BStore: () => ({ setCurrentAgent: vi.fn() }) }))
-vi.mock('../../src/stores/languageStore', () => ({ useLanguageStore: () => ({ currentLang: 'ar', toggleLanguage: vi.fn() }) }))
+vi.mock('../../src/stores/languageStore', () => ({ useLanguageStore: () => ({ currentLang: 'ar', isRtl: true, toggleLanguage: vi.fn(), t: (o) => (typeof o === 'string' ? o : o?.ar ?? '') }) }))
 vi.mock('../../src/stores/notificationStore', () => ({ useNotificationStore: () => ({ notify: vi.fn() }) }))
 
 import LoginView from '../../src/views/LoginView.vue'

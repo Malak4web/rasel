@@ -2,15 +2,15 @@
   <section class="space-y-6 animate-fadeIn">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">إدارة الأسئلة الشائعة (FAQ)</h2>
-        <p class="text-xs text-slate-500">إضافة وتعديل إجابات أسئلة المسافرين الشائعة</p>
+        <h2 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'إدارة الأسئلة الشائعة (FAQ)', en: 'Frequently asked questions (FAQ)' }) }}</h2>
+        <p class="text-xs text-slate-500">{{ langStore.t({ ar: 'إضافة وتعديل إجابات أسئلة المسافرين الشائعة', en: 'Add and edit answers to travelers\' common questions' }) }}</p>
       </div>
 
       <button
         @click="openFaqDrawer()"
         class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md flex items-center gap-2"
       >
-        <span>➕ إضافة سؤال وجواب جديد</span>
+        <span>{{ langStore.t({ ar: '➕ إضافة سؤال وجواب جديد', en: '➕ Add new Q&A' }) }}</span>
       </button>
     </div>
 
@@ -33,10 +33,10 @@
               @click="openFaqDrawer(faq)"
               class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
             >
-              تعديل ✏️
+              {{ langStore.t({ ar: 'تعديل ✏️', en: 'Edit ✏️' }) }}
             </button>
             <button
-              @click="triggerDeleteConfirm('حذف السؤال', `هل أنت متأكد من حذف هذا السؤال؟`, () => faqStore.deleteFaq(faq.id))"
+              @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف السؤال', en: 'Delete question' }), langStore.t({ ar: `هل أنت متأكد من حذف هذا السؤال؟`, en: `Are you sure you want to delete this question?` }), () => faqStore.deleteFaq(faq.id))"
               class="px-2 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold border border-red-200"
             >
               🗑️

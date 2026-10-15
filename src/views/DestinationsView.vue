@@ -83,7 +83,7 @@
               <div class="space-y-1">
                 <div class="font-bold text-slate-900 text-xs line-clamp-1">{{ langStore.t(pkg.title) }}</div>
                 <div class="text-[11px] text-slate-500 font-medium">⏳ {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }} • ⭐ {{ pkg.rating }}</div>
-                <div class="text-xs font-black text-amber-600">{{ pkg.priceKWD }} د.ك</div>
+                <div class="text-xs font-black text-amber-600">{{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</div>
               </div>
 
               <router-link

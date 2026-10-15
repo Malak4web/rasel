@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { packagesApi } from '../services/api.js'
 import { useResource } from './helpers/resource.js'
+import { tr } from '../i18n'
 
 // Packages come from the API only (no bundled sample data, no localStorage copy).
 export const usePackagesStore = defineStore('packages', () => {
@@ -58,12 +59,17 @@ export const usePackagesStore = defineStore('packages', () => {
   const resource = useResource({
     api: packagesApi,
     prepare: preparePackagePayload,
-    labels: { fetch: 'تعذر تحميل البرامج السياحية.', create: 'تعذر إضافة البرنامج.', update: 'تعذر تحديث البرنامج.', remove: 'تعذر حذف البرنامج.' }
+    labels: {
+      fetch: { ar: 'تعذر تحميل البرامج السياحية.', en: 'Could not load travel packages.' },
+      create: { ar: 'تعذر إضافة البرنامج.', en: 'Could not add the package.' },
+      update: { ar: 'تعذر تحديث البرنامج.', en: 'Could not update the package.' },
+      remove: { ar: 'تعذر حذف البرنامج.', en: 'Could not delete the package.' }
+    }
   })
 
   const toggleFeatured = async (id) => {
     const pkg = resource.find(id)
-    if (!pkg) return { success: false, message: 'البرنامج غير موجود.' }
+    if (!pkg) return { success: false, message: tr('البرنامج غير موجود.', 'Package not found.') }
     return resource.update(id, { featured: !pkg.featured })
   }
 

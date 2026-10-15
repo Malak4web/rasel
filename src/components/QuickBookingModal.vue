@@ -2,7 +2,7 @@
   <div v-if="bookingStore.isModalOpen" v-dialog="bookingStore.closeBookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm animate-fadeIn">
     <div class="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-8" @click.stop>
       <!-- Close Button -->
-      <button @click="bookingStore.closeBookingModal" class="absolute top-4 left-4 rtl:left-auto rtl:right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="إغلاق">
+      <button @click="bookingStore.closeBookingModal" class="absolute top-4 left-4 rtl:left-auto rtl:right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })">
         <span aria-hidden="true">✕</span>
       </button>
 
@@ -29,7 +29,7 @@
         </h4>
         <p class="text-sm text-slate-600">
           {{ langStore.t({
-            ar: 'رقم طلبك: ' + submittedId + ' - مستشار السفر سيتواصل معك عبر الواتساب أو الهاتف خلال دقائق.',
+            ar: `رقم طلبك: ${submittedId} - مستشار السفر سيتواصل معك عبر الواتساب أو الهاتف خلال دقائق.`,
             en: 'Reference #' + submittedId + ' - Our travel consultant will reach out via WhatsApp/Phone shortly.'
           }) }}
         </p>
@@ -108,6 +108,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
+import { tr } from '../i18n'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
 
@@ -161,6 +162,6 @@ const handleSubmit = async () => {
   }
   submittedId.value = result.reference
   isSubmitted.value = true
-  notifyStore.notify(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.reference}`, 'success')
+  notifyStore.notify(tr(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.reference}`, `Booking request sent successfully! Reference: ${result.reference}`), 'success')
 }
 </script>

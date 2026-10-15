@@ -1,3 +1,5 @@
+import { tr } from '../../../../i18n'
+
 // Admin dashboard: destination (split out of AdminDashboardView.vue)
 export function useDestinationDrawer(ctx) {
   const { destStore, notifyStore, enOr, activeDrawer, drawerMode, drawerTargetId, drawerData } = ctx
@@ -38,7 +40,7 @@ export function useDestinationDrawer(ctx) {
   // Saves the destination drawer; returns false to keep the drawer open (validation or server error)
   const saveDestination = async (d) => {
     if (!d.nameAr) {
-      notifyStore.notify('يرجى كتابة اسم الوجهة السياحية للمتابعة', 'warning', 3500, 'حقل مطلوب')
+      notifyStore.notify(tr('يرجى كتابة اسم الوجهة السياحية للمتابعة', 'Please enter the destination name to continue'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
     if (drawerMode.value === 'edit') {
@@ -51,10 +53,10 @@ export function useDestinationDrawer(ctx) {
         popular: d.popular
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'الوجهات السياحية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('الوجهات السياحية', 'Destinations'))
         return false
       }
-      notifyStore.notify(`تم تحديث الوجهة (${d.nameAr}) بنجاح`, 'success', 3500, 'الوجهات السياحية')
+      notifyStore.notify(tr(`تم تحديث الوجهة (${d.nameAr}) بنجاح`, `Destination (${d.nameAr}) updated successfully`), 'success', 3500, tr('الوجهات السياحية', 'Destinations'))
     } else {
       const saved = await destStore.addDestination({
         name: { ar: d.nameAr, en: d.nameEn || d.nameAr },
@@ -65,10 +67,10 @@ export function useDestinationDrawer(ctx) {
         popular: d.popular
       })
       if (!saved.success) {
-        notifyStore.notify(saved.message, 'error', 5000, 'الوجهات السياحية')
+        notifyStore.notify(saved.message, 'error', 5000, tr('الوجهات السياحية', 'Destinations'))
         return false
       }
-      notifyStore.notify(`تمت إضافة الوجهة الجديدة (${d.nameAr}) بنجاح`, 'success', 3500, 'الوجهات السياحية')
+      notifyStore.notify(tr(`تمت إضافة الوجهة الجديدة (${d.nameAr}) بنجاح`, `New destination (${d.nameAr}) added successfully`), 'success', 3500, tr('الوجهات السياحية', 'Destinations'))
     }
     return true
   }

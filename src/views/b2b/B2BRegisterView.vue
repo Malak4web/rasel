@@ -54,13 +54,13 @@
           <div>
             <label for="b2bregister-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'الدولة ومقر العمل *', en: 'Country & Location *' }) }}</label>
             <select id="b2bregister-field-2" v-model="form.country" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs">
-              <option value="الكويت">الكويت</option>
-              <option value="السعودية">المملكة العربية السعودية</option>
-              <option value="الإمارات">دولة الإمارات العربية المتحدة</option>
-              <option value="قطر">قطر</option>
-              <option value="البحرين">البحرين</option>
-              <option value="عمان">سلطنة عمان</option>
-              <option value="أخرى">أخرى</option>
+              <option value="الكويت">{{ langStore.t({ ar: 'الكويت', en: 'Kuwait' }) }}</option>
+              <option value="السعودية">{{ langStore.t({ ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' }) }}</option>
+              <option value="الإمارات">{{ langStore.t({ ar: 'دولة الإمارات العربية المتحدة', en: 'United Arab Emirates' }) }}</option>
+              <option value="قطر">{{ langStore.t({ ar: 'قطر', en: 'Qatar' }) }}</option>
+              <option value="البحرين">{{ langStore.t({ ar: 'البحرين', en: 'Bahrain' }) }}</option>
+              <option value="عمان">{{ langStore.t({ ar: 'سلطنة عمان', en: 'Oman' }) }}</option>
+              <option value="أخرى">{{ langStore.t({ ar: 'أخرى', en: 'Other' }) }}</option>
             </select>
           </div>
         </div>
@@ -137,6 +137,7 @@ import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
 
 import { useNotificationStore } from '../../stores/notificationStore'
+import { tr } from '../../i18n'
 
 const langStore = useLanguageStore()
 const b2bStore = useB2BStore()
@@ -201,6 +202,6 @@ const submitRegistration = async () => {
   }
 
   success.value = true
-  notifyStore.notify(`تم إرسال طلب تسجيل الوكالة بنجاح! كود الوكالة: ${result.agent?.id || ''}`, 'success')
+  notifyStore.notify(tr(`تم إرسال طلب تسجيل الوكالة بنجاح! كود الوكالة: ${result.agent?.id || ''}`, `Agency registration submitted successfully! Agency code: ${result.agent?.id || ''}`), 'success')
 }
 </script>

@@ -16,7 +16,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-black text-white drop-shadow-sm">{{ b2bStore.currentAgent?.companyName || 'وكيل سياحي معتمد' }}</h1>
+            <h1 class="text-xl sm:text-2xl font-black text-white drop-shadow-sm">{{ b2bStore.currentAgent?.companyName || langStore.t({ ar: 'وكيل سياحي معتمد', en: 'Authorized Travel Agent' }) }}</h1>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
               {{ agentStatusLabel(b2bStore.currentAgent?.status) }}
             </span>
@@ -34,7 +34,7 @@
       <div class="relative z-10 flex items-center gap-4">
         <div class="text-right rtl:text-right ltr:text-left pr-4 rtl:pr-0 rtl:pl-4 border-r rtl:border-r-0 rtl:border-l border-white/10">
           <div class="text-[11px] text-slate-300 font-medium">{{ langStore.t({ ar: 'رصيد المحفظة الائتمانية', en: 'Credit Balance' }) }}</div>
-          <div class="text-xl font-black text-amber-400 font-display">{{ b2bStore.currentAgent?.walletBalanceKWD || 0 }} د.ك</div>
+          <div class="text-xl font-black text-amber-400 font-display">{{ b2bStore.currentAgent?.walletBalanceKWD || 0 }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</div>
         </div>
 
         <router-link
@@ -129,21 +129,21 @@
               </div>
             </div>
 
-            <div class="text-xs font-bold text-slate-500">📍 {{ langStore.t(pkg.destinationName) }} • ⏳ {{ pkg.durationDays }} أيام</div>
+            <div class="text-xs font-bold text-slate-500">📍 {{ langStore.t(pkg.destinationName) }} • ⏳ {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'days' }) }}</div>
             <h3 class="font-bold text-slate-900 text-base line-clamp-1">{{ langStore.t(pkg.title) }}</h3>
           </div>
 
           <div class="pt-4 border-t border-slate-100 space-y-3">
             <div class="flex items-end justify-between">
               <div>
-                <div class="text-[11px] text-slate-400 line-through">{{ pkg.priceKWD }} د.ك (سعر الجمهور)</div>
+                <div class="text-[11px] text-slate-400 line-through">{{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك (سعر الجمهور)', en: 'KWD (public price)' }) }}</div>
                 <div class="text-2xl font-black text-emerald-700 font-display">
-                  {{ calculateNetPrice(pkg.priceKWD) }} <span class="text-xs font-bold text-slate-600">د.ك صافي</span>
+                  {{ calculateNetPrice(pkg.priceKWD) }} <span class="text-xs font-bold text-slate-600">{{ langStore.t({ ar: 'د.ك صافي', en: 'KWD net' }) }}</span>
                 </div>
               </div>
               <div class="text-right rtl:text-right ltr:text-left text-xs font-black text-amber-700">
-                +{{ calculateProfit(pkg.priceKWD) }} د.ك
-                <div class="text-[10px] text-slate-500 font-medium">ربحك بالراكب</div>
+                +{{ calculateProfit(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}
+                <div class="text-[10px] text-slate-500 font-medium">{{ langStore.t({ ar: 'ربحك بالراكب', en: 'Your profit per passenger' }) }}</div>
               </div>
             </div>
 
@@ -191,11 +191,11 @@
               <td class="py-4 px-6 font-bold text-slate-900">{{ booking.packageName }}</td>
               <td class="py-4 px-6">{{ booking.leadPassenger }}</td>
               <td class="py-4 px-6">
-                <div>{{ booking.passengersCount }} مسافرين</div>
+                <div>{{ booking.passengersCount }} {{ langStore.t({ ar: 'مسافرين', en: 'passengers' }) }}</div>
                 <div class="text-[10px] text-slate-400">{{ booking.travelDate }}</div>
               </td>
-              <td class="py-4 px-6 font-bold text-emerald-700">{{ booking.agentNetTotalKWD }} د.ك</td>
-              <td class="py-4 px-6 font-bold text-amber-700">+{{ booking.agentProfitKWD }} د.ك</td>
+              <td class="py-4 px-6 font-bold text-emerald-700">{{ booking.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+              <td class="py-4 px-6 font-bold text-amber-700">+{{ booking.agentProfitKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
               <td class="py-4 px-6">
                 <span
                   class="px-2.5 py-1 rounded-full text-[10px] font-bold"
@@ -216,12 +216,12 @@
     <!-- MODAL: SUBMIT NEW B2B BOOKING (Light Theme) -->
     <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-        <button @click="showNewBookingModal = false" class="absolute top-4 left-4 rtl:left-auto rtl:right-4 p-2 text-slate-400 hover:text-slate-700" aria-label="إغلاق">
+        <button @click="showNewBookingModal = false" class="absolute top-4 left-4 rtl:left-auto rtl:right-4 p-2 text-slate-400 hover:text-slate-700" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })">
           <span aria-hidden="true">✕</span>
         </button>
 
         <div class="pb-6 border-b border-slate-100">
-          <div class="text-xs font-bold text-amber-700 uppercase">💼 بوابة وكلاء رسيل B2B</div>
+          <div class="text-xs font-bold text-amber-700 uppercase">💼 {{ langStore.t({ ar: 'بوابة وكلاء رسيل B2B', en: 'Raseel B2B Agent Portal' }) }}</div>
           <h3 class="text-xl font-bold text-slate-900 mt-1">{{ langStore.t({ ar: 'إدخال حجز فوري للمسافر', en: 'New B2B Booking Engine' }) }}</h3>
           <p class="text-xs text-slate-500 font-medium">{{ langStore.t({ ar: 'يتم تطبيق نسبة خصم الوكيل الصافية فوراً', en: 'Wholesale net commission applied automatically' }) }}</p>
         </div>
@@ -229,34 +229,34 @@
         <form @submit.prevent="submitB2BBooking" class="space-y-4 pt-6 text-sm">
           <div v-if="submitError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ submitError }}</div>
           <div>
-            <label for="b2bportal-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">اختر البرنامج السياحي *</label>
+            <label for="b2bportal-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اختر البرنامج السياحي *', en: 'Select Tour Package *' }) }}</label>
             <select id="b2bportal-field-1" v-model="bookingForm.selectedPkg" @change="onPackageSelect" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs">
               <option v-for="pkg in packagesData" :key="pkg.id" :value="pkg">
-                {{ pkg.title.ar }} - (سعر الجمهور: {{ pkg.priceKWD }} د.ك / صافي الوكيل: {{ calculateNetPrice(pkg.priceKWD) }} د.ك)
+                {{ pkg.title.ar }} - ({{ langStore.t({ ar: 'سعر الجمهور:', en: 'Public price:' }) }} {{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }} / {{ langStore.t({ ar: 'صافي الوكيل:', en: 'Agent net:' }) }} {{ calculateNetPrice(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }})
               </option>
             </select>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="b2bportal-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">اسم المسافر الرئيسي (Lead Pax) *</label>
-              <input id="b2bportal-field-2" v-model="bookingForm.leadPassenger" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" placeholder="مطابق للجواز" />
+              <label for="b2bportal-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اسم المسافر الرئيسي (Lead Pax) *', en: 'Lead Passenger Name *' }) }}</label>
+              <input id="b2bportal-field-2" v-model="bookingForm.leadPassenger" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" :placeholder="langStore.t({ ar: 'مطابق للجواز', en: 'As shown in passport' })" />
             </div>
 
             <div>
-              <label for="b2bportal-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">رقم هاتف المسافر *</label>
+              <label for="b2bportal-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم هاتف المسافر *', en: 'Passenger Phone *' }) }}</label>
               <input id="b2bportal-field-3" v-model="bookingForm.passengerPhone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" placeholder="+965 xxxxxxxx" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="b2bportal-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">عدد المسافرين *</label>
+              <label for="b2bportal-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'عدد المسافرين *', en: 'Number of Passengers *' }) }}</label>
               <input id="b2bportal-field-4" v-model.number="bookingForm.passengersCount" required type="number" min="1" max="50" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
 
             <div>
-              <label for="b2bportal-field-5" class="block text-xs font-bold text-slate-700 mb-1.5">تاريخ بدء الرحلة *</label>
+              <label for="b2bportal-field-5" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'تاريخ بدء الرحلة *', en: 'Trip Start Date *' }) }}</label>
               <input id="b2bportal-field-5" v-model="bookingForm.travelDate" required type="date" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
           </div>
@@ -264,16 +264,16 @@
           <!-- Price Calculation Box -->
           <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2 text-xs font-medium">
             <div class="flex justify-between text-slate-600">
-              <span>إجمالي سعر البيع للجمهور:</span>
-              <span class="font-bold text-slate-900">{{ formatKwd(calculatedTotalPublic) }} د.ك</span>
+              <span>{{ langStore.t({ ar: 'إجمالي سعر البيع للجمهور:', en: 'Total public selling price:' }) }}</span>
+              <span class="font-bold text-slate-900">{{ formatKwd(calculatedTotalPublic) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
             <div class="flex justify-between text-amber-800 font-bold">
-              <span>نسبة عمولة الوكالة ({{ commissionRate }}%):</span>
-              <span>+{{ formatKwd(calculatedAgencyProfit) }} د.ك</span>
+              <span>{{ langStore.t({ ar: 'نسبة عمولة الوكالة', en: 'Agency commission' }) }} ({{ commissionRate }}%):</span>
+              <span>+{{ formatKwd(calculatedAgencyProfit) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
             <div class="pt-2 border-t border-amber-200 flex justify-between text-sm font-black text-emerald-800">
-              <span>المبلغ المطلوب سداده لرسيل (الصافي):</span>
-              <span>{{ formatKwd(calculatedNetRequired) }} د.ك</span>
+              <span>{{ langStore.t({ ar: 'المبلغ المطلوب سداده لرسيل (الصافي):', en: 'Net amount payable to Raseel:' }) }}</span>
+              <span>{{ formatKwd(calculatedNetRequired) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
           </div>
 

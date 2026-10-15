@@ -1,3 +1,5 @@
+import { tr } from '../../../../i18n'
+
 // Admin dashboard: agent (split out of AdminDashboardView.vue)
 export function useAgentDrawer(ctx) {
   const { b2bStore, notifyStore, activeDrawer, drawerMode, drawerTargetId, drawerData } = ctx
@@ -45,7 +47,7 @@ export function useAgentDrawer(ctx) {
   // Saves the agent drawer; returns false to keep the drawer open (validation or server error)
   const saveAgent = async (d) => {
     if (!d.companyName || !d.contactPerson) {
-      notifyStore.notify('يرجى إدخال اسم الشركة واسم الشخص المسؤول', 'warning', 3500, 'حقل مطلوب')
+      notifyStore.notify(tr('يرجى إدخال اسم الشركة واسم الشخص المسؤول', 'Please enter the company name and the contact person'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
     if (drawerMode.value === 'edit') {
@@ -63,10 +65,10 @@ export function useAgentDrawer(ctx) {
         status: d.status
       })
       if (!updated.success) {
-        notifyStore.notify(updated.message, 'error', 5000, 'إدارة الوكلاء والعملاء')
+        notifyStore.notify(updated.message, 'error', 5000, tr('إدارة الوكلاء والعملاء', 'Agents & Clients'))
         return false
       }
-      notifyStore.notify(`تم تحديث بيانات الوكيل (${d.companyName}) والنسبة المخصصة له بنجاح`, 'success', 3500, 'إدارة الوكلاء والعملاء')
+      notifyStore.notify(tr(`تم تحديث بيانات الوكيل (${d.companyName}) والنسبة المخصصة له بنجاح`, `Agent (${d.companyName}) details and custom rate updated successfully`), 'success', 3500, tr('إدارة الوكلاء والعملاء', 'Agents & Clients'))
     } else {
       const created = await b2bStore.addAgent({
         companyName: d.companyName,
@@ -83,10 +85,10 @@ export function useAgentDrawer(ctx) {
         status: d.status
       })
       if (!created.success) {
-        notifyStore.notify(created.message, 'error', 5000, 'إدارة الوكلاء والعملاء')
+        notifyStore.notify(created.message, 'error', 5000, tr('إدارة الوكلاء والعملاء', 'Agents & Clients'))
         return false
       }
-      notifyStore.notify(`تمت إضافة الوكيل/العميل الجديد بنجاح وتفعيل حسابه بالمنظومة مع تحديد النسبة`, 'success', 3500, 'إدارة الوكلاء والعملاء')
+      notifyStore.notify(tr(`تمت إضافة الوكيل/العميل الجديد بنجاح وتفعيل حسابه بالمنظومة مع تحديد النسبة`, `New agent/client added, account activated and rate assigned`), 'success', 3500, tr('إدارة الوكلاء والعملاء', 'Agents & Clients'))
     }
     return true
   }

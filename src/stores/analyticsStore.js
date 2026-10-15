@@ -1,11 +1,19 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { analyticsApi } from '../services/api.js'
+import { tr } from '../i18n'
 
-const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+const MONTHS = [
+  { ar: 'يناير', en: 'January' }, { ar: 'فبراير', en: 'February' }, { ar: 'مارس', en: 'March' }, { ar: 'أبريل', en: 'April' },
+  { ar: 'مايو', en: 'May' }, { ar: 'يونيو', en: 'June' }, { ar: 'يوليو', en: 'July' }, { ar: 'أغسطس', en: 'August' },
+  { ar: 'سبتمبر', en: 'September' }, { ar: 'أكتوبر', en: 'October' }, { ar: 'نوفمبر', en: 'November' }, { ar: 'ديسمبر', en: 'December' }
+]
 
 // "2026-03" -> "مارس"
-const monthLabel = (ym) => MONTHS_AR[Number(String(ym).split('-')[1]) - 1] || ym
+const monthLabel = (ym) => {
+  const month = MONTHS[Number(String(ym).split('-')[1]) - 1]
+  return month ? tr(month.ar, month.en) : ym
+}
 
 export const useAnalyticsStore = defineStore('analytics', () => {
   // Everything here comes from GET /admin/analytics; nothing is pre-filled with sample numbers.
@@ -24,7 +32,9 @@ export const useAnalyticsStore = defineStore('analytics', () => {
     conversionRate: null
   })
   const bookingsByStatus = ref({})
-  const monthlyData = ref([])
+  const monthlyBookings = ref([])
+  // Month names are resolved on read so they follow the language toggle
+  const monthlyData = computed(() => monthlyBookings.value.map(m => ({ key: m.month, month: monthLabel(m.month), count: m.count })))
   const topPackages = ref([])
   const trafficTrackingConnected = ref(false)
 
@@ -46,13 +56,13 @@ export const useAnalyticsStore = defineStore('analytics', () => {
         conversionRate: data.kpis?.conversion_rate ?? null
       }
       bookingsByStatus.value = data.bookings_by_status || {}
-      monthlyData.value = (data.monthly_bookings || []).map(m => ({ key: m.month, month: monthLabel(m.month), count: m.count }))
+      monthlyBookings.value = data.monthly_bookings || []
       topPackages.value = (data.top_packages || []).map(p => ({ name: p.title?.ar || p.slug, bookings: p.bookings }))
       trafficTrackingConnected.value = Boolean(data.traffic_tracking_connected)
       loaded.value = true
       return { success: true }
     } catch (err) {
-      error.value = err.response?.data?.message || 'تعذر تحميل الإحصائيات من الخادم.'
+      error.value = err.response?.data?.message || tr('تعذر تحميل الإحصائيات من الخادم.', 'Could not load statistics from the server.')
       return { success: false, message: error.value }
     } finally {
       loading.value = false

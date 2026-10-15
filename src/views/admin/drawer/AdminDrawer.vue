@@ -27,7 +27,7 @@
         <button
           @click="closeDrawer"
           class="w-8 h-8 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-sm font-bold transition-colors"
-         aria-label="إغلاق">
+         :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })">
           <span aria-hidden="true">✕</span>
         </button>
       </div>
@@ -69,14 +69,14 @@
           type="button"
           class="flex-1 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md transition-all flex items-center justify-center gap-2"
         >
-          <span>{{ drawerMode === 'edit' ? 'حفظ التعديلات فورياً ✨' : 'حفظ ونشر العنصر ✨' }}</span>
+          <span>{{ drawerMode === 'edit' ? langStore.t({ ar: 'حفظ التعديلات فورياً ✨', en: 'Save changes ✨' }) : langStore.t({ ar: 'حفظ ونشر العنصر ✨', en: 'Save & publish ✨' }) }}</span>
         </button>
         <button
           @click="closeDrawer"
           type="button"
           class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200"
         >
-          إلغاء
+          {{ langStore.t({ ar: 'إلغاء', en: 'Cancel' }) }}
         </button>
       </div>
     </div>
@@ -96,5 +96,5 @@ import AgentEditor from './AgentEditor.vue'
 import UserEditor from './UserEditor.vue'
 import PageSeoEditor from './PageSeoEditor.vue'
 
-const { activeDrawer, drawerMode, drawerMeta, closeDrawer, submitActiveDrawer } = useAdmin()
+const { langStore, activeDrawer, drawerMode, drawerMeta, closeDrawer, submitActiveDrawer } = useAdmin()
 </script>

@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { reviewsApi } from '../services/api.js'
 import { useResource, apiFailure } from './helpers/resource.js'
+import { tr } from '../i18n'
 
 // Reviews come from the API only. Staff create them through /admin/reviews (moderators may publish directly);
 // the public endpoint always queues a review for moderation.
@@ -45,7 +46,12 @@ export const useReviewsStore = defineStore('reviews', () => {
     api: { getAll: reviewsApi.getAll, getAdminAll: reviewsApi.getAdminAll, create: reviewsApi.createAsStaff, update: reviewsApi.update, delete: reviewsApi.delete },
     normalize: normalizeReview,
     prepare: prepareReviewPayload,
-    labels: { fetch: 'تعذر تحميل التقييمات.', create: 'تعذر إضافة التقييم.', update: 'تعذر تحديث التقييم.', remove: 'تعذر حذف التقييم.' }
+    labels: {
+      fetch: { ar: 'تعذر تحميل التقييمات.', en: 'Could not load reviews.' },
+      create: { ar: 'تعذر إضافة التقييم.', en: 'Could not add the review.' },
+      update: { ar: 'تعذر تحديث التقييم.', en: 'Could not update the review.' },
+      remove: { ar: 'تعذر حذف التقييم.', en: 'Could not delete the review.' }
+    }
   })
 
   const toggleApproval = async (id) => {
@@ -56,7 +62,7 @@ export const useReviewsStore = defineStore('reviews', () => {
       if (idx !== -1) resource.items.value[idx] = item
       return { success: true, item }
     } catch (err) {
-      return apiFailure(err, 'تعذر تغيير حالة التقييم.')
+      return apiFailure(err, tr('تعذر تغيير حالة التقييم.', 'Could not change the review status.'))
     }
   }
 

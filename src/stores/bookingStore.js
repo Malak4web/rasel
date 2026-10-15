@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { bookingsApi, contactApi } from '../services/api.js'
 import { toBookingStatus } from '../utils/statuses.js'
 import { apiFailure } from './helpers/resource.js'
+import { tr } from '../i18n'
 
 export const useBookingStore = defineStore('booking', () => {
   const isModalOpen = ref(false)
@@ -58,7 +59,7 @@ export const useBookingStore = defineStore('booking', () => {
       recentInquiries.value = Array.isArray(list) ? list.map(normalizeBooking) : []
       return { success: true }
     } catch (err) {
-      const failure = apiFailure(err, 'تعذر تحميل الحجوزات.')
+      const failure = apiFailure(err, tr('تعذر تحميل الحجوزات.', 'Could not load bookings.'))
       error.value = failure.message
       return failure
     } finally {
@@ -74,7 +75,7 @@ export const useBookingStore = defineStore('booking', () => {
       customerBookings.value = Array.isArray(list) ? list.map(normalizeBooking) : []
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحميل حجوزاتك.')
+      return apiFailure(err, tr('تعذر تحميل حجوزاتك.', 'Could not load your bookings.'))
     }
   }
 
@@ -97,7 +98,7 @@ export const useBookingStore = defineStore('booking', () => {
       const booking = normalizeBooking(res.data?.data)
       return { success: true, booking, reference: booking.id }
     } catch (err) {
-      return apiFailure(err, 'تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا عبر الواتساب.')
+      return apiFailure(err, tr('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا عبر الواتساب.', 'Could not send your request. Please try again or contact us on WhatsApp.'))
     }
   }
 
@@ -109,7 +110,7 @@ export const useBookingStore = defineStore('booking', () => {
       const res = await contactApi.send({ name, phone, email: email || undefined, subject: subject || undefined, message })
       return { success: true, reference: res.data?.data?.reference }
     } catch (err) {
-      return apiFailure(err, 'تعذر إرسال الرسالة. حاول مرة أخرى أو تواصل معنا عبر الواتساب.')
+      return apiFailure(err, tr('تعذر إرسال الرسالة. حاول مرة أخرى أو تواصل معنا عبر الواتساب.', 'Could not send your message. Please try again or contact us on WhatsApp.'))
     }
   }
 
@@ -119,7 +120,7 @@ export const useBookingStore = defineStore('booking', () => {
       contactMessages.value = res.data?.data || []
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحميل رسائل التواصل.')
+      return apiFailure(err, tr('تعذر تحميل رسائل التواصل.', 'Could not load contact messages.'))
     }
   }
 
@@ -130,7 +131,7 @@ export const useBookingStore = defineStore('booking', () => {
       if (idx !== -1) contactMessages.value[idx] = res.data?.data
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحديث الرسالة.')
+      return apiFailure(err, tr('تعذر تحديث الرسالة.', 'Could not update the message.'))
     }
   }
 
@@ -147,7 +148,7 @@ export const useBookingStore = defineStore('booking', () => {
       if (idx !== -1) recentInquiries.value[idx] = updated
       return { success: true, booking: updated }
     } catch (err) {
-      return apiFailure(err, 'تعذر تحديث حالة الحجز.')
+      return apiFailure(err, tr('تعذر تحديث حالة الحجز.', 'Could not update the booking status.'))
     }
   }
 
@@ -159,7 +160,7 @@ export const useBookingStore = defineStore('booking', () => {
       recentInquiries.value = recentInquiries.value.filter(i => i !== inq)
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر حذف الحجز.')
+      return apiFailure(err, tr('تعذر حذف الحجز.', 'Could not delete the booking.'))
     }
   }
 
