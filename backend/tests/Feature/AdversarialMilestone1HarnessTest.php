@@ -94,8 +94,9 @@ class AdversarialMilestone1HarnessTest extends TestCase
             $destination->delete();
         } catch (QueryException $e) {
             $exceptionThrown = true;
-            // MySQL error 1451: Cannot delete or update a parent row: a foreign key constraint fails
-            $this->assertStringContainsString('foreign key constraint fails', strtolower($e->getMessage()));
+            // SQLSTATE 23000 = integrity constraint violation (MySQL 1451 / SQLite "FOREIGN KEY constraint failed")
+            $this->assertSame('23000', (string) $e->getCode());
+            $this->assertStringContainsString('foreign key constraint fail', strtolower($e->getMessage()));
         }
 
         $this->assertTrue(
