@@ -26,7 +26,7 @@
             <span>•</span>
             <span>{{ langStore.t({ ar: 'فئة الشريك: ', en: 'Tier: ' }) }} <strong class="text-amber-400">{{ b2bStore.currentAgent?.tier || 'Gold Partner' }}</strong></span>
             <span>•</span>
-            <span>{{ langStore.t({ ar: 'نسبة العمولة والخصم: ', en: 'Commission: ' }) }} <strong class="text-emerald-400 font-bold">{{ b2bStore.currentAgent?.commissionRate || 15 }}%</strong></span>
+            <span>{{ langStore.t({ ar: 'نسبة العمولة والخصم: ', en: 'Commission: ' }) }} <strong class="text-emerald-400 font-bold">{{ commissionRate }}%</strong></span>
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@
     <div v-if="activeView === 'catalog'" class="space-y-6">
       <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
         <div>{{ langStore.t({ ar: 'الأسعار المعروضة أدناه خاصة بحسابك التجاري وتشمل خصم العمولة تلقائياً.', en: 'All prices shown below reflect your wholesale discounted partner tier.' }) }}</div>
-        <div class="font-bold text-emerald-700">✓ {{ langStore.t({ ar: 'خصم الشريك الذهبي مفعّل: ', en: 'Gold Partner Discount: ' }) }} {{ b2bStore.currentAgent?.commissionRate || 15 }}%</div>
+        <div class="font-bold text-emerald-700">✓ {{ langStore.t({ ar: 'خصم الشريك الذهبي مفعّل: ', en: 'Gold Partner Discount: ' }) }} {{ commissionRate }}%</div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -125,7 +125,7 @@
             <div class="h-44 rounded-2xl overflow-hidden relative shadow-sm">
               <img :src="pkg.coverImage" :alt="langStore.t(pkg.title)" class="w-full h-full object-cover" />
               <div class="absolute top-2.5 right-2.5 rtl:right-2.5 rtl:left-auto px-2.5 py-1 rounded-lg bg-emerald-500 text-white font-black text-[10px] shadow">
-                {{ langStore.t({ ar: 'خصم الوكيل ' + (b2bStore.currentAgent?.commissionRate || 15) + '%', en: 'Agent Discount ' + (b2bStore.currentAgent?.commissionRate || 15) + '%' }) }}
+                {{ langStore.t({ ar: 'خصم الوكيل ' + commissionRate + '%', en: 'Agent Discount ' + commissionRate + '%' }) }}
               </div>
             </div>
 
@@ -268,7 +268,7 @@
               <span class="font-bold text-slate-900">{{ formatKwd(calculatedTotalPublic) }} د.ك</span>
             </div>
             <div class="flex justify-between text-amber-800 font-bold">
-              <span>نسبة عمولة الوكالة ({{ b2bStore.currentAgent?.commissionRate || 15 }}%):</span>
+              <span>نسبة عمولة الوكالة ({{ commissionRate }}%):</span>
               <span>+{{ formatKwd(calculatedAgencyProfit) }} د.ك</span>
             </div>
             <div class="pt-2 border-t border-amber-200 flex justify-between text-sm font-black text-emerald-800">
@@ -291,7 +291,8 @@ import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
 import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
-import { quoteB2B, netUnitPrice, formatKwd } from '../../utils/pricing'
+import { formatKwd } from '../../utils/pricing'
+import { useB2BBooking } from '../../composables/useB2BBooking'
 import { usePackagesStore } from '../../stores/packagesStore'
 
 const langStore = useLanguageStore()
@@ -319,18 +320,14 @@ const bookingForm = ref({
   travelDate: '2026-11-15'
 })
 
-// Same rounding as the server (3 decimals per step), so the quote equals the wallet charge.
-const commissionRate = computed(() => Number(b2bStore.currentAgent?.commissionRate) || 0)
-const calculateNetPrice = (price) => formatKwd(netUnitPrice(price, commissionRate.value))
-
-const calculateProfit = (price) => formatKwd(quoteB2B(price, 1, commissionRate.value).profit)
-
-const quote = computed(() => quoteB2B(bookingForm.value.selectedPkg?.priceKWD || 0, bookingForm.value.passengersCount, commissionRate.value))
-
+// Quote and payment route shared with the customer dashboard (same rounding as the server)
+const { commissionRate, quote, netPriceFor: calculateNetPrice, profitFor: calculateProfit, bookingPayload } = useB2BBooking({
+  agent: () => b2bStore.currentAgent,
+  pkg: () => bookingForm.value.selectedPkg,
+  guests: () => bookingForm.value.passengersCount
+})
 const calculatedTotalPublic = computed(() => quote.value.total)
-
 const calculatedNetRequired = computed(() => quote.value.net)
-
 const calculatedAgencyProfit = computed(() => quote.value.profit)
 
 const submitError = ref('')
@@ -342,16 +339,7 @@ const openDirectBooking = (pkg) => {
 
 const submitB2BBooking = async () => {
   submitError.value = ''
-  const result = await b2bStore.createB2BBooking({
-    packageId: bookingForm.value.selectedPkg.slug || bookingForm.value.selectedPkg.id,
-    packageName: bookingForm.value.selectedPkg.title.ar,
-    leadPassenger: bookingForm.value.leadPassenger,
-    passengersCount: bookingForm.value.passengersCount,
-    travelDate: bookingForm.value.travelDate,
-    regularTotalKWD: calculatedTotalPublic.value,
-    agentNetTotalKWD: calculatedNetRequired.value,
-    agentProfitKWD: calculatedAgencyProfit.value
-  })
+  const result = await b2bStore.createB2BBooking(bookingPayload({ ...bookingForm.value, phone: bookingForm.value.passengerPhone }))
 
   if (!result.success) {
     submitError.value = result.message

@@ -374,7 +374,7 @@ export const useB2BStore = defineStore('b2b', () => {
       customer_phone: bookingData.phone || agent?.phone || '+965 22441188',
       guests_count: Number(bookingData.passengersCount) || 2,
       travel_date: bookingData.travelDate || new Date().toISOString().substring(0, 10),
-      payment_method: bookingData.paymentStatus === 'مدفوع من المحفظة' ? 'wallet' : 'bank_transfer',
+      payment_method: bookingData.paymentMethod || (bookingData.paymentStatus === 'مدفوع من المحفظة' ? 'wallet' : 'bank_transfer'),
       notes: `حجز وكالة سياحية B2B: ${agent?.companyName || ''}`
     }
 

@@ -641,7 +641,8 @@ import { useAuthStore } from '../../stores/authStore'
 import { useB2BStore } from '../../stores/b2bStore'
 import { usePackagesStore } from '../../stores/packagesStore'
 import { useNotificationStore } from '../../stores/notificationStore'
-import { quoteB2B, netUnitPrice, formatKwd } from '../../utils/pricing'
+import { formatKwd } from '../../utils/pricing'
+import { useB2BBooking } from '../../composables/useB2BBooking'
 import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
 
 const router = useRouter()
@@ -705,12 +706,6 @@ const totalAgentProfits = computed(() => {
   return agentBookingsList.value.reduce((acc, curr) => acc + (curr.agentProfitKWD || 0), 0)
 })
 
-// Calculator helpers
-// Same rounding as the server (3 decimals per step), so the quote equals the wallet charge.
-const commissionRate = computed(() => Number(currentAgent.value?.commissionRate) || 0)
-const calculateNetPrice = (price) => formatKwd(netUnitPrice(price, commissionRate.value))
-const calculateProfit = (price) => formatKwd(quoteB2B(price, 1, commissionRate.value).profit)
-
 // Booking form
 const selectedPkg = ref(packagesStore.packages[0] || null)
 const bookingForm = ref({
@@ -720,12 +715,14 @@ const bookingForm = ref({
   travelDate: '2026-11-20'
 })
 
-const quote = computed(() => quoteB2B(selectedPkg.value?.priceKWD || 0, bookingForm.value.passengersCount || 1, commissionRate.value))
-
+// Quote and payment route shared with the B2B portal (same rounding as the server)
+const { quote, hasEnoughBalance, walletBalance, netPriceFor: calculateNetPrice, profitFor: calculateProfit, bookingPayload } = useB2BBooking({
+  agent: currentAgent,
+  pkg: selectedPkg,
+  guests: () => bookingForm.value.passengersCount
+})
 const calculatedTotalPublic = computed(() => quote.value.total)
-
 const calculatedNetRequired = computed(() => quote.value.net)
-
 const calculatedAgencyProfit = computed(() => quote.value.profit)
 
 const openNewBookingModal = (pkg = null) => {
@@ -737,29 +734,11 @@ const openNewBookingModal = (pkg = null) => {
 }
 
 const submitBooking = async () => {
-  const currentWallet = Number(currentAgent.value?.walletBalanceKWD) || 0
-  const netRequired = calculatedNetRequired.value
-  let paymentStatus = 'مدفوع من المحفظة'
-  let bookingStatus = 'confirmed'
-
-  if (currentWallet < netRequired) {
-    paymentStatus = 'في انتظار التحويل البنكي'
-    bookingStatus = 'pending'
-    notifyStore.notify(`رصيد المحفظة المتاح (${currentWallet} د.ك) أقل من المطلوب (${netRequired} د.ك). تم تسجيل الحجز بانتظار السداد أو شحن المحفظة.`, 'warning', 5000, 'تنبيه الرصيد')
+  if (!hasEnoughBalance.value) {
+    notifyStore.notify(`رصيد المحفظة المتاح (${formatKwd(walletBalance.value)} د.ك) أقل من المطلوب (${formatKwd(quote.value.net)} د.ك). تم تسجيل الحجز بانتظار السداد أو شحن المحفظة.`, 'warning', 5000, 'تنبيه الرصيد')
   }
 
-  const result = await b2bStore.createB2BBooking({
-    packageId: selectedPkg.value?.slug || selectedPkg.value?.id,
-    packageName: selectedPkg.value?.title?.ar || selectedPkg.value?.title,
-    leadPassenger: bookingForm.value.leadPassenger,
-    passengersCount: bookingForm.value.passengersCount,
-    travelDate: bookingForm.value.travelDate,
-    regularTotalKWD: calculatedTotalPublic.value,
-    agentNetTotalKWD: calculatedNetRequired.value,
-    agentProfitKWD: calculatedAgencyProfit.value,
-    paymentStatus: paymentStatus,
-    status: bookingStatus
-  })
+  const result = await b2bStore.createB2BBooking(bookingPayload(bookingForm.value))
 
   if (!result.success) {
     notifyStore.notify(result.message, 'error', 5000, 'حجز جديد')
