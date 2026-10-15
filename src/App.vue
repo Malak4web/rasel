@@ -1,19 +1,18 @@
 <template>
   <div :dir="langStore.isRtl ? 'rtl' : 'ltr'" class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-amber-400 selection:text-slate-950">
-    <!-- Public Navbar (Hidden on Admin Panel) -->
-    <Navbar v-if="!isAdminRoute" />
+    <!-- Public chrome is hidden on pages with their own header (login, dashboards) -->
+    <Navbar v-if="showPublicChrome" />
     
     <main class="flex-grow flex flex-col">
       <router-view />
     </main>
 
-    <!-- Public Footer & Widgets (Hidden on Admin Panel) -->
-    <Footer v-if="!isAdminRoute" />
-    <QuickBookingModal v-if="!isAdminRoute" />
-    <WhatsAppFloatingButton v-if="!isAdminRoute" />
+    <Footer v-if="showPublicChrome" />
+    <QuickBookingModal v-if="showPublicChrome" />
+    <WhatsAppFloatingButton v-if="showPublicChrome" />
 
-    <!-- Global Luxury Toast Notifications -->
-    <div class="fixed bottom-6 left-6 z-50 flex flex-col gap-3 pointer-events-none max-w-md w-[92vw] sm:w-96">
+    <!-- Global Luxury Toast Notifications (stacked above the WhatsApp button when it is shown) -->
+    <div data-testid="toast-stack" :class="showPublicChrome ? 'bottom-24' : 'bottom-6'" class="fixed left-6 z-50 flex flex-col gap-3 pointer-events-none max-w-md w-[92vw] sm:w-96">
       <transition-group
         enter-active-class="transform transition ease-out duration-300"
         enter-from-class="translate-y-4 opacity-0 scale-95"
@@ -100,7 +99,6 @@ const route = useRoute()
 const langStore = useLanguageStore()
 const notifyStore = useNotificationStore()
 
-const isAdminRoute = computed(() => {
-  return route.path ? route.path.startsWith('/admin') : false
-})
+// Pages with layout: 'app' render their own header, so the public Navbar/Footer/widgets stay out
+const showPublicChrome = computed(() => route.meta.layout !== 'app')
 </script>

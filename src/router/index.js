@@ -86,14 +86,14 @@ const routes = [
     path: '/login',
     name: 'Login',
     component: () => import('../views/LoginView.vue'),
-    meta: { title: 'تسجيل الدخول للمنظومة | شركة رسيل للسياحة والسفر' }
+    meta: { title: 'تسجيل الدخول للمنظومة | شركة رسيل للسياحة والسفر', layout: 'app' }
   },
   // Dedicated Customer & B2B Partner Dashboard
   {
     path: '/customer/dashboard',
     name: 'CustomerDashboard',
     component: () => import('../views/customer/CustomerDashboardView.vue'),
-    meta: { title: 'لوحة تحكم حساب العميل والوكيل | شركة رسيل للسياحة والسفر', requiresAuth: true, requiresCustomer: true }
+    meta: { title: 'لوحة تحكم حساب العميل والوكيل | شركة رسيل للسياحة والسفر', requiresAuth: true, requiresCustomer: true, layout: 'app' }
   },
   // B2B Section
   {
@@ -113,7 +113,7 @@ const routes = [
     path: '/admin',
     name: 'AdminDashboard',
     component: () => import('../views/admin/AdminDashboardView.vue'),
-    meta: { title: 'لوحة تحكم الإدارة ومراقبة الإحصائيات | شركة رسيل للسياحة', requiresAuth: true, requiresStaff: true }
+    meta: { title: 'لوحة تحكم الإدارة ومراقبة الإحصائيات | شركة رسيل للسياحة', requiresAuth: true, requiresStaff: true, layout: 'app' }
   },
   // Anything else: a real 404 page instead of a blank screen
   {
