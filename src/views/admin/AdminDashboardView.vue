@@ -2799,15 +2799,23 @@ const handleRouteQuery = () => {
     ensureAllowedTab()
   }
   if (route.query.editPkg) {
+    const target = packagesStore.packages.find(p => String(p.id) === String(route.query.editPkg) || p.slug === route.query.editPkg)
+    // Packages may still be loading; onMounted calls this again once they are
+    if (!target) return
     activeTab.value = 'packages'
-    const target = packagesStore.packages.find(p => p.id === route.query.editPkg || p.slug === route.query.editPkg)
-    if (target) {
-      openPackageDrawer(target)
-    }
+    openPackageDrawer(target)
+    consumeDeepLink()
   } else if (route.query.addPkg) {
     activeTab.value = 'packages'
     openPackageDrawer(null)
+    consumeDeepLink()
   }
+}
+
+// The link has done its job: remove it from the URL so later navigation is not hijacked
+const consumeDeepLink = () => {
+  const { editPkg, addPkg, ...rest } = route.query
+  router.replace({ query: { ...rest, tab: 'packages' } })
 }
 
 onMounted(async () => {
@@ -2828,6 +2836,7 @@ onMounted(async () => {
       authStore.can('bookings.view') ? b2bStore.fetchAdminB2BBookings() : null,
       seoStore.fetchPagesSeo()
     ])
+    if (route.query.editPkg) handleRouteQuery()
   } catch (err) {
     console.warn('Live API sync error in AdminDashboard:', err)
   }
@@ -2870,7 +2879,9 @@ const selectTab = (tab) => {
   }
   activeTab.value = tab
   sidebarOpen.value = false
-  router.replace({ query: { ...route.query, tab } })
+  // Drop one-shot deep-link params (editPkg/addPkg); keeping them re-opened the packages tab on every click
+  const { editPkg, addPkg, ...rest } = route.query
+  router.replace({ query: { ...rest, tab } })
 }
 
 const toggleUserActiveWithFeedback = async (u) => {

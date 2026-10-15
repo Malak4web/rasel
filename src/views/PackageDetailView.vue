@@ -1,7 +1,7 @@
 <template>
   <div v-if="pkg" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-    <!-- Quick Admin Action Bar -->
-    <div class="p-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3 text-xs shadow-xs">
+    <!-- Quick Admin Action Bar (staff who can edit packages only) -->
+    <div v-if="canManage" class="p-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3 text-xs shadow-xs">
       <div class="flex items-center gap-2.5 text-slate-900 font-bold">
         <span class="p-1 rounded-lg bg-amber-400 text-slate-950 font-black">⚙️</span>
         <span>{{ langStore.t({ ar: 'لوحة إدارة هذا البرنامج السياحي:', en: 'Package Quick Management:' }) }}</span>
@@ -141,6 +141,7 @@
               <span>{{ langStore.t({ ar: 'نبذة عن البرنامج والرحلة', en: 'Trip Overview' }) }}</span>
             </h2>
             <router-link
+              v-if="canManage"
               :to="'/admin?tab=packages&editPkg=' + pkg.id"
               class="text-xs text-amber-700 hover:text-amber-800 font-bold hover:underline flex items-center gap-1"
             >
@@ -162,6 +163,7 @@
                 <span class="text-xs font-mono font-bold bg-emerald-200/80 text-emerald-900 px-2 py-0.5 rounded-full">{{ includedItems.length }}</span>
               </h3>
               <router-link
+                v-if="canManage"
                 :to="'/admin?tab=packages&editPkg=' + pkg.id"
                 class="text-[11px] text-emerald-700 hover:underline font-bold"
               >
@@ -188,6 +190,7 @@
                 <span class="text-xs font-mono font-bold bg-rose-200/80 text-rose-900 px-2 py-0.5 rounded-full">{{ excludedItems.length }}</span>
               </h3>
               <router-link
+                v-if="canManage"
                 :to="'/admin?tab=packages&editPkg=' + pkg.id"
                 class="text-[11px] text-rose-700 hover:underline font-bold"
               >
@@ -218,6 +221,7 @@
                 {{ itineraryItems.length }} {{ langStore.t({ ar: 'أيام مجدولة', en: 'Days Planned' }) }}
               </span>
               <router-link
+                v-if="canManage"
                 :to="'/admin?tab=packages&editPkg=' + pkg.id"
                 class="text-xs text-amber-700 hover:text-amber-800 font-bold hover:underline flex items-center gap-1"
               >
@@ -307,6 +311,7 @@
           <!-- Admin Quick Edit Link inside Box -->
           <div class="pt-3 border-t border-slate-100">
             <router-link
+              v-if="canManage"
               :to="'/admin?tab=packages&editPkg=' + pkg.id"
               class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors border border-slate-200"
             >
@@ -383,12 +388,15 @@ import { useRoute } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
+import { useAuthStore } from '../stores/authStore'
 import { companyInfo } from '../data/travelData'
 
 const route = useRoute()
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const packagesStore = usePackagesStore()
+const authStore = useAuthStore()
+const canManage = computed(() => authStore.can('packages.manage'))
 
 const lightboxOpen = ref(false)
 const activeLightboxImg = ref('')
