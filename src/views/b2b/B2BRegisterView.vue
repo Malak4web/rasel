@@ -94,13 +94,32 @@
           <input v-model="form.email" required type="email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="b2b@youragency.com" />
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="b2b-password" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'كلمة المرور لحساب الوكالة *', en: 'Account Password *' }) }}</label>
+            <input id="b2b-password" v-model="form.password" required minlength="8" type="password" autocomplete="new-password" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
+            <p class="mt-1 text-[10px] text-slate-500">{{ langStore.t({ ar: '8 أحرف على الأقل، وتحتوي على حروف وأرقام', en: 'At least 8 characters with letters and numbers' }) }}</p>
+          </div>
+          <div>
+            <label for="b2b-password-confirm" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'تأكيد كلمة المرور *', en: 'Confirm Password *' }) }}</label>
+            <input id="b2b-password-confirm" v-model="form.passwordConfirmation" required minlength="8" type="password" autocomplete="new-password" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
+          </div>
+        </div>
+
+        <div v-if="errorMessage" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold space-y-1">
+          <div>{{ errorMessage }}</div>
+          <ul v-if="fieldErrors.length" class="list-disc pr-5 font-medium">
+            <li v-for="msg in fieldErrors" :key="msg">{{ msg }}</li>
+          </ul>
+        </div>
+
         <div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
           <div class="text-xl">📁</div>
           <div class="text-xs font-bold text-slate-700">{{ langStore.t({ ar: 'رفع صورة السجل التجاري والترخيص السياحي (اختياري)', en: 'Upload Commercial License (Optional)' }) }}</div>
           <div class="text-[10px] text-slate-500">PDF, PNG, JPG (Max 10MB)</div>
         </div>
 
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all">
+        <button type="submit" :disabled="submitting" class="w-full disabled:opacity-60 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all">
           {{ langStore.t({ ar: 'إرسال طلب التسجيل واعتماد الوكالة', en: 'Submit Partner Application' }) }}
         </button>
       </form>
@@ -109,7 +128,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
 
@@ -128,12 +147,37 @@ const form = ref({
   licenseNumber: '',
   contactPerson: '',
   phone: '',
-  email: ''
+  email: '',
+  password: '',
+  passwordConfirmation: ''
 })
 
-const submitRegistration = () => {
-  const result = b2bStore.registerAgent(form.value)
+const submitting = ref(false)
+const errorMessage = ref('')
+const errors = ref({})
+const fieldErrors = computed(() => Object.values(errors.value).flat())
+
+const submitRegistration = async () => {
+  if (submitting.value) return
+  errorMessage.value = ''
+  errors.value = {}
+
+  if (form.value.password !== form.value.passwordConfirmation) {
+    errorMessage.value = langStore.t({ ar: 'كلمتا المرور غير متطابقتين.', en: 'Passwords do not match.' })
+    return
+  }
+
+  submitting.value = true
+  const result = await b2bStore.registerAgent(form.value)
+  submitting.value = false
+
+  if (!result.success) {
+    errorMessage.value = result.message
+    errors.value = result.errors
+    return
+  }
+
   success.value = true
-  notifyStore.notify(`تم إرسال طلب تسجيل الوكالة بنجاح! رقم الطلب: ${result.id}`, 'success')
+  notifyStore.notify(`تم إرسال طلب تسجيل الوكالة بنجاح! كود الوكالة: ${result.agent?.id || ''}`, 'success')
 }
 </script>

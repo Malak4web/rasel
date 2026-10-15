@@ -84,7 +84,7 @@ class B2bAgentRequest extends FormRequest
             'cr_number' => 'nullable|string|max:100',
             'tier' => 'nullable|string|max:50',
             'commission_rate' => 'nullable|numeric|min:1|max:60',
-            'wallet_balance_kwd' => 'nullable|numeric|min:0',
+            // wallet_balance_kwd is intentionally absent: balances change only through ledger entries (adjustWallet).
             'status' => 'nullable|in:معتمد,قيد المراجعة,موقوف,مرفوض',
         ];
     }

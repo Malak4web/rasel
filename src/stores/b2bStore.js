@@ -315,6 +315,8 @@ export const useB2BStore = defineStore('b2b', () => {
   }
 
   // Live API: Register Agent via POST /api/v1/b2b/register
+  // Public agency self-registration. Returns { success, agent } or { success: false, message, errors };
+  // there is no local fallback: an application that never reached the server must not look submitted.
   const registerAgent = async (agentData) => {
     try {
       const res = await b2bApi.register({
@@ -325,32 +327,15 @@ export const useB2BStore = defineStore('b2b', () => {
         country: agentData.country || 'الكويت',
         city: agentData.city || 'مدينة الكويت',
         license_number: agentData.licenseNumber,
-        cr_number: agentData.crNumber
+        cr_number: agentData.crNumber,
+        password: agentData.password,
+        password_confirmation: agentData.passwordConfirmation
       })
-      const created = normalizeAgent(res.data?.agent || res.data?.data)
-      if (created) {
-        registeredAgents.value.unshift(created)
-        setStored('raseel_b2b_agents', registeredAgents.value)
-        return created
-      }
+      return { success: true, agent: normalizeAgent(res.data?.data || res.data?.agent) }
     } catch (err) {
-      console.warn('API registration failed, using local fallback:', err.message)
+      const data = err.response?.data
+      return { success: false, message: data?.message || 'تعذر إرسال الطلب، تحقق من الاتصال وحاول مرة أخرى.', errors: data?.errors || {} }
     }
-
-    const newAgent = {
-      id: `AGT-${Math.floor(900 + Math.random() * 99)}`,
-      status: 'قيد المراجعة',
-      tier: 'Standard',
-      commissionRate: 10,
-      walletBalanceKWD: 0,
-      totalBookings: 0,
-      totalRevenueKWD: 0,
-      createdAt: new Date().toISOString().substring(0, 10),
-      ...agentData
-    }
-    registeredAgents.value.unshift(newAgent)
-    setStored('raseel_b2b_agents', registeredAgents.value)
-    return newAgent
   }
 
   // Live API: Create Agent via POST /api/v1/admin/b2b-agents

@@ -55,7 +55,7 @@ Route::prefix('v1')->group(function () {
     Route::post('/inquiries', [BookingController::class, 'store']);
 
     // Public B2B agent self-registration
-    Route::post('/b2b/register', [B2bAgentController::class, 'store']);
+    Route::post('/b2b/register', [B2bAgentController::class, 'register']);
 
     // =========================================================================
     // 3. Customer & B2B Portal Routes (role: customer)

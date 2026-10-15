@@ -2,15 +2,20 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Exceptions\InsufficientWalletBalanceException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\B2bAgentRequest;
+use App\Http\Requests\B2bRegistrationRequest;
 use App\Http\Requests\CommissionUpdateRequest;
 use App\Http\Requests\WalletAdjustmentRequest;
 use App\Http\Resources\B2bAgentResource;
 use App\Http\Resources\WalletTransactionResource;
 use App\Models\B2bAgent;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class B2bAgentController extends Controller
 {
@@ -80,24 +85,79 @@ class B2bAgentController extends Controller
     public function store(B2bAgentRequest $request): JsonResponse
     {
         $data = $request->validated();
+        $data['agent_code'] ??= $this->nextAgentCode();
 
-        if (empty($data['agent_code'])) {
-            $nextId = (B2bAgent::max('id') ?? 0) + 901;
-            $code = 'AGT-' . $nextId;
-            while (B2bAgent::where('agent_code', $code)->exists()) {
-                $nextId++;
-                $code = 'AGT-' . $nextId;
+        // An opening balance is recorded as a ledger credit, never written straight into the column.
+        $openingBalance = round((float) ($data['wallet_balance_kwd'] ?? 0), 3);
+        unset($data['wallet_balance_kwd']);
+
+        $agent = DB::transaction(function () use ($data, $openingBalance) {
+            $agent = B2bAgent::create($data);
+
+            if ($openingBalance > 0) {
+                $agent->creditWallet($openingBalance, 'رصيد افتتاحي');
             }
-            $data['agent_code'] = $code;
-        }
 
-        $agent = B2bAgent::create($data);
+            return $agent;
+        });
 
         return $this->successResponse(
             new B2bAgentResource($agent),
             'B2B agent registered successfully.',
             201
         );
+    }
+
+    /**
+     * Public agency self-registration: creates a pending agency plus its login account.
+     * Commercial terms (status, tier, commission, wallet) are never taken from the request.
+     */
+    public function register(B2bRegistrationRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        $agent = DB::transaction(function () use ($data) {
+            $agent = B2bAgent::create([
+                'agent_code' => $this->nextAgentCode(),
+                'company_name' => $data['company_name'],
+                'contact_person' => $data['contact_person'],
+                'email' => $data['email'],
+                'phone' => $data['phone'],
+                'country' => $data['country'] ?? 'الكويت',
+                'city' => $data['city'] ?? null,
+                'license_number' => $data['license_number'] ?? null,
+                'cr_number' => $data['cr_number'] ?? null,
+                'status' => 'قيد المراجعة',
+            ]);
+
+            User::create([
+                'name' => $data['contact_person'],
+                'email' => $data['email'],
+                'phone' => $data['phone'],
+                'role' => 'customer',
+                'password' => Hash::make($data['password']),
+                'agent_id' => $agent->id,
+                'active' => true,
+            ]);
+
+            return $agent;
+        });
+
+        return $this->successResponse(
+            new B2bAgentResource($agent->fresh()),
+            'Registration received. Your agency will be reviewed before activation.',
+            201
+        );
+    }
+
+    private function nextAgentCode(): string
+    {
+        $next = (B2bAgent::max('id') ?? 0) + 901;
+        while (B2bAgent::where('agent_code', 'AGT-' . $next)->exists()) {
+            $next++;
+        }
+
+        return 'AGT-' . $next;
     }
 
     /**
@@ -163,9 +223,13 @@ class B2bAgentController extends Controller
         $description = $request->description ?? ($type === 'credit' ? 'Wallet top-up' : 'Wallet adjustment');
         $refBookingId = $request->reference_booking_id ?? null;
 
-        $tx = $type === 'debit'
-            ? $agent->debitWallet($amount, $description, $refBookingId)
-            : $agent->creditWallet($amount, $description, $refBookingId);
+        try {
+            $tx = $type === 'debit'
+                ? $agent->debitWallet($amount, $description, $refBookingId)
+                : $agent->creditWallet($amount, $description, $refBookingId);
+        } catch (InsufficientWalletBalanceException $e) {
+            return $this->errorResponse($e->getMessage(), 422, null, 'INSUFFICIENT_WALLET_BALANCE');
+        }
 
         $agent->refresh();
 
