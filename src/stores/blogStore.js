@@ -73,10 +73,11 @@ export const useBlogStore = defineStore('blog', () => {
   }
 
   // Live API: Fetch blog posts from GET /api/v1/blog-posts
-  const fetchPosts = async () => {
+  // admin: true -> the staff endpoint, which also returns hidden/unpublished items so they can be edited again
+  const fetchPosts = async ({ admin = false } = {}) => {
     loading.value = true
     try {
-      const res = await blogApi.getAll()
+      const res = admin ? await blogApi.getAdminAll() : await blogApi.getAll()
       const list = res.data?.data || res.data
       if (Array.isArray(list) && list.length > 0) {
         posts.value = list.map(normalizePost)

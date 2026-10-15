@@ -119,6 +119,8 @@ export const bookingsApi = {
 
 export const offersApi = {
   getAll: () => apiClient.get('/offers'),
+  // Includes hidden/unpublished items (staff only)
+  getAdminAll: () => apiClient.get('/admin/offers'),
   getBySlug: (slug) => apiClient.get(`/offers/${slug}`),
   create: (data) => apiClient.post('/admin/offers', data),
   update: (id, data) => apiClient.put(`/admin/offers/${id}`, data),
@@ -127,6 +129,8 @@ export const offersApi = {
 
 export const blogApi = {
   getAll: () => apiClient.get('/blog-posts'),
+  // Includes hidden/unpublished items (staff only)
+  getAdminAll: () => apiClient.get('/admin/blog-posts'),
   getBySlug: (slug) => apiClient.get(`/blog-posts/${slug}`),
   create: (data) => apiClient.post('/admin/blog-posts', data),
   update: (id, data) => apiClient.put(`/admin/blog-posts/${id}`, data),
@@ -146,6 +150,8 @@ export const reviewsApi = {
 
 export const faqApi = {
   getAll: () => apiClient.get('/faqs'),
+  // Includes hidden/unpublished items (staff only)
+  getAdminAll: () => apiClient.get('/admin/faqs'),
   getById: (id) => apiClient.get(`/faqs/${id}`),
   create: (data) => apiClient.post('/admin/faqs', data),
   update: (id, data) => apiClient.put(`/admin/faqs/${id}`, data),

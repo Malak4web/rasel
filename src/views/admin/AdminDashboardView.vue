@@ -2774,10 +2774,10 @@ onMounted(async () => {
     await Promise.allSettled([
       packagesStore.fetchPackages(),
       destStore.fetchDestinations(),
-      offersStore.fetchOffers(),
-      blogStore.fetchPosts(),
+      offersStore.fetchOffers({ admin: authStore.can('offers.manage') }),
+      blogStore.fetchPosts({ admin: authStore.can('blog.manage') }),
       reviewsStore.fetchReviews(),
-      faqStore.fetchFaqs(),
+      faqStore.fetchFaqs({ admin: authStore.can('faq.manage') }),
       bookingStore.fetchInquiries(),
       b2bStore.fetchAgents(),
       seoStore.fetchPagesSeo()

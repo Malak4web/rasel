@@ -21,7 +21,8 @@ class BlogPostController extends Controller
     {
         $query = BlogPost::query();
 
-        if (! $request->boolean('all')) {
+        // ?all=1 used to reveal hidden items to anyone; only the admin route lists them now.
+        if (! $this->isAdminRoute()) {
             $query->where('is_published', true);
         }
 
@@ -49,7 +50,7 @@ class BlogPostController extends Controller
             ->orWhere('id', is_numeric($slugOrId) ? (int) $slugOrId : 0)
             ->first();
 
-        if (! $post) {
+        if (! $post || (! $this->isAdminRoute() && ! $post->is_published)) {
             return $this->errorResponse('Article not found.', 404);
         }
 

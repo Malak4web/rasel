@@ -20,7 +20,8 @@ class FaqController extends Controller
     {
         $query = Faq::query();
 
-        if (! $request->boolean('all')) {
+        // ?all=1 used to reveal hidden items to anyone; only the admin route lists them now.
+        if (! $this->isAdminRoute()) {
             $query->where('is_active', true);
         }
 
@@ -46,7 +47,7 @@ class FaqController extends Controller
     {
         $faq = Faq::find($id);
 
-        if (! $faq) {
+        if (! $faq || (! $this->isAdminRoute() && ! $faq->is_active)) {
             return $this->errorResponse('FAQ not found.', 404);
         }
 

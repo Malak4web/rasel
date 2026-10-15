@@ -7,6 +7,14 @@ use Illuminate\Http\JsonResponse;
 trait ApiResponseTrait
 {
     /**
+     * Admin routes (behind permission middleware) see hidden/unpublished content; public routes never do.
+     */
+    protected function isAdminRoute(): bool
+    {
+        return request()->is('api/v1/admin/*');
+    }
+
+    /**
      * Send a standardized success JSON response.
      */
     protected function successResponse(mixed $data = null, string $message = 'Success', int $statusCode = 200, array $extra = []): JsonResponse

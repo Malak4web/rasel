@@ -47,10 +47,11 @@ export const useFaqStore = defineStore('faq', () => {
   }
 
   // Live API: Fetch FAQs from GET /api/v1/faqs
-  const fetchFaqs = async () => {
+  // admin: true -> the staff endpoint, which also returns hidden/unpublished items so they can be edited again
+  const fetchFaqs = async ({ admin = false } = {}) => {
     loading.value = true
     try {
-      const res = await faqApi.getAll()
+      const res = admin ? await faqApi.getAdminAll() : await faqApi.getAll()
       const list = res.data?.data || res.data
       if (Array.isArray(list) && list.length > 0) {
         faqs.value = list.map(normalizeFaq)

@@ -21,7 +21,8 @@ class OfferController extends Controller
     {
         $query = Offer::query();
 
-        if (! $request->boolean('all')) {
+        // ?all=1 used to reveal hidden items to anyone; only the admin route lists them now.
+        if (! $this->isAdminRoute()) {
             $query->where('is_active', true);
         }
 
@@ -42,7 +43,7 @@ class OfferController extends Controller
             ->orWhere('id', is_numeric($idOrSlug) ? (int) $idOrSlug : 0)
             ->first();
 
-        if (! $offer) {
+        if (! $offer || (! $this->isAdminRoute() && ! $offer->is_active)) {
             return $this->errorResponse('Offer not found.', 404);
         }
 

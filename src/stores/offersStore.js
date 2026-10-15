@@ -65,10 +65,11 @@ export const useOffersStore = defineStore('offers', () => {
   }
 
   // Live API: Fetch offers from GET /api/v1/offers
-  const fetchOffers = async () => {
+  // admin: true -> the staff endpoint, which also returns hidden/unpublished items so they can be edited again
+  const fetchOffers = async ({ admin = false } = {}) => {
     loading.value = true
     try {
-      const res = await offersApi.getAll()
+      const res = admin ? await offersApi.getAdminAll() : await offersApi.getAll()
       const list = res.data?.data || res.data
       if (Array.isArray(list) && list.length > 0) {
         offers.value = list.map(normalizeOffer)
