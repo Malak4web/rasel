@@ -81,12 +81,13 @@ Route::prefix('v1')->group(function () {
     });
 
     // =========================================================================
-    // 4. Admin Management Routes (Strict RBAC Isolation)
+    // 4. Admin Management Routes
+    //    Each group requires one permission from config/permissions.php (super_admin has all).
     // =========================================================================
     Route::prefix('admin')->middleware(['auth:sanctum', 'active'])->group(function () {
 
-        // --- 4.1: Super Admin Only (Users & RBAC Management) ---
-        Route::middleware('role:super_admin')->group(function () {
+        // --- Users & RBAC (super_admin) ---
+        Route::middleware('permission:users.manage')->group(function () {
             Route::get('/users', [UserController::class, 'index']);
             Route::get('/users/{id}', [UserController::class, 'show']);
             Route::post('/users', [UserController::class, 'store']);
@@ -94,24 +95,27 @@ Route::prefix('v1')->group(function () {
             Route::delete('/users/{id}', [UserController::class, 'destroy']);
         });
 
-        // --- 4.2: Operational Analytics (super_admin, operations_manager, seo_specialist) ---
-        Route::middleware('role:super_admin,operations_manager,seo_specialist')->group(function () {
+        // --- Analytics & revenue (super_admin, operations_manager) ---
+        Route::middleware('permission:analytics.view')->group(function () {
             Route::get('/analytics', [AnalyticsController::class, 'index']);
             Route::get('/analytics/dashboard', [AnalyticsController::class, 'index']);
         });
 
-        // --- 4.3: Bookings Management (super_admin, operations_manager, booking_agent) ---
-        Route::middleware('role:super_admin,operations_manager,booking_agent')->group(function () {
+        // --- Bookings: view / manage (super_admin, operations_manager, booking_agent) ---
+        Route::middleware('permission:bookings.view')->group(function () {
             Route::get('/bookings', [BookingController::class, 'index']);
             Route::get('/bookings/{id}', [BookingController::class, 'show']);
+        });
+        Route::middleware('permission:bookings.manage')->group(function () {
             Route::post('/bookings', [BookingController::class, 'store']);
             Route::put('/bookings/{id}', [BookingController::class, 'update']);
             Route::patch('/bookings/{id}/status', [BookingController::class, 'update']);
-            Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
         });
+        // Deleting a booking moves money (refunds) and removes records: managers only.
+        Route::delete('/bookings/{id}', [BookingController::class, 'destroy'])->middleware('permission:bookings.delete');
 
-        // --- 4.4: B2B Agents & Wallets (super_admin, operations_manager) ---
-        Route::middleware('role:super_admin,operations_manager')->group(function () {
+        // --- B2B agents & wallets (super_admin, operations_manager) ---
+        Route::middleware('permission:b2b.manage')->group(function () {
             Route::get('/b2b-agents', [B2bAgentController::class, 'index']);
             Route::post('/b2b-agents', [B2bAgentController::class, 'store']);
             Route::get('/b2b-agents/{id}', [B2bAgentController::class, 'show']);
@@ -130,46 +134,51 @@ Route::prefix('v1')->group(function () {
             Route::post('/wallet-topup-requests/{id}/reject', [WalletTopupRequestController::class, 'reject']);
         });
 
-        // --- 4.5: Packages Management (super_admin, operations_manager, content_editor) ---
-        Route::middleware('role:super_admin,operations_manager,content_editor')->group(function () {
+        // --- Packages: view (also reservations staff) / manage ---
+        Route::middleware('permission:packages.view')->group(function () {
             Route::get('/packages', [PackageController::class, 'index']);
-            Route::post('/packages', [PackageController::class, 'store']);
             Route::get('/packages/{id}', [PackageController::class, 'show']);
+        });
+        Route::middleware('permission:packages.manage')->group(function () {
+            Route::post('/packages', [PackageController::class, 'store']);
             Route::put('/packages/{id}', [PackageController::class, 'update']);
             Route::delete('/packages/{id}', [PackageController::class, 'destroy']);
         });
 
-        // --- 4.6: Content Catalogs (super_admin, content_editor) ---
-        Route::middleware('role:super_admin,content_editor')->group(function () {
-            // Destinations
+        // --- Content catalogs (super_admin, content_editor) ---
+        Route::middleware('permission:destinations.manage')->group(function () {
             Route::get('/destinations', [DestinationController::class, 'index']);
             Route::post('/destinations', [DestinationController::class, 'store']);
             Route::get('/destinations/{id}', [DestinationController::class, 'show']);
             Route::put('/destinations/{id}', [DestinationController::class, 'update']);
             Route::delete('/destinations/{id}', [DestinationController::class, 'destroy']);
+        });
 
-            // Offers
+        Route::middleware('permission:offers.manage')->group(function () {
             Route::get('/offers', [OfferController::class, 'index']);
             Route::post('/offers', [OfferController::class, 'store']);
             Route::get('/offers/{id}', [OfferController::class, 'show']);
             Route::put('/offers/{id}', [OfferController::class, 'update']);
             Route::delete('/offers/{id}', [OfferController::class, 'destroy']);
+        });
 
-            // Blog Posts
+        Route::middleware('permission:blog.manage')->group(function () {
             Route::get('/blog-posts', [BlogPostController::class, 'index']);
             Route::post('/blog-posts', [BlogPostController::class, 'store']);
             Route::get('/blog-posts/{id}', [BlogPostController::class, 'show']);
             Route::put('/blog-posts/{id}', [BlogPostController::class, 'update']);
             Route::delete('/blog-posts/{id}', [BlogPostController::class, 'destroy']);
+        });
 
-            // Reviews (moderation & management)
+        Route::middleware('permission:reviews.manage')->group(function () {
             Route::get('/reviews', [ReviewController::class, 'adminIndex']);
             Route::post('/reviews', [ReviewController::class, 'store']);
             Route::put('/reviews/{id}', [ReviewController::class, 'update']);
             Route::patch('/reviews/{id}/toggle-approval', [ReviewController::class, 'toggleApproval']);
             Route::delete('/reviews/{id}', [ReviewController::class, 'destroy']);
+        });
 
-            // FAQs
+        Route::middleware('permission:faq.manage')->group(function () {
             Route::get('/faqs', [FaqController::class, 'index']);
             Route::post('/faqs', [FaqController::class, 'store']);
             Route::get('/faqs/{id}', [FaqController::class, 'show']);
@@ -177,8 +186,8 @@ Route::prefix('v1')->group(function () {
             Route::delete('/faqs/{id}', [FaqController::class, 'destroy']);
         });
 
-        // --- 4.7: SEO Settings (super_admin, seo_specialist) ---
-        Route::middleware('role:super_admin,seo_specialist')->group(function () {
+        // --- SEO settings (super_admin, seo_specialist) ---
+        Route::middleware('permission:seo.manage')->group(function () {
             Route::get('/seo', [PageSeoSettingController::class, 'index']);
             Route::get('/seo/pages', [PageSeoSettingController::class, 'index']);
             Route::put('/seo/pages/{identifier}', [PageSeoSettingController::class, 'update']);

@@ -15,6 +15,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 
 class B2bAgentController extends Controller
@@ -41,7 +42,7 @@ class B2bAgentController extends Controller
         }
 
         if ($request->filled('search')) {
-            $search = '%' . $request->search . '%';
+            $search = '%'.$request->search.'%';
             $query->where(function ($q) use ($search) {
                 $q->where('company_name', 'like', $search)
                     ->orWhere('agent_code', 'like', $search)
@@ -76,6 +77,8 @@ class B2bAgentController extends Controller
         if (! $agent) {
             return $this->errorResponse('B2B agent not found.', 404);
         }
+
+        Gate::authorize('view', $agent);
 
         return $this->successResponse(
             new B2bAgentResource($agent),
@@ -157,11 +160,11 @@ class B2bAgentController extends Controller
     private function nextAgentCode(): string
     {
         $next = (B2bAgent::max('id') ?? 0) + 901;
-        while (B2bAgent::where('agent_code', 'AGT-' . $next)->exists()) {
+        while (B2bAgent::where('agent_code', 'AGT-'.$next)->exists()) {
             $next++;
         }
 
-        return 'AGT-' . $next;
+        return 'AGT-'.$next;
     }
 
     /**
@@ -176,6 +179,8 @@ class B2bAgentController extends Controller
         if (! $agent) {
             return $this->errorResponse('B2B agent not found.', 404);
         }
+
+        Gate::authorize('update', $agent);
 
         $agent->update($request->validated());
 
@@ -197,6 +202,8 @@ class B2bAgentController extends Controller
         if (! $agent) {
             return $this->errorResponse('B2B agent not found.', 404);
         }
+
+        Gate::authorize('update', $agent);
 
         $newRate = (float) $request->commission_rate;
         $agent->update(['commission_rate' => $newRate]);
@@ -221,6 +228,8 @@ class B2bAgentController extends Controller
         if (! $agent) {
             return $this->errorResponse('B2B agent not found.', 404);
         }
+
+        Gate::authorize('adjustWallet', $agent);
 
         $amount = (float) ($request->amount_kwd ?? $request->amount);
         $type = $request->type ?? 'credit';
@@ -288,6 +297,8 @@ class B2bAgentController extends Controller
             return $this->errorResponse('Deleted B2B agent not found.', 404);
         }
 
+        Gate::authorize('restore', $agent);
+
         $agent->restore();
 
         return $this->successResponse(new B2bAgentResource($agent->fresh()), 'B2B agent restored.');
@@ -305,6 +316,8 @@ class B2bAgentController extends Controller
         if (! $agent) {
             return $this->errorResponse('B2B agent not found.', 404);
         }
+
+        Gate::authorize('delete', $agent);
 
         $agent->delete();
 

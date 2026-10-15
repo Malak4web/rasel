@@ -7,6 +7,7 @@ use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
@@ -37,6 +38,8 @@ class UserController extends Controller
         if (! $user) {
             return $this->errorResponse('User not found.', 404);
         }
+
+        Gate::authorize('view', $user);
 
         return $this->successResponse(
             new UserResource($user),
@@ -87,9 +90,11 @@ class UserController extends Controller
             return $this->errorResponse('User not found.', 404);
         }
 
+        Gate::authorize('update', $user);
+
         $validator = Validator::make($request->all(), [
             'name' => 'sometimes|required|string|max:255',
-            'email' => 'sometimes|required|email|max:191|unique:users,email,' . $id,
+            'email' => 'sometimes|required|email|max:191|unique:users,email,'.$id,
             'password' => 'nullable|string|min:6',
             'role' => 'nullable|in:super_admin,operations_manager,booking_agent,content_editor,seo_specialist,customer',
             'phone' => 'nullable|string|max:50',

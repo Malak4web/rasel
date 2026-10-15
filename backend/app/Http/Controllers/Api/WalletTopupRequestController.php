@@ -7,6 +7,7 @@ use App\Models\WalletTopupRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * There is no payment gateway: an agency pays by bank transfer and files a top-up request;
@@ -31,9 +32,7 @@ class WalletTopupRequestController extends Controller
     public function store(Request $request): JsonResponse
     {
         $user = $request->user();
-        if (! $user->agent_id) {
-            return $this->errorResponse('Only agency accounts have a wallet.', 403);
-        }
+        Gate::authorize('create', WalletTopupRequest::class);
 
         $data = $request->validate([
             'amount_kwd' => 'required|numeric|min:1|max:100000',
@@ -81,6 +80,8 @@ class WalletTopupRequestController extends Controller
             if (! $topup) {
                 return [404, 'Top-up request not found.', null];
             }
+            Gate::forUser($request->user())->authorize('review', $topup);
+
             if ($topup->status !== WalletTopupRequest::PENDING) {
                 return [409, 'This request has already been reviewed.', $topup];
             }

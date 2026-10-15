@@ -12,6 +12,7 @@ use App\Models\Package;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class BookingController extends Controller
 {
@@ -34,7 +35,7 @@ class BookingController extends Controller
         }
 
         if ($request->filled('search')) {
-            $search = '%' . $request->search . '%';
+            $search = '%'.$request->search.'%';
             $query->where(function ($q) use ($search) {
                 $q->where('booking_code', 'like', $search)
                     ->orWhere('customer_name', 'like', $search)
@@ -62,6 +63,8 @@ class BookingController extends Controller
         if (! $booking) {
             return $this->errorResponse('Booking not found.', 404);
         }
+
+        Gate::authorize('view', $booking);
 
         return $this->successResponse(
             new BookingResource($booking),
@@ -192,6 +195,8 @@ class BookingController extends Controller
             return $this->errorResponse('Booking not found.', 404);
         }
 
+        Gate::authorize('update', $booking);
+
         // Prices are fixed when the booking is created (and may already have been charged to a wallet),
         // so only the workflow fields are editable here.
         $fields = $request->validate([
@@ -232,6 +237,8 @@ class BookingController extends Controller
         if (! $booking) {
             return $this->errorResponse('Booking not found.', 404);
         }
+
+        Gate::authorize('delete', $booking);
 
         // Removing a booking that was paid from a wallet gives the money back first.
         DB::transaction(function () use ($booking) {

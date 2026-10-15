@@ -210,6 +210,7 @@ import { useAuthStore } from '../stores/authStore'
 import { useB2BStore } from '../stores/b2bStore'
 import { useLanguageStore } from '../stores/languageStore'
 import { useNotificationStore } from '../stores/notificationStore'
+import { allowedTabsFor } from '../utils/adminTabs'
 
 const router = useRouter()
 const route = useRoute()
@@ -226,13 +227,6 @@ const isLoading = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
 
-const ROLE_ALLOWED_TABS = {
-  super_admin: ['analytics', 'bookings', 'b2b', 'packages', 'destinations', 'offers', 'blog', 'reviews', 'faq', 'seo', 'users'],
-  operations_manager: ['analytics', 'bookings', 'b2b', 'reviews'],
-  booking_agent: ['bookings'],
-  content_editor: ['packages', 'destinations', 'offers', 'blog', 'reviews', 'faq'],
-  seo_specialist: ['seo']
-}
 
 const performRedirect = (user) => {
   const redirectTarget = route.query.redirect
@@ -248,7 +242,7 @@ const performRedirect = (user) => {
     targetUrl = '/customer/dashboard'
   } else if (user) {
     // Staff / Admin roles: verify allowed landing tab
-    const allowed = ROLE_ALLOWED_TABS[user.role] || ['analytics']
+    const allowed = allowedTabsFor(authStore.can)
     const defaultTab = allowed[0] || 'analytics'
 
     if (redirectTarget && redirectTarget.startsWith('/admin')) {

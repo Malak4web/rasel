@@ -65,11 +65,13 @@ class AuthController extends Controller
             'token' => $token,
             'token_type' => 'Bearer',
             'user' => $user,
+            'permissions' => $user->permissions(),
             'data' => [
                 'token' => $token,
                 'token_type' => 'Bearer',
                 'user' => $user,
                 'agent' => $user->agent,
+                'permissions' => $user->permissions(),
             ],
         ], 200);
     }
@@ -114,9 +116,11 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'user' => $user,
+            'permissions' => $user->permissions(),
             'data' => [
                 'user' => $user,
                 'agent' => $user->agent,
+                'permissions' => $user->permissions(),
             ],
         ], 200);
     }

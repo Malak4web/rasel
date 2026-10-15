@@ -124,4 +124,27 @@ class User extends Authenticatable
     {
         return $this->role === 'customer';
     }
+
+    /**
+     * Permissions granted by this user's role (config/permissions.php). Inactive users get none.
+     *
+     * @return list<string>
+     */
+    public function permissions(): array
+    {
+        if (! $this->active) {
+            return [];
+        }
+
+        if ($this->isSuperAdmin()) {
+            return config('permissions.all', []);
+        }
+
+        return config("permissions.roles.{$this->role}", []);
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        return in_array($permission, $this->permissions(), true);
+    }
 }

@@ -8,7 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class BookingRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Public inquiries are allowed; who may set what is decided in BookingController::store.
      */
     public function authorize(): bool
     {

@@ -266,7 +266,9 @@ class AuthAndRbacTest extends TestCase
 
         // Allowed
         $this->withHeaders($headers)->getJson('/api/v1/admin/seo')->assertStatus(200);
-        $this->withHeaders($headers)->getJson('/api/v1/admin/analytics')->assertStatus(200);
+
+        // Revenue analytics are not part of the SEO role (BE-02)
+        $this->withHeaders($headers)->getJson('/api/v1/admin/analytics')->assertStatus(403);
 
         // Forbidden
         $this->withHeaders($headers)->postJson('/api/v1/admin/packages', ['title_ar' => 'اختبار'])

@@ -3,90 +3,49 @@ import { ref, computed } from 'vue'
 import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { authApi, usersApi } from '../services/api.js'
 
+// Display labels per role. What each role may do comes from the server (user.permissions).
 export const ROLES = {
   super_admin: {
     id: 'super_admin',
     nameAr: 'المدير العام التنفيذي (Super Admin)',
     nameEn: 'Super Administrator',
     badgeClass: 'bg-purple-100 text-purple-800 border-purple-200',
-    description: 'صلاحيات مطلقة لإدارة جميع أقسام المنظومة، المستخدمين، المالية، والسيو.',
-    permissions: [
-      'analytics.view',
-      'bookings.manage',
-      'packages.manage',
-      'destinations.manage',
-      'offers.manage',
-      'b2b.manage',
-      'blog.manage',
-      'reviews.manage',
-      'faq.manage',
-      'seo.manage',
-      'users.manage',
-      'settings.manage'
-    ]
+    description: 'صلاحيات مطلقة لإدارة جميع أقسام المنظومة، المستخدمين، المالية، والسيو.'
   },
   operations_manager: {
     id: 'operations_manager',
     nameAr: 'مدير العمليات والشؤون التشغيلية',
     nameEn: 'Operations Manager',
     badgeClass: 'bg-blue-100 text-blue-800 border-blue-200',
-    description: 'إدارة وتأكيد الحجوزات، اعتماد وكلاء B2B، ومتابعة الأداء التشغيلي.',
-    permissions: [
-      'analytics.view',
-      'bookings.manage',
-      'packages.view',
-      'b2b.manage',
-      'reviews.manage'
-    ]
+    description: 'إدارة وتأكيد الحجوزات، اعتماد وكلاء B2B، ومتابعة الأداء التشغيلي.'
   },
   booking_agent: {
     id: 'booking_agent',
     nameAr: 'مسؤول حجوزات وخدمة عملاء',
     nameEn: 'Reservations Specialist',
     badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    description: 'متابعة استفسارات العملاء، تأكيد الحجوزات، والتواصل الفوري عبر الواتساب.',
-    permissions: [
-      'bookings.manage',
-      'packages.view'
-    ]
+    description: 'متابعة استفسارات العملاء، تأكيد الحجوزات، والتواصل الفوري عبر الواتساب.'
   },
   content_editor: {
     id: 'content_editor',
     nameAr: 'محرر ومسؤول المحتوى السياحي',
     nameEn: 'Content Editor',
     badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
-    description: 'إضافة وتعديل البرامج السياحية، الوجهات، العروض، المدونة، والأسئلة الشائعة.',
-    permissions: [
-      'packages.manage',
-      'destinations.manage',
-      'offers.manage',
-      'blog.manage',
-      'reviews.manage',
-      'faq.manage'
-    ]
+    description: 'إضافة وتعديل البرامج السياحية، الوجهات، العروض، المدونة، والأسئلة الشائعة.'
   },
   seo_specialist: {
     id: 'seo_specialist',
     nameAr: 'خبير محركات البحث والأرشفة (SEO)',
     nameEn: 'SEO Specialist',
     badgeClass: 'bg-teal-100 text-teal-800 border-teal-200',
-    description: 'التحكم بالكلمات المفتاحية، الميتا تاج لكل صفحة، Schema.org وخريطة الموقع.',
-    permissions: [
-      'analytics.view',
-      'seo.manage',
-      'blog.manage'
-    ]
+    description: 'التحكم بالكلمات المفتاحية، الميتا تاج لكل صفحة، Schema.org وخريطة الموقع.'
   },
   customer: {
     id: 'customer',
     nameAr: 'وكيل سياحي / عميل معتمد (B2B Client)',
     nameEn: 'Customer / B2B Partner Agent',
     badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    description: 'لوحة تحكم خاصة بالعميل والوكيل، متابعة الحجوزات ونسب الخصم الخاصة والمحفظة.',
-    permissions: [
-      'customer.dashboard',
-      'b2b.portal'
-    ]
+    description: 'لوحة تحكم خاصة بالعميل والوكيل، متابعة الحجوزات ونسب الخصم الخاصة والمحفظة.'
   }
 }
 
@@ -112,6 +71,8 @@ export const mapApiUser = (apiUser, apiAgent = null) => {
     agentId: agent?.agent_code || agent?.agentCode || agent?.id || apiUser.agent_id || null,
     agentNumericId: apiUser.agent_id || null,
     active: Boolean(apiUser.active),
+    // Granted by the server (backend/config/permissions.php); the ROLES table above is only for labels.
+    permissions: Array.isArray(apiUser.permissions) ? apiUser.permissions : [],
     lastLogin: apiUser.last_login_at ? apiUser.last_login_at.replace('T', ' ').substring(0, 16) : 'لم يسجل دخول بعد',
     createdAt: apiUser.created_at ? apiUser.created_at.substring(0, 10) : ''
   }
@@ -169,8 +130,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   const can = (permission) => {
     if (!isLoggedIn.value || !user.value.active) return false
-    if (user.value.role === 'super_admin') return true
-    return (ROLES[user.value.role]?.permissions || []).includes(permission)
+    return (user.value.permissions || []).includes(permission)
   }
 
   // POST /auth/login. Only the server decides; there is no offline or demo fallback.
@@ -183,7 +143,7 @@ export const useAuthStore = defineStore('auth', () => {
       const res = await authApi.login({ email: email.trim().toLowerCase(), password })
       const payload = res.data || {}
       const issuedToken = payload.token || payload.data?.token
-      const mapped = mapApiUser(payload.user || payload.data?.user, payload.data?.agent)
+      const mapped = mapApiUser({ ...(payload.user || payload.data?.user), permissions: payload.permissions || payload.data?.permissions }, payload.data?.agent)
 
       if (!issuedToken || !mapped) {
         return { success: false, message: 'استجابة غير متوقعة من الخادم.' }
@@ -214,7 +174,8 @@ export const useAuthStore = defineStore('auth', () => {
     if (!token.value) return null
     try {
       const res = await authApi.me()
-      const mapped = mapApiUser(res.data?.user || res.data?.data?.user, res.data?.data?.agent)
+      const apiUser = res.data?.user || res.data?.data?.user
+      const mapped = apiUser ? mapApiUser({ ...apiUser, permissions: res.data?.permissions || res.data?.data?.permissions }, res.data?.data?.agent) : null
       if (!mapped) {
         clearSession()
         return null

@@ -7,11 +7,11 @@ use Illuminate\Foundation\Http\FormRequest;
 class B2bAgentRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Defence in depth: the route already requires this permission (config/permissions.php).
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()?->can('b2b.manage') ?? false;
     }
 
     /**

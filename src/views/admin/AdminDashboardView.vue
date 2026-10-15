@@ -2663,6 +2663,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { allowedTabsFor } from '../../utils/adminTabs'
 import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useAnalyticsStore } from '../../stores/analyticsStore'
@@ -2715,27 +2716,15 @@ const walletReasonInput = ref('')
 const selectedB2BVoucher = ref(null)
 const showB2BVoucherModal = ref(false)
 
-// Role-Based Strict Access Control (RBAC)
-const ROLE_ALLOWED_TABS = {
-  super_admin: ['analytics', 'bookings', 'b2b', 'packages', 'destinations', 'offers', 'blog', 'reviews', 'faq', 'seo', 'users'],
-  operations_manager: ['analytics', 'bookings', 'b2b', 'reviews'],
-  booking_agent: ['bookings'],
-  content_editor: ['packages', 'destinations', 'offers', 'blog', 'reviews', 'faq'],
-  seo_specialist: ['seo']
-}
-
-const allowedTabs = computed(() => {
-  const role = authStore.currentUser?.role
-  return ROLE_ALLOWED_TABS[role] || ROLE_ALLOWED_TABS.super_admin
-})
+// Tabs follow the permissions the server granted (see src/utils/adminTabs.js)
+const allowedTabs = computed(() => allowedTabsFor(authStore.can))
 
 const isTabAllowed = (tab) => {
   return allowedTabs.value.includes(tab)
 }
 
 const getInitialTab = () => {
-  const role = authStore.currentUser?.role
-  const allowed = ROLE_ALLOWED_TABS[role] || ROLE_ALLOWED_TABS.super_admin
+  const allowed = allowedTabsFor(authStore.can)
   const queryTab = route.query.tab
   if (queryTab && allowed.includes(queryTab)) return queryTab
   return allowed[0] || 'analytics'

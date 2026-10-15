@@ -11,6 +11,9 @@ use Illuminate\Validation\Rules\Password;
  */
 class B2bRegistrationRequest extends FormRequest
 {
+    /**
+     * Public self-registration; only identity fields are accepted (see rules()).
+     */
     public function authorize(): bool
     {
         return true;
