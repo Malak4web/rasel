@@ -2269,8 +2269,10 @@
               </div>
 
               <div>
-                <label class="block font-bold text-slate-700 mb-1">رصيد المحفظة (د.ك)</label>
-                <input v-model.number="drawerData.walletBalanceKWD" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono font-bold" />
+                <label for="agent-drawer-wallet" class="block font-bold text-slate-700 mb-1">
+                  {{ drawerMode === 'edit' ? 'رصيد المحفظة (د.ك) — يُعدّل من زر المحفظة' : 'رصيد افتتاحي (د.ك)' }}
+                </label>
+                <input id="agent-drawer-wallet" v-model.number="drawerData.walletBalanceKWD" :disabled="drawerMode === 'edit'" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono font-bold disabled:opacity-60" />
               </div>
             </div>
 
@@ -2503,17 +2505,17 @@
               + إضافة رصيد (شحن)
             </button>
             <button
-              @click="walletActionType = 'set'"
+              @click="walletActionType = 'deduct'"
               class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all"
-              :class="walletActionType === 'set' ? 'bg-white shadow text-slate-900' : 'text-slate-500'"
+              :class="walletActionType === 'deduct' ? 'bg-white shadow text-slate-900' : 'text-slate-500'"
             >
-              = تعيين رصيد محدد
+              − خصم رصيد (تسوية)
             </button>
           </div>
 
           <div class="space-y-1.5">
             <label class="block font-bold text-slate-700">
-              {{ walletActionType === 'add' ? 'المبلغ المراد إضافته (د.ك)' : 'الرصيد الإجمالي الجديد (د.ك)' }}
+              {{ walletActionType === 'add' ? 'المبلغ المراد إضافته (د.ك)' : 'المبلغ المراد خصمه (د.ك)' }}
             </label>
             <input
               v-model.number="walletAmountInput"
@@ -2521,6 +2523,11 @@
               min="0"
               class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold font-mono text-slate-900 text-sm"
             />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="wallet-reason" class="block font-bold text-slate-700">سبب الحركة (يظهر في كشف الحساب) *</label>
+            <input id="wallet-reason" v-model="walletReasonInput" type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" placeholder="مثال: تحويل بنكي رقم 12345" />
           </div>
 
           <div v-if="walletActionType === 'add'" class="grid grid-cols-4 gap-1.5">
@@ -2689,6 +2696,7 @@ const showWalletModal = ref(false)
 const selectedAgentForWallet = ref(null)
 const walletActionType = ref('add')
 const walletAmountInput = ref(250)
+const walletReasonInput = ref('')
 const selectedB2BVoucher = ref(null)
 const showB2BVoucherModal = ref(false)
 
@@ -2913,7 +2921,11 @@ const changeInquiryStatus = async (id, newStatus) => {
 }
 
 const approveAgentHandler = async (agentId, tier, commissionRate) => {
-  const updated = await b2bStore.updateAgentTier(agentId, tier, commissionRate)
+  const result = await b2bStore.updateAgentTier(agentId, tier, commissionRate)
+  if (!result.success) {
+    notifyStore.notify(result.message, 'error', 5000, 'بوابة الوكلاء B2B')
+    return
+  }
   notifyStore.notify(`تم اعتماد الوكيل بنجاح وترقيته إلى ${tier} بنسبة ${commissionRate}%`, 'success', 4000, 'بوابة الوكلاء B2B')
 }
 
@@ -2946,7 +2958,11 @@ const openCommissionModal = (agent) => {
 
 const saveCommissionRate = async () => {
   if (selectedAgentForCommission.value) {
-    await b2bStore.adjustCommissionRate(selectedAgentForCommission.value.id, tempCommissionRate.value)
+    const result = await b2bStore.adjustCommissionRate(selectedAgentForCommission.value.id, tempCommissionRate.value)
+    if (!result.success) {
+      notifyStore.notify(result.message, 'error', 5000, 'التحكم في النسب')
+      return
+    }
     notifyStore.notify(`تم تحديث النسبة المخصصة لـ (${selectedAgentForCommission.value.companyName}) إلى ${tempCommissionRate.value}% بنجاح`, 'success', 3500, 'التحكم في النسب')
   }
   showCommissionModal.value = false
@@ -2960,21 +2976,34 @@ const openWalletModal = (agent) => {
 }
 
 const saveWalletBalance = async () => {
-  if (selectedAgentForWallet.value) {
-    if (walletActionType.value === 'add') {
-      await b2bStore.topupWallet(selectedAgentForWallet.value.id, walletAmountInput.value)
-      notifyStore.notify(`تم شحن المحفظة بمبلغ ${walletAmountInput.value} د.ك للوكيل (${selectedAgentForWallet.value.companyName})`, 'success', 3500, 'شحن المحفظة')
-    } else {
-      await b2bStore.setWalletBalance(selectedAgentForWallet.value.id, walletAmountInput.value)
-      notifyStore.notify(`تم ضبط رصيد المحفظة إلى ${walletAmountInput.value} د.ك للوكيل (${selectedAgentForWallet.value.companyName})`, 'success', 3500, 'رصيد المحفظة')
-    }
+  const agent = selectedAgentForWallet.value
+  if (!agent) return
+  const amount = Number(walletAmountInput.value)
+  if (!(amount > 0)) {
+    notifyStore.notify('أدخل مبلغاً أكبر من صفر', 'warning', 3500, 'رصيد المحفظة')
+    return
   }
+  if (!walletReasonInput.value.trim()) {
+    notifyStore.notify('سبب الحركة مطلوب لكشف الحساب', 'warning', 3500, 'رصيد المحفظة')
+    return
+  }
+  const result = await b2bStore.adjustWallet(agent.id, {
+    type: walletActionType.value === 'add' ? 'credit' : 'debit',
+    amount,
+    description: walletReasonInput.value.trim()
+  })
+  if (!result.success) {
+    notifyStore.notify(result.message, 'error', 5000, 'رصيد المحفظة')
+    return
+  }
+  notifyStore.notify(`تم تسجيل الحركة. الرصيد الحالي للوكيل (${agent.companyName}): ${result.balance} د.ك`, 'success', 4000, 'رصيد المحفظة')
+  walletReasonInput.value = ''
   showWalletModal.value = false
 }
 
 const changeAgentStatus = async (agentId, status) => {
-  const updated = await b2bStore.updateAgentStatus(agentId, status)
-  notifyStore.notify(`تم تحديث حالة الحساب إلى (${status})`, 'success', 3000, 'حالة الحساب')
+  const result = await b2bStore.updateAgentStatus(agentId, status)
+  notifyStore.notify(result.success ? `تم تحديث حالة الحساب إلى (${status})` : result.message, result.success ? 'success' : 'error', 3500, 'حالة الحساب')
 }
 
 const deleteAgentHandler = (agent) => {
@@ -2982,8 +3011,8 @@ const deleteAgentHandler = (agent) => {
     `حذف حساب (${agent.companyName})`,
     `هل أنت متأكد من رغبتك في حذف هذا الحساب نهائياً من النظام؟ لا يمكن التراجع عن هذه الخطوة.`,
     async () => {
-      await b2bStore.deleteAgent(agent.id)
-      notifyStore.notify(`تم حذف حساب (${agent.companyName}) من المنظومة بنجاح`, 'info', 3000)
+      const result = await b2bStore.deleteAgent(agent.id)
+      notifyStore.notify(result.success ? `تم حذف حساب (${agent.companyName}) من المنظومة بنجاح` : result.message, result.success ? 'info' : 'error', 4000)
     }
   )
 }
@@ -3729,9 +3758,12 @@ const submitActiveDrawer = async () => {
         crNumber: d.crNumber,
         tier: d.tier,
         commissionRate: Number(d.commissionRate) || 15,
-        walletBalanceKWD: Number(d.walletBalanceKWD) || 0,
         status: d.status
       })
+      if (!updated.success) {
+        notifyStore.notify(updated.message, 'error', 5000, 'إدارة الوكلاء والعملاء')
+        return
+      }
       notifyStore.notify(`تم تحديث بيانات الوكيل (${d.companyName}) والنسبة المخصصة له بنجاح`, 'success', 3500, 'إدارة الوكلاء والعملاء')
     } else {
       const created = await b2bStore.addAgent({
@@ -3748,6 +3780,10 @@ const submitActiveDrawer = async () => {
         walletBalanceKWD: Number(d.walletBalanceKWD) || 0,
         status: d.status
       })
+      if (!created.success) {
+        notifyStore.notify(created.message, 'error', 5000, 'إدارة الوكلاء والعملاء')
+        return
+      }
       notifyStore.notify(`تمت إضافة الوكيل/العميل الجديد بنجاح وتفعيل حسابه بالمنظومة مع تحديد النسبة`, 'success', 3500, 'إدارة الوكلاء والعملاء')
     }
   } else if (activeDrawer.value === 'pageSeo') {

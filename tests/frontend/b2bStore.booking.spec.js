@@ -37,7 +37,7 @@ describe('b2bStore.createB2BBooking (SEC-02 / SEC-03)', () => {
 
   it('takes totals and status from the server response', async () => {
     createAsCustomer.mockResolvedValue({ data: { data: { booking_code: 'B2B-XYZ', status: 'قيد المراجعة', payment_status: 'في انتظار التحويل', total_price_kwd: 290, net_price_kwd: 246.5, agent_profit_kwd: 43.5 } } })
-    const booking = await useB2BStore().createB2BBooking({ regularTotalKWD: 1, agentNetTotalKWD: 1, paymentStatus: 'مدفوع من المحفظة' })
+    const { booking } = await useB2BStore().createB2BBooking({ regularTotalKWD: 1, agentNetTotalKWD: 1, paymentStatus: 'مدفوع من المحفظة' })
     expect(booking).toMatchObject({ id: 'B2B-XYZ', status: 'قيد المراجعة', regularTotalKWD: 290, agentNetTotalKWD: 246.5, agentProfitKWD: 43.5 })
   })
 })

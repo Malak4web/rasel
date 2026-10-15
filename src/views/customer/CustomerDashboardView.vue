@@ -736,7 +736,7 @@ const submitBooking = async () => {
     notifyStore.notify(`رصيد المحفظة المتاح (${currentWallet} د.ك) أقل من المطلوب (${netRequired} د.ك). تم تسجيل الحجز بانتظار السداد أو شحن المحفظة.`, 'warning', 5000, 'تنبيه الرصيد')
   }
 
-  const newBooking = await b2bStore.createB2BBooking({
+  const result = await b2bStore.createB2BBooking({
     packageId: selectedPkg.value?.slug || selectedPkg.value?.id,
     packageName: selectedPkg.value?.title?.ar || selectedPkg.value?.title,
     leadPassenger: bookingForm.value.leadPassenger,
@@ -749,7 +749,12 @@ const submitBooking = async () => {
     status: bookingStatus
   })
 
-  notifyStore.notify(`تم تسجيل الحجز بنجاح برقم (${newBooking.id}) وإصدار القسيمة!`, 'success', 4000, 'حجز جديد')
+  if (!result.success) {
+    notifyStore.notify(result.message, 'error', 5000, 'حجز جديد')
+    return
+  }
+  const newBooking = result.booking
+  notifyStore.notify(`تم تسجيل الحجز برقم (${newBooking.id}) — الحالة: ${newBooking.status}`, 'success', 4000, 'حجز جديد')
   showNewBookingModal.value = false
   viewVoucher(newBooking)
 }

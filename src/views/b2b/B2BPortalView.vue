@@ -227,6 +227,7 @@
         </div>
 
         <form @submit.prevent="submitB2BBooking" class="space-y-4 pt-6 text-sm">
+          <div v-if="submitError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ submitError }}</div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر البرنامج السياحي *</label>
             <select v-model="bookingForm.selectedPkg" @change="onPackageSelect" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs">
@@ -334,13 +335,16 @@ const calculatedAgencyProfit = computed(() => {
   return calculatedTotalPublic.value - calculatedNetRequired.value
 })
 
+const submitError = ref('')
+
 const openDirectBooking = (pkg) => {
   bookingForm.value.selectedPkg = pkg
   showNewBookingModal.value = true
 }
 
-const submitB2BBooking = () => {
-  b2bStore.createB2BBooking({
+const submitB2BBooking = async () => {
+  submitError.value = ''
+  const result = await b2bStore.createB2BBooking({
     packageId: bookingForm.value.selectedPkg.slug || bookingForm.value.selectedPkg.id,
     packageName: bookingForm.value.selectedPkg.title.ar,
     leadPassenger: bookingForm.value.leadPassenger,
@@ -351,6 +355,10 @@ const submitB2BBooking = () => {
     agentProfitKWD: calculatedAgencyProfit.value
   })
 
+  if (!result.success) {
+    submitError.value = result.message
+    return
+  }
   showNewBookingModal.value = false
   activeView.value = 'ledger'
 }

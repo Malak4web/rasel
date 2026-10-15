@@ -170,129 +170,103 @@ export const useB2BStore = defineStore('b2b', () => {
     }
   }
 
-  // Live API: Create Agent via POST /api/v1/admin/b2b-agents
+  const apiFailure = (err, fallback) => ({
+    success: false,
+    message: err?.response?.data?.message || fallback,
+    errors: err?.response?.data?.errors || {}
+  })
+
+  const findAgent = (agentId) =>
+    registeredAgents.value.find(a => a.id === agentId || a.agentCode === agentId || String(a.numericId) === String(agentId))
+
+  // The API addresses agencies by numeric id (agent codes such as AGT-901 break the unique-email rule on update).
+  const apiIdFor = (agentId) => findAgent(agentId)?.numericId ?? currentAgent.value?.numericId ?? agentId
+
+  // Replace the local copy with what the server returned, never with what we sent.
+  const applyServerAgent = (raw) => {
+    const fresh = normalizeAgent(raw)
+    if (!fresh) return null
+    const idx = registeredAgents.value.findIndex(a => a.numericId === fresh.numericId || a.agentCode === fresh.agentCode)
+    if (idx !== -1) registeredAgents.value[idx] = fresh
+    if (currentAgent.value && (currentAgent.value.numericId === fresh.numericId || currentAgent.value.agentCode === fresh.agentCode)) {
+      currentAgent.value = { ...fresh }
+    }
+    return fresh
+  }
+
+  const toAgentPayload = (fields) => {
+    const map = {
+      companyName: 'company_name',
+      contactPerson: 'contact_person',
+      email: 'email',
+      phone: 'phone',
+      country: 'country',
+      city: 'city',
+      licenseNumber: 'license_number',
+      crNumber: 'cr_number',
+      tier: 'tier',
+      commissionRate: 'commission_rate',
+      status: 'status'
+    }
+    const payload = {}
+    for (const [key, apiKey] of Object.entries(map)) {
+      if (fields[key] !== undefined) payload[apiKey] = fields[key]
+    }
+    return payload
+  }
+
+  // POST /admin/b2b-agents. An opening balance is sent once and recorded by the server as a ledger credit.
   const addAgent = async (agentData) => {
     try {
-      const res = await b2bApi.create({
-        company_name: agentData.companyName,
-        contact_person: agentData.contactPerson,
-        email: agentData.email,
-        phone: agentData.phone,
-        country: agentData.country,
-        city: agentData.city,
-        license_number: agentData.licenseNumber,
-        cr_number: agentData.crNumber,
-        tier: agentData.tier || 'Gold Partner',
-        commission_rate: Number(agentData.commissionRate) || 15,
-        wallet_balance_kwd: Number(agentData.walletBalanceKWD) || 0,
-        status: agentData.status || 'معتمد'
-      })
+      const payload = toAgentPayload({ tier: 'Standard', status: 'معتمد', ...agentData })
+      if (Number(agentData.walletBalanceKWD) > 0) payload.wallet_balance_kwd = Number(agentData.walletBalanceKWD)
+      const res = await b2bApi.create(payload)
       const created = normalizeAgent(res.data?.data || res.data)
-      if (created) {
-        registeredAgents.value.unshift(created)
-        return created
-      }
+      registeredAgents.value.unshift(created)
+      return { success: true, agent: created }
     } catch (err) {
-      console.warn('API admin agent creation failed, using local fallback:', err.message)
+      return apiFailure(err, 'تعذر إنشاء حساب الوكيل.')
     }
-
-    const newAgent = {
-      id: `AGT-${Math.floor(900 + Math.random() * 99)}`,
-      status: agentData.status || 'معتمد',
-      tier: agentData.tier || 'Standard',
-      commissionRate: Number(agentData.commissionRate) || 10,
-      walletBalanceKWD: Number(agentData.walletBalanceKWD) || 0,
-      totalBookings: 0,
-      totalRevenueKWD: 0,
-      createdAt: new Date().toISOString().substring(0, 10),
-      ...agentData
-    }
-    registeredAgents.value.unshift(newAgent)
-    return newAgent
   }
 
-  // Live API: Update Agent via PUT /api/v1/admin/b2b-agents/{id}
-  const updateAgent = async (agentId, updatedData) => {
-    const idx = registeredAgents.value.findIndex(a => a.id === agentId || a.agentCode === agentId)
-    if (idx !== -1) {
-      Object.assign(registeredAgents.value[idx], updatedData)
-      if (currentAgent.value && (currentAgent.value.id === agentId || currentAgent.value.agentCode === agentId)) {
-        Object.assign(currentAgent.value, updatedData)
-      }
-    }
-
+  // PUT /admin/b2b-agents/{id}. The wallet balance is not an editable field (see adjustWallet).
+  const updateAgent = async (agentId, fields) => {
     try {
-      await b2bApi.update(agentId, {
-        company_name: updatedData.companyName,
-        contact_person: updatedData.contactPerson,
-        phone: updatedData.phone,
-        email: updatedData.email,
-        country: updatedData.country,
-        city: updatedData.city,
-        license_number: updatedData.licenseNumber,
-        cr_number: updatedData.crNumber,
-        tier: updatedData.tier,
-        commission_rate: updatedData.commissionRate,
-        wallet_balance_kwd: updatedData.walletBalanceKWD,
-        status: updatedData.status
-      })
+      const res = await b2bApi.update(apiIdFor(agentId), toAgentPayload(fields))
+      return { success: true, agent: applyServerAgent(res.data?.data || res.data) }
     } catch (err) {
-      console.warn('API agent update failed:', err.message)
+      return apiFailure(err, 'تعذر تحديث بيانات الوكيل.')
     }
-
-    return idx !== -1 ? registeredAgents.value[idx] : null
   }
 
-  // Live API: Adjust Commission via PUT /api/v1/admin/b2b-agents/{id}/commission
   const updateCommission = async (agentId, newRate) => {
-    const rate = Math.max(1, Math.min(60, Number(newRate) || 10))
     try {
-      await b2bApi.updateCommission(agentId, rate)
+      const res = await b2bApi.updateCommission(apiIdFor(agentId), Number(newRate))
+      return { success: true, agent: applyServerAgent(res.data?.data || res.data) }
     } catch (err) {
-      console.warn('API commission update failed:', err.message)
+      return apiFailure(err, 'تعذر تحديث نسبة العمولة.')
     }
-
-    const updated = updateAgent(agentId, { commissionRate: rate })
-    return updated
   }
 
-  // Alias adjustCommissionRate -> updateCommission
   const adjustCommissionRate = updateCommission
 
-  // Live API: Top up or adjust wallet balance via POST /api/v1/admin/b2b-agents/{id}/wallet
-  const topUpWallet = async (agentId, amount, note = '') => {
-    const added = Number(amount) || 0
+  // POST /admin/b2b-agents/{id}/wallet. Sends the movement (type + amount + reason); the server
+  // applies it under a row lock and returns the resulting balance, so concurrent admins can't overwrite each other.
+  const adjustWallet = async (agentId, { type = 'credit', amount, description = '' }) => {
     try {
-      const res = await b2bApi.topUpWallet(agentId, {
-        amount_kwd: added,
-        amount: added,
-        type: 'credit',
-        description: note || 'Top-up wallet balance'
+      const res = await b2bApi.topUpWallet(apiIdFor(agentId), {
+        type,
+        amount: Number(amount),
+        description: description || (type === 'credit' ? 'شحن رصيد المحفظة' : 'خصم من رصيد المحفظة')
       })
-      const newBal = res.data?.wallet_balance_kwd
-      if (newBal !== undefined) {
-        return updateAgent(agentId, { walletBalanceKWD: Number(newBal) })
-      }
+      return { success: true, agent: applyServerAgent(res.data?.data), balance: Number(res.data?.wallet_balance_kwd) }
     } catch (err) {
-      console.warn('API wallet top-up failed, falling back to local calculation:', err.message)
+      return apiFailure(err, 'تعذر تنفيذ حركة المحفظة.')
     }
-
-    const agent = registeredAgents.value.find(a => a.id === agentId || a.agentCode === agentId)
-    if (agent) {
-      const currentBal = Number(agent.walletBalanceKWD) || 0
-      const newBal = Math.max(0, currentBal + added)
-      return updateAgent(agentId, { walletBalanceKWD: newBal })
-    }
-    return null
   }
 
-  // Alias topupWallet -> topUpWallet
+  const topUpWallet = (agentId, amount, note = '') => adjustWallet(agentId, { type: 'credit', amount, description: note })
   const topupWallet = topUpWallet
-
-  const setWalletBalance = async (agentId, exactBalance) => {
-    const bal = Math.max(0, Number(exactBalance) || 0)
-    return updateAgent(agentId, { walletBalanceKWD: bal })
-  }
 
   const updateAgentStatus = async (agentId, newStatus, newRate = null) => {
     const fields = { status: newStatus }
@@ -300,30 +274,17 @@ export const useB2BStore = defineStore('b2b', () => {
     return updateAgent(agentId, fields)
   }
 
-  const updateAgentTier = async (agentId, newTier, newRate) => {
-    return updateAgent(agentId, {
-      tier: newTier,
-      commissionRate: Number(newRate),
-      status: 'معتمد'
-    })
-  }
+  const updateAgentTier = async (agentId, newTier, newRate) =>
+    updateAgent(agentId, { tier: newTier, commissionRate: Number(newRate), status: 'معتمد' })
 
   const deleteAgent = async (agentId) => {
     try {
-      await b2bApi.delete(agentId)
+      await b2bApi.delete(apiIdFor(agentId))
+      registeredAgents.value = registeredAgents.value.filter(a => !(a.id === agentId || a.agentCode === agentId))
+      return { success: true }
     } catch (err) {
-      console.warn('API agent deletion failed:', err.message)
+      return apiFailure(err, 'تعذر حذف حساب الوكيل.')
     }
-
-    const idx = registeredAgents.value.findIndex(a => a.id === agentId || a.agentCode === agentId)
-    if (idx !== -1) {
-      registeredAgents.value.splice(idx, 1)
-      if (currentAgent.value && (currentAgent.value.id === agentId || currentAgent.value.agentCode === agentId)) {
-        currentAgent.value = registeredAgents.value[0] || null
-      }
-      return true
-    }
-    return false
   }
 
   // Live API: Create B2B Booking via POST /api/v1/bookings
@@ -364,43 +325,14 @@ export const useB2BStore = defineStore('b2b', () => {
         }
         b2bBookings.value.unshift(mapped)
 
-        // Mirror the debit the server actually made (it is the source of truth for the balance)
-        if (created.payment_status === 'مدفوع من المحفظة') {
-          const currentBal = Number(agent?.walletBalanceKWD) || 0
-          updateAgent(agentId, { walletBalanceKWD: Math.round((currentBal - mapped.agentNetTotalKWD) * 1000) / 1000 })
-        }
-        return mapped
+        // The server is the source of truth for the balance after a wallet payment
+        if (created.payment_status === 'مدفوع من المحفظة') await fetchB2bProfile()
+        return { success: true, booking: mapped }
       }
     } catch (err) {
-      console.warn('API booking creation failed, using optimistic state:', err.message)
+      return apiFailure(err, 'تعذر تسجيل الحجز. لم يتم خصم أي مبلغ.')
     }
-
-    const newBooking = {
-      id: `B2B-${Math.floor(8800 + Math.random() * 900)}`,
-      agentId: agentId,
-      agentCompany: agent?.companyName || 'وكيل معتمد',
-      status: 'قيد المراجعة',
-      paymentStatus: 'في انتظار التحويل',
-      createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      ...bookingData
-    }
-    b2bBookings.value.unshift(newBooking)
-
-    if (agent) {
-      const isWalletPayment = newBooking.paymentStatus === 'مدفوع من المحفظة' || newBooking.paymentStatus === 'مدفوع'
-      const netKWD = Number(newBooking.agentNetTotalKWD) || 0
-      const currentBal = Number(agent.walletBalanceKWD) || 0
-      const updatedFields = {
-        totalBookings: (agent.totalBookings || 0) + 1,
-        totalRevenueKWD: (agent.totalRevenueKWD || 0) + (newBooking.regularTotalKWD || 0)
-      }
-      if (isWalletPayment && netKWD > 0) {
-        updatedFields.walletBalanceKWD = Math.max(0, currentBal - netKWD)
-      }
-      updateAgent(agent.id, updatedFields)
-    }
-
-    return newBooking
+    return { success: false, message: 'استجابة غير متوقعة من الخادم.' }
   }
 
   const updateBookingStatus = (bookingId, newStatus, paymentStatus = null) => {
@@ -431,7 +363,7 @@ export const useB2BStore = defineStore('b2b', () => {
     adjustCommissionRate,
     topUpWallet,
     topupWallet,
-    setWalletBalance,
+    adjustWallet,
     updateAgentStatus,
     updateAgentTier,
     deleteAgent,
