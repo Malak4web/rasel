@@ -76,14 +76,9 @@
             <label class="block text-xs font-bold text-slate-700 mb-2">
               {{ langStore.t({ ar: 'الوجهة أو البرنامج المطلوب *', en: 'Package / Destination *' }) }}
             </label>
-            <select v-model="form.destination" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-              <option value="شرم الشيخ - 5 أيام">شرم الشيخ - 5 أيام</option>
-              <option value="إسطنبول والبوسفور - 7 أيام">إسطنبول والبوسفور - 7 أيام</option>
-              <option value="الغردقة - 4 أيام">الغردقة - 4 أيام</option>
-              <option value="كروز النيل الأقصر وأسوان">كروز النيل الأقصر وأسوان</option>
-              <option value="دبي والخليج">دبي والخليج</option>
-              <option value="جورجيا وتبليسي">جورجيا وتبليسي</option>
-              <option value="رحلة مخصصة خاصة">رحلة مخصصة خاصة</option>
+            <select v-model="form.packageId" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+              <option v-for="pkg in packagesStore.packages" :key="pkg.slug" :value="pkg.slug">{{ langStore.t(pkg.title) }}</option>
+              <option value="">{{ langStore.t({ ar: 'رحلة مخصصة خاصة', en: 'Custom trip' }) }}</option>
             </select>
           </div>
         </div>
@@ -111,7 +106,8 @@
           <textarea v-model="form.notes" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" :placeholder="langStore.t({ ar: 'اكتب لنا أي رغبات تود إضافتها للبرنامج...', en: 'Add any specific requirements...' })"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold text-base shadow-md transition-all">
+        <div v-if="submitError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ submitError }}</div>
+        <button type="submit" :disabled="submitting" class="w-full disabled:opacity-60 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold text-base shadow-md transition-all">
           {{ langStore.t({ ar: 'تأكيد وإرسال طلب الحجز', en: 'Submit Booking Request' }) }}
         </button>
       </form>
@@ -120,14 +116,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
+import { usePackagesStore } from '../stores/packagesStore'
 
 import { useNotificationStore } from '../stores/notificationStore'
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
+const packagesStore = usePackagesStore()
 const notifyStore = useNotificationStore()
 
 const submitted = ref(false)
@@ -137,17 +135,33 @@ const form = ref({
   customerName: '',
   phone: '',
   email: '',
-  destination: 'شرم الشيخ - 5 أيام',
+  packageId: '',
   travelersCount: 2,
   travelDate: '',
   notes: ''
 })
 
-const submitForm = () => {
-  const result = bookingStore.submitInquiry(form.value)
-  refId.value = result.id
+const submitting = ref(false)
+const submitError = ref('')
+
+onMounted(() => {
+  if (!packagesStore.loaded) packagesStore.fetchPackages()
+})
+
+const submitForm = async () => {
+  if (submitting.value) return
+  submitError.value = ''
+  submitting.value = true
+  // The reference comes from the server; nothing is shown as sent unless it was.
+  const result = await bookingStore.submitInquiry(form.value)
+  submitting.value = false
+  if (!result.success) {
+    submitError.value = result.message
+    return
+  }
+  refId.value = result.reference
   submitted.value = true
-  notifyStore.notify(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.id}`, 'success')
+  notifyStore.notify(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.reference}`, 'success')
 }
 
 const resetForm = () => {
@@ -156,7 +170,7 @@ const resetForm = () => {
     customerName: '',
     phone: '',
     email: '',
-    destination: 'شرم الشيخ - 5 أيام',
+    packageId: '',
     travelersCount: 2,
     travelDate: '',
     notes: ''

@@ -61,7 +61,8 @@ class PageSeoSettingRequest extends FormRequest
             'robots_index' => 'nullable|boolean',
             'changefreq' => 'nullable|string|max:50',
             'priority' => 'nullable|numeric|min:0.1|max:1.0',
-            'extra_schema_json' => 'nullable',
+            'extra_schema_json' => 'nullable|array',
+            'extra_schema_json.robotsTxt' => 'nullable|string|max:5000',
         ];
     }
 }

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/authStore'
+import { applyPageSeo } from '../utils/seoHead'
 
 const routes = [
   {
@@ -159,6 +160,11 @@ router.beforeEach(async (to) => {
   }
 
   return true
+})
+
+// SEO settings from the admin panel override the static route titles on public pages
+router.afterEach((to) => {
+  if (!to.meta.requiresAuth) applyPageSeo(to)
 })
 
 export default router

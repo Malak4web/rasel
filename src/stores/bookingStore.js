@@ -1,70 +1,21 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getStored, setStored, onSync } from '../utils/syncStorage.js'
-import { bookingsApi } from '../services/api.js'
+import { bookingsApi, contactApi } from '../services/api.js'
 import { toBookingStatus } from '../utils/statuses.js'
-
-const initialInquiries = [
-  {
-    id: 'INQ-1082',
-    customerName: 'فهد العازمي',
-    phone: '+965 99887766',
-    email: 'fahad@example.com',
-    destination: 'شرم الشيخ - 5 أيام',
-    travelersCount: 4,
-    travelDate: '2026-11-05',
-    totalPriceKWD: 580,
-    status: 'confirmed',
-    date: '2026-10-12 14:30',
-    notes: 'يفضل غرفة مطلة على البحر وطابق علوي'
-  },
-  {
-    id: 'INQ-1083',
-    customerName: 'منى الهاجري',
-    phone: '+965 55443322',
-    email: 'muna@example.com',
-    destination: 'إسطنبول والبوسفور - 7 أيام',
-    travelersCount: 2,
-    travelDate: '2026-11-12',
-    totalPriceKWD: 440,
-    status: 'pending',
-    date: '2026-10-13 09:15',
-    notes: 'طلب استقبال VIP بسيارة مرسيدس'
-  },
-  {
-    id: 'INQ-1084',
-    customerName: 'عبدالله الشمري',
-    phone: '+965 66778899',
-    email: 'abdullah@example.com',
-    destination: 'جورجيا وتبليسي - 6 أيام',
-    travelersCount: 3,
-    travelDate: '2026-11-25',
-    totalPriceKWD: 510,
-    status: 'pending',
-    date: '2026-10-13 11:40',
-    notes: 'رحلة عائلية مع أطفال'
-  }
-]
+import { apiFailure } from './helpers/resource.js'
 
 export const useBookingStore = defineStore('booking', () => {
   const isModalOpen = ref(false)
   const selectedPackage = ref(null)
   const loading = ref(false)
+  const error = ref('')
 
-  // Load from syncStorage if exists, otherwise initialInquiries
-  const recentInquiries = ref(getStored('raseel_bookings', initialInquiries))
+  // Server data only (no sample inquiries, no localStorage copy).
+  const recentInquiries = ref([])
   const customerBookings = ref([])
+  const contactMessages = ref([])
 
-  // Listen for cross-tab and intra-window updates
-  onSync('raseel_bookings', (newList) => {
-    if (Array.isArray(newList)) {
-      recentInquiries.value = newList
-    }
-  })
-
-  const pendingCount = computed(() => {
-    return recentInquiries.value.filter(i => i.status === 'pending').length
-  })
+  const pendingCount = computed(() => recentInquiries.value.filter(i => i.status === 'pending').length)
 
   const openBookingModal = (pkg = null) => {
     selectedPackage.value = pkg
@@ -77,145 +28,139 @@ export const useBookingStore = defineStore('booking', () => {
   }
 
   // Normalize backend booking to frontend inquiry shape
-  const normalizeBooking = (b) => {
-    return {
-      id: b.booking_code || b.bookingCode || `INQ-${b.id}`,
-      numericId: b.id,
-      customerName: b.customer_name || b.customerName || '',
-      phone: b.customer_phone || b.customerPhone || '',
-      email: b.customer_email || b.customerEmail || '',
-      destination: b.package_name || b.packageName || b.package?.title?.ar || 'برنامج سياحي فاخر',
-      packageId: b.package_id || b.packageId,
-      travelersCount: Number(b.guests_count || b.guestsCount) || 1,
-      travelDate: b.travel_date || b.travelDate || '',
-      totalPriceKWD: Number(b.total_price_kwd || b.totalPriceKWD) || 0,
-      netPriceKWD: Number(b.net_price_kwd || b.netPriceKWD) || 0,
-      status: toBookingStatus(b.status) || 'pending',
-      paymentStatus: b.payment_status || b.paymentStatus || '',
-      date: b.created_at?.substring(0, 16) || new Date().toISOString().substring(0, 16),
-      notes: b.notes || 'طلب مباشر من الموقع'
-    }
-  }
+  const normalizeBooking = (b) => ({
+    id: b.booking_code || b.bookingCode || `INQ-${b.id}`,
+    numericId: b.id,
+    customerName: b.customer_name || b.customerName || '',
+    phone: b.customer_phone || b.customerPhone || '',
+    email: b.customer_email || b.customerEmail || '',
+    destination: b.package_name || b.packageName || b.package?.title?.ar || 'رحلة مخصصة',
+    packageId: b.package_id || b.packageId,
+    travelersCount: Number(b.guests_count || b.guestsCount) || 1,
+    travelDate: b.travel_date || b.travelDate || '',
+    totalPriceKWD: Number(b.total_price_kwd ?? b.totalPriceKWD) || 0,
+    netPriceKWD: Number(b.net_price_kwd ?? b.netPriceKWD) || 0,
+    status: toBookingStatus(b.status) || 'pending',
+    paymentStatus: b.payment_status || b.paymentStatus || '',
+    date: b.created_at?.replace('T', ' ').substring(0, 16) || '',
+    notes: b.notes || ''
+  })
 
-  // Live API: Fetch admin bookings from GET /api/v1/admin/bookings
+  const findInquiry = (id) => recentInquiries.value.find(i => i.id === id || String(i.numericId) === String(id))
+
+  // GET /admin/bookings
   const fetchInquiries = async () => {
     loading.value = true
+    error.value = ''
     try {
       const res = await bookingsApi.getAll()
-      const list = res.data?.data || res.data
-      if (Array.isArray(list) && list.length > 0) {
-        recentInquiries.value = list.map(normalizeBooking)
-        setStored('raseel_bookings', recentInquiries.value)
-      }
-      return recentInquiries.value
+      const list = res.data?.data
+      recentInquiries.value = Array.isArray(list) ? list.map(normalizeBooking) : []
+      return { success: true }
     } catch (err) {
-      console.warn('Could not fetch inquiries from API, using cached data:', err.message)
-      return recentInquiries.value
+      const failure = apiFailure(err, 'تعذر تحميل الحجوزات.')
+      error.value = failure.message
+      return failure
     } finally {
       loading.value = false
     }
   }
 
-  // Live API: Fetch customer bookings from GET /api/v1/customer/bookings
+  // GET /customer/bookings
   const fetchCustomerBookings = async () => {
-    loading.value = true
     try {
       const res = await bookingsApi.customerBookings()
-      const list = res.data?.data || res.data
-      if (Array.isArray(list)) {
-        customerBookings.value = list.map(normalizeBooking)
-      }
-      return customerBookings.value
+      const list = res.data?.data
+      customerBookings.value = Array.isArray(list) ? list.map(normalizeBooking) : []
+      return { success: true }
     } catch (err) {
-      console.warn('Could not fetch customer bookings from API:', err.message)
-      return customerBookings.value
-    } finally {
-      loading.value = false
+      return apiFailure(err, 'تعذر تحميل حجوزاتك.')
     }
   }
 
-  // Live API: Create Booking inquiry via POST /api/v1/bookings
+  // POST /bookings. The server prices the trip from the catalog and returns the booking reference.
+  // There is no local fallback: an inquiry that never reached the server must not look submitted.
   const createBooking = async (inquiryData) => {
     const payload = {
-      package_id: inquiryData.packageId || 1,
-      package_name: inquiryData.destination || 'برنامج سياحي فاخر',
+      package_id: inquiryData.packageId || undefined,
+      package_name: inquiryData.packageId ? undefined : (inquiryData.destination || 'رحلة مخصصة'),
       customer_name: inquiryData.customerName,
       customer_phone: inquiryData.phone,
-      customer_email: inquiryData.email,
+      customer_email: inquiryData.email || undefined,
       guests_count: Number(inquiryData.travelersCount) || 1,
-      travel_date: inquiryData.travelDate,
-      total_price_kwd: Number(inquiryData.totalPriceKWD) || 150 * (Number(inquiryData.travelersCount) || 1),
-      notes: inquiryData.notes || 'طلب مباشر من الموقع الإلكتروني'
+      travel_date: inquiryData.travelDate || undefined,
+      notes: inquiryData.notes || undefined
     }
 
     try {
       const res = await bookingsApi.create(payload)
-      const created = res.data?.data || res.data
-      if (created) {
-        const mapped = normalizeBooking(created)
-        recentInquiries.value.unshift(mapped)
-        setStored('raseel_bookings', recentInquiries.value)
-        return mapped
-      }
+      const booking = normalizeBooking(res.data?.data)
+      return { success: true, booking, reference: booking.id }
     } catch (err) {
-      console.warn('API booking inquiry creation failed, using local fallback:', err.message)
+      return apiFailure(err, 'تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا عبر الواتساب.')
     }
-
-    const newInquiry = {
-      id: `INQ-${Math.floor(1000 + Math.random() * 9000)}`,
-      status: 'pending',
-      totalPriceKWD: inquiryData.totalPriceKWD || 150 * (inquiryData.travelersCount || 1),
-      date: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      notes: inquiryData.notes || 'طلب مباشر من الموقع الإلكتروني',
-      ...inquiryData
-    }
-    recentInquiries.value.unshift(newInquiry)
-    setStored('raseel_bookings', recentInquiries.value)
-    return newInquiry
   }
 
-  // Alias submitInquiry -> createBooking
   const submitInquiry = createBooking
 
-  // Live API: Update status via PATCH /api/v1/admin/bookings/{id}/status
-  const updateInquiryStatus = async (id, newStatus, paymentStatus = null) => {
-    const inq = recentInquiries.value.find(i => i.id === id || String(i.numericId) === String(id))
-    if (inq) {
-      inq.status = newStatus
-      if (paymentStatus) inq.paymentStatus = paymentStatus
-      setStored('raseel_bookings', recentInquiries.value)
-    }
-
+  // POST /contact-messages: "contact us" messages are not bookings.
+  const sendContactMessage = async ({ name, phone, email, subject, message }) => {
     try {
-      const targetId = inq?.numericId || id
-      await bookingsApi.updateStatus(targetId, {
+      const res = await contactApi.send({ name, phone, email: email || undefined, subject: subject || undefined, message })
+      return { success: true, reference: res.data?.data?.reference }
+    } catch (err) {
+      return apiFailure(err, 'تعذر إرسال الرسالة. حاول مرة أخرى أو تواصل معنا عبر الواتساب.')
+    }
+  }
+
+  const fetchContactMessages = async () => {
+    try {
+      const res = await contactApi.getAll()
+      contactMessages.value = res.data?.data || []
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, 'تعذر تحميل رسائل التواصل.')
+    }
+  }
+
+  const markContactHandled = async (id) => {
+    try {
+      const res = await contactApi.markHandled(id)
+      const idx = contactMessages.value.findIndex(m => m.id === id)
+      if (idx !== -1) contactMessages.value[idx] = res.data?.data
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, 'تعذر تحديث الرسالة.')
+    }
+  }
+
+  // PATCH /admin/bookings/{id}/status — the list changes only after the server accepted it.
+  const updateInquiryStatus = async (id, newStatus, paymentStatus = null) => {
+    const inq = findInquiry(id)
+    try {
+      const res = await bookingsApi.updateStatus(inq?.numericId || id, {
         status: newStatus,
         payment_status: paymentStatus || undefined
       })
+      const updated = normalizeBooking(res.data?.data)
+      const idx = recentInquiries.value.findIndex(i => i.numericId === updated.numericId)
+      if (idx !== -1) recentInquiries.value[idx] = updated
+      return { success: true, booking: updated }
     } catch (err) {
-      console.warn('API booking status update failed:', err.message)
+      return apiFailure(err, 'تعذر تحديث حالة الحجز.')
     }
-
-    return inq
   }
 
-  // Live API: Delete inquiry via DELETE /api/v1/admin/bookings/{id}
+  // DELETE /admin/bookings/{id}
   const deleteInquiry = async (id) => {
-    const inq = recentInquiries.value.find(i => i.id === id || String(i.numericId) === String(id))
+    const inq = findInquiry(id)
     try {
-      const targetId = inq?.numericId || id
-      await bookingsApi.delete(targetId)
+      await bookingsApi.delete(inq?.numericId || id)
+      recentInquiries.value = recentInquiries.value.filter(i => i !== inq)
+      return { success: true }
     } catch (err) {
-      console.warn('API booking delete failed:', err.message)
+      return apiFailure(err, 'تعذر حذف الحجز.')
     }
-
-    const idx = recentInquiries.value.findIndex(i => i.id === id || String(i.numericId) === String(id))
-    if (idx !== -1) {
-      recentInquiries.value.splice(idx, 1)
-      setStored('raseel_bookings', recentInquiries.value)
-      return true
-    }
-    return false
   }
 
   return {
@@ -223,14 +168,19 @@ export const useBookingStore = defineStore('booking', () => {
     selectedPackage,
     recentInquiries,
     customerBookings,
+    contactMessages,
     pendingCount,
     loading,
+    error,
     fetchInquiries,
     fetchCustomerBookings,
     openBookingModal,
     closeBookingModal,
     createBooking,
     submitInquiry,
+    sendContactMessage,
+    fetchContactMessages,
+    markContactHandled,
     updateInquiryStatus,
     deleteInquiry
   }

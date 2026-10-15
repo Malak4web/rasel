@@ -84,6 +84,7 @@
           <div class="text-2xl text-emerald-600">✓</div>
           <div class="font-bold text-slate-900">{{ langStore.t({ ar: 'تم إرسال رسالتك بنجاح!', en: 'Message Sent Successfully!' }) }}</div>
           <p class="text-xs text-slate-600 font-medium">{{ langStore.t({ ar: 'شكراً لتواصلك، سيتصل بك فريق رسيل قريباً.', en: 'Thank you for reaching out, we will contact you shortly.' }) }}</p>
+          <p class="text-xs font-mono text-slate-800" data-testid="contact-reference">{{ langStore.t({ ar: 'رقم المرجع: ', en: 'Reference: ' }) }}{{ reference }}</p>
         </div>
 
         <form v-else @submit.prevent="submitContact" class="space-y-4 text-sm">
@@ -121,7 +122,8 @@
             <textarea v-model="contactForm.message" required rows="4" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs"></textarea>
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-all shadow-md">
+          <div v-if="sendError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ sendError }}</div>
+          <button type="submit" :disabled="sending" class="w-full disabled:opacity-60 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-all shadow-md">
             {{ langStore.t({ ar: 'إرسال الرسالة فورا', en: 'Send Message' }) }}
           </button>
         </form>
@@ -185,16 +187,29 @@ const contactForm = ref({
   message: ''
 })
 
-const submitContact = () => {
-  const result = bookingStore.submitInquiry({
-    customerName: contactForm.value.name,
+const sending = ref(false)
+const sendError = ref('')
+const reference = ref('')
+
+// "Contact us" goes to /contact-messages, not into the bookings list.
+const submitContact = async () => {
+  if (sending.value) return
+  sendError.value = ''
+  sending.value = true
+  const result = await bookingStore.sendContactMessage({
+    name: contactForm.value.name,
     phone: contactForm.value.phone,
     email: contactForm.value.email,
-    destination: contactForm.value.subject,
-    travelersCount: 1,
-    notes: contactForm.value.message || 'رسالة مباشرة عبر نموذج اتصل بنا'
+    subject: contactForm.value.subject,
+    message: contactForm.value.message || contactForm.value.subject
   })
-  notifyStore.notify(`تم إرسال رسالتك بنجاح! رقم المرجع: ${result.id}`, 'success')
+  sending.value = false
+  if (!result.success) {
+    sendError.value = result.message
+    return
+  }
+  reference.value = result.reference
+  notifyStore.notify(`تم إرسال رسالتك بنجاح! رقم المرجع: ${result.reference}`, 'success')
   sentSuccess.value = true
 }
 </script>

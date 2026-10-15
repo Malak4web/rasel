@@ -37,10 +37,11 @@ class FilterIndexesTest extends TestCase
 
     public function test_migration_rolls_back_cleanly(): void
     {
-        $this->artisan('migrate:rollback', ['--step' => 1])->assertSuccessful();
+        $path = 'database/migrations/2026_10_15_000004_add_filter_indexes.php';
+        $this->artisan('migrate:rollback', ['--path' => $path])->assertSuccessful();
         $this->assertFalse(collect(Schema::getIndexes('reviews'))->pluck('columns')->contains(['is_approved']));
 
-        $this->artisan('migrate')->assertSuccessful();
+        $this->artisan('migrate', ['--path' => $path])->assertSuccessful();
         $this->assertTrue(collect(Schema::getIndexes('reviews'))->pluck('columns')->contains(['is_approved']));
     }
 }

@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { b2bApi, bookingsApi } from '../services/api.js'
 import { toAgentStatus, toBookingStatus } from '../utils/statuses.js'
 
@@ -377,14 +376,46 @@ export const useB2BStore = defineStore('b2b', () => {
     return { success: false, message: 'استجابة غير متوقعة من الخادم.' }
   }
 
-  const updateBookingStatus = (bookingId, newStatus, paymentStatus = null) => {
-    const booking = b2bBookings.value.find(b => b.id === bookingId)
-    if (booking) {
-      booking.status = newStatus
-      if (paymentStatus) booking.paymentStatus = paymentStatus
-      return booking
+  const toB2BBooking = (b) => ({
+    id: b.booking_code || `B2B-${b.id}`,
+    numericId: b.id,
+    agentId: b.agentId || b.b2b_agent?.agent_code,
+    agentCompany: b.b2b_agent?.company_name || b.b2bAgent?.company_name || '',
+    packageName: b.package_name || b.package?.title?.ar || '',
+    leadPassenger: b.customer_name || '',
+    passengersCount: Number(b.guests_count) || 1,
+    travelDate: b.travel_date || '',
+    regularTotalKWD: Number(b.total_price_kwd) || 0,
+    agentNetTotalKWD: Number(b.net_price_kwd) || 0,
+    agentProfitKWD: Number(b.agent_profit_kwd) || 0,
+    status: toBookingStatus(b.status),
+    paymentStatus: b.payment_status || '',
+    createdAt: b.created_at?.replace('T', ' ').substring(0, 16) || ''
+  })
+
+  // Staff view of every agency booking: GET /admin/bookings?is_b2b=1
+  const fetchAdminB2BBookings = async () => {
+    try {
+      const res = await bookingsApi.getAll({ is_b2b: 1 })
+      b2bBookings.value = (res.data?.data || []).map(toB2BBooking)
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, 'تعذر تحميل حجوزات الوكلاء.')
     }
-    return null
+  }
+
+  // PATCH /admin/bookings/{id}/status; cancelling refunds a wallet payment on the server.
+  const updateBookingStatus = async (bookingId, newStatus, paymentStatus = null) => {
+    const booking = b2bBookings.value.find(b => b.id === bookingId || String(b.numericId) === String(bookingId))
+    try {
+      const res = await bookingsApi.updateStatus(booking?.numericId || bookingId, { status: newStatus, payment_status: paymentStatus || undefined })
+      const updated = toB2BBooking(res.data?.data)
+      const idx = b2bBookings.value.findIndex(b => b.numericId === updated.numericId)
+      if (idx !== -1) b2bBookings.value[idx] = { ...b2bBookings.value[idx], ...updated }
+      return { success: true, booking: updated }
+    } catch (err) {
+      return apiFailure(err, 'تعذر تحديث حالة الحجز.')
+    }
   }
 
   return {
@@ -414,6 +445,7 @@ export const useB2BStore = defineStore('b2b', () => {
     updateAgentTier,
     deleteAgent,
     createB2BBooking,
+    fetchAdminB2BBookings,
     updateBookingStatus
   }
 })

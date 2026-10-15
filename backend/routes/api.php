@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\B2bAgentController;
 use App\Http\Controllers\Api\BlogPostController;
 use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\ContactMessageController;
 use App\Http\Controllers\Api\DestinationController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\OfferController;
@@ -54,6 +55,9 @@ Route::prefix('v1')->group(function () {
     // Public inquiries & booking submissions
     Route::post('/bookings', [BookingController::class, 'store']);
     Route::post('/inquiries', [BookingController::class, 'store']);
+
+    // Public "contact us" messages (kept apart from bookings)
+    Route::post('/contact-messages', [ContactMessageController::class, 'store'])->middleware('throttle:10,1');
 
     // Public B2B agent self-registration
     Route::post('/b2b/register', [B2bAgentController::class, 'register']);
@@ -110,6 +114,10 @@ Route::prefix('v1')->group(function () {
             Route::post('/bookings', [BookingController::class, 'store']);
             Route::put('/bookings/{id}', [BookingController::class, 'update']);
             Route::patch('/bookings/{id}/status', [BookingController::class, 'update']);
+        });
+        Route::middleware('permission:bookings.view')->group(function () {
+            Route::get('/contact-messages', [ContactMessageController::class, 'index']);
+            Route::patch('/contact-messages/{id}/handled', [ContactMessageController::class, 'markHandled']);
         });
         // Deleting a booking moves money (refunds) and removes records: managers only.
         Route::delete('/bookings/{id}', [BookingController::class, 'destroy'])->middleware('permission:bookings.delete');

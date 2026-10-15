@@ -117,6 +117,12 @@ export const bookingsApi = {
   delete: (id) => apiClient.delete(`/admin/bookings/${id}`)
 }
 
+export const contactApi = {
+  send: (data) => apiClient.post('/contact-messages', data),
+  getAll: () => apiClient.get('/admin/contact-messages'),
+  markHandled: (id) => apiClient.patch(`/admin/contact-messages/${id}/handled`)
+}
+
 export const offersApi = {
   getAll: () => apiClient.get('/offers'),
   // Includes hidden/unpublished items (staff only)

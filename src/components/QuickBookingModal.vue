@@ -68,14 +68,9 @@
             <label class="block text-xs font-bold text-slate-700 mb-1.5">
               {{ langStore.t({ ar: 'البرنامج أو الوجهة *', en: 'Package / Destination *' }) }}
             </label>
-            <select v-model="form.destination" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-              <option value="شرم الشيخ - 5 أيام">{{ langStore.t({ ar: 'شرم الشيخ - 5 أيام (الأكثر طلباً)', en: 'Sharm El Sheikh (5 Days)' }) }}</option>
-              <option value="إسطنبول والبوسفور - 7 أيام">{{ langStore.t({ ar: 'إسطنبول والبوسفور - 7 أيام', en: 'Istanbul & Bosphorus (7 Days)' }) }}</option>
-              <option value="الغردقة - 4 أيام">{{ langStore.t({ ar: 'الغردقة - 4 أيام', en: 'Hurghada Resort (4 Days)' }) }}</option>
-              <option value="الأقصر وأسوان كروز">{{ langStore.t({ ar: 'كروز النيل الأقصر وأسوان', en: 'Luxor & Aswan Nile Cruise' }) }}</option>
-              <option value="دبي والخليج">{{ langStore.t({ ar: 'دبي - عطلة خليجية', en: 'Dubai - GCC Getaway' }) }}</option>
-              <option value="جورجيا وتبليسي">{{ langStore.t({ ar: 'جورجيا - جبال القوقاز', en: 'Georgia - Caucasus Mountains' }) }}</option>
-              <option value="طلب رحلة مخصصة">{{ langStore.t({ ar: 'تصميم برنامج مخصص آخر', en: 'Customized Itinerary' }) }}</option>
+            <select v-model="form.packageId" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+              <option v-for="pkg in packagesStore.packages" :key="pkg.slug" :value="pkg.slug">{{ langStore.t(pkg.title) }}</option>
+              <option value="">{{ langStore.t({ ar: 'تصميم برنامج مخصص آخر', en: 'Customized Itinerary' }) }}</option>
             </select>
           </div>
 
@@ -101,7 +96,8 @@
           <textarea v-model="form.notes" rows="2" class="w-full px-4 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors text-xs" :placeholder="langStore.t({ ar: 'هل تحتاج حجز طيران؟ غرف متصلة؟ متطلبات خاصة؟', en: 'Need flights? Connecting rooms? Specific requirements?' })"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-3.5 mt-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold text-sm shadow-md active:scale-[0.99] transition-all">
+        <div v-if="submitError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ submitError }}</div>
+        <button type="submit" :disabled="submitting" class="w-full disabled:opacity-60 py-3.5 mt-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold text-sm shadow-md active:scale-[0.99] transition-all">
           {{ langStore.t({ ar: 'إرسال طلب الحجز الفوري', en: 'Send Instant Booking Request' }) }}
         </button>
       </form>
@@ -113,11 +109,13 @@
 import { ref, computed, watch } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
+import { usePackagesStore } from '../stores/packagesStore'
 
 import { useNotificationStore } from '../stores/notificationStore'
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
+const packagesStore = usePackagesStore()
 const notifyStore = useNotificationStore()
 
 const isSubmitted = ref(false)
@@ -127,7 +125,7 @@ const form = ref({
   customerName: '',
   phone: '',
   email: '',
-  destination: 'شرم الشيخ - 5 أيام',
+  packageId: '',
   travelersCount: 2,
   travelDate: '',
   notes: ''
@@ -141,15 +139,28 @@ const selectedPackageTitle = computed(() => {
 })
 
 watch(() => bookingStore.selectedPackage, (newPkg) => {
-  if (newPkg) {
-    form.value.destination = langStore.t(newPkg.title)
-  }
+  if (newPkg) form.value.packageId = newPkg.slug || ''
 })
 
-const handleSubmit = () => {
-  const result = bookingStore.submitInquiry(form.value)
-  submittedId.value = result.id
+watch(() => bookingStore.isModalOpen, (open) => {
+  if (open && !packagesStore.loaded) packagesStore.fetchPackages()
+})
+
+const submitting = ref(false)
+const submitError = ref('')
+
+const handleSubmit = async () => {
+  if (submitting.value) return
+  submitError.value = ''
+  submitting.value = true
+  const result = await bookingStore.submitInquiry(form.value)
+  submitting.value = false
+  if (!result.success) {
+    submitError.value = result.message
+    return
+  }
+  submittedId.value = result.reference
   isSubmitted.value = true
-  notifyStore.notify(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.id}`, 'success')
+  notifyStore.notify(`تم إرسال طلب الحجز بنجاح! رقم المرجع: ${result.reference}`, 'success')
 }
 </script>

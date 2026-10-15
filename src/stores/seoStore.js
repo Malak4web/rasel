@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { seoApi } from '../services/api.js'
+import { apiFailure } from './helpers/resource.js'
 
 const initialGlobalSeo = {
   siteName: 'شركة رسيل للسياحة والسفر | Raseel Travels',
@@ -123,140 +123,153 @@ const initialPagesSeo = [
   }
 ]
 
+// Global settings that have no dedicated column are kept in the global row's extra_schema_json.
+const EXTRA_KEYS = ['siteName', 'twitterHandle', 'contactPhone', 'contactEmail', 'addressCountry', 'addressLocality', 'currency', 'googleAnalyticsId', 'googleSearchConsoleVerification']
+
 export const useSeoStore = defineStore('seo', () => {
-  const globalSeo = ref(getStored('raseel_global_seo', initialGlobalSeo))
-  const pagesSeo = ref(getStored('raseel_pages_seo', initialPagesSeo))
+  // Defaults until the server answers; saved values always come back from the API (no localStorage copy).
+  const globalSeo = ref({ ...initialGlobalSeo })
+  const pagesSeo = ref(initialPagesSeo.map(p => ({ ...p })))
   const loading = ref(false)
+  const loaded = ref(false)
+  const error = ref('')
 
-  onSync('raseel_global_seo', (updated) => {
-    if (updated) globalSeo.value = updated
-  })
+  // The robots.txt the server serves (/robots.txt). Empty = the server generates a default.
+  const robotsTxt = ref('')
 
-  onSync('raseel_pages_seo', (list) => {
-    if (Array.isArray(list)) pagesSeo.value = list
-  })
-
-  // Dynamic Robots.txt generator
-  const robotsTxt = computed(() => {
-    const isIndexed = globalSeo.value.robotsIndex
-    return `# Robots.txt for Raseel Travels (شركة رسيل للسياحة والسفر)
-User-agent: *
-${isIndexed ? 'Allow: /' : 'Disallow: /'}
-Disallow: /admin
-Disallow: /customer
-Disallow: /api/
-
-# Sitemaps
-Sitemap: ${globalSeo.value.canonicalBase}/sitemap.xml
-Sitemap: ${globalSeo.value.canonicalBase}/sitemap-packages.xml
-Sitemap: ${globalSeo.value.canonicalBase}/sitemap-destinations.xml
-`
-  })
+  const defaultRobotsTxt = computed(() => [
+    'User-agent: *',
+    globalSeo.value.robotsIndex ? 'Allow: /' : 'Disallow: /',
+    'Disallow: /admin',
+    'Disallow: /customer',
+    'Disallow: /login',
+    'Disallow: /api/',
+    '',
+    `Sitemap: ${globalSeo.value.canonicalBase}/sitemap.xml`
+  ].join('\n'))
 
   // Rich Snippet JSON-LD Schema.org Generator
-  const schemaJsonLd = computed(() => {
-    return JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'TravelAgency',
-      'name': globalSeo.value.siteName,
-      'description': globalSeo.value.defaultDescription,
-      'url': globalSeo.value.canonicalBase,
-      'logo': globalSeo.value.ogImage,
-      'image': globalSeo.value.ogImage,
-      'telephone': globalSeo.value.contactPhone,
-      'email': globalSeo.value.contactEmail,
-      'priceRange': '$$$',
-      'address': {
-        '@type': 'PostalAddress',
-        'addressLocality': globalSeo.value.addressLocality,
-        'addressCountry': 'KW'
-      },
-      'geo': {
-        '@type': 'GeoCoordinates',
-        'latitude': '29.3759',
-        'longitude': '47.9774'
-      },
-      'openingHoursSpecification': {
-        '@type': 'OpeningHoursSpecification',
-        'dayOfWeek': ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-        'opens': '09:00',
-        'closes': '22:00'
-      },
-      'sameAs': [
-        'https://instagram.com/raseel_travel',
-        'https://twitter.com/raseel_travel'
-      ]
-    }, null, 2)
-  })
+  const schemaJsonLd = computed(() => JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'TravelAgency',
+    name: globalSeo.value.siteName,
+    description: globalSeo.value.defaultDescription,
+    url: globalSeo.value.canonicalBase,
+    logo: globalSeo.value.ogImage,
+    image: globalSeo.value.ogImage,
+    telephone: globalSeo.value.contactPhone,
+    email: globalSeo.value.contactEmail,
+    priceRange: '$$$',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: globalSeo.value.addressLocality,
+      addressCountry: 'KW'
+    },
+    sameAs: [
+      'https://instagram.com/raseel_travel',
+      'https://twitter.com/raseel_travel'
+    ]
+  }, null, 2))
 
-  // Live API: Fetch Pages SEO from GET /api/v1/admin/seo/pages
+  const applyGlobalRow = (row) => {
+    const extra = row.extra_schema_json || {}
+    globalSeo.value = {
+      ...globalSeo.value,
+      defaultTitle: row.meta_title ?? globalSeo.value.defaultTitle,
+      defaultDescription: row.meta_description ?? globalSeo.value.defaultDescription,
+      defaultKeywords: row.meta_keywords ?? globalSeo.value.defaultKeywords,
+      canonicalBase: row.canonical_url || globalSeo.value.canonicalBase,
+      ogImage: row.og_image || globalSeo.value.ogImage,
+      robotsIndex: row.robots_index !== undefined ? Boolean(row.robots_index) : globalSeo.value.robotsIndex,
+      ...Object.fromEntries(EXTRA_KEYS.filter(k => extra[k] !== undefined).map(k => [k, extra[k]]))
+    }
+    robotsTxt.value = extra.robotsTxt || ''
+  }
+
+  const applyPageRow = (row) => {
+    const idx = pagesSeo.value.findIndex(p => p.id === row.page_identifier)
+    const mapped = {
+      id: row.page_identifier,
+      path: row.path,
+      name: row.page_name_ar || row.page_identifier,
+      title: row.meta_title,
+      description: row.meta_description,
+      keywords: row.meta_keywords || '',
+      index: Boolean(row.robots_index),
+      changefreq: row.changefreq,
+      priority: String(row.priority)
+    }
+    if (idx === -1) pagesSeo.value.push(mapped)
+    else pagesSeo.value[idx] = { ...pagesSeo.value[idx], ...mapped }
+  }
+
+  // GET /admin/seo/pages (includes the 'global' row)
   const fetchPagesSeo = async () => {
     loading.value = true
+    error.value = ''
     try {
       const res = await seoApi.getPages()
-      const list = res.data?.data || res.data
-      if (Array.isArray(list) && list.length > 0) {
-        list.forEach(item => {
-          const idx = pagesSeo.value.findIndex(p => p.id === item.page_identifier || p.path === item.path)
-          if (idx !== -1) {
-            pagesSeo.value[idx] = {
-              ...pagesSeo.value[idx],
-              title: item.meta_title || pagesSeo.value[idx].title,
-              description: item.meta_description || pagesSeo.value[idx].description,
-              keywords: item.meta_keywords || pagesSeo.value[idx].keywords,
-              index: item.robots_index !== undefined ? Boolean(item.robots_index) : pagesSeo.value[idx].index
-            }
-          }
-        })
-        setStored('raseel_pages_seo', pagesSeo.value)
+      for (const row of res.data?.data || []) {
+        if (row.page_identifier === 'global') applyGlobalRow(row)
+        else applyPageRow(row)
       }
-      return pagesSeo.value
+      loaded.value = true
+      return { success: true }
     } catch (err) {
-      console.warn('Could not fetch pages SEO from API, using cached data:', err.message)
-      return pagesSeo.value
+      const failure = apiFailure(err, 'تعذر تحميل إعدادات السيو.')
+      error.value = failure.message
+      return failure
     } finally {
       loading.value = false
     }
   }
 
-  // Live API: Update Page SEO via PUT /api/v1/admin/seo/pages/{pageId}
+  // PUT /admin/seo/pages/{id}: the page changes only when the server accepted the values
   const updatePageSeo = async (pageId, fields) => {
-    const page = pagesSeo.value.find(p => p.id === pageId)
-    if (page) {
-      Object.assign(page, fields)
-      setStored('raseel_pages_seo', pagesSeo.value)
-    }
-
+    const page = pagesSeo.value.find(p => p.id === pageId) || {}
     try {
-      await seoApi.updatePage(pageId, {
-        meta_title: fields.title || page?.title || '',
-        meta_description: fields.description || page?.description || '',
-        meta_keywords: fields.keywords || page?.keywords || '',
-        robots_index: fields.index !== undefined ? fields.index : (page?.index ?? true)
+      const res = await seoApi.updatePage(pageId, {
+        meta_title: fields.title ?? page.title ?? '',
+        meta_description: fields.description ?? page.description ?? '',
+        meta_keywords: fields.keywords ?? page.keywords ?? '',
+        robots_index: fields.index ?? page.index ?? true
       })
+      applyPageRow(res.data?.data)
+      return { success: true }
     } catch (err) {
-      console.warn('API page SEO update failed:', err.message)
+      return apiFailure(err, 'تعذر حفظ سيو الصفحة.')
     }
-
-    return page
   }
 
-  // Live API: Update Global SEO via PUT /api/v1/admin/seo/global
-  const updateGlobalSeo = async (fields) => {
-    Object.assign(globalSeo.value, fields)
-    setStored('raseel_global_seo', globalSeo.value)
+  const globalPayload = (g, robots) => ({
+    meta_title: g.defaultTitle,
+    meta_description: g.defaultDescription,
+    meta_keywords: g.defaultKeywords,
+    canonical_url: g.canonicalBase,
+    og_image: g.ogImage,
+    robots_index: Boolean(g.robotsIndex),
+    extra_schema_json: { ...Object.fromEntries(EXTRA_KEYS.map(k => [k, g[k]])), robotsTxt: robots }
+  })
 
+  // PUT /admin/seo/global
+  const updateGlobalSeo = async (fields = {}) => {
     try {
-      await seoApi.updateGlobal({
-        meta_title: fields.defaultTitle || globalSeo.value.defaultTitle,
-        meta_description: fields.defaultDescription || globalSeo.value.defaultDescription,
-        meta_keywords: fields.defaultKeywords || globalSeo.value.defaultKeywords,
-        canonical_url: fields.canonicalBase || globalSeo.value.canonicalBase,
-        og_image: fields.ogImage || globalSeo.value.ogImage,
-        robots_index: fields.robotsIndex !== undefined ? fields.robotsIndex : globalSeo.value.robotsIndex
-      })
+      const res = await seoApi.updateGlobal(globalPayload({ ...globalSeo.value, ...fields }, robotsTxt.value))
+      applyGlobalRow(res.data?.data)
+      return { success: true }
     } catch (err) {
-      console.warn('API global SEO update failed:', err.message)
+      return apiFailure(err, 'تعذر حفظ إعدادات السيو العامة.')
+    }
+  }
+
+  // Saves the robots.txt text (empty = let the server generate the default one)
+  const saveRobotsTxt = async (text) => {
+    try {
+      const res = await seoApi.updateGlobal(globalPayload(globalSeo.value, text))
+      applyGlobalRow(res.data?.data)
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, 'تعذر حفظ ملف robots.txt.')
     }
   }
 
@@ -264,10 +277,14 @@ Sitemap: ${globalSeo.value.canonicalBase}/sitemap-destinations.xml
     globalSeo,
     pagesSeo,
     robotsTxt,
+    defaultRobotsTxt,
     schemaJsonLd,
     loading,
+    loaded,
+    error,
     fetchPagesSeo,
     updatePageSeo,
-    updateGlobalSeo
+    updateGlobalSeo,
+    saveRobotsTxt
   }
 })

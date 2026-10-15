@@ -1009,7 +1009,7 @@
                     تعديل ✏️
                   </button>
                   <button
-                    @click="packagesStore.toggleFeatured(pkg.id)"
+                    @click="packagesStore.toggleFeatured(pkg.id).then(r => report(r, 'تم تحديث حالة التمييز', 'البرامج السياحية'))"
                     class="px-2 py-1.5 rounded-xl border border-slate-200 text-xs font-bold hover:bg-amber-50"
                   >
                     {{ pkg.featured ? '⭐' : '☆' }}
@@ -1071,7 +1071,7 @@
                 </button>
                 <div class="flex items-center gap-1.5">
                   <button
-                    @click="destStore.togglePopular(dest.id)"
+                    @click="destStore.togglePopular(dest.id).then(r => report(r, 'تم تحديث حالة الوجهة', 'الوجهات السياحية'))"
                     class="px-2 py-1.5 rounded-xl border border-slate-200 text-xs font-bold"
                     :class="dest.popular ? 'bg-amber-50 text-amber-900 border-amber-300' : ''"
                   >
@@ -1257,7 +1257,7 @@
 
                 <div class="flex items-center gap-1.5">
                   <button
-                    @click="reviewsStore.toggleApproval(rev.id)"
+                    @click="reviewsStore.toggleApproval(rev.id).then(r => report(r, 'تم تحديث حالة نشر التقييم', 'التقييمات'))"
                     class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
                   >
                     {{ rev.approved !== false ? 'إخفاء' : 'نشر' }}
@@ -1515,11 +1515,12 @@
 
             <div>
               <label class="block font-bold text-slate-700 mb-2 text-xs">محتوى ملف Robots.txt</label>
-              <textarea v-model="seoStore.robotsTxt" rows="7" class="w-full p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed"></textarea>
+              <textarea id="robots-txt-editor" v-model="seoStore.robotsTxt" :placeholder="seoStore.defaultRobotsTxt" rows="9" dir="ltr" class="w-full p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed"></textarea>
+              <p class="mt-1 text-[11px] text-slate-500">اتركه فارغاً لاستخدام الملف الافتراضي المعروض. يُنشر على <span class="font-mono">/robots.txt</span>، وخريطة الموقع على <span class="font-mono">/sitemap.xml</span>.</p>
             </div>
 
             <div>
-              <button @click="notifyStore.notify('تم حفظ قواعد Robots.txt بنجاح', 'success', 3500, 'ملف الفهرسة')" class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs shadow-md">
+              <button @click="saveRobotsTxt" class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs shadow-md">
                 تحديث ملف Robots.txt
               </button>
             </div>
@@ -2780,6 +2781,7 @@ onMounted(async () => {
       faqStore.fetchFaqs({ admin: authStore.can('faq.manage') }),
       bookingStore.fetchInquiries(),
       b2bStore.fetchAgents(),
+      authStore.can('bookings.view') ? b2bStore.fetchAdminB2BBookings() : null,
       seoStore.fetchPagesSeo()
     ])
   } catch (err) {
@@ -2888,8 +2890,7 @@ const filteredB2BBookings = computed(() => {
 })
 
 const changeB2BBookingStatus = async (bookingId, newStatus) => {
-  await b2bStore.updateBookingStatus(bookingId, newStatus)
-  notifyStore.notify(`تم تحديث حالة حجز الوكيل (${bookingId}) إلى ${bookingStatusLabel(newStatus)}`, 'success', 3500, 'حجوزات B2B')
+  report(await b2bStore.updateBookingStatus(bookingId, newStatus), `تم تحديث حالة حجز الوكيل (${bookingId}) إلى ${bookingStatusLabel(newStatus)}`, 'حجوزات B2B')
 }
 
 const viewB2BVoucher = (booking) => {
@@ -2906,8 +2907,7 @@ const pendingAgents = computed(() => {
 })
 
 const changeInquiryStatus = async (id, newStatus) => {
-  await bookingStore.updateInquiryStatus(id, newStatus)
-  notifyStore.notify(`تم تحديث حالة الحجز (${id}) إلى ${bookingStatusLabel(newStatus)}`, 'success', 3500, 'إدارة الحجوزات')
+  report(await bookingStore.updateInquiryStatus(id, newStatus), `تم تحديث حالة الحجز (${id}) إلى ${bookingStatusLabel(newStatus)}`, 'إدارة الحجوزات')
 }
 
 const approveAgentHandler = async (agentId, tier, commissionRate) => {
@@ -3547,7 +3547,7 @@ const submitActiveDrawer = async () => {
       return
     }
     if (drawerMode.value === 'edit') {
-      await destStore.updateDestination(drawerTargetId.value, {
+      const saved = await destStore.updateDestination(drawerTargetId.value, {
         name: { ar: d.nameAr, en: d.nameEn || d.nameAr },
         title: { ar: `استكشف سحر ${d.nameAr}`, en: `Discover ${d.nameEn || d.nameAr}` },
         country: { ar: d.countryAr, en: d.countryEn || d.countryAr },
@@ -3555,9 +3555,13 @@ const submitActiveDrawer = async () => {
         description: { ar: d.descriptionAr, en: d.descriptionAr },
         popular: d.popular
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'الوجهات السياحية')
+        return
+      }
       notifyStore.notify(`تم تحديث الوجهة (${d.nameAr}) بنجاح`, 'success', 3500, 'الوجهات السياحية')
     } else {
-      await destStore.addDestination({
+      const saved = await destStore.addDestination({
         name: { ar: d.nameAr, en: d.nameEn || d.nameAr },
         title: { ar: `استكشف سحر ${d.nameAr}`, en: `Discover ${d.nameEn || d.nameAr}` },
         country: { ar: d.countryAr, en: d.countryEn || d.countryAr },
@@ -3565,6 +3569,10 @@ const submitActiveDrawer = async () => {
         description: { ar: d.descriptionAr, en: d.descriptionAr },
         popular: d.popular
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'الوجهات السياحية')
+        return
+      }
       notifyStore.notify(`تمت إضافة الوجهة الجديدة (${d.nameAr}) بنجاح`, 'success', 3500, 'الوجهات السياحية')
     }
   } else if (activeDrawer.value === 'offer') {
@@ -3573,7 +3581,7 @@ const submitActiveDrawer = async () => {
       return
     }
     if (drawerMode.value === 'edit') {
-      await offersStore.updateOffer(drawerTargetId.value, {
+      const saved = await offersStore.updateOffer(drawerTargetId.value, {
         title: { ar: d.titleAr, en: d.titleAr },
         dealPriceKWD: d.dealPriceKWD,
         offerPriceKWD: d.dealPriceKWD,
@@ -3584,9 +3592,13 @@ const submitActiveDrawer = async () => {
         description: { ar: d.descriptionAr || 'عرض سياحي مميز لفترة محدودة من شركة رسيل للسياحة.', en: 'Special limited time travel offer from Raseel Travels.' },
         image: d.image
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'العروض الترويجية')
+        return
+      }
       notifyStore.notify(`تم تحديث العرض (${d.titleAr}) بنجاح`, 'success', 3500, 'العروض الترويجية')
     } else {
-      await offersStore.addOffer({
+      const saved = await offersStore.addOffer({
         title: { ar: d.titleAr, en: d.titleAr },
         dealPriceKWD: d.dealPriceKWD,
         offerPriceKWD: d.dealPriceKWD,
@@ -3597,6 +3609,10 @@ const submitActiveDrawer = async () => {
         description: { ar: d.descriptionAr || 'عرض سياحي مميز لفترة محدودة من شركة رسيل للسياحة.', en: 'Special limited time travel offer from Raseel Travels.' },
         image: d.image
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'العروض الترويجية')
+        return
+      }
       notifyStore.notify(`تمت إضافة العرض الترويجي الجديد بنجاح`, 'success', 3500, 'العروض الترويجية')
     }
   } else if (activeDrawer.value === 'blog') {
@@ -3605,7 +3621,7 @@ const submitActiveDrawer = async () => {
       return
     }
     if (drawerMode.value === 'edit') {
-      await blogStore.updatePost(drawerTargetId.value, {
+      const saved = await blogStore.updatePost(drawerTargetId.value, {
         title: { ar: d.titleAr, en: d.titleAr },
         category: { ar: d.category, en: d.category },
         readTime: d.readTime,
@@ -3615,9 +3631,13 @@ const submitActiveDrawer = async () => {
         summary: { ar: d.excerpt, en: d.excerpt },
         content: { ar: d.content, en: d.content }
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'المدونة السياحية')
+        return
+      }
       notifyStore.notify(`تم تحديث المقال بالمدونة بنجاح`, 'success', 3500, 'المدونة السياحية')
     } else {
-      await blogStore.addPost({
+      const saved = await blogStore.addPost({
         title: { ar: d.titleAr, en: d.titleAr },
         category: { ar: d.category, en: d.category },
         readTime: d.readTime,
@@ -3627,6 +3647,10 @@ const submitActiveDrawer = async () => {
         summary: { ar: d.excerpt, en: d.excerpt },
         content: { ar: d.content, en: d.content }
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'المدونة السياحية')
+        return
+      }
       notifyStore.notify(`تم نشر المقال الجديد بالمدونة بنجاح`, 'success', 3500, 'المدونة السياحية')
     }
   } else if (activeDrawer.value === 'review') {
@@ -3635,16 +3659,20 @@ const submitActiveDrawer = async () => {
       return
     }
     if (drawerMode.value === 'edit') {
-      await reviewsStore.updateReview(drawerTargetId.value, {
+      const saved = await reviewsStore.updateReview(drawerTargetId.value, {
         name: d.name,
         location: d.location,
         trip: d.trip,
         rating: d.rating,
         comment: d.comment
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'تقييمات العملاء')
+        return
+      }
       notifyStore.notify(`تم تحديث تقييم العميل بنجاح`, 'success', 3500, 'تقييمات العملاء')
     } else {
-      await reviewsStore.addReview({
+      const saved = await reviewsStore.addReview({
         name: d.name,
         location: d.location,
         trip: d.trip,
@@ -3652,6 +3680,10 @@ const submitActiveDrawer = async () => {
         comment: d.comment,
         avatar: d.avatar
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'تقييمات العملاء')
+        return
+      }
       notifyStore.notify(`تمت إضافة تقييم العميل الجديد بنجاح`, 'success', 3500, 'تقييمات العملاء')
     }
   } else if (activeDrawer.value === 'faq') {
@@ -3660,18 +3692,26 @@ const submitActiveDrawer = async () => {
       return
     }
     if (drawerMode.value === 'edit') {
-      await faqStore.updateFaq(drawerTargetId.value, {
+      const saved = await faqStore.updateFaq(drawerTargetId.value, {
         category: { ar: d.category, en: d.category },
         question: { ar: d.question, en: d.question },
         answer: { ar: d.answer, en: d.answer }
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'الأسئلة الشائعة')
+        return
+      }
       notifyStore.notify(`تم تحديث السؤال بنجاح`, 'success', 3500, 'الأسئلة الشائعة')
     } else {
-      await faqStore.addFaq({
+      const saved = await faqStore.addFaq({
         category: { ar: d.category, en: d.category },
         question: { ar: d.question, en: d.question },
         answer: { ar: d.answer, en: d.answer }
       })
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'الأسئلة الشائعة')
+        return
+      }
       notifyStore.notify(`تمت إضافة السؤال الجديد بنجاح`, 'success', 3500, 'الأسئلة الشائعة')
     }
   } else if (activeDrawer.value === 'package') {
@@ -3725,10 +3765,18 @@ const submitActiveDrawer = async () => {
     }
 
     if (drawerMode.value === 'edit') {
-      await packagesStore.updatePackage(drawerTargetId.value, payload)
+      const saved = await packagesStore.updatePackage(drawerTargetId.value, payload)
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'البرامج السياحية')
+        return
+      }
       notifyStore.notify(`تم تحديث البرنامج السياحي بكافة تفاصيله بنجاح`, 'success', 3500, 'البرامج السياحية')
     } else {
-      await packagesStore.addPackage(payload)
+      const saved = await packagesStore.addPackage(payload)
+      if (!saved.success) {
+        notifyStore.notify(saved.message, 'error', 5000, 'البرامج السياحية')
+        return
+      }
       notifyStore.notify(`تم نشر البرنامج السياحي الجديد مع كامل خط السير والمميزات`, 'success', 3500, 'البرامج السياحية')
     }
   } else if (activeDrawer.value === 'user') {
@@ -3795,11 +3843,15 @@ const submitActiveDrawer = async () => {
       notifyStore.notify(`تمت إضافة الوكيل/العميل الجديد بنجاح وتفعيل حسابه بالمنظومة مع تحديد النسبة`, 'success', 3500, 'إدارة الوكلاء والعملاء')
     }
   } else if (activeDrawer.value === 'pageSeo') {
-    await seoStore.updatePageSeo(drawerTargetId.value, {
+    const saved = await seoStore.updatePageSeo(drawerTargetId.value, {
       title: d.title,
       description: d.description,
       keywords: d.keywords
     })
+    if (!saved.success) {
+      notifyStore.notify(saved.message, 'error', 5000, 'محرك الـ SEO')
+      return
+    }
     notifyStore.notify(`تم تحديث سيو صفحة ${d.name} بنجاح`, 'success', 3500, 'محرك الـ SEO')
   }
 
@@ -3816,6 +3868,20 @@ const confirmDialog = ref({
   action: null
 })
 
+// Shows the server's answer: success message, or the real error (never a fake "saved").
+const report = (result, successMessage, title, type = 'success') => {
+  if (result?.success) {
+    notifyStore.notify(successMessage, type, 3500, title)
+    return true
+  }
+  notifyStore.notify(result?.message || 'تعذر تنفيذ العملية.', 'error', 5000, title)
+  return false
+}
+
+const saveRobotsTxt = async () => {
+  report(await seoStore.saveRobotsTxt(seoStore.robotsTxt), 'تم حفظ ملف Robots.txt على الخادم', 'ملف الفهرسة')
+}
+
 const triggerDeleteConfirm = (title, message, callback) => {
   confirmDialog.value = {
     show: true,
@@ -3827,15 +3893,15 @@ const triggerDeleteConfirm = (title, message, callback) => {
 
 const executeConfirmAction = async () => {
   if (confirmDialog.value.action) {
-    await confirmDialog.value.action()
-    notifyStore.notify('تم حذف السجل بنجاح من النظام', 'warning', 3500, 'تأكيد الحذف')
+    const result = await confirmDialog.value.action()
+    // Callbacks that already notify themselves return nothing
+    if (result !== undefined) report(result, 'تم حذف السجل من النظام', 'تأكيد الحذف', 'warning')
   }
   confirmDialog.value.show = false
 }
 
 const saveGlobalSeo = async () => {
-  await seoStore.updateGlobalSeo(seoStore.globalSeo)
-  notifyStore.notify('تم حفظ إعدادات محركات البحث العامة للموقع بنجاح', 'success', 3500, 'إعدادات الـ SEO')
+  report(await seoStore.updateGlobalSeo(seoStore.globalSeo), 'تم حفظ إعدادات محركات البحث العامة للموقع', 'إعدادات الـ SEO')
 }
 
 const copySchemaCode = () => {
