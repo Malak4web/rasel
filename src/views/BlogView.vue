@@ -79,12 +79,17 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBlogStore } from '../stores/blogStore'
 
 const langStore = useLanguageStore()
 const blogStore = useBlogStore()
+
+// Catalog data comes from the API
+onMounted(() => {
+  if (!blogStore.loaded) blogStore.fetchPosts()
+})
 
 const blogPostsData = computed(() => blogStore.posts)
 </script>

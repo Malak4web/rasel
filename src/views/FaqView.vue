@@ -81,12 +81,17 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useFaqStore } from '../stores/faqStore'
 
 const langStore = useLanguageStore()
 const faqStore = useFaqStore()
+
+// Catalog data comes from the API
+onMounted(() => {
+  if (!faqStore.loaded) faqStore.fetchFaqs()
+})
 const activeIndex = ref(0)
 const searchQuery = ref('')
 

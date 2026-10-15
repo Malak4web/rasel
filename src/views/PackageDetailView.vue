@@ -367,6 +367,7 @@
     </div>
   </div>
 
+  <div v-else-if="pkgLoading" class="text-center py-32 text-xs text-slate-500" role="status">{{ langStore.t({ ar: 'جاري تحميل البرنامج…', en: 'Loading package…' }) }}</div>
   <div v-else class="text-center py-32 space-y-4">
     <div class="text-5xl">🏝️</div>
     <h2 class="text-xl font-bold text-slate-900">{{ langStore.t({ ar: 'البرنامج غير موجود', en: 'Package not found' }) }}</h2>
@@ -377,7 +378,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
@@ -398,9 +399,20 @@ const openLightbox = (url) => {
   lightboxOpen.value = true
 }
 
-const pkg = computed(() => {
-  return packagesStore.getPackageBySlug(route.params.slug) || packagesStore.packages[0]
+const pkgLoading = ref(true)
+const pkg = computed(() => packagesStore.getPackageBySlug(route.params.slug) || null)
+
+const loadPackage = async () => {
+  pkgLoading.value = true
+  await packagesStore.fetchPackageBySlug(route.params.slug)
+  pkgLoading.value = false
+}
+
+onMounted(() => {
+  loadPackage()
+  if (!packagesStore.loaded) packagesStore.fetchPackages()
 })
+watch(() => route.params.slug, loadPackage)
 
 const packageTitleString = computed(() => {
   if (!pkg.value?.title) return ''

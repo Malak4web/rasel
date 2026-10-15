@@ -2776,7 +2776,7 @@ onMounted(async () => {
       destStore.fetchDestinations(),
       offersStore.fetchOffers({ admin: authStore.can('offers.manage') }),
       blogStore.fetchPosts({ admin: authStore.can('blog.manage') }),
-      reviewsStore.fetchReviews(),
+      reviewsStore.fetchReviews({ admin: authStore.can('reviews.manage') }),
       faqStore.fetchFaqs({ admin: authStore.can('faq.manage') }),
       bookingStore.fetchInquiries(),
       b2bStore.fetchAgents(),

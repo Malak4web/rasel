@@ -292,15 +292,18 @@ import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
 import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
 import { quoteB2B, netUnitPrice, formatKwd } from '../../utils/pricing'
-import { packagesData } from '../../data/travelData'
+import { usePackagesStore } from '../../stores/packagesStore'
 
 const langStore = useLanguageStore()
 const b2bStore = useB2BStore()
+const packagesStore = usePackagesStore()
+const packagesData = computed(() => packagesStore.packages)
 
 // Only this agency's bookings, as returned by GET /customer/bookings for the signed-in account
 const myBookings = computed(() => b2bStore.getAgentBookings())
 
 onMounted(async () => {
+  if (!packagesStore.loaded) packagesStore.fetchPackages()
   await b2bStore.fetchB2bProfile()
   await b2bStore.fetchCustomerBookings()
 })
@@ -309,7 +312,7 @@ const activeView = ref('catalog')
 const showNewBookingModal = ref(false)
 
 const bookingForm = ref({
-  selectedPkg: packagesData[0],
+  selectedPkg: null,
   leadPassenger: '',
   passengerPhone: '',
   passengersCount: 2,

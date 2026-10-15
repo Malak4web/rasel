@@ -177,7 +177,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
@@ -187,6 +187,12 @@ const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const packagesStore = usePackagesStore()
 const destStore = useDestinationsStore()
+
+// Catalog data comes from the API
+onMounted(() => {
+  if (!packagesStore.loaded) packagesStore.fetchPackages()
+  if (!destStore.loaded) destStore.fetchDestinations()
+})
 
 const destinationsData = computed(() => destStore.destinations)
 

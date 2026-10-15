@@ -113,6 +113,13 @@ const routes = [
     name: 'AdminDashboard',
     component: () => import('../views/admin/AdminDashboardView.vue'),
     meta: { title: 'لوحة تحكم الإدارة ومراقبة الإحصائيات | شركة رسيل للسياحة', requiresAuth: true, requiresStaff: true }
+  },
+  // Anything else: a real 404 page instead of a blank screen
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('../views/NotFoundView.vue'),
+    meta: { title: 'الصفحة غير موجودة | شركة رسيل للسياحة والسفر' }
   }
 ]
 

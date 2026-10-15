@@ -1,23 +1,9 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
-import { blogPostsData as initialPosts } from '../data/travelData.js'
-import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { blogApi } from '../services/api.js'
+import { useResource } from './helpers/resource.js'
 
+// Blog posts come from the API only (no bundled sample data, no localStorage copy).
 export const useBlogStore = defineStore('blog', () => {
-  const posts = ref(getStored('raseel_blog', initialPosts))
-  const loading = ref(false)
-
-  onSync('raseel_blog', (newList) => {
-    if (Array.isArray(newList)) {
-      posts.value = newList
-    }
-  })
-
-  const getPostBySlug = (slug) => {
-    return posts.value.find(p => p.slug === slug || String(p.id) === String(slug))
-  }
-
   const normalizePost = (raw) => {
     const slug = raw.slug || (typeof raw.title === 'string'
       ? raw.title.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '')
@@ -72,99 +58,23 @@ export const useBlogStore = defineStore('blog', () => {
     }
   }
 
-  // Live API: Fetch blog posts from GET /api/v1/blog-posts
-  // admin: true -> the staff endpoint, which also returns hidden/unpublished items so they can be edited again
-  const fetchPosts = async ({ admin = false } = {}) => {
-    loading.value = true
-    try {
-      const res = admin ? await blogApi.getAdminAll() : await blogApi.getAll()
-      const list = res.data?.data || res.data
-      if (Array.isArray(list) && list.length > 0) {
-        posts.value = list.map(normalizePost)
-        setStored('raseel_blog', posts.value)
-      }
-      return posts.value
-    } catch (err) {
-      console.warn('Could not fetch blog posts from API, using cached data:', err.message)
-      return posts.value
-    } finally {
-      loading.value = false
-    }
-  }
-
-  // Live API: Create post via POST /api/v1/admin/blog-posts
-  const addPost = async (newPost) => {
-    const payload = preparePostPayload(newPost)
-    try {
-      const res = await blogApi.create(payload)
-      const created = res.data?.data || res.data
-      if (created) {
-        const item = normalizePost(created)
-        posts.value.unshift(item)
-        setStored('raseel_blog', posts.value)
-        return item
-      }
-    } catch (err) {
-      console.warn('API post creation failed, using local fallback:', err.message)
-    }
-
-    const item = normalizePost(newPost)
-    posts.value.unshift(item)
-    setStored('raseel_blog', posts.value)
-    return item
-  }
-
-  // Live API: Update post via PUT /api/v1/admin/blog-posts/{id}
-  const updatePost = async (id, fields) => {
-    const idx = posts.value.findIndex(p => String(p.id) === String(id) || p.slug === id)
-    const existing = idx !== -1 ? posts.value[idx] : {}
-    const merged = { ...existing, ...fields }
-    const payload = preparePostPayload(merged)
-
-    try {
-      const res = await blogApi.update(id, payload)
-      const updated = res.data?.data || res.data
-      if (updated && idx !== -1) {
-        posts.value[idx] = normalizePost(updated)
-        setStored('raseel_blog', posts.value)
-        return posts.value[idx]
-      }
-    } catch (err) {
-      console.warn('API post update failed, updating local state:', err.message)
-    }
-
-    if (idx !== -1) {
-      posts.value[idx] = normalizePost(merged)
-      setStored('raseel_blog', posts.value)
-      return posts.value[idx]
-    }
-    return null
-  }
-
-  // Live API: Delete post via DELETE /api/v1/admin/blog-posts/{id}
-  const deletePost = async (id) => {
-    try {
-      await blogApi.delete(id)
-    } catch (err) {
-      console.warn('API post deletion failed:', err.message)
-    }
-
-    const idx = posts.value.findIndex(p => String(p.id) === String(id) || p.slug === id)
-    if (idx !== -1) {
-      posts.value.splice(idx, 1)
-      setStored('raseel_blog', posts.value)
-      return true
-    }
-    return false
-  }
+  const resource = useResource({
+    api: blogApi,
+    normalize: normalizePost,
+    prepare: preparePostPayload,
+    labels: { fetch: 'تعذر تحميل المقالات.', create: 'تعذر نشر المقال.', update: 'تعذر تحديث المقال.', remove: 'تعذر حذف المقال.' }
+  })
 
   return {
-    posts,
-    loading,
-    fetchPosts,
-    getPostBySlug,
-    addPost,
-    updatePost,
-    deletePost
+    posts: resource.items,
+    loading: resource.loading,
+    loaded: resource.loaded,
+    error: resource.error,
+    fetchPosts: resource.fetchAll,
+    getPostBySlug: resource.find,
+    fetchPostBySlug: resource.fetchOne,
+    addPost: resource.create,
+    updatePost: resource.update,
+    deletePost: resource.remove
   }
 })

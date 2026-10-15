@@ -59,6 +59,7 @@
     </div>
   </div>
 
+  <div v-else-if="postLoading" class="text-center py-24 text-xs text-slate-500" role="status">{{ langStore.t({ ar: 'جاري تحميل المقال…', en: 'Loading article…' }) }}</div>
   <div v-else class="text-center py-24 space-y-4">
     <div class="text-4xl">📄</div>
     <h2 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'المقال غير متوفر', en: 'Article Not Found' }) }}</h2>
@@ -69,7 +70,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
@@ -87,7 +88,15 @@ const safeContent = computed(() => {
   return sanitizeHtml(raw)
 })
 
-const post = computed(() => {
-  return blogStore.getPostBySlug(route.params.slug) || blogStore.posts[0]
-})
+const postLoading = ref(true)
+const post = computed(() => blogStore.getPostBySlug(route.params.slug) || null)
+
+const loadPost = async () => {
+  postLoading.value = true
+  await blogStore.fetchPostBySlug(route.params.slug)
+  postLoading.value = false
+}
+
+onMounted(loadPost)
+watch(() => route.params.slug, loadPost)
 </script>

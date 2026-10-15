@@ -1,22 +1,9 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
-import { packagesData as initialPackages } from '../data/travelData.js'
-import { getStored, setStored, onSync } from '../utils/syncStorage.js'
 import { packagesApi } from '../services/api.js'
+import { useResource } from './helpers/resource.js'
 
+// Packages come from the API only (no bundled sample data, no localStorage copy).
 export const usePackagesStore = defineStore('packages', () => {
-  // Load packages, initialized from syncStorage or travelData
-  const packages = ref(getStored('raseel_packages', initialPackages))
-  const loading = ref(false)
-
-  // Cross-tab synchronization
-  onSync('raseel_packages', (newList) => {
-    if (Array.isArray(newList)) {
-      packages.value = newList
-    }
-  })
-
-  // Normalize / Prepare payload for Laravel API validation
   const preparePackagePayload = (data) => {
     const titleAr = data.titleAr || data.title?.ar || (typeof data.title === 'string' ? data.title : '')
     const titleEn = data.titleEn || data.title?.en || titleAr
@@ -68,123 +55,30 @@ export const usePackagesStore = defineStore('packages', () => {
     }
   }
 
-  // Live API: Fetch packages from GET /api/v1/packages
-  const fetchPackages = async () => {
-    loading.value = true
-    try {
-      const res = await packagesApi.getAll()
-      const list = res.data?.data || res.data
-      if (Array.isArray(list) && list.length > 0) {
-        packages.value = list
-        setStored('raseel_packages', list)
-      }
-      return packages.value
-    } catch (err) {
-      console.warn('Could not fetch packages from API, using cached data:', err.message)
-      return packages.value
-    } finally {
-      loading.value = false
-    }
-  }
-
-  const getPackageBySlug = (slug) => {
-    return packages.value.find(p => p.slug === slug || String(p.id) === String(slug))
-  }
-
-  // Live API: Create package via POST /api/v1/admin/packages
-  const createPackage = async (newPkg) => {
-    const payload = preparePackagePayload(newPkg)
-    try {
-      const res = await packagesApi.create(payload)
-      const created = res.data?.data || res.data
-      if (created) {
-        packages.value.unshift(created)
-        setStored('raseel_packages', packages.value)
-        return created
-      }
-    } catch (err) {
-      console.warn('API package creation failed, applying local optimistic state:', err.message)
-    }
-
-    // Local fallback creation
-    const localPkg = {
-      id: `pkg-${Date.now()}`,
-      slug: newPkg.slug || `pkg-${Date.now()}`,
-      ...newPkg
-    }
-    packages.value.unshift(localPkg)
-    setStored('raseel_packages', packages.value)
-    return localPkg
-  }
-
-  // Alias addPackage -> createPackage for existing callers
-  const addPackage = createPackage
-
-  // Live API: Update package via PUT /api/v1/admin/packages/{id}
-  const updatePackage = async (id, updatedFields) => {
-    const idx = packages.value.findIndex(p => String(p.id) === String(id) || p.slug === id)
-    const existing = idx !== -1 ? packages.value[idx] : {}
-    const merged = { ...existing, ...updatedFields }
-    const payload = preparePackagePayload(merged)
-
-    try {
-      const res = await packagesApi.update(id, payload)
-      const updated = res.data?.data || res.data
-      if (updated && idx !== -1) {
-        packages.value[idx] = updated
-        setStored('raseel_packages', packages.value)
-        return updated
-      }
-    } catch (err) {
-      console.warn('API package update failed, updating local state:', err.message)
-    }
-
-    if (idx !== -1) {
-      packages.value[idx] = merged
-      setStored('raseel_packages', packages.value)
-      return packages.value[idx]
-    }
-    return null
-  }
-
-  // Live API: Delete package via DELETE /api/v1/admin/packages/{id}
-  const deletePackage = async (id) => {
-    try {
-      await packagesApi.delete(id)
-    } catch (err) {
-      console.warn('API package deletion failed, updating local state:', err.message)
-    }
-
-    const idx = packages.value.findIndex(p => String(p.id) === String(id) || p.slug === id)
-    if (idx !== -1) {
-      packages.value.splice(idx, 1)
-      setStored('raseel_packages', packages.value)
-      return true
-    }
-    return false
-  }
+  const resource = useResource({
+    api: packagesApi,
+    prepare: preparePackagePayload,
+    labels: { fetch: 'تعذر تحميل البرامج السياحية.', create: 'تعذر إضافة البرنامج.', update: 'تعذر تحديث البرنامج.', remove: 'تعذر حذف البرنامج.' }
+  })
 
   const toggleFeatured = async (id) => {
-    const pkg = packages.value.find(p => String(p.id) === String(id) || p.slug === id)
-    if (pkg) {
-      const newFeatured = !pkg.featured
-      pkg.featured = newFeatured
-      setStored('raseel_packages', packages.value)
-      try {
-        await packagesApi.update(id, { featured: newFeatured })
-      } catch (e) {}
-    }
+    const pkg = resource.find(id)
+    if (!pkg) return { success: false, message: 'البرنامج غير موجود.' }
+    return resource.update(id, { featured: !pkg.featured })
   }
 
   return {
-    packages,
-    loading,
-    fetchPackages,
-    getPackageBySlug,
-    createPackage,
-    addPackage,
-    updatePackage,
-    deletePackage,
+    packages: resource.items,
+    loading: resource.loading,
+    loaded: resource.loaded,
+    error: resource.error,
+    fetchPackages: resource.fetchAll,
+    getPackageBySlug: resource.find,
+    fetchPackageBySlug: resource.fetchOne,
+    createPackage: resource.create,
+    addPackage: resource.create,
+    updatePackage: resource.update,
+    deletePackage: resource.remove,
     toggleFeatured
   }
 })

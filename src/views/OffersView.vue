@@ -78,7 +78,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useOffersStore } from '../stores/offersStore'
@@ -86,6 +86,11 @@ import { useOffersStore } from '../stores/offersStore'
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const offersStore = useOffersStore()
+
+// Catalog data comes from the API
+onMounted(() => {
+  if (!offersStore.loaded) offersStore.fetchOffers()
+})
 
 const specialOffersData = computed(() => offersStore.offers)
 </script>

@@ -103,12 +103,17 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useReviewsStore } from '../stores/reviewsStore'
 
 const langStore = useLanguageStore()
 const reviewsStore = useReviewsStore()
+
+// Catalog data comes from the API
+onMounted(() => {
+  if (!reviewsStore.loaded) reviewsStore.fetchReviews()
+})
 
 const reviewsData = computed(() => reviewsStore.reviews.filter(r => r.approved !== false))
 
