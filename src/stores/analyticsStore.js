@@ -1,83 +1,74 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { analyticsApi } from '../services/api.js'
 
+const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+// "2026-03" -> "مارس"
+const monthLabel = (ym) => MONTHS_AR[Number(String(ym).split('-')[1]) - 1] || ym
+
 export const useAnalyticsStore = defineStore('analytics', () => {
-  // Key KPIs from Proposal Page 5
+  // Everything here comes from GET /admin/analytics; nothing is pre-filled with sample numbers.
+  const loaded = ref(false)
+  const loading = ref(false)
+  const error = ref('')
+
   const kpis = ref({
-    visitors: '48.2K',
-    visitorsGrowth: '+18%',
-    bookings: '1,284',
-    bookingsGrowth: '+24%',
-    conversionRate: '2.7%',
-    conversionGrowth: '+0.4%',
-    activeAgents: '37',
-    activeAgentsGrowth: '+9'
+    bookings: null,
+    pendingBookings: null,
+    revenueKwd: null,
+    b2bNetRevenueKwd: null,
+    activeAgents: null,
+    // No web-analytics source is connected yet; the API returns null for these.
+    visitors: null,
+    conversionRate: null
   })
+  const bookingsByStatus = ref({})
+  const monthlyData = ref([])
+  const topPackages = ref([])
+  const trafficTrackingConnected = ref(false)
 
-  // Traffic Sources
-  const trafficSources = ref([
-    { name: 'جوجل (عضوي ومباشر)', enName: 'Google Search', percent: 46, color: '#3B82F6' },
-    { name: 'وسائل التواصل الاجتماعي', enName: 'Social Media', percent: 28, color: '#EC4899' },
-    { name: 'زيارات مباشرة', enName: 'Direct Traffic', percent: 16, color: '#10B981' },
-    { name: 'حملات إعلانية مدفوعة', enName: 'Paid Ads', percent: 10, color: '#F59E0B' }
-  ])
+  const monthlyMax = computed(() => Math.max(1, ...monthlyData.value.map(m => m.count)))
 
-  // Top Performing Packages
-  const topPackages = ref([
-    { name: 'شرم الشيخ - 5 أيام', bookings: 92, score: 98 },
-    { name: 'الغردقة - 4 أيام', bookings: 76, score: 85 },
-    { name: 'إسطنبول - 7 أيام', bookings: 61, score: 74 },
-    { name: 'الأقصر وأسوان كروز', bookings: 48, score: 62 },
-    { name: 'دبي - 5 أيام', bookings: 41, score: 55 }
-  ])
-
-  // Monthly bookings chart
-  const monthlyData = ref([
-    { month: 'يناير', count: 68 },
-    { month: 'فبراير', count: 82 },
-    { month: 'مارس', count: 95 },
-    { month: 'أبريل', count: 110 },
-    { month: 'مايو', count: 125 },
-    { month: 'يونيو', count: 140 },
-    { month: 'يوليو', count: 165 },
-    { month: 'أغسطس', count: 180 },
-    { month: 'سبتمبر', count: 145 },
-    { month: 'أكتوبر', count: 130 },
-    { month: 'نوفمبر', count: 115 },
-    { month: 'ديسمبر', count: 135 }
-  ])
-
-  // SEO Snippet Preview settings
-  const seoConfig = ref({
-    siteTitle: 'شركة رسيل للسياحة والسفر | حجز رحلات وفنادق وطيران من الكويت',
-    siteUrl: 'https://raseeltravels.com.kw',
-    metaDescription: 'اكتشف أرقى العروض السياحية وحجوزات الطيران والفنادق مع شركة رسيل للسياحة والسفر في الكويت. برامج سياحية متكاملة، وبوابة خاصة للوكلاء B2B بأسعار تنافسية.',
-    rating: 4.9,
-    reviewsCount: 312,
-    startingPrice: '145 د.ك'
-  })
-
-  // Live API: Fetch analytics dashboard data
   const fetchAnalytics = async () => {
+    loading.value = true
+    error.value = ''
     try {
       const res = await analyticsApi.getDashboard()
-      const data = res.data?.data || res.data
-      if (data && data.kpis) {
-        if (data.kpis.bookings) kpis.value.bookings = String(data.kpis.bookings)
-        if (data.kpis.active_agents) kpis.value.activeAgents = String(data.kpis.active_agents)
+      const data = res.data?.data || {}
+      kpis.value = {
+        bookings: data.total_bookings ?? null,
+        pendingBookings: data.pending_bookings ?? null,
+        revenueKwd: data.total_revenue_kwd ?? null,
+        b2bNetRevenueKwd: data.b2b_net_revenue_kwd ?? null,
+        activeAgents: data.active_agents ?? null,
+        visitors: data.kpis?.visitors ?? null,
+        conversionRate: data.kpis?.conversion_rate ?? null
       }
+      bookingsByStatus.value = data.bookings_by_status || {}
+      monthlyData.value = (data.monthly_bookings || []).map(m => ({ key: m.month, month: monthLabel(m.month), count: m.count }))
+      topPackages.value = (data.top_packages || []).map(p => ({ name: p.title?.ar || p.slug, bookings: p.bookings }))
+      trafficTrackingConnected.value = Boolean(data.traffic_tracking_connected)
+      loaded.value = true
+      return { success: true }
     } catch (err) {
-      console.warn('Could not fetch analytics from API:', err.message)
+      error.value = err.response?.data?.message || 'تعذر تحميل الإحصائيات من الخادم.'
+      return { success: false, message: error.value }
+    } finally {
+      loading.value = false
     }
   }
 
   return {
+    loaded,
+    loading,
+    error,
     kpis,
-    trafficSources,
-    topPackages,
+    bookingsByStatus,
     monthlyData,
-    seoConfig,
+    monthlyMax,
+    topPackages,
+    trafficTrackingConnected,
     fetchAnalytics
   }
 })
