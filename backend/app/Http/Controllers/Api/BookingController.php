@@ -282,7 +282,7 @@ class BookingController extends Controller
     {
         $user = $request->user();
 
-        $query = Booking::with('package');
+        $query = Booking::with(['package', 'b2bAgent']);
 
         if ($user->agent_id) {
             $query->where('b2b_agent_id', $user->agent_id);

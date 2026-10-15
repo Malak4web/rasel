@@ -49,7 +49,8 @@ class BookingResource extends JsonResource
             'is_b2b' => (bool) $this->is_b2b,
             'isB2B' => (bool) $this->is_b2b,
             'b2b_agent_id' => $this->b2b_agent_id,
-            'agentId' => $this->b2b_agent_id ? ('AGT-'.(900 + $this->b2b_agent_id)) : null,
+            // The real code from b2b_agents (it was computed as AGT-(900+id), which drifts from agent_code).
+            'agentId' => $this->relationLoaded('b2bAgent') ? $this->b2bAgent?->agent_code : null,
             'user_id' => $this->user_id,
             'package' => new PackageResource($this->whenLoaded('package')),
             'b2b_agent' => new B2bAgentResource($this->whenLoaded('b2bAgent')),
