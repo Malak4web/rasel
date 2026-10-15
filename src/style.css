@@ -52,3 +52,12 @@
 .gold-border-glow {
   box-shadow: 0 10px 30px -5px rgba(229, 168, 36, 0.25);
 }
+
+/* Shared entrance animation (admin tabs, modals and editors use it across components) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease-out forwards;
+}
