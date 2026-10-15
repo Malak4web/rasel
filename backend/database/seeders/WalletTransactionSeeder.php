@@ -4,98 +4,61 @@ namespace Database\Seeders;
 
 use App\Models\B2bAgent;
 use App\Models\Booking;
-use App\Models\WalletTransaction;
 use Illuminate\Database\Seeder;
 
+/**
+ * Builds every demo wallet from ledger entries, so that for each agency
+ * wallet_balance_kwd == sum(credits) - sum(debits) and every wallet-paid booking has its debit.
+ */
 class WalletTransactionSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Demo balance each agency should end up with, after its wallet-paid bookings are debited.
      */
+    private const TARGET_BALANCES = [
+        'AGT-901' => 1450.000,
+        'AGT-902' => 820.000,
+        'AGT-903' => 0.000,
+        'AGT-904' => 3200.000,
+        'AGT-905' => 120.000,
+    ];
+
+    private const OPENING_DESCRIPTIONS = [
+        'AGT-901' => 'شحن رصيد افتتاحي معتمد للمحفظة - وكالة الأفق',
+        'AGT-902' => 'إيداع بنكي - تحويل مصرفي معتمد (مسار العالم)',
+        'AGT-904' => 'شحن رصيد VIP سنوي - مجموعة الفهد',
+        'AGT-905' => 'رصيد افتتاحي متبقي - شركة النورس',
+    ];
+
     public function run(): void
     {
-        $agent901 = B2bAgent::where('agent_code', 'AGT-901')->first();
-        $agent902 = B2bAgent::where('agent_code', 'AGT-902')->first();
-        $agent904 = B2bAgent::where('agent_code', 'AGT-904')->first();
-        $agent905 = B2bAgent::where('agent_code', 'AGT-905')->first();
+        foreach (self::TARGET_BALANCES as $code => $target) {
+            $agent = B2bAgent::where('agent_code', $code)->first();
 
-        $bookingB2B8801 = Booking::where('booking_code', 'B2B-8801')->first();
+            // Re-running the seeder must not duplicate an existing ledger.
+            if (! $agent || $agent->walletTransactions()->exists()) {
+                continue;
+            }
 
-        // Initial credit transactions
-        if ($agent901) {
-            WalletTransaction::firstOrCreate(
-                [
-                    'b2b_agent_id' => $agent901->id,
-                    'description' => 'شحن رصيد افتتاحي معتمد للمحفظة - وكالة الأفق',
-                ],
-                [
-                    'type' => 'credit',
-                    'amount_kwd' => 1943.000,
-                    'balance_after_kwd' => 1943.000,
-                    'reference_booking_id' => null,
-                ]
-            );
+            $walletBookings = Booking::where('b2b_agent_id', $agent->id)
+                ->where('payment_method', 'wallet')
+                ->where('payment_status', 'مدفوع من المحفظة')
+                ->orderBy('id')
+                ->get();
 
-            // Deduct for booking B2B-8801
-            if ($bookingB2B8801) {
-                WalletTransaction::firstOrCreate(
-                    [
-                        'b2b_agent_id' => $agent901->id,
-                        'reference_booking_id' => $bookingB2B8801->id,
-                    ],
-                    [
-                        'type' => 'debit',
-                        'amount_kwd' => 493.000,
-                        'balance_after_kwd' => 1450.000,
-                        'description' => 'سداد حجز رحلة شرم الشيخ (B2B-8801) من المحفظة',
-                    ]
+            $opening = round($target + (float) $walletBookings->sum('net_price_kwd'), 3);
+
+            if ($opening > 0) {
+                $agent->creditWallet($opening, self::OPENING_DESCRIPTIONS[$code] ?? 'رصيد افتتاحي');
+            }
+
+            foreach ($walletBookings as $booking) {
+                $agent->debitWallet(
+                    (float) $booking->net_price_kwd,
+                    "سداد حجز {$booking->package_name} ({$booking->booking_code}) من المحفظة",
+                    $booking->id
                 );
             }
-        }
-
-        if ($agent902) {
-            WalletTransaction::firstOrCreate(
-                [
-                    'b2b_agent_id' => $agent902->id,
-                    'description' => 'إيداع بنكي - تحويل مصرفي معتمد (مسار العالم)',
-                ],
-                [
-                    'type' => 'credit',
-                    'amount_kwd' => 820.000,
-                    'balance_after_kwd' => 820.000,
-                    'reference_booking_id' => null,
-                ]
-            );
-        }
-
-        if ($agent904) {
-            WalletTransaction::firstOrCreate(
-                [
-                    'b2b_agent_id' => $agent904->id,
-                    'description' => 'شحن رصيد VIP سنوي - مجموعة الفهد',
-                ],
-                [
-                    'type' => 'credit',
-                    'amount_kwd' => 3200.000,
-                    'balance_after_kwd' => 3200.000,
-                    'reference_booking_id' => null,
-                ]
-            );
-        }
-
-        if ($agent905) {
-            WalletTransaction::firstOrCreate(
-                [
-                    'b2b_agent_id' => $agent905->id,
-                    'description' => 'رصيد افتتاحي متبقي - شركة النورس',
-                ],
-                [
-                    'type' => 'credit',
-                    'amount_kwd' => 120.000,
-                    'balance_after_kwd' => 120.000,
-                    'reference_booking_id' => null,
-                ]
-            );
         }
     }
 }

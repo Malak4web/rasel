@@ -101,6 +101,9 @@ class B2bAgentSeeder extends Seeder
         ];
 
         foreach ($agents as $agent) {
+            // Balances come from ledger entries (WalletTransactionSeeder), never from a direct write.
+            unset($agent['wallet_balance_kwd']);
+
             B2bAgent::updateOrCreate(
                 ['agent_code' => $agent['agent_code']],
                 $agent
