@@ -21,7 +21,7 @@ Route::prefix('v1')->group(function () {
     // =========================================================================
     // 1. Authentication Routes
     // =========================================================================
-    Route::post('/auth/login', [AuthController::class, 'login']);
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout']);

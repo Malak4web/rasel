@@ -31,7 +31,7 @@ class PageSeoSettingController extends Controller
     public function showByRoute(string $identifier): JsonResponse
     {
         $setting = PageSeoSetting::where('page_identifier', $identifier)
-            ->orWhere('path', '/' . ltrim($identifier, '/'))
+            ->orWhere('path', '/'.ltrim($identifier, '/'))
             ->orWhere('path', $identifier)
             ->first();
 
