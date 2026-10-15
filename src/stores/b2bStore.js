@@ -520,47 +520,44 @@ export const useB2BStore = defineStore('b2b', () => {
     const agent = currentAgent.value || registeredAgents.value[0]
     const agentId = agent?.id || 'AGT-901'
 
+    // Agency, price, status and payment status are decided by the server, never sent from here.
     const payload = {
-      is_b2b: true,
-      b2b_agent_id: agent?.numericId || agentId,
-      package_id: bookingData.packageId || 1,
-      package_name: bookingData.packageName || 'برنامج سياحي فاخر',
+      package_id: bookingData.packageId || undefined,
+      package_name: bookingData.packageName || undefined,
       customer_name: bookingData.leadPassenger || 'عميل وكيل B2B',
       customer_phone: bookingData.phone || agent?.phone || '+965 22441188',
       guests_count: Number(bookingData.passengersCount) || 2,
       travel_date: bookingData.travelDate || new Date().toISOString().substring(0, 10),
-      total_price_kwd: Number(bookingData.regularTotalKWD) || 500,
       payment_method: bookingData.paymentStatus === 'مدفوع من المحفظة' ? 'wallet' : 'bank_transfer',
       notes: `حجز وكالة سياحية B2B: ${agent?.companyName || ''}`
     }
 
     try {
-      const res = await bookingsApi.create(payload)
+      const res = await bookingsApi.createAsCustomer(payload)
       const created = res.data?.data || res.data
       if (created) {
         const mapped = {
           id: created.booking_code || created.bookingCode || `B2B-${created.id}`,
           agentId: agentId,
           agentCompany: agent?.companyName || 'وكيل معتمد',
-          packageName: bookingData.packageName || created.package_name || 'برنامج سياحي فاخر',
-          leadPassenger: bookingData.leadPassenger || created.customer_name,
-          passengersCount: Number(bookingData.passengersCount) || 2,
-          travelDate: bookingData.travelDate || created.travel_date,
-          regularTotalKWD: Number(bookingData.regularTotalKWD) || created.total_price_kwd,
-          agentNetTotalKWD: Number(bookingData.agentNetTotalKWD) || created.net_price_kwd,
-          agentProfitKWD: Number(bookingData.agentProfitKWD) || (Number(bookingData.regularTotalKWD || 0) - Number(bookingData.agentNetTotalKWD || 0)),
-          status: created.status || 'مؤكد',
-          paymentStatus: bookingData.paymentStatus || 'مدفوع من المحفظة',
+          packageName: created.package_name || bookingData.packageName || 'برنامج سياحي فاخر',
+          leadPassenger: created.customer_name || bookingData.leadPassenger,
+          passengersCount: Number(created.guests_count) || Number(bookingData.passengersCount) || 2,
+          travelDate: created.travel_date || bookingData.travelDate,
+          regularTotalKWD: Number(created.total_price_kwd) || 0,
+          agentNetTotalKWD: Number(created.net_price_kwd) || 0,
+          agentProfitKWD: Number(created.agent_profit_kwd) || 0,
+          status: created.status,
+          paymentStatus: created.payment_status,
           createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
         }
         b2bBookings.value.unshift(mapped)
         setStored('raseel_b2b_bookings', b2bBookings.value)
 
-        // Deduct wallet if paid via wallet
-        if (bookingData.paymentStatus === 'مدفوع من المحفظة') {
+        // Mirror the debit the server actually made (it is the source of truth for the balance)
+        if (created.payment_status === 'مدفوع من المحفظة') {
           const currentBal = Number(agent?.walletBalanceKWD) || 0
-          const net = Number(bookingData.agentNetTotalKWD) || 0
-          updateAgent(agentId, { walletBalanceKWD: Math.max(0, currentBal - net) })
+          updateAgent(agentId, { walletBalanceKWD: Math.round((currentBal - mapped.agentNetTotalKWD) * 1000) / 1000 })
         }
         return mapped
       }

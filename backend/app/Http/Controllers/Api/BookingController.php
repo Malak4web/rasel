@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Exceptions\InsufficientWalletBalanceException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BookingRequest;
 use App\Http\Resources\BookingResource;
@@ -76,96 +77,94 @@ class BookingController extends Controller
         $user = $request->user();
         $data = $request->validated();
 
-        $package = null;
-        if (! empty($data['package_id'])) {
-            $package = Package::find($data['package_id']);
-        }
+        // Who is booking decides what the client may set:
+        // - anonymous visitor (public route): an inquiry only, priced and reviewed by the server;
+        // - customer (portal route): their own booking; agency users may pay from their own wallet;
+        // - staff (admin route): may set status, attribute to an agent and quote custom trips, never spend a wallet.
+        $isStaff = $user !== null && $user->role !== 'customer';
 
-        // Determine if B2B
-        $isB2b = filter_var($data['is_b2b'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $agent = null;
-
-        if ($user && $user->agent_id) {
-            $isB2b = true;
+        if ($isStaff) {
+            $agent = ! empty($data['b2b_agent_id']) ? B2bAgent::find($data['b2b_agent_id']) : null;
+        } elseif ($user?->agent_id) {
             $agent = $user->agent;
-        } elseif (! empty($data['b2b_agent_id'])) {
-            $isB2b = true;
-            $agent = B2bAgent::find($data['b2b_agent_id']);
+
+            if ($agent && $agent->status !== 'معتمد') {
+                return $this->errorResponse('B2B agent account is not approved.', 403, null, 'B2B_AGENT_NOT_APPROVED');
+            }
         }
 
-        // Generate unique booking code
-        $prefix = $isB2b ? 'B2B-' : 'INQ-';
-        $code = $prefix . mt_rand(1000, 9999);
-        while (Booking::where('booking_code', $code)->exists()) {
-            $code = $prefix . mt_rand(1000, 9999);
-        }
-        $data['booking_code'] = $code;
+        $requestedMethod = $data['payment_method'] ?? null;
 
-        // Snapshot package name
-        if ($package && empty($data['package_name'])) {
-            $data['package_name'] = $package->title_ar;
+        if ($requestedMethod === 'wallet' && ($isStaff || ! $agent)) {
+            return $this->errorResponse(
+                'Wallet payments can only be made by the agency that owns the wallet.',
+                403,
+                null,
+                'WALLET_PAYMENT_FORBIDDEN'
+            );
         }
 
-        // Compute total retail price if not specified
+        $package = ! empty($data['package_id']) ? Package::find($data['package_id']) : null;
         $guestsCount = (int) ($data['guests_count'] ?? 1);
-        if (! isset($data['total_price_kwd']) && $package) {
-            $data['total_price_kwd'] = (float) $package->price_kwd * $guestsCount;
-        }
-        $totalPrice = (float) ($data['total_price_kwd'] ?? 0);
 
-        // B2B Pricing & Wallet Deduction
+        // Price always comes from the catalog; only staff may quote a trip that has no package.
+        $totalPrice = match (true) {
+            $package !== null => round((float) $package->price_kwd * $guestsCount, 3),
+            $isStaff => round((float) ($data['total_price_kwd'] ?? 0), 3),
+            default => 0.000,
+        };
+
         $netPrice = $totalPrice;
         $agentProfit = 0.000;
-        $status = $data['status'] ?? 'قيد المراجعة';
-        $paymentStatus = $data['payment_status'] ?? 'في انتظار التحويل';
-        $paymentMethod = $data['payment_method'] ?? ($isB2b ? 'wallet' : 'inquiry');
+        if ($agent) {
+            $agentProfit = round($totalPrice * ((float) $agent->commission_rate / 100), 3);
+            $netPrice = round($totalPrice - $agentProfit, 3);
+        }
 
-        $walletTx = null;
+        // A trip with no catalog price is quoted by staff later, so there is nothing to debit yet.
+        $payWithWallet = $agent !== null && ! $isStaff && $netPrice > 0 && ($requestedMethod ?? 'wallet') === 'wallet';
 
-        if ($isB2b && $agent) {
-            $data['is_b2b'] = true;
-            $data['b2b_agent_id'] = $agent->id;
+        $fields = [
+            'package_id' => $package?->id,
+            'package_name' => $package?->title_ar ?? ($data['package_name'] ?? null),
+            'customer_name' => $data['customer_name'],
+            'customer_email' => $data['customer_email'] ?? null,
+            'customer_phone' => $data['customer_phone'],
+            'guests_count' => $guestsCount,
+            'travel_date' => $data['travel_date'] ?? null,
+            'notes' => $data['notes'] ?? null,
+            'total_price_kwd' => $totalPrice,
+            'net_price_kwd' => $netPrice,
+            'agent_profit_kwd' => $agentProfit,
+            'is_b2b' => $agent !== null,
+            'b2b_agent_id' => $agent?->id,
+            'user_id' => $user?->id,
+            'status' => $isStaff ? ($data['status'] ?? 'قيد المراجعة') : 'قيد المراجعة',
+            'payment_status' => $isStaff ? ($data['payment_status'] ?? 'في انتظار التحويل') : 'في انتظار التحويل',
+            'payment_method' => match (true) {
+                $payWithWallet => 'wallet',
+                $agent !== null || $isStaff => ($requestedMethod === 'wallet' ? null : $requestedMethod) ?? 'bank_transfer',
+                default => 'inquiry',
+            },
+        ];
 
-            $commissionRate = (float) $agent->commission_rate;
-            $discount = round($totalPrice * ($commissionRate / 100), 3);
-            $netPrice = max(0, round($totalPrice - $discount, 3));
-            $agentProfit = $discount;
+        // Booking row, wallet debit, ledger entry and agent stats commit together or not at all.
+        $booking = DB::transaction(function () use ($fields, $agent, $payWithWallet, $netPrice, $totalPrice) {
+            $booking = Booking::create($fields + [
+                'booking_code' => Booking::generateCode($agent ? 'B2B-' : 'INQ-'),
+            ]);
 
-            if ($paymentMethod === 'wallet') {
-                $currentBalance = (float) $agent->wallet_balance_kwd;
-                if ($currentBalance >= $netPrice) {
-                    // Atomically debit wallet
-                    $walletTx = $agent->debitWallet(
-                        $netPrice,
-                        "سداد حجز {$code} ({$agent->company_name})"
-                    );
-                    $status = 'مؤكد';
-                    $paymentStatus = 'مدفوع من المحفظة';
-                } else {
-                    $status = 'قيد المراجعة';
-                    $paymentStatus = 'في انتظار التحويل (رصيد المحفظة غير كافٍ)';
+            if ($payWithWallet) {
+                try {
+                    $agent->debitWallet($netPrice, "سداد حجز {$booking->booking_code} ({$agent->company_name})", $booking->id);
+                    $booking->update(['status' => 'مؤكد', 'payment_status' => 'مدفوع من المحفظة']);
+                } catch (InsufficientWalletBalanceException) {
+                    $booking->update(['payment_status' => 'في انتظار التحويل (رصيد المحفظة غير كافٍ)']);
                 }
             }
-        }
 
-        $data['net_price_kwd'] = $netPrice;
-        $data['agent_profit_kwd'] = $agentProfit;
-        $data['status'] = $status;
-        $data['payment_status'] = $paymentStatus;
-        $data['payment_method'] = $paymentMethod;
-
-        if ($user) {
-            $data['user_id'] = $user->id;
-        }
-
-        $booking = DB::transaction(function () use ($data, $walletTx, $agent, $status, $totalPrice) {
-            $booking = Booking::create($data);
-
-            if ($walletTx) {
-                $walletTx->update(['reference_booking_id' => $booking->id]);
-            }
-
-            if ($status === 'مؤكد' && $agent) {
+            if ($booking->status === 'مؤكد' && $agent) {
                 $agent->increment('total_bookings');
                 $agent->increment('total_revenue_kwd', $totalPrice);
             }

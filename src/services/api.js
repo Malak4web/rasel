@@ -92,6 +92,8 @@ export const b2bApi = {
 
 export const bookingsApi = {
   create: (data) => apiClient.post('/bookings', data),
+  // Authenticated portal booking: the server resolves the agency from the token and prices it from the catalog
+  createAsCustomer: (data) => apiClient.post('/customer/bookings', data),
   customerBookings: () => apiClient.get('/customer/bookings'),
   getAll: (params) => apiClient.get('/admin/bookings', { params }),
   getById: (id) => apiClient.get(`/admin/bookings/${id}`),

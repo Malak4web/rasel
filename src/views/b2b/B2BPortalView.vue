@@ -333,6 +333,7 @@ const openDirectBooking = (pkg) => {
 
 const submitB2BBooking = () => {
   b2bStore.createB2BBooking({
+    packageId: bookingForm.value.selectedPkg.slug || bookingForm.value.selectedPkg.id,
     packageName: bookingForm.value.selectedPkg.title.ar,
     leadPassenger: bookingForm.value.leadPassenger,
     passengersCount: bookingForm.value.passengersCount,

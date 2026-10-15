@@ -298,17 +298,23 @@ class ControllersAndResourcesTest extends TestCase
         $res = $this->actingAs($customerUser, 'sanctum')
             ->postJson('/api/v1/customer/bookings', $bookingPayload);
 
+        // Price is computed server-side from the catalog: the client-sent 500 is ignored.
+        $expectedTotal = round((float) $package->price_kwd * 2, 3);
+        $expectedProfit = round($expectedTotal * 0.20, 3);
+        $expectedNet = round($expectedTotal - $expectedProfit, 3);
+
         $res->assertStatus(201)
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.is_b2b', true)
             ->assertJsonPath('data.status', 'مؤكد')
-            ->assertJsonPath('data.payment_status', 'مدفوع من المحفظة')
-            ->assertJsonPath('data.net_price_kwd', 400) // 500 - 20% = 400
-            ->assertJsonPath('data.agent_profit_kwd', 100);
+            ->assertJsonPath('data.payment_status', 'مدفوع من المحفظة');
+        $this->assertEqualsWithDelta($expectedTotal, $res->json('data.total_price_kwd'), 0.0005);
+        $this->assertEqualsWithDelta($expectedNet, $res->json('data.net_price_kwd'), 0.0005);
+        $this->assertEqualsWithDelta($expectedProfit, $res->json('data.agent_profit_kwd'), 0.0005);
 
         // 4.3 Verify wallet was atomically debited by net price
         $agent->refresh();
-        $this->assertEquals('600.000', (string) $agent->wallet_balance_kwd);
+        $this->assertEqualsWithDelta(1000 - $expectedNet, (float) $agent->wallet_balance_kwd, 0.0005);
 
         // 4.4 Verify transaction ledger record exists
         $tx = WalletTransaction::where('b2b_agent_id', $agent->id)
@@ -316,8 +322,8 @@ class ControllersAndResourcesTest extends TestCase
             ->first();
 
         $this->assertNotNull($tx);
-        $this->assertEquals('400.000', (string) $tx->amount_kwd);
-        $this->assertEquals('600.000', (string) $tx->balance_after_kwd);
+        $this->assertEqualsWithDelta($expectedNet, (float) $tx->amount_kwd, 0.0005);
+        $this->assertEqualsWithDelta(1000 - $expectedNet, (float) $tx->balance_after_kwd, 0.0005);
 
         // Cleanup
         Booking::where('customer_phone', '+965 91122334')->delete();

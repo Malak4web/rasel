@@ -789,6 +789,7 @@ const submitBooking = async () => {
   }
 
   const newBooking = await b2bStore.createB2BBooking({
+    packageId: selectedPkg.value?.slug || selectedPkg.value?.id,
     packageName: selectedPkg.value?.title?.ar || selectedPkg.value?.title,
     leadPassenger: bookingForm.value.leadPassenger,
     passengersCount: bookingForm.value.passengersCount,

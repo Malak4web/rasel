@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Exceptions\InsufficientWalletBalanceException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
 
 class B2bAgent extends Model
 {
@@ -56,36 +59,53 @@ class B2bAgent extends Model
     }
 
     /**
-     * Credit funds to wallet and create transaction record.
+     * Credit funds to the wallet and record the ledger entry, under a row lock.
      */
     public function creditWallet(float $amount, string $description, ?int $referenceBookingId = null): WalletTransaction
     {
-        $newBalance = (float) $this->wallet_balance_kwd + $amount;
-        $this->update(['wallet_balance_kwd' => $newBalance]);
-
-        return $this->walletTransactions()->create([
-            'type' => 'credit',
-            'amount_kwd' => $amount,
-            'balance_after_kwd' => $newBalance,
-            'description' => $description,
-            'reference_booking_id' => $referenceBookingId,
-        ]);
+        return $this->applyWalletMovement('credit', $amount, $description, $referenceBookingId);
     }
 
     /**
-     * Debit funds from wallet and create transaction record.
+     * Debit funds from the wallet and record the ledger entry, under a row lock.
+     *
+     * @throws InsufficientWalletBalanceException when the locked balance cannot cover the amount
      */
     public function debitWallet(float $amount, string $description, ?int $referenceBookingId = null): WalletTransaction
     {
-        $newBalance = max(0, (float) $this->wallet_balance_kwd - $amount);
-        $this->update(['wallet_balance_kwd' => $newBalance]);
+        return $this->applyWalletMovement('debit', $amount, $description, $referenceBookingId);
+    }
 
-        return $this->walletTransactions()->create([
-            'type' => 'debit',
-            'amount_kwd' => $amount,
-            'balance_after_kwd' => $newBalance,
-            'description' => $description,
-            'reference_booking_id' => $referenceBookingId,
-        ]);
+    /**
+     * Re-read the balance with SELECT ... FOR UPDATE so concurrent movements serialize,
+     * then write the new balance and its ledger row in the same transaction.
+     */
+    private function applyWalletMovement(string $type, float $amount, string $description, ?int $referenceBookingId): WalletTransaction
+    {
+        $amount = round($amount, 3);
+
+        if ($amount <= 0) {
+            throw new InvalidArgumentException('Wallet movement amount must be positive.');
+        }
+
+        return DB::transaction(function () use ($type, $amount, $description, $referenceBookingId) {
+            $balance = round((float) static::whereKey($this->getKey())->lockForUpdate()->value('wallet_balance_kwd'), 3);
+
+            if ($type === 'debit' && $amount > $balance) {
+                throw new InsufficientWalletBalanceException($balance, $amount);
+            }
+
+            $newBalance = round($type === 'debit' ? $balance - $amount : $balance + $amount, 3);
+
+            $this->forceFill(['wallet_balance_kwd' => $newBalance])->save();
+
+            return $this->walletTransactions()->create([
+                'type' => $type,
+                'amount_kwd' => $amount,
+                'balance_after_kwd' => $newBalance,
+                'description' => $description,
+                'reference_booking_id' => $referenceBookingId,
+            ]);
+        });
     }
 }

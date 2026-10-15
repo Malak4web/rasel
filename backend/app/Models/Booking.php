@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
+use RuntimeException;
 
 class Booking extends Model
 {
@@ -62,5 +64,22 @@ class Booking extends Model
     public function walletTransaction(): HasOne
     {
         return $this->hasOne(WalletTransaction::class, 'reference_booking_id');
+    }
+
+    /**
+     * Generate a unique booking code such as "INQ-7K3P9QXZ" (36^8 combinations per prefix).
+     * Retries are bounded so a pathological collision run fails loudly instead of looping forever.
+     */
+    public static function generateCode(string $prefix, int $maxAttempts = 10): string
+    {
+        for ($attempt = 0; $attempt < $maxAttempts; $attempt++) {
+            $code = $prefix . strtoupper(Str::random(8));
+
+            if (! static::where('booking_code', $code)->exists()) {
+                return $code;
+            }
+        }
+
+        throw new RuntimeException("Unable to generate a unique booking code after {$maxAttempts} attempts.");
     }
 }

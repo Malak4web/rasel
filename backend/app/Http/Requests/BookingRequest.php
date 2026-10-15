@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Package;
 use Illuminate\Foundation\Http\FormRequest;
 
 class BookingRequest extends FormRequest
@@ -79,6 +80,12 @@ class BookingRequest extends FormRequest
 
         if ($this->has('isB2B') && ! $this->has('is_b2b')) {
             $merge['is_b2b'] = $this->isB2B;
+        }
+
+        // The storefront identifies packages by slug; resolve it so pricing can use the catalog row.
+        $packageRef = $merge['package_id'] ?? $this->input('package_id');
+        if (is_string($packageRef) && $packageRef !== '' && ! ctype_digit($packageRef)) {
+            $merge['package_id'] = Package::where('slug', $packageRef)->value('id') ?? $packageRef;
         }
 
         if (! empty($merge)) {
