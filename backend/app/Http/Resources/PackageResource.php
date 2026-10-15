@@ -14,18 +14,6 @@ class PackageResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        // Format itinerary: if loaded or directly accessible
-        $itinerary = null;
-        if ($this->relationLoaded('itineraryDays')) {
-            $itinerary = PackageItineraryDayResource::collection($this->itineraryDays);
-        } elseif (isset($this->itinerary) && is_array($this->itinerary)) {
-            $itinerary = $this->itinerary;
-        } elseif ($this->relationLoaded('itinerary_days')) {
-            $itinerary = PackageItineraryDayResource::collection($this->itinerary_days);
-        } else {
-            $itinerary = PackageItineraryDayResource::collection($this->itineraryDays()->get());
-        }
-
         return [
             'id' => $this->id,
             'slug' => $this->slug,
@@ -86,7 +74,8 @@ class PackageResource extends JsonResource
             'overview_en' => $this->overview_en,
             'included' => $this->included ?? ['ar' => [], 'en' => []],
             'excluded' => $this->excluded ?? ['ar' => [], 'en' => []],
-            'itinerary' => $itinerary,
+            // Only when eager-loaded: lazy-loading here ran one query per package inside booking lists (N+1).
+            'itinerary' => PackageItineraryDayResource::collection($this->whenLoaded('itineraryDays')),
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),
         ];
