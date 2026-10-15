@@ -32,10 +32,10 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Destination Filter -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">
+          <label for="packages-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">
             📍 {{ langStore.t({ ar: 'تصفية حسب الوجهة', en: 'Destination' }) }}
           </label>
-          <select v-model="filters.destination" data-testid="filter-destination" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+          <select id="packages-field-1" v-model="filters.destination" data-testid="filter-destination" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
             <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
             <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
               {{ langStore.t(dest.name) }}
@@ -45,28 +45,28 @@
 
         <!-- Duration Filter -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">
+          <label for="packages-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">
             ⏳ {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
           </label>
-          <select v-model="filters.duration" data-testid="filter-duration" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+          <select id="packages-field-2" v-model="filters.duration" data-testid="filter-duration" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
             <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
           </select>
         </div>
 
         <!-- Max Price Filter -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">
+          <label for="packages-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">
             💰 {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold">{{ filters.maxPrice }} د.ك</span>
           </label>
-          <input type="range" min="50" :max="MAX_PRICE" step="25" v-model.number="filters.maxPrice" class="w-full accent-amber-500 mt-2" />
+          <input id="packages-field-3" type="range" min="50" :max="MAX_PRICE" step="25" v-model.number="filters.maxPrice" class="w-full accent-amber-500 mt-2" />
         </div>
 
         <!-- Sort By -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">
+          <label for="packages-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">
             ⚡ {{ langStore.t({ ar: 'ترتيب حسب', en: 'Sort By' }) }}
           </label>
-          <select v-model="filters.sort" data-testid="filter-sort" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+          <select id="packages-field-4" v-model="filters.sort" data-testid="filter-sort" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
             <option value="featured">{{ langStore.t({ ar: 'الأكثر شعبية وتميزاً', en: 'Popularity' }) }}</option>
             <option value="price-asc">{{ langStore.t({ ar: 'السعر: من الأقل للأعلى', en: 'Price: Low to High' }) }}</option>
             <option value="price-desc">{{ langStore.t({ ar: 'السعر: من الأعلى للأقل', en: 'Price: High to Low' }) }}</option>

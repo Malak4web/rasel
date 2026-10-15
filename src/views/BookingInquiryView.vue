@@ -50,33 +50,33 @@
       <form v-else @submit.prevent="submitForm" class="space-y-6 text-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-2">
+            <label for="booking-inquiry-field-1" class="block text-xs font-bold text-slate-700 mb-2">
               {{ langStore.t({ ar: 'الاسم الكامل *', en: 'Full Name *' }) }}
             </label>
-            <input v-model="form.customerName" required type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" :placeholder="langStore.t({ ar: 'مثال: ناصر الصباح', en: 'e.g. Nasser Al-Sabah' })" />
+            <input id="booking-inquiry-field-1" v-model="form.customerName" required type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" :placeholder="langStore.t({ ar: 'مثال: ناصر الصباح', en: 'e.g. Nasser Al-Sabah' })" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-2">
+            <label for="booking-inquiry-field-2" class="block text-xs font-bold text-slate-700 mb-2">
               {{ langStore.t({ ar: 'رقم الهاتف / الواتساب *', en: 'Phone / WhatsApp *' }) }}
             </label>
-            <input v-model="form.phone" required type="tel" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" placeholder="+965 22284645" />
+            <input id="booking-inquiry-field-2" v-model="form.phone" required type="tel" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" placeholder="+965 22284645" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-2">
+            <label for="booking-inquiry-field-3" class="block text-xs font-bold text-slate-700 mb-2">
               {{ langStore.t({ ar: 'البريد الإلكتروني', en: 'Email' }) }}
             </label>
-            <input v-model="form.email" type="email" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" placeholder="user@example.com" />
+            <input id="booking-inquiry-field-3" v-model="form.email" type="email" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" placeholder="user@example.com" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-2">
+            <label for="booking-inquiry-field-4" class="block text-xs font-bold text-slate-700 mb-2">
               {{ langStore.t({ ar: 'الوجهة أو البرنامج المطلوب *', en: 'Package / Destination *' }) }}
             </label>
-            <select v-model="form.packageId" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+            <select id="booking-inquiry-field-4" v-model="form.packageId" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
               <option v-for="pkg in packagesStore.packages" :key="pkg.slug" :value="pkg.slug">{{ langStore.t(pkg.title) }}</option>
               <option value="">{{ langStore.t({ ar: 'رحلة مخصصة خاصة', en: 'Custom trip' }) }}</option>
             </select>
@@ -85,25 +85,25 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-2">
+            <label for="booking-inquiry-field-5" class="block text-xs font-bold text-slate-700 mb-2">
               {{ langStore.t({ ar: 'عدد المسافرين *', en: 'Travelers Count *' }) }}
             </label>
-            <input v-model="form.travelersCount" required type="number" min="1" max="50" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" />
+            <input id="booking-inquiry-field-5" v-model="form.travelersCount" required type="number" min="1" max="50" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-2">
+            <label for="booking-inquiry-field-6" class="block text-xs font-bold text-slate-700 mb-2">
               {{ langStore.t({ ar: 'تاريخ السفر المفضل', en: 'Travel Date' }) }}
             </label>
-            <input v-model="form.travelDate" type="date" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" />
+            <input id="booking-inquiry-field-6" v-model="form.travelDate" type="date" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-2">
+          <label for="booking-inquiry-field-7" class="block text-xs font-bold text-slate-700 mb-2">
             {{ langStore.t({ ar: 'تفاصيل أو طلبات خاصة (تذاكر طيران، فنادق معينة، إلخ)', en: 'Special Requests & Notes' }) }}
           </label>
-          <textarea v-model="form.notes" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" :placeholder="langStore.t({ ar: 'اكتب لنا أي رغبات تود إضافتها للبرنامج...', en: 'Add any specific requirements...' })"></textarea>
+          <textarea id="booking-inquiry-field-7" v-model="form.notes" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors" :placeholder="langStore.t({ ar: 'اكتب لنا أي رغبات تود إضافتها للبرنامج...', en: 'Add any specific requirements...' })"></textarea>
         </div>
 
         <div v-if="submitError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ submitError }}</div>

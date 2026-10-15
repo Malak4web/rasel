@@ -59,8 +59,8 @@
                 <button
                   @click="notifyStore.remove(toast.id)"
                   class="text-slate-400 hover:text-amber-400 text-xs font-bold p-1 rounded-lg hover:bg-slate-900 transition-colors"
-                >
-                  ✕
+                 aria-label="إغلاق">
+                  <span aria-hidden="true">✕</span>
                 </button>
               </div>
               <p class="text-xs text-slate-300 font-medium leading-relaxed mt-1 break-words">

@@ -182,11 +182,11 @@
             {{ langStore.currentLang === 'ar' ? 'EN' : 'عربي' }}
           </button>
           
-          <button @click="mobileMenuOpen = !mobileMenuOpen" class="p-2 rounded-xl bg-slate-900 text-slate-200 hover:bg-slate-800 transition-colors border border-slate-800">
-            <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen" aria-controls="mobile-menu" :aria-label="mobileMenuOpen ? langStore.t({ ar: 'إغلاق القائمة', en: 'Close menu' }) : langStore.t({ ar: 'فتح القائمة', en: 'Open menu' })" class="p-2 rounded-xl bg-slate-900 text-slate-200 hover:bg-slate-800 transition-colors border border-slate-800">
+            <svg v-if="!mobileMenuOpen" aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
-            <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg v-else aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
           </button>
@@ -195,7 +195,7 @@
     </div>
 
     <!-- Mobile Drawer Menu (Deep Luxury Slate) -->
-    <div v-if="mobileMenuOpen" class="xl:hidden bg-slate-950 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2 shadow-2xl animate-fadeIn text-slate-200">
+    <div v-if="mobileMenuOpen" id="mobile-menu" class="xl:hidden bg-slate-950 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2 shadow-2xl animate-fadeIn text-slate-200">
       <div class="grid grid-cols-2 gap-2 pb-3 mb-3 border-b border-slate-800">
         <template v-if="authStore.isLoggedIn">
           <router-link

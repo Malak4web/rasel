@@ -55,10 +55,10 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Filter 1: Destination -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2">
+              <label for="home-field-1" class="block text-xs font-bold text-slate-700 mb-2">
                 📍 {{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}
               </label>
-              <select v-model="searchFilter.destination" data-testid="home-destination" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+              <select id="home-field-1" v-model="searchFilter.destination" data-testid="home-destination" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
                 <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
                 <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
                   {{ langStore.t(dest.name) }}
@@ -68,10 +68,10 @@
 
             <!-- Filter 2: Duration -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2">
+              <label for="home-field-2" class="block text-xs font-bold text-slate-700 mb-2">
                 ⏳ {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
               </label>
-              <select v-model="searchFilter.duration" data-testid="home-duration" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+              <select id="home-field-2" v-model="searchFilter.duration" data-testid="home-duration" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
                 <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
               </select>
             </div>

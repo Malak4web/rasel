@@ -90,25 +90,25 @@
         <form v-else @submit.prevent="submitContact" class="space-y-4 text-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'الاسم *', en: 'Your Name *' }) }}</label>
-              <input v-model="contactForm.name" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
+              <label for="contact-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'الاسم *', en: 'Your Name *' }) }}</label>
+              <input id="contact-field-1" v-model="contactForm.name" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الهاتف *', en: 'Phone Number *' }) }}</label>
-              <input v-model="contactForm.phone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="+965 22284645" />
+              <label for="contact-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الهاتف *', en: 'Phone Number *' }) }}</label>
+              <input id="contact-field-2" v-model="contactForm.phone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="+965 22284645" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'البريد الإلكتروني', en: 'Email' }) }}</label>
-              <input v-model="contactForm.email" type="email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
+              <label for="contact-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'البريد الإلكتروني', en: 'Email' }) }}</label>
+              <input id="contact-field-3" v-model="contactForm.email" type="email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'موضوع الرسالة', en: 'Subject' }) }}</label>
-              <select v-model="contactForm.subject" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs">
+              <label for="contact-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'موضوع الرسالة', en: 'Subject' }) }}</label>
+              <select id="contact-field-4" v-model="contactForm.subject" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs">
                 <option value="استفسار عن حجز برنامج">{{ langStore.t({ ar: 'استفسار عن حجز برنامج', en: 'Package Booking Inquiry' }) }}</option>
                 <option value="انضمام وكيل B2B">{{ langStore.t({ ar: 'انضمام وكيل سياحي B2B', en: 'B2B Partner Join' }) }}</option>
                 <option value="طلب رحلة خاصة مخصصة">{{ langStore.t({ ar: 'طلب رحلة خاصة مخصصة', en: 'Custom Itinerary Request' }) }}</option>
@@ -118,8 +118,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'نص الرسالة *', en: 'Message *' }) }}</label>
-            <textarea v-model="contactForm.message" required rows="4" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs"></textarea>
+            <label for="contact-field-5" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'نص الرسالة *', en: 'Message *' }) }}</label>
+            <textarea id="contact-field-5" v-model="contactForm.message" required rows="4" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs"></textarea>
           </div>
 
           <div v-if="sendError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ sendError }}</div>
@@ -147,6 +147,7 @@
           <!-- Clean Map Embed -->
           <div class="h-60 rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative">
             <iframe
+              title="موقع شركة رسيل على الخريطة"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d111244.64694936353!2d47.90481284897095!3d29.375858999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf9c83ce45d983%3A0x6d9f826071efdb2b!2sKuwait%20City!5e0!3m2!1sen!2skw!4v1700000000000!5m2!1sen!2skw"
               width="100%"
               height="100%"

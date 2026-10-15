@@ -424,21 +424,21 @@
     </main>
 
     <!-- ==================== MODAL 1: NEW BOOKING ENGINE ==================== -->
-    <div v-if="showNewBookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto space-y-6 border border-slate-200">
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div>
             <span class="text-xs font-bold text-amber-700 uppercase">💼 بوابة وكلاء رسيل B2B</span>
             <h3 class="text-lg font-black text-slate-900 mt-0.5">إدخال حجز فوري للمسافر</h3>
           </div>
-          <button @click="showNewBookingModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
+          <button @click="showNewBookingModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm" aria-label="إغلاق"><span aria-hidden="true">✕</span></button>
         </div>
 
         <form @submit.prevent="submitBooking" class="space-y-4 text-xs">
           <!-- Package Selector -->
           <div class="space-y-1.5">
-            <label class="block font-bold text-slate-700">اختر البرنامج السياحي *</label>
-            <select v-model="selectedPkg" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs">
+            <label for="customer-dashboard-field-1" class="block font-bold text-slate-700">اختر البرنامج السياحي *</label>
+            <select id="customer-dashboard-field-1" v-model="selectedPkg" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs">
               <option v-for="pkg in packagesStore.packages" :key="pkg.id" :value="pkg">
                 {{ pkg.title?.ar || pkg.title }} — (سعر الجمهور: {{ pkg.priceKWD }} د.ك | صافيك: {{ calculateNetPrice(pkg.priceKWD) }} د.ك)
               </option>
@@ -447,25 +447,25 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700">اسم المسافر الرئيسي (Lead Pax) *</label>
-              <input v-model="bookingForm.leadPassenger" required type="text" placeholder="الاسم المطابق لجواز السفر" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
+              <label for="customer-dashboard-field-2" class="block font-bold text-slate-700">اسم المسافر الرئيسي (Lead Pax) *</label>
+              <input id="customer-dashboard-field-2" v-model="bookingForm.leadPassenger" required type="text" placeholder="الاسم المطابق لجواز السفر" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
 
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700">رقم هاتف المسافر *</label>
-              <input v-model="bookingForm.phone" required type="tel" dir="ltr" placeholder="+965 xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
+              <label for="customer-dashboard-field-3" class="block font-bold text-slate-700">رقم هاتف المسافر *</label>
+              <input id="customer-dashboard-field-3" v-model="bookingForm.phone" required type="tel" dir="ltr" placeholder="+965 xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700">عدد المسافرين *</label>
-              <input v-model.number="bookingForm.passengersCount" min="1" max="50" required type="number" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
+              <label for="customer-dashboard-field-4" class="block font-bold text-slate-700">عدد المسافرين *</label>
+              <input id="customer-dashboard-field-4" v-model.number="bookingForm.passengersCount" min="1" max="50" required type="number" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
 
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700">تاريخ بدء الرحلة *</label>
-              <input v-model="bookingForm.travelDate" required type="date" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
+              <label for="customer-dashboard-field-5" class="block font-bold text-slate-700">تاريخ بدء الرحلة *</label>
+              <input id="customer-dashboard-field-5" v-model="bookingForm.travelDate" required type="date" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
           </div>
 
@@ -496,7 +496,7 @@
     </div>
 
     <!-- ==================== MODAL 2: OFFICIAL VOUCHER & INVOICE ==================== -->
-    <div v-if="showVoucherModal && activeVoucher" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div v-if="showVoucherModal && activeVoucher" v-dialog="() => (showVoucherModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto space-y-6 border border-slate-200 text-slate-900 printable-voucher">
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center gap-3">
@@ -516,7 +516,7 @@
             >
               طباعة القسيمة 🖨️
             </button>
-            <button @click="showVoucherModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm no-print">✕</button>
+            <button @click="showVoucherModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm no-print" aria-label="إغلاق"><span aria-hidden="true">✕</span></button>
           </div>
         </div>
 
@@ -579,17 +579,17 @@
     </div>
 
     <!-- ==================== MODAL 3: TOPUP WALLET REQUEST ==================== -->
-    <div v-if="showTopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div v-if="showTopupModal" v-dialog="() => (showTopupModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 border border-slate-200 text-slate-900">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
           <h3 class="text-base font-black text-slate-900">شحن رصيد المحفظة الائتمانية</h3>
-          <button @click="showTopupModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
+          <button @click="showTopupModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm" aria-label="إغلاق"><span aria-hidden="true">✕</span></button>
         </div>
 
         <div class="space-y-4 text-xs">
           <div class="space-y-1.5">
-            <label class="block font-bold text-slate-700">المبلغ المراد شحنه (د.ك) *</label>
-            <input v-model.number="topupAmount" min="50" step="10" type="number" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-bold font-mono text-sm" />
+            <label for="customer-dashboard-field-6" class="block font-bold text-slate-700">المبلغ المراد شحنه (د.ك) *</label>
+            <input id="customer-dashboard-field-6" v-model.number="topupAmount" min="50" step="10" type="number" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-bold font-mono text-sm" />
           </div>
 
           <div class="grid grid-cols-3 gap-2">

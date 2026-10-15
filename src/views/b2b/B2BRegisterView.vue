@@ -47,13 +47,13 @@
       <form v-else @submit.prevent="submitRegistration" class="space-y-6 text-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اسم شركة / مكتب السياحة *', en: 'Agency / Company Name *' }) }}</label>
-            <input v-model="form.companyName" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" :placeholder="langStore.t({ ar: 'مثال: شركة المسار للسفريات', en: 'e.g. Al-Masar Travel Agency' })" />
+            <label for="b2bregister-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اسم شركة / مكتب السياحة *', en: 'Agency / Company Name *' }) }}</label>
+            <input id="b2bregister-field-1" v-model="form.companyName" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" :placeholder="langStore.t({ ar: 'مثال: شركة المسار للسفريات', en: 'e.g. Al-Masar Travel Agency' })" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'الدولة ومقر العمل *', en: 'Country & Location *' }) }}</label>
-            <select v-model="form.country" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs">
+            <label for="b2bregister-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'الدولة ومقر العمل *', en: 'Country & Location *' }) }}</label>
+            <select id="b2bregister-field-2" v-model="form.country" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs">
               <option value="الكويت">الكويت</option>
               <option value="السعودية">المملكة العربية السعودية</option>
               <option value="الإمارات">دولة الإمارات العربية المتحدة</option>
@@ -67,31 +67,31 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم السجل التجاري (CR) *', en: 'Commercial Registration (CR) *' }) }}</label>
-            <input v-model="form.crNumber" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="CR-992019" />
+            <label for="b2bregister-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم السجل التجاري (CR) *', en: 'Commercial Registration (CR) *' }) }}</label>
+            <input id="b2bregister-field-3" v-model="form.crNumber" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="CR-992019" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الترخيص السياحي *', en: 'Tourism License Number *' }) }}</label>
-            <input v-model="form.licenseNumber" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="TR-KW-10294" />
+            <label for="b2bregister-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الترخيص السياحي *', en: 'Tourism License Number *' }) }}</label>
+            <input id="b2bregister-field-4" v-model="form.licenseNumber" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="TR-KW-10294" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اسم المسؤول / مدير الحسابات *', en: 'Contact Person Name *' }) }}</label>
-            <input v-model="form.contactPerson" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
+            <label for="b2bregister-field-5" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اسم المسؤول / مدير الحسابات *', en: 'Contact Person Name *' }) }}</label>
+            <input id="b2bregister-field-5" v-model="form.contactPerson" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الهاتف والواتساب التجاري *', en: 'Agency Phone / WhatsApp *' }) }}</label>
-            <input v-model="form.phone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="+965 22xxxxxx" />
+            <label for="b2bregister-field-6" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الهاتف والواتساب التجاري *', en: 'Agency Phone / WhatsApp *' }) }}</label>
+            <input id="b2bregister-field-6" v-model="form.phone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="+965 22xxxxxx" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'البريد الإلكتروني للوكالة *', en: 'Agency Email *' }) }}</label>
-          <input v-model="form.email" required type="email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="b2b@youragency.com" />
+          <label for="b2bregister-field-7" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'البريد الإلكتروني للوكالة *', en: 'Agency Email *' }) }}</label>
+          <input id="b2bregister-field-7" v-model="form.email" required type="email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="b2b@youragency.com" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">

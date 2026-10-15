@@ -112,9 +112,9 @@
             <form @submit.prevent="handleFormLogin" class="space-y-4">
               <!-- Email Input -->
               <div class="space-y-1.5">
-                <label class="block text-xs font-bold text-slate-700">البريد الإلكتروني</label>
+                <label for="login-field-1" class="block text-xs font-bold text-slate-700">البريد الإلكتروني</label>
                 <div class="relative">
-                  <input
+                  <input id="login-field-1"
                     v-model="email"
                     type="email"
                     required
@@ -128,9 +128,9 @@
 
               <!-- Password Input -->
               <div class="space-y-1.5">
-                <label class="block text-xs font-bold text-slate-700">كلمة المرور</label>
+                <label for="login-field-2" class="block text-xs font-bold text-slate-700">كلمة المرور</label>
                 <div class="relative">
-                  <input
+                  <input id="login-field-2"
                     v-model="password"
                     :type="showPassword ? 'text' : 'password'"
                     required

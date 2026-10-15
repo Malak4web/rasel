@@ -214,10 +214,10 @@
     </div>
 
     <!-- MODAL: SUBMIT NEW B2B BOOKING (Light Theme) -->
-    <div v-if="showNewBookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm animate-fadeIn">
+    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm animate-fadeIn">
       <div class="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-        <button @click="showNewBookingModal = false" class="absolute top-4 left-4 rtl:left-auto rtl:right-4 p-2 text-slate-400 hover:text-slate-700">
-          ✕
+        <button @click="showNewBookingModal = false" class="absolute top-4 left-4 rtl:left-auto rtl:right-4 p-2 text-slate-400 hover:text-slate-700" aria-label="إغلاق">
+          <span aria-hidden="true">✕</span>
         </button>
 
         <div class="pb-6 border-b border-slate-100">
@@ -229,8 +229,8 @@
         <form @submit.prevent="submitB2BBooking" class="space-y-4 pt-6 text-sm">
           <div v-if="submitError" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">{{ submitError }}</div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر البرنامج السياحي *</label>
-            <select v-model="bookingForm.selectedPkg" @change="onPackageSelect" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs">
+            <label for="b2bportal-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">اختر البرنامج السياحي *</label>
+            <select id="b2bportal-field-1" v-model="bookingForm.selectedPkg" @change="onPackageSelect" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs">
               <option v-for="pkg in packagesData" :key="pkg.id" :value="pkg">
                 {{ pkg.title.ar }} - (سعر الجمهور: {{ pkg.priceKWD }} د.ك / صافي الوكيل: {{ calculateNetPrice(pkg.priceKWD) }} د.ك)
               </option>
@@ -239,25 +239,25 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم المسافر الرئيسي (Lead Pax) *</label>
-              <input v-model="bookingForm.leadPassenger" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" placeholder="مطابق للجواز" />
+              <label for="b2bportal-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">اسم المسافر الرئيسي (Lead Pax) *</label>
+              <input id="b2bportal-field-2" v-model="bookingForm.leadPassenger" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" placeholder="مطابق للجواز" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم هاتف المسافر *</label>
-              <input v-model="bookingForm.passengerPhone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" placeholder="+965 xxxxxxxx" />
+              <label for="b2bportal-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">رقم هاتف المسافر *</label>
+              <input id="b2bportal-field-3" v-model="bookingForm.passengerPhone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" placeholder="+965 xxxxxxxx" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">عدد المسافرين *</label>
-              <input v-model.number="bookingForm.passengersCount" required type="number" min="1" max="50" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
+              <label for="b2bportal-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">عدد المسافرين *</label>
+              <input id="b2bportal-field-4" v-model.number="bookingForm.passengersCount" required type="number" min="1" max="50" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">تاريخ بدء الرحلة *</label>
-              <input v-model="bookingForm.travelDate" required type="date" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
+              <label for="b2bportal-field-5" class="block text-xs font-bold text-slate-700 mb-1.5">تاريخ بدء الرحلة *</label>
+              <input id="b2bportal-field-5" v-model="bookingForm.travelDate" required type="date" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" />
             </div>
           </div>
 

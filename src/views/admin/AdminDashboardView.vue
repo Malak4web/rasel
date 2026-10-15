@@ -3,8 +3,8 @@
     <!-- MOBILE TOP BAR -->
     <header class="lg:hidden bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-850 shadow-md z-40">
       <div class="flex items-center gap-3">
-        <button @click="sidebarOpen = !sidebarOpen" class="p-2 rounded-xl bg-slate-900 text-amber-400 hover:bg-slate-800 transition-colors">
-          <span class="text-xl">☰</span>
+        <button @click="sidebarOpen = !sidebarOpen" :aria-expanded="sidebarOpen" :aria-label="sidebarOpen ? 'إغلاق القائمة' : 'فتح القائمة'" class="p-2 rounded-xl bg-slate-900 text-amber-400 hover:bg-slate-800 transition-colors">
+          <span class="text-xl" aria-hidden="true">☰</span>
         </button>
         <div class="h-9 px-2.5 py-1 bg-slate-950 rounded-xl border border-amber-500/30 flex items-center">
           <img src="/logo.png" alt="Raseel Travels" class="h-6 w-auto object-contain" />
@@ -32,8 +32,8 @@
           <div class="h-11 px-3 py-1 bg-slate-950 rounded-2xl border border-amber-500/40 flex items-center shadow-inner">
             <img src="/logo.png" alt="Raseel Travels" class="h-8 w-auto object-contain" />
           </div>
-          <button @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white p-1">
-            ✕
+          <button @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white p-1" aria-label="إغلاق">
+            <span aria-hidden="true">✕</span>
           </button>
         </div>
 
@@ -1374,38 +1374,38 @@
             <form @submit.prevent="saveGlobalSeo" class="space-y-5 text-xs">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">اسم الموقع العام (Site Brand Name)</label>
-                  <input v-model="seoStore.globalSeo.siteName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
+                  <label for="admin-dashboard-field-1" class="block font-bold text-slate-700 mb-1">اسم الموقع العام (Site Brand Name)</label>
+                  <input id="admin-dashboard-field-1" v-model="seoStore.globalSeo.siteName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">عنوان الميتا الافتراضي (Default Meta Title)</label>
-                  <input v-model="seoStore.globalSeo.defaultTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
+                  <label for="admin-dashboard-field-2" class="block font-bold text-slate-700 mb-1">عنوان الميتا الافتراضي (Default Meta Title)</label>
+                  <input id="admin-dashboard-field-2" v-model="seoStore.globalSeo.defaultTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
                 </div>
               </div>
 
               <div>
-                <label class="block font-bold text-slate-700 mb-1">الوصف الافتراضي لمحركات البحث (Meta Description)</label>
-                <textarea v-model="seoStore.globalSeo.defaultDescription" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300"></textarea>
+                <label for="admin-dashboard-field-3" class="block font-bold text-slate-700 mb-1">الوصف الافتراضي لمحركات البحث (Meta Description)</label>
+                <textarea id="admin-dashboard-field-3" v-model="seoStore.globalSeo.defaultDescription" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300"></textarea>
                 <div class="text-[10px] text-slate-400 mt-1">العدد المثالي للأحرف: 140 - 160 حرف لظهور مثالي في نتائج بحث جوجل.</div>
               </div>
 
               <div>
-                <label class="block font-bold text-slate-700 mb-1">الكلمات المفتاحية العامة (Meta Keywords)</label>
-                <input v-model="seoStore.globalSeo.defaultKeywords" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
+                <label for="admin-dashboard-field-4" class="block font-bold text-slate-700 mb-1">الكلمات المفتاحية العامة (Meta Keywords)</label>
+                <input id="admin-dashboard-field-4" v-model="seoStore.globalSeo.defaultKeywords" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">الرابط المعياري الأساسي (Canonical URL)</label>
-                  <input v-model="seoStore.globalSeo.canonicalBase" type="url" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
+                  <label for="admin-dashboard-field-5" class="block font-bold text-slate-700 mb-1">الرابط المعياري الأساسي (Canonical URL)</label>
+                  <input id="admin-dashboard-field-5" v-model="seoStore.globalSeo.canonicalBase" type="url" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">معرف جوجل للتحليلات (GA4 ID)</label>
-                  <input v-model="seoStore.globalSeo.googleAnalyticsId" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
+                  <label for="admin-dashboard-field-6" class="block font-bold text-slate-700 mb-1">معرف جوجل للتحليلات (GA4 ID)</label>
+                  <input id="admin-dashboard-field-6" v-model="seoStore.globalSeo.googleAnalyticsId" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">حساب X / Twitter</label>
-                  <input v-model="seoStore.globalSeo.twitterHandle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" />
+                  <label for="admin-dashboard-field-7" class="block font-bold text-slate-700 mb-1">حساب X / Twitter</label>
+                  <input id="admin-dashboard-field-7" v-model="seoStore.globalSeo.twitterHandle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" />
                 </div>
               </div>
 
@@ -1525,7 +1525,7 @@
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-2 text-xs">محتوى ملف Robots.txt</label>
+              <label for="robots-txt-editor" class="block font-bold text-slate-700 mb-2 text-xs">محتوى ملف Robots.txt</label>
               <textarea id="robots-txt-editor" v-model="seoStore.robotsTxt" :placeholder="seoStore.defaultRobotsTxt" rows="9" dir="ltr" class="w-full p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed"></textarea>
               <p class="mt-1 text-[11px] text-slate-500">اتركه فارغاً لاستخدام الملف الافتراضي المعروض. يُنشر على <span class="font-mono">/robots.txt</span>، وخريطة الموقع على <span class="font-mono">/sitemap.xml</span>.</p>
             </div>
@@ -1647,6 +1647,7 @@
     <!-- ==================== LUXURY SLIDE-OVER DRAWER (من الجنب بشكل شيك) ==================== -->
     <div
       v-if="activeDrawer"
+      v-dialog="closeDrawer"
       class="fixed inset-0 z-50 overflow-hidden"
     >
       <!-- Backdrop -->
@@ -1672,8 +1673,8 @@
           <button
             @click="closeDrawer"
             class="w-8 h-8 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-sm font-bold transition-colors"
-          >
-            ✕
+           aria-label="إغلاق">
+            <span aria-hidden="true">✕</span>
           </button>
         </div>
 
@@ -1682,29 +1683,29 @@
           <!-- 1. DESTINATION DRAWER FORM -->
           <div v-if="activeDrawer === 'destination'" class="space-y-4">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">اسم الوجهة بالعربية *</label>
-              <input v-model="drawerData.nameAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="مثال: شرم الشيخ" />
+              <label for="admin-dashboard-field-8" class="block font-bold text-slate-700 mb-1">اسم الوجهة بالعربية *</label>
+              <input id="admin-dashboard-field-8" v-model="drawerData.nameAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="مثال: شرم الشيخ" />
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">اسم الوجهة بالإنجليزية</label>
-              <input v-model="drawerData.nameEn" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="e.g. Sharm El Sheikh" />
+              <label for="admin-dashboard-field-9" class="block font-bold text-slate-700 mb-1">اسم الوجهة بالإنجليزية</label>
+              <input id="admin-dashboard-field-9" v-model="drawerData.nameEn" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="e.g. Sharm El Sheikh" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">الدولة بالعربية *</label>
-                <input v-model="drawerData.countryAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="مصر" />
+                <label for="admin-dashboard-field-10" class="block font-bold text-slate-700 mb-1">الدولة بالعربية *</label>
+                <input id="admin-dashboard-field-10" v-model="drawerData.countryAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="مصر" />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">الدولة بالإنجليزية</label>
-                <input v-model="drawerData.countryEn" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="Egypt" />
+                <label for="admin-dashboard-field-11" class="block font-bold text-slate-700 mb-1">الدولة بالإنجليزية</label>
+                <input id="admin-dashboard-field-11" v-model="drawerData.countryEn" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-amber-400" placeholder="Egypt" />
               </div>
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">رابط صورة الوجهة (URL) عالية الدقة</label>
-              <input v-model="drawerData.image" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" placeholder="https://images.unsplash.com/..." />
+              <label for="admin-dashboard-field-12" class="block font-bold text-slate-700 mb-1">رابط صورة الوجهة (URL) عالية الدقة</label>
+              <input id="admin-dashboard-field-12" v-model="drawerData.image" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" placeholder="https://images.unsplash.com/..." />
             </div>
 
             <!-- Live Image Preview -->
@@ -1714,8 +1715,8 @@
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">وصف مختصر للوجهة</label>
-              <textarea v-model="drawerData.descriptionAr" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="شواطئ ساحرة، رحلات سفاري، وأفخم المنتجعات..."></textarea>
+              <label for="admin-dashboard-field-13" class="block font-bold text-slate-700 mb-1">وصف مختصر للوجهة</label>
+              <textarea id="admin-dashboard-field-13" v-model="drawerData.descriptionAr" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="شواطئ ساحرة، رحلات سفاري، وأفخم المنتجعات..."></textarea>
             </div>
 
             <div class="flex items-center gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200">
@@ -1733,35 +1734,35 @@
           <!-- 2. OFFER DRAWER FORM -->
           <div v-if="activeDrawer === 'offer'" class="space-y-4">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">عنوان العرض الترويجي *</label>
-              <input v-model="drawerData.titleAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: عرض عطلة نهاية الأسبوع في إسطنبول" />
+              <label for="admin-dashboard-field-14" class="block font-bold text-slate-700 mb-1">عنوان العرض الترويجي *</label>
+              <input id="admin-dashboard-field-14" v-model="drawerData.titleAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: عرض عطلة نهاية الأسبوع في إسطنبول" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">السعر المخفض (د.ك) *</label>
-                <input v-model.number="drawerData.dealPriceKWD" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
+                <label for="admin-dashboard-field-15" class="block font-bold text-slate-700 mb-1">السعر المخفض (د.ك) *</label>
+                <input id="admin-dashboard-field-15" v-model.number="drawerData.dealPriceKWD" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">السعر الأصلي (د.ك)</label>
-                <input v-model.number="drawerData.originalPriceKWD" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
+                <label for="admin-dashboard-field-16" class="block font-bold text-slate-700 mb-1">السعر الأصلي (د.ك)</label>
+                <input id="admin-dashboard-field-16" v-model.number="drawerData.originalPriceKWD" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">نسبة الخصم %</label>
-                <input v-model.number="drawerData.discountPercent" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
+                <label for="admin-dashboard-field-17" class="block font-bold text-slate-700 mb-1">نسبة الخصم %</label>
+                <input id="admin-dashboard-field-17" v-model.number="drawerData.discountPercent" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">شارة العرض</label>
-                <input v-model="drawerData.badge" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="خصم خاص / موسمي" />
+                <label for="admin-dashboard-field-18" class="block font-bold text-slate-700 mb-1">شارة العرض</label>
+                <input id="admin-dashboard-field-18" v-model="drawerData.badge" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="خصم خاص / موسمي" />
               </div>
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">رابط صورة العرض (URL)</label>
-              <input v-model="drawerData.image" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" />
+              <label for="admin-dashboard-field-19" class="block font-bold text-slate-700 mb-1">رابط صورة العرض (URL)</label>
+              <input id="admin-dashboard-field-19" v-model="drawerData.image" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" />
             </div>
 
             <div v-if="drawerData.image" class="rounded-2xl overflow-hidden border border-slate-200 h-36 relative shadow-inner">
@@ -1769,8 +1770,8 @@
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">تفاصيل ومميزات العرض</label>
-              <textarea v-model="drawerData.descriptionAr" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="يشمل إقامة 5 نجوم، استقبال VIP، رحلة بحرية مجانية..."></textarea>
+              <label for="admin-dashboard-field-20" class="block font-bold text-slate-700 mb-1">تفاصيل ومميزات العرض</label>
+              <textarea id="admin-dashboard-field-20" v-model="drawerData.descriptionAr" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="يشمل إقامة 5 نجوم، استقبال VIP، رحلة بحرية مجانية..."></textarea>
             </div>
             <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
               <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
@@ -1785,34 +1786,34 @@
           <!-- 3. BLOG DRAWER FORM -->
           <div v-if="activeDrawer === 'blog'" class="space-y-4">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">عنوان المقال السياحي *</label>
-              <input v-model="drawerData.titleAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: الدليل الشامل لقضاء عطلة ساحرة في المالديف" />
+              <label for="admin-dashboard-field-21" class="block font-bold text-slate-700 mb-1">عنوان المقال السياحي *</label>
+              <input id="admin-dashboard-field-21" v-model="drawerData.titleAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: الدليل الشامل لقضاء عطلة ساحرة في المالديف" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">التصنيف</label>
-                <input v-model="drawerData.category" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="نصائح سفر / أدلة وجهات" />
+                <label for="admin-dashboard-field-22" class="block font-bold text-slate-700 mb-1">التصنيف</label>
+                <input id="admin-dashboard-field-22" v-model="drawerData.category" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="نصائح سفر / أدلة وجهات" />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">وقت القراءة</label>
-                <input v-model="drawerData.readTime" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="4 دقائق" />
+                <label for="admin-dashboard-field-23" class="block font-bold text-slate-700 mb-1">وقت القراءة</label>
+                <input id="admin-dashboard-field-23" v-model="drawerData.readTime" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="4 دقائق" />
               </div>
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">رابط صورة الغلاف (URL)</label>
-              <input v-model="drawerData.coverImage" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" />
+              <label for="admin-dashboard-field-24" class="block font-bold text-slate-700 mb-1">رابط صورة الغلاف (URL)</label>
+              <input id="admin-dashboard-field-24" v-model="drawerData.coverImage" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" />
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">مقدمة / مقتطف المقال</label>
-              <textarea v-model="drawerData.excerpt" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="نبذة تمهيدية للمقال..."></textarea>
+              <label for="admin-dashboard-field-25" class="block font-bold text-slate-700 mb-1">مقدمة / مقتطف المقال</label>
+              <textarea id="admin-dashboard-field-25" v-model="drawerData.excerpt" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="نبذة تمهيدية للمقال..."></textarea>
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">نص المقال الكامل</label>
-              <textarea v-model="drawerData.content" rows="6" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="تفاصيل المقال السياحي والمعلومات القيمة..."></textarea>
+              <label for="admin-dashboard-field-26" class="block font-bold text-slate-700 mb-1">نص المقال الكامل</label>
+              <textarea id="admin-dashboard-field-26" v-model="drawerData.content" rows="6" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="تفاصيل المقال السياحي والمعلومات القيمة..."></textarea>
             </div>
             <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
               <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
@@ -1828,29 +1829,32 @@
           <!-- 4. REVIEW DRAWER FORM -->
           <div v-if="activeDrawer === 'review'" class="space-y-4">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">اسم العميل *</label>
-              <input v-model="drawerData.name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: يوسف الكندري" />
+              <label for="admin-dashboard-field-27" class="block font-bold text-slate-700 mb-1">اسم العميل *</label>
+              <input id="admin-dashboard-field-27" v-model="drawerData.name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: يوسف الكندري" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">المدينة / الدولة</label>
-                <input v-model="drawerData.location" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="الكويت" />
+                <label for="admin-dashboard-field-28" class="block font-bold text-slate-700 mb-1">المدينة / الدولة</label>
+                <input id="admin-dashboard-field-28" v-model="drawerData.location" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="الكويت" />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">الرحلة أو البرنامج</label>
-                <input v-model="drawerData.trip" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="شرم الشيخ VIP" />
+                <label for="admin-dashboard-field-29" class="block font-bold text-slate-700 mb-1">الرحلة أو البرنامج</label>
+                <input id="admin-dashboard-field-29" v-model="drawerData.trip" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="شرم الشيخ VIP" />
               </div>
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">التقييم بالنجوم: {{ drawerData.rating }} من 5</label>
-              <div class="flex items-center gap-2">
+              <p id="review-rating-label" class="block font-bold text-slate-700 mb-1">التقييم بالنجوم: {{ drawerData.rating }} من 5</p>
+              <div class="flex items-center gap-2" role="radiogroup" aria-labelledby="review-rating-label">
                 <button
                   v-for="star in [1, 2, 3, 4, 5]"
                   :key="star"
                   type="button"
                   @click="drawerData.rating = star"
+                  role="radio"
+                  :aria-checked="star === drawerData.rating"
+                  :aria-label="`${star} من 5`"
                   class="text-2xl transition-transform hover:scale-125"
                 >
                   {{ star <= drawerData.rating ? '⭐' : '☆' }}
@@ -1859,8 +1863,8 @@
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">رأي وتعليق العميل *</label>
-              <textarea v-model="drawerData.comment" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="تجربة ممتازة وخدمة راقية جداً من فريق رسيل للسياحة..."></textarea>
+              <label for="admin-dashboard-field-30" class="block font-bold text-slate-700 mb-1">رأي وتعليق العميل *</label>
+              <textarea id="admin-dashboard-field-30" v-model="drawerData.comment" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="تجربة ممتازة وخدمة راقية جداً من فريق رسيل للسياحة..."></textarea>
             </div>
             <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
               <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
@@ -1873,18 +1877,18 @@
           <!-- 5. FAQ DRAWER FORM -->
           <div v-if="activeDrawer === 'faq'" class="space-y-4">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">التصنيف</label>
-              <input v-model="drawerData.category" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="الحجوزات والدفع / التأشيرات" />
+              <label for="admin-dashboard-field-31" class="block font-bold text-slate-700 mb-1">التصنيف</label>
+              <input id="admin-dashboard-field-31" v-model="drawerData.category" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="الحجوزات والدفع / التأشيرات" />
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">نص السؤال *</label>
-              <input v-model="drawerData.question" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: كيف يمكنني دفع قيمة البرنامج السياحي؟" />
+              <label for="admin-dashboard-field-32" class="block font-bold text-slate-700 mb-1">نص السؤال *</label>
+              <input id="admin-dashboard-field-32" v-model="drawerData.question" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: كيف يمكنني دفع قيمة البرنامج السياحي؟" />
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">نص الإجابة التفصيلية *</label>
-              <textarea v-model="drawerData.answer" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="نوفر الدفع الفوري الآمن عبر بطاقات K-Net والفيزا والماستركارد..."></textarea>
+              <label for="admin-dashboard-field-33" class="block font-bold text-slate-700 mb-1">نص الإجابة التفصيلية *</label>
+              <textarea id="admin-dashboard-field-33" v-model="drawerData.answer" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="نوفر الدفع الفوري الآمن عبر بطاقات K-Net والفيزا والماستركارد..."></textarea>
             </div>
             <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
               <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
@@ -1938,45 +1942,45 @@
             <div v-if="packageSubTab === 'basic'" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">عنوان البرنامج بالعربية *</label>
-                  <input v-model="drawerData.titleAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="مثال: رحلة شرم الشيخ الفاخرة - 5 أيام" />
+                  <label for="admin-dashboard-field-34" class="block font-bold text-slate-700 mb-1">عنوان البرنامج بالعربية *</label>
+                  <input id="admin-dashboard-field-34" v-model="drawerData.titleAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="مثال: رحلة شرم الشيخ الفاخرة - 5 أيام" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">عنوان البرنامج بالإنجليزية</label>
-                  <input v-model="drawerData.titleEn" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="Luxury Sharm El Sheikh - 5 Days" />
+                  <label for="admin-dashboard-field-35" class="block font-bold text-slate-700 mb-1">عنوان البرنامج بالإنجليزية</label>
+                  <input id="admin-dashboard-field-35" v-model="drawerData.titleEn" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="Luxury Sharm El Sheikh - 5 Days" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">الوجهة السياحية بالعربية *</label>
-                  <input list="packageDestList" v-model="drawerData.destination" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="مثال: مصر - شرم الشيخ" />
+                  <label for="admin-dashboard-field-36" class="block font-bold text-slate-700 mb-1">الوجهة السياحية بالعربية *</label>
+                  <input id="admin-dashboard-field-36" list="packageDestList" v-model="drawerData.destination" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="مثال: مصر - شرم الشيخ" />
                   <datalist id="packageDestList">
                     <option v-for="dst in destStore.destinations" :key="dst.id" :value="langStore.t(dst.name)" />
                   </datalist>
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">الوجهة بالإنجليزية</label>
-                  <input v-model="drawerData.destinationEn" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="Egypt - Sharm El Sheikh" />
+                  <label for="admin-dashboard-field-37" class="block font-bold text-slate-700 mb-1">الوجهة بالإنجليزية</label>
+                  <input id="admin-dashboard-field-37" v-model="drawerData.destinationEn" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="Egypt - Sharm El Sheikh" />
                 </div>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">عدد الأيام</label>
-                  <input v-model.number="drawerData.durationDays" @input="drawerData.durationNights = Math.max(1, drawerData.durationDays - 1)" type="number" min="1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
+                  <label for="admin-dashboard-field-38" class="block font-bold text-slate-700 mb-1">عدد الأيام</label>
+                  <input id="admin-dashboard-field-38" v-model.number="drawerData.durationDays" @input="drawerData.durationNights = Math.max(1, drawerData.durationDays - 1)" type="number" min="1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">عدد الليالي</label>
-                  <input v-model.number="drawerData.durationNights" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
+                  <label for="admin-dashboard-field-39" class="block font-bold text-slate-700 mb-1">عدد الليالي</label>
+                  <input id="admin-dashboard-field-39" v-model.number="drawerData.durationNights" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">الشارة بالعربية</label>
-                  <input v-model="drawerData.badgeAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="الأكثر طلباً" />
+                  <label for="admin-dashboard-field-40" class="block font-bold text-slate-700 mb-1">الشارة بالعربية</label>
+                  <input id="admin-dashboard-field-40" v-model="drawerData.badgeAr" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="الأكثر طلباً" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">الشارة بالإنجليزية</label>
-                  <input v-model="drawerData.badgeEn" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="Best Seller" />
+                  <label for="admin-dashboard-field-41" class="block font-bold text-slate-700 mb-1">الشارة بالإنجليزية</label>
+                  <input id="admin-dashboard-field-41" v-model="drawerData.badgeEn" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="Best Seller" />
                 </div>
               </div>
 
@@ -1991,20 +1995,20 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">السعر (د.ك) *</label>
-                    <input v-model.number="drawerData.priceKWD" @input="autoCalculateCurrencies" type="number" class="w-full px-3 py-2 rounded-xl bg-white border border-amber-300 font-mono font-bold text-amber-800 text-xs" />
+                    <label for="admin-dashboard-field-42" class="block font-bold text-slate-700 mb-1">السعر (د.ك) *</label>
+                    <input id="admin-dashboard-field-42" v-model.number="drawerData.priceKWD" @input="autoCalculateCurrencies" type="number" class="w-full px-3 py-2 rounded-xl bg-white border border-amber-300 font-mono font-bold text-amber-800 text-xs" />
                   </div>
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">السعر بالدولار ($)</label>
-                    <input v-model.number="drawerData.priceUSD" type="number" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs" />
+                    <label for="admin-dashboard-field-43" class="block font-bold text-slate-700 mb-1">السعر بالدولار ($)</label>
+                    <input id="admin-dashboard-field-43" v-model.number="drawerData.priceUSD" type="number" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs" />
                   </div>
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">السعر بالجنيه (ج.م)</label>
-                    <input v-model.number="drawerData.priceEGP" type="number" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs" />
+                    <label for="admin-dashboard-field-44" class="block font-bold text-slate-700 mb-1">السعر بالجنيه (ج.م)</label>
+                    <input id="admin-dashboard-field-44" v-model.number="drawerData.priceEGP" type="number" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs" />
                   </div>
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">خصم B2B للوكلاء %</label>
-                    <input v-model.number="drawerData.b2bDiscountPercent" type="number" min="0" max="50" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs" />
+                    <label for="admin-dashboard-field-45" class="block font-bold text-slate-700 mb-1">خصم B2B للوكلاء %</label>
+                    <input id="admin-dashboard-field-45" v-model.number="drawerData.b2bDiscountPercent" type="number" min="0" max="50" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs" />
                   </div>
                 </div>
               </div>
@@ -2012,12 +2016,12 @@
               <!-- Rating & Trust -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">تقييم النجوم ⭐</label>
-                  <input v-model.number="drawerData.rating" type="number" step="0.1" min="1" max="5" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
+                  <label for="admin-dashboard-field-46" class="block font-bold text-slate-700 mb-1">تقييم النجوم ⭐</label>
+                  <input id="admin-dashboard-field-46" v-model.number="drawerData.rating" type="number" step="0.1" min="1" max="5" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">عدد التقييمات المعتمدة</label>
-                  <input v-model.number="drawerData.reviewsCount" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
+                  <label for="admin-dashboard-field-47" class="block font-bold text-slate-700 mb-1">عدد التقييمات المعتمدة</label>
+                  <input id="admin-dashboard-field-47" v-model.number="drawerData.reviewsCount" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs" />
                 </div>
                 <div class="flex items-center gap-2 pt-6">
                   <input id="pkgFeaturedCheck" v-model="drawerData.featured" type="checkbox" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500" />
@@ -2028,12 +2032,12 @@
               <!-- Overview Text -->
               <div class="space-y-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">نبذة عن البرنامج والرحلة (بالعربية) *</label>
-                  <textarea v-model="drawerData.overviewAr" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="برنامج سياحي متكامل لقضاء عطلة استثنائية..."></textarea>
+                  <label for="admin-dashboard-field-48" class="block font-bold text-slate-700 mb-1">نبذة عن البرنامج والرحلة (بالعربية) *</label>
+                  <textarea id="admin-dashboard-field-48" v-model="drawerData.overviewAr" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="برنامج سياحي متكامل لقضاء عطلة استثنائية..."></textarea>
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">نبذة عن البرنامج (بالإنجليزية)</label>
-                  <textarea v-model="drawerData.overviewEn" dir="ltr" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="A comprehensive travel package for an unforgettable stay..."></textarea>
+                  <label for="admin-dashboard-field-49" class="block font-bold text-slate-700 mb-1">نبذة عن البرنامج (بالإنجليزية)</label>
+                  <textarea id="admin-dashboard-field-49" v-model="drawerData.overviewEn" dir="ltr" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" placeholder="A comprehensive travel package for an unforgettable stay..."></textarea>
                 </div>
               </div>
             </div>
@@ -2042,8 +2046,8 @@
             <div v-if="packageSubTab === 'media'" class="space-y-5">
               <!-- Cover Image -->
               <div class="space-y-2">
-                <label class="block font-bold text-slate-700">رابط صورة الغلاف الرئيسية (Cover URL) *</label>
-                <input v-model="drawerData.coverImage" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" />
+                <label for="admin-dashboard-field-50" class="block font-bold text-slate-700">رابط صورة الغلاف الرئيسية (Cover URL) *</label>
+                <input id="admin-dashboard-field-50" v-model="drawerData.coverImage" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-[11px]" />
                 <div v-if="drawerData.coverImage" class="rounded-2xl overflow-hidden border border-slate-200 h-44 relative shadow-inner">
                   <img :src="drawerData.coverImage" alt="Cover Preview" class="w-full h-full object-cover" />
                   <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/60 text-white text-[10px] backdrop-blur-sm">معاينة الغلاف الرئيسي</span>
@@ -2087,8 +2091,8 @@
                       @click="removeGalleryPhoto(idx)"
                       class="absolute top-1.5 left-1.5 w-6 h-6 rounded-lg bg-red-600/90 text-white flex items-center justify-center text-xs opacity-90 hover:opacity-100 hover:scale-110 transition-all shadow-md"
                       title="حذف الصورة"
-                    >
-                      ✕
+                     aria-label="إغلاق">
+                      <span aria-hidden="true">✕</span>
                     </button>
                   </div>
                 </div>
@@ -2141,8 +2145,8 @@
                       @click="removeIncludedItem(idx)"
                       class="p-1 text-slate-400 hover:text-red-600 transition-colors"
                       title="حذف البند"
-                    >
-                      ✕
+                     aria-label="إغلاق">
+                      <span aria-hidden="true">✕</span>
                     </button>
                   </div>
                 </div>
@@ -2189,8 +2193,8 @@
                       @click="removeExcludedItem(idx)"
                       class="p-1 text-slate-400 hover:text-red-600 transition-colors"
                       title="حذف البند"
-                    >
-                      ✕
+                     aria-label="إغلاق">
+                      <span aria-hidden="true">✕</span>
                     </button>
                   </div>
                 </div>
@@ -2238,18 +2242,18 @@
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <label class="block text-[11px] font-bold text-slate-600 mb-1">عنوان اليوم بالعربية *</label>
-                      <input v-model="dayItem.titleAr" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs" placeholder="الاستقبال والوصول الفاخر" />
+                      <label :for="`itinerary-${idx}-title-ar`" class="block text-[11px] font-bold text-slate-600 mb-1">عنوان اليوم بالعربية *</label>
+                      <input :id="`itinerary-${idx}-title-ar`" v-model="dayItem.titleAr" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs" placeholder="الاستقبال والوصول الفاخر" />
                     </div>
                     <div>
-                      <label class="block text-[11px] font-bold text-slate-600 mb-1">عنوان اليوم بالإنجليزية</label>
-                      <input v-model="dayItem.titleEn" type="text" dir="ltr" class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs" placeholder="Arrival & VIP Reception" />
+                      <label :for="`itinerary-${idx}-title-en`" class="block text-[11px] font-bold text-slate-600 mb-1">عنوان اليوم بالإنجليزية</label>
+                      <input :id="`itinerary-${idx}-title-en`" v-model="dayItem.titleEn" type="text" dir="ltr" class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs" placeholder="Arrival & VIP Reception" />
                     </div>
                   </div>
 
                   <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">تفاصيل وجدول أنشطة اليوم بالعربية *</label>
-                    <textarea v-model="dayItem.descAr" rows="2" class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs" placeholder="الاستقبال في المطار والانتقال للفندق واستلام الغرف والراحة..."></textarea>
+                    <label :for="`itinerary-${idx}-desc-ar`" class="block text-[11px] font-bold text-slate-600 mb-1">تفاصيل وجدول أنشطة اليوم بالعربية *</label>
+                    <textarea :id="`itinerary-${idx}-desc-ar`" v-model="dayItem.descAr" rows="2" class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs" placeholder="الاستقبال في المطار والانتقال للفندق واستلام الغرف والراحة..."></textarea>
                   </div>
                 </div>
               </div>
@@ -2260,56 +2264,56 @@
           <div v-if="activeDrawer === 'agent'" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">اسم الوكالة أو الشركة *</label>
-                <input v-model="drawerData.companyName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: وكالة الأفق للسياحة" />
+                <label for="admin-dashboard-field-51" class="block font-bold text-slate-700 mb-1">اسم الوكالة أو الشركة *</label>
+                <input id="admin-dashboard-field-51" v-model="drawerData.companyName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: وكالة الأفق للسياحة" />
               </div>
 
               <div>
-                <label class="block font-bold text-slate-700 mb-1">اسم الشخص المسؤول *</label>
-                <input v-model="drawerData.contactPerson" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: خالد المنصور" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">البريد الإلكتروني *</label>
-                <input v-model="drawerData.email" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="agent@example.com" />
-              </div>
-
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">رقم الهاتف للتواصل *</label>
-                <input v-model="drawerData.phone" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="+965 xxxxxxxx" />
+                <label for="admin-dashboard-field-52" class="block font-bold text-slate-700 mb-1">اسم الشخص المسؤول *</label>
+                <input id="admin-dashboard-field-52" v-model="drawerData.contactPerson" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: خالد المنصور" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">الدولة</label>
-                <input v-model="drawerData.country" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="الكويت" />
+                <label for="admin-dashboard-field-53" class="block font-bold text-slate-700 mb-1">البريد الإلكتروني *</label>
+                <input id="admin-dashboard-field-53" v-model="drawerData.email" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="agent@example.com" />
               </div>
 
               <div>
-                <label class="block font-bold text-slate-700 mb-1">المدينة</label>
-                <input v-model="drawerData.city" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مدينة الكويت" />
+                <label for="admin-dashboard-field-54" class="block font-bold text-slate-700 mb-1">رقم الهاتف للتواصل *</label>
+                <input id="admin-dashboard-field-54" v-model="drawerData.phone" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="+965 xxxxxxxx" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">رقم الترخيص السياحي</label>
-                <input v-model="drawerData.licenseNumber" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="TR-KW-44912" />
+                <label for="admin-dashboard-field-55" class="block font-bold text-slate-700 mb-1">الدولة</label>
+                <input id="admin-dashboard-field-55" v-model="drawerData.country" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="الكويت" />
               </div>
 
               <div>
-                <label class="block font-bold text-slate-700 mb-1">رقم السجل التجاري CR</label>
-                <input v-model="drawerData.crNumber" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="CR-883019" />
+                <label for="admin-dashboard-field-56" class="block font-bold text-slate-700 mb-1">المدينة</label>
+                <input id="admin-dashboard-field-56" v-model="drawerData.city" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مدينة الكويت" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="admin-dashboard-field-57" class="block font-bold text-slate-700 mb-1">رقم الترخيص السياحي</label>
+                <input id="admin-dashboard-field-57" v-model="drawerData.licenseNumber" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="TR-KW-44912" />
+              </div>
+
+              <div>
+                <label for="admin-dashboard-field-58" class="block font-bold text-slate-700 mb-1">رقم السجل التجاري CR</label>
+                <input id="admin-dashboard-field-58" v-model="drawerData.crNumber" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="CR-883019" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">فئة الشريك</label>
-                <select v-model="drawerData.tier" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold">
+                <label for="admin-dashboard-field-59" class="block font-bold text-slate-700 mb-1">فئة الشريك</label>
+                <select id="admin-dashboard-field-59" v-model="drawerData.tier" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold">
                   <option value="Gold Partner">Gold Partner</option>
                   <option value="Silver Partner">Silver Partner</option>
                   <option value="Platinum VIP">Platinum VIP</option>
@@ -2318,8 +2322,8 @@
               </div>
 
               <div>
-                <label class="block font-bold text-emerald-800 mb-1">نسبة الخصم / العمولة (%) *</label>
-                <input v-model.number="drawerData.commissionRate" type="number" min="1" max="50" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-300 font-black text-emerald-800 font-mono" />
+                <label for="admin-dashboard-field-60" class="block font-bold text-emerald-800 mb-1">نسبة الخصم / العمولة (%) *</label>
+                <input id="admin-dashboard-field-60" v-model.number="drawerData.commissionRate" type="number" min="1" max="50" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-300 font-black text-emerald-800 font-mono" />
               </div>
 
               <div>
@@ -2331,8 +2335,8 @@
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">حالة الحساب</label>
-              <select v-model="drawerData.status" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold">
+              <label for="admin-dashboard-field-61" class="block font-bold text-slate-700 mb-1">حالة الحساب</label>
+              <select id="admin-dashboard-field-61" v-model="drawerData.status" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold">
                 <option value="معتمد">معتمد (مفعل بالكامل)</option>
                 <option value="قيد المراجعة">قيد المراجعة (معلق)</option>
                 <option value="موقوف">موقوف مؤقتاً</option>
@@ -2344,18 +2348,18 @@
           <!-- 7. USER DRAWER FORM -->
           <div v-if="activeDrawer === 'user'" class="space-y-4">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">الاسم الكامل *</label>
-              <input v-model="drawerData.name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: د. عبدالرحمن الصباح" />
+              <label for="admin-dashboard-field-62" class="block font-bold text-slate-700 mb-1">الاسم الكامل *</label>
+              <input id="admin-dashboard-field-62" v-model="drawerData.name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="مثال: د. عبدالرحمن الصباح" />
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">البريد الإلكتروني *</label>
-              <input v-model="drawerData.email" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="user@raseeltravels.com.kw" />
+              <label for="admin-dashboard-field-63" class="block font-bold text-slate-700 mb-1">البريد الإلكتروني *</label>
+              <input id="admin-dashboard-field-63" v-model="drawerData.email" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" placeholder="user@raseeltravels.com.kw" />
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">رقم الهاتف</label>
-              <input v-model="drawerData.phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="+965 ..." />
+              <label for="admin-dashboard-field-64" class="block font-bold text-slate-700 mb-1">رقم الهاتف</label>
+              <input id="admin-dashboard-field-64" v-model="drawerData.phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" placeholder="+965 ..." />
             </div>
 
             <div>
@@ -2366,8 +2370,8 @@
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">الدور والصلاحية *</label>
-              <select v-model="drawerData.role" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold">
+              <label for="admin-dashboard-field-65" class="block font-bold text-slate-700 mb-1">الدور والصلاحية *</label>
+              <select id="admin-dashboard-field-65" v-model="drawerData.role" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold">
                 <option v-for="r in Object.values(authStore.ROLES)" :key="r.id" :value="r.id">
                   {{ r.nameAr }}
                 </option>
@@ -2382,18 +2386,18 @@
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">عنوان الميتا في نتائج البحث (Meta Title) *</label>
-              <input v-model="drawerData.title" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
+              <label for="admin-dashboard-field-66" class="block font-bold text-slate-700 mb-1">عنوان الميتا في نتائج البحث (Meta Title) *</label>
+              <input id="admin-dashboard-field-66" v-model="drawerData.title" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">وصف الميتا لمحركات البحث (Meta Description) *</label>
-              <textarea v-model="drawerData.description" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300"></textarea>
+              <label for="admin-dashboard-field-67" class="block font-bold text-slate-700 mb-1">وصف الميتا لمحركات البحث (Meta Description) *</label>
+              <textarea id="admin-dashboard-field-67" v-model="drawerData.description" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300"></textarea>
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">الكلمات المفتاحية (Meta Keywords)</label>
-              <input v-model="drawerData.keywords" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
+              <label for="admin-dashboard-field-68" class="block font-bold text-slate-700 mb-1">الكلمات المفتاحية (Meta Keywords)</label>
+              <input id="admin-dashboard-field-68" v-model="drawerData.keywords" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300" />
             </div>
           </div>
         </div>
@@ -2421,6 +2425,7 @@
     <!-- ==================== LUXURY CONFIRMATION MODAL (بدل confirm المتصفح) ==================== -->
     <div
       v-if="confirmDialog.show"
+      v-dialog="() => (confirmDialog.show = false)"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
       <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
@@ -2453,6 +2458,7 @@
     <!-- ==================== COMMISSION ADJUST MODAL ==================== -->
     <div
       v-if="showCommissionModal && selectedAgentForCommission"
+      v-dialog="() => (showCommissionModal = false)"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
       <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
@@ -2461,7 +2467,7 @@
             <h3 class="text-base font-black text-slate-900">تعديل النسبة الخاصة بالوكيل / العميل</h3>
             <p class="text-xs text-slate-500">{{ selectedAgentForCommission.companyName }}</p>
           </div>
-          <button @click="showCommissionModal = false" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+          <button @click="showCommissionModal = false" class="text-slate-400 hover:text-slate-700 font-bold" aria-label="إغلاق"><span aria-hidden="true">✕</span></button>
         </div>
 
         <div class="space-y-4 text-xs">
@@ -2476,9 +2482,9 @@
           </div>
 
           <div class="space-y-2">
-            <label class="block font-bold text-slate-700">حدد النسبة الجديدة (%)</label>
+            <label for="admin-dashboard-field-69" class="block font-bold text-slate-700">حدد النسبة الجديدة (%)</label>
             <div class="flex items-center gap-3">
-              <input
+              <input id="admin-dashboard-field-69"
                 v-model.number="tempCommissionRate"
                 type="number"
                 min="1"
@@ -2531,6 +2537,7 @@
     <!-- ==================== WALLET TOP-UP / EDIT MODAL ==================== -->
     <div
       v-if="showWalletModal && selectedAgentForWallet"
+      v-dialog="() => (showWalletModal = false)"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
       <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
@@ -2539,7 +2546,7 @@
             <h3 class="text-base font-black text-slate-900">إدارة وشحن محفظة الوكيل</h3>
             <p class="text-xs text-slate-500">{{ selectedAgentForWallet.companyName }}</p>
           </div>
-          <button @click="showWalletModal = false" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+          <button @click="showWalletModal = false" class="text-slate-400 hover:text-slate-700 font-bold" aria-label="إغلاق"><span aria-hidden="true">✕</span></button>
         </div>
 
         <div class="space-y-4 text-xs">
@@ -2568,10 +2575,10 @@
           </div>
 
           <div class="space-y-1.5">
-            <label class="block font-bold text-slate-700">
+            <label for="admin-dashboard-field-70" class="block font-bold text-slate-700">
               {{ walletActionType === 'add' ? 'المبلغ المراد إضافته (د.ك)' : 'المبلغ المراد خصمه (د.ك)' }}
             </label>
-            <input
+            <input id="admin-dashboard-field-70"
               v-model.number="walletAmountInput"
               type="number"
               min="0"
@@ -2615,6 +2622,7 @@
 
     <!-- ==================== B2B VOUCHER & INVOICE MODAL ==================== -->
     <div
+      v-dialog="() => (showB2BVoucherModal = false)"
       v-if="showB2BVoucherModal && selectedB2BVoucher"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
     >
@@ -2637,7 +2645,7 @@
             >
               طباعة القسيمة 🖨️
             </button>
-            <button @click="showB2BVoucherModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm no-print">✕</button>
+            <button @click="showB2BVoucherModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm no-print" aria-label="إغلاق"><span aria-hidden="true">✕</span></button>
           </div>
         </div>
 

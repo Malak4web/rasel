@@ -342,6 +342,8 @@
     <!-- Lightbox Modal for Gallery Images -->
     <div
       v-if="lightboxOpen"
+      v-dialog="() => (lightboxOpen = false)"
+      :aria-label="packageTitleString"
       class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4"
       @click.self="lightboxOpen = false"
     >
@@ -362,10 +364,12 @@
             v-for="(img, idx) in allGalleryPhotos"
             :key="idx"
             @click="activeLightboxImg = img"
+            :aria-label="`صورة ${idx + 1} من ${allGalleryPhotos.length}`"
+            :aria-current="activeLightboxImg === img ? 'true' : undefined"
             class="shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-all"
             :class="activeLightboxImg === img ? 'border-amber-400 scale-105' : 'border-white/30 opacity-60 hover:opacity-100'"
           >
-            <img :src="img" class="w-full h-full object-cover" />
+            <img :src="img" alt="" class="w-full h-full object-cover" />
           </button>
         </div>
       </div>

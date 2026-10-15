@@ -73,11 +73,11 @@
             </div>
 
             <div class="pt-2 flex items-center gap-3">
-              <a :href="companyInfo.instagramUrl" target="_blank" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:text-amber-600 hover:border-amber-400 transition-all">
-                📸
+              <a :href="companyInfo.instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:text-amber-600 hover:border-amber-400 transition-all">
+                <span aria-hidden="true">📸</span>
               </a>
-              <a :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '')" target="_blank" class="w-9 h-9 rounded-xl bg-emerald-500 text-white shadow-sm flex items-center justify-center hover:bg-emerald-600 transition-all">
-                💬
+              <a :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '')" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-xl bg-emerald-500 text-white shadow-sm flex items-center justify-center hover:bg-emerald-600 transition-all">
+                <span aria-hidden="true">💬</span>
               </a>
             </div>
           </div>
