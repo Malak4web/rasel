@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -62,9 +63,45 @@ class Booking extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /**
+     * The wallet debit that paid for this booking (if it was paid from an agency wallet).
+     */
     public function walletTransaction(): HasOne
     {
-        return $this->hasOne(WalletTransaction::class, 'reference_booking_id');
+        return $this->hasOne(WalletTransaction::class, 'reference_booking_id')->where('type', 'debit');
+    }
+
+    /**
+     * The credit that gave the wallet payment back, once the booking was cancelled or removed.
+     */
+    public function refundTransaction(): HasOne
+    {
+        return $this->hasOne(WalletTransaction::class, 'reference_booking_id')->where('type', 'credit');
+    }
+
+    /**
+     * Give a wallet payment back to the agency, at most once per booking.
+     * Returns the refund ledger entry, or null when nothing was paid from a wallet or it was already refunded.
+     */
+    public function refundWalletPayment(string $reason): ?WalletTransaction
+    {
+        return DB::transaction(function () use ($reason) {
+            // Locking the booking row serialises concurrent cancel/delete requests for the same booking.
+            $locked = static::withTrashed()->whereKey($this->getKey())->lockForUpdate()->first();
+
+            $debit = $locked?->walletTransaction()->first();
+            if (! $debit || $locked->refundTransaction()->exists()) {
+                return null;
+            }
+
+            $agent = B2bAgent::withTrashed()->findOrFail($debit->b2b_agent_id);
+
+            return $agent->creditWallet(
+                (float) $debit->amount_kwd,
+                "استرداد حجز {$locked->booking_code} - {$reason}",
+                $locked->id
+            );
+        });
     }
 
     /**

@@ -192,15 +192,29 @@ class BookingController extends Controller
             return $this->errorResponse('Booking not found.', 404);
         }
 
-        $allowedFields = $request->only([
-            'status',
-            'notes',
-            'payment_status',
-            'net_price_kwd',
-            'agent_profit_kwd',
+        // Prices are fixed when the booking is created (and may already have been charged to a wallet),
+        // so only the workflow fields are editable here.
+        $fields = $request->validate([
+            'status' => 'sometimes|in:مؤكد,قيد المراجعة,ملغي',
+            'notes' => 'nullable|string',
+            'payment_status' => 'nullable|string|max:100',
         ]);
 
-        $booking->update($allowedFields);
+        $wasCancelled = $booking->status === 'ملغي';
+        $wasConfirmed = $booking->status === 'مؤكد';
+
+        DB::transaction(function () use ($booking, $fields, $wasCancelled, $wasConfirmed) {
+            $booking->update($fields);
+
+            if (! $wasCancelled && $booking->status === 'ملغي') {
+                if ($booking->refundWalletPayment('إلغاء الحجز')) {
+                    $booking->update(['payment_status' => 'مسترد للمحفظة']);
+                }
+                if ($wasConfirmed) {
+                    $this->reverseAgentStats($booking);
+                }
+            }
+        });
 
         return $this->successResponse(
             new BookingResource($booking->fresh(['package', 'b2bAgent'])),
@@ -219,12 +233,30 @@ class BookingController extends Controller
             return $this->errorResponse('Booking not found.', 404);
         }
 
-        $booking->delete();
+        // Removing a booking that was paid from a wallet gives the money back first.
+        DB::transaction(function () use ($booking) {
+            if ($booking->refundWalletPayment('حذف الحجز')) {
+                $booking->update(['payment_status' => 'مسترد للمحفظة']);
+            }
+            if ($booking->status === 'مؤكد') {
+                $this->reverseAgentStats($booking);
+            }
+            $booking->delete();
+        });
 
         return $this->successResponse(
             null,
             'Booking deleted successfully.'
         );
+    }
+
+    private function reverseAgentStats(Booking $booking): void
+    {
+        $agent = $booking->b2b_agent_id ? B2bAgent::withTrashed()->find($booking->b2b_agent_id) : null;
+        if ($agent && $agent->total_bookings > 0) {
+            $agent->decrement('total_bookings');
+            $agent->decrement('total_revenue_kwd', (float) $booking->total_price_kwd);
+        }
     }
 
     /**
