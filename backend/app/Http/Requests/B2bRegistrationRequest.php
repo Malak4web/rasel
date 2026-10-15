@@ -53,6 +53,9 @@ class B2bRegistrationRequest extends FormRequest
             'license_number' => 'nullable|string|max:100',
             'cr_number' => 'nullable|string|max:100',
             'password' => ['required', 'string', 'confirmed', Password::min(8)->letters()->numbers()],
+            // Commercial registration / tourism licence scans (optional)
+            'documents' => 'nullable|array|max:3',
+            'documents.*' => 'file|mimes:pdf,jpg,jpeg,png|max:10240',
         ];
     }
 }

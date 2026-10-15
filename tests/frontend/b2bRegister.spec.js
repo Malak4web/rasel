@@ -83,3 +83,38 @@ describe('B2B registration (SEC-04 / FE-17 password)', () => {
     expect(wrapper.find('[role="alert"]').exists()).toBe(true)
   })
 })
+
+describe('FE-17: documents are actually uploaded', () => {
+  beforeEach(() => { localStorage.clear(); register.mockReset() })
+
+  it('sends multipart form data with the selected files', async () => {
+    register.mockResolvedValue({ data: { data: { agent_code: 'AGT-911' } } })
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const { useB2BStore } = await import('../../src/stores/b2bStore')
+    const cr = new File(['%PDF-1.4'], 'cr.pdf', { type: 'application/pdf' })
+    await useB2BStore().registerAgent({ companyName: 'X', contactPerson: 'Y', email: 'x@y.z', phone: '1', password: 'Agency-Pass-2026', passwordConfirmation: 'Agency-Pass-2026', documents: [cr] })
+    const body = register.mock.calls[0][0]
+    expect(body).toBeInstanceOf(FormData)
+    expect(body.getAll('documents[]')).toHaveLength(1)
+    expect(body.get('documents[]').name).toBe('cr.pdf')
+    expect(body.get('company_name')).toBe('X')
+  })
+
+  it('keeps sending JSON when no file is attached', async () => {
+    register.mockResolvedValue({ data: { data: { agent_code: 'AGT-912' } } })
+    setActivePinia(createPinia())
+    const { useB2BStore } = await import('../../src/stores/b2bStore')
+    await useB2BStore().registerAgent({ companyName: 'X', contactPerson: 'Y', email: 'x@y.z', phone: '1', password: 'p', passwordConfirmation: 'p', documents: [] })
+    expect(register.mock.calls[0][0]).not.toBeInstanceOf(FormData)
+  })
+
+  it('rejects an .exe before uploading', async () => {
+    const wrapper = await mountView()
+    const input = wrapper.find('#b2b-documents')
+    const exe = new File(['MZ'], 'virus.exe', { type: 'application/x-msdownload' })
+    Object.defineProperty(input.element, 'files', { value: [exe] })
+    await input.trigger('change')
+    expect(wrapper.find('[role="alert"]').text()).toContain('3')
+  })
+})

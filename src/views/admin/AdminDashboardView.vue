@@ -686,6 +686,17 @@
                   <div>📜 رقم الترخيص: <strong class="font-mono">{{ ag.licenseNumber }}</strong> • CR: <strong class="font-mono">{{ ag.crNumber || 'قيد التدقيق' }}</strong></div>
                 </div>
 
+                <div class="text-xs">
+                  <button @click="loadAgentDocuments(ag)" class="text-amber-700 hover:underline font-bold">📎 مستندات الطلب</button>
+                  <ul v-if="agentDocuments[ag.id]" class="mt-1 space-y-1">
+                    <li v-if="!agentDocuments[ag.id].length" class="text-slate-400">لم يرفق مستندات</li>
+                    <li v-for="doc in agentDocuments[ag.id]" :key="doc.id">
+                      <button @click="downloadDocument(doc)" class="text-slate-700 hover:text-amber-700 underline font-mono">{{ doc.original_name }}</button>
+                      <span class="text-slate-400"> ({{ Math.ceil(doc.size_bytes / 1024) }} KB)</span>
+                    </li>
+                  </ul>
+                </div>
+
                 <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                   <button
                     @click="approveAgentHandler(ag.id, 'Gold Partner', 15)"
@@ -3044,6 +3055,22 @@ const saveWalletBalance = async () => {
   notifyStore.notify(`تم تسجيل الحركة. الرصيد الحالي للوكيل (${agent.companyName}): ${result.balance} د.ك`, 'success', 4000, 'رصيد المحفظة')
   walletReasonInput.value = ''
   showWalletModal.value = false
+}
+
+const agentDocuments = ref({})
+
+const loadAgentDocuments = async (agent) => {
+  const result = await b2bStore.fetchAgentDocuments(agent.id)
+  if (!result.success) {
+    notifyStore.notify(result.message, 'error', 5000, 'مستندات الوكالة')
+    return
+  }
+  agentDocuments.value = { ...agentDocuments.value, [agent.id]: result.documents }
+}
+
+const downloadDocument = async (doc) => {
+  const result = await b2bStore.downloadAgentDocument(doc)
+  if (!result.success) notifyStore.notify(result.message, 'error', 5000, 'مستندات الوكالة')
 }
 
 const pendingTopups = computed(() => b2bStore.topupRequests.filter(r => r.status === 'pending'))

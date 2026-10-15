@@ -113,11 +113,15 @@
           </ul>
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
-          <div class="text-xl">📁</div>
+        <label for="b2b-documents" class="block p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1 cursor-pointer hover:bg-slate-100">
+          <div class="text-xl" aria-hidden="true">📁</div>
           <div class="text-xs font-bold text-slate-700">{{ langStore.t({ ar: 'رفع صورة السجل التجاري والترخيص السياحي (اختياري)', en: 'Upload Commercial License (Optional)' }) }}</div>
-          <div class="text-[10px] text-slate-500">PDF, PNG, JPG (Max 10MB)</div>
-        </div>
+          <div class="text-[10px] text-slate-500">{{ langStore.t({ ar: 'حتى 3 ملفات · PDF, PNG, JPG · 10MB لكل ملف', en: 'Up to 3 files · PDF, PNG, JPG · 10MB each' }) }}</div>
+          <input id="b2b-documents" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" class="sr-only" @change="onDocumentsSelected" />
+          <ul v-if="form.documents.length" class="pt-2 text-[11px] text-slate-700 font-mono">
+            <li v-for="f in form.documents" :key="f.name">{{ f.name }} ({{ Math.ceil(f.size / 1024) }} KB)</li>
+          </ul>
+        </label>
 
         <button type="submit" :disabled="submitting" class="w-full disabled:opacity-60 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all">
           {{ langStore.t({ ar: 'إرسال طلب التسجيل واعتماد الوكالة', en: 'Submit Partner Application' }) }}
@@ -149,8 +153,27 @@ const form = ref({
   phone: '',
   email: '',
   password: '',
-  passwordConfirmation: ''
+  passwordConfirmation: '',
+  documents: []
 })
+
+const MAX_DOCS = 3
+const MAX_BYTES = 10 * 1024 * 1024
+const ALLOWED_TYPES = ['application/pdf', 'image/png', 'image/jpeg']
+
+// Same limits as the server (B2bRegistrationRequest), checked early so the user sees them before sending
+const onDocumentsSelected = (event) => {
+  const files = Array.from(event.target.files || [])
+  const bad = files.find(f => !ALLOWED_TYPES.includes(f.type) || f.size > MAX_BYTES)
+  if (files.length > MAX_DOCS || bad) {
+    errorMessage.value = langStore.t({ ar: 'المسموح حتى 3 ملفات PDF أو صور، وكل ملف حتى 10MB.', en: 'Up to 3 PDF/image files, 10MB each.' })
+    event.target.value = ''
+    form.value.documents = []
+    return
+  }
+  errorMessage.value = ''
+  form.value.documents = files
+}
 
 const submitting = ref(false)
 const errorMessage = ref('')

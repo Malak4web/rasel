@@ -11,6 +11,7 @@ use App\Http\Requests\CommissionUpdateRequest;
 use App\Http\Requests\WalletAdjustmentRequest;
 use App\Http\Resources\B2bAgentResource;
 use App\Http\Resources\WalletTransactionResource;
+use App\Models\AgentDocument;
 use App\Models\B2bAgent;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -18,6 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class B2bAgentController extends Controller
 {
@@ -123,8 +125,22 @@ class B2bAgentController extends Controller
     public function register(B2bRegistrationRequest $request): JsonResponse
     {
         $data = $request->validated();
+        $storedPaths = [];
 
-        $agent = DB::transaction(function () use ($data) {
+        try {
+            $agent = $this->createRegistration($request, $data, $storedPaths);
+        } catch (\Throwable $e) {
+            // The transaction rolled back; don't leave orphaned files behind either
+            Storage::disk('local')->delete($storedPaths);
+            throw $e;
+        }
+
+        return $this->registered($agent);
+    }
+
+    private function createRegistration(B2bRegistrationRequest $request, array $data, array &$storedPaths): B2bAgent
+    {
+        return DB::transaction(function () use ($request, $data, &$storedPaths) {
             $agent = B2bAgent::create([
                 'agent_code' => $this->nextAgentCode(),
                 'company_name' => $data['company_name'],
@@ -148,9 +164,25 @@ class B2bAgentController extends Controller
                 'active' => true,
             ]);
 
+            // Private disk: the files are never publicly reachable, staff download them through the API.
+            foreach ($request->file('documents', []) as $file) {
+                $path = $file->store("agent-documents/{$agent->id}", 'local');
+                $storedPaths[] = $path;
+                AgentDocument::create([
+                    'b2b_agent_id' => $agent->id,
+                    'original_name' => mb_substr($file->getClientOriginalName(), 0, 255),
+                    'path' => $path,
+                    'mime_type' => $file->getMimeType(),
+                    'size_bytes' => $file->getSize(),
+                ]);
+            }
+
             return $agent;
         });
+    }
 
+    private function registered(B2bAgent $agent): JsonResponse
+    {
         return $this->successResponse(
             new B2bAgentResource($agent->fresh()),
             'Registration received. Your agency will be reviewed before activation.',

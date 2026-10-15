@@ -152,7 +152,7 @@ export const useB2BStore = defineStore('b2b', () => {
   // there is no local fallback: an application that never reached the server must not look submitted.
   const registerAgent = async (agentData) => {
     try {
-      const res = await b2bApi.register({
+      const fields = {
         company_name: agentData.companyName,
         contact_person: agentData.contactPerson,
         email: agentData.email,
@@ -163,7 +163,15 @@ export const useB2BStore = defineStore('b2b', () => {
         cr_number: agentData.crNumber,
         password: agentData.password,
         password_confirmation: agentData.passwordConfirmation
-      })
+      }
+      const files = Array.from(agentData.documents || [])
+      let body = fields
+      if (files.length) {
+        body = new FormData()
+        Object.entries(fields).forEach(([k, v]) => { if (v !== undefined && v !== null) body.append(k, v) })
+        files.forEach(file => body.append('documents[]', file))
+      }
+      const res = await b2bApi.register(body)
       return { success: true, agent: normalizeAgent(res.data?.data || res.data?.agent) }
     } catch (err) {
       const data = err.response?.data
@@ -268,6 +276,31 @@ export const useB2BStore = defineStore('b2b', () => {
 
   const topUpWallet = (agentId, amount, note = '') => adjustWallet(agentId, { type: 'credit', amount, description: note })
   const topupWallet = topUpWallet
+
+  // ---------------------------------------------------------------- Agency documents (staff)
+  const fetchAgentDocuments = async (agentId) => {
+    try {
+      const res = await b2bApi.getDocuments(apiIdFor(agentId))
+      return { success: true, documents: res.data?.data || [] }
+    } catch (err) {
+      return apiFailure(err, 'تعذر تحميل مستندات الوكالة.')
+    }
+  }
+
+  const downloadAgentDocument = async (doc) => {
+    try {
+      const res = await b2bApi.downloadDocument(doc.id)
+      const url = URL.createObjectURL(res.data)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = doc.original_name
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, 'تعذر تنزيل المستند.')
+    }
+  }
 
   // ---------------------------------------------------------------- Wallet top-up requests
   const topupRequests = ref([])
@@ -437,6 +470,8 @@ export const useB2BStore = defineStore('b2b', () => {
     topUpWallet,
     topupWallet,
     adjustWallet,
+    fetchAgentDocuments,
+    downloadAgentDocument,
     topupRequests,
     fetchTopupRequests,
     requestTopup,

@@ -86,7 +86,13 @@ export const destinationsApi = {
 }
 
 export const b2bApi = {
-  register: (data) => apiClient.post('/b2b/register', data),
+  // Multipart when documents are attached (the default JSON header would make axios serialize the FormData to JSON)
+  getDocuments: (agentId) => apiClient.get(`/admin/b2b-agents/${agentId}/documents`),
+  // Authenticated download (a plain link would not carry the bearer token)
+  downloadDocument: (docId) => apiClient.get(`/admin/agent-documents/${docId}/download`, { responseType: 'blob' }),
+  register: (data) => data instanceof FormData
+    ? apiClient.post('/b2b/register', data, { headers: { 'Content-Type': 'multipart/form-data' } })
+    : apiClient.post('/b2b/register', data),
   getProfile: () => apiClient.get('/customer/b2b-profile'),
   getWallet: () => apiClient.get('/customer/wallet'),
   // Bank-transfer top-up requests (no payment gateway): customers file them, staff approve them
