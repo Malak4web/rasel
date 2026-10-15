@@ -54,7 +54,8 @@ export const useBlogStore = defineStore('blog', () => {
       content_en: contentEn,
       read_time: raw.readTime || '4 دقائق',
       author_name: raw.author?.name || 'فريق تحرير رسيل',
-      is_published: true
+      // Keep the current publication state; editing a draft must not publish it
+      is_published: raw.is_published !== undefined ? Boolean(raw.is_published) : (raw.published !== undefined ? Boolean(raw.published) : true)
     }
   }
 

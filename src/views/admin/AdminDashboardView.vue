@@ -1603,6 +1603,13 @@
                     <td class="p-4 text-center">
                       <div class="flex items-center justify-center gap-1.5">
                         <button
+                          @click="openUserDrawer(u)"
+                          :aria-label="`تعديل ${u.name}`"
+                          class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[10px] font-bold"
+                        >
+                          تعديل ✏️
+                        </button>
+                        <button
                           @click="toggleUserActiveWithFeedback(u)"
                           class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold"
                         >
@@ -1704,6 +1711,12 @@
               <input type="checkbox" id="popularDest" v-model="drawerData.popular" class="w-4 h-4 text-amber-500 rounded accent-amber-500 cursor-pointer" />
               <label for="popularDest" class="text-xs font-bold text-amber-900 cursor-pointer">تمييز كـ "وجهة شائعة ومطلوبة 🔥" في الصفحة الرئيسية</label>
             </div>
+            <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
+              <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
+              <div class="space-y-3 pt-3" dir="ltr">
+                <label class="block text-xs font-bold text-slate-600">Description<textarea v-model="drawerData.en.description" rows="3" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300"></textarea></label>
+              </div>
+            </details>
           </div>
 
           <!-- 2. OFFER DRAWER FORM -->
@@ -1748,6 +1761,14 @@
               <label class="block font-bold text-slate-700 mb-1">تفاصيل ومميزات العرض</label>
               <textarea v-model="drawerData.descriptionAr" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="يشمل إقامة 5 نجوم، استقبال VIP، رحلة بحرية مجانية..."></textarea>
             </div>
+            <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
+              <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
+              <div class="space-y-3 pt-3" dir="ltr">
+                <label class="block text-xs font-bold text-slate-600">Title<input v-model="drawerData.en.title" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300" /></label>
+                <label class="block text-xs font-bold text-slate-600">Badge<input v-model="drawerData.en.badge" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300" /></label>
+                <label class="block text-xs font-bold text-slate-600">Description<textarea v-model="drawerData.en.description" rows="3" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300"></textarea></label>
+              </div>
+            </details>
           </div>
 
           <!-- 3. BLOG DRAWER FORM -->
@@ -1782,6 +1803,15 @@
               <label class="block font-bold text-slate-700 mb-1">نص المقال الكامل</label>
               <textarea v-model="drawerData.content" rows="6" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="تفاصيل المقال السياحي والمعلومات القيمة..."></textarea>
             </div>
+            <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
+              <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
+              <div class="space-y-3 pt-3" dir="ltr">
+                <label class="block text-xs font-bold text-slate-600">Title<input v-model="drawerData.en.title" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300" /></label>
+                <label class="block text-xs font-bold text-slate-600">Category<input v-model="drawerData.en.category" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300" /></label>
+                <label class="block text-xs font-bold text-slate-600">Summary<textarea v-model="drawerData.en.excerpt" rows="3" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300"></textarea></label>
+                <label class="block text-xs font-bold text-slate-600">Content (HTML)<textarea v-model="drawerData.en.content" rows="3" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300"></textarea></label>
+              </div>
+            </details>
           </div>
 
           <!-- 4. REVIEW DRAWER FORM -->
@@ -1821,6 +1851,12 @@
               <label class="block font-bold text-slate-700 mb-1">رأي وتعليق العميل *</label>
               <textarea v-model="drawerData.comment" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="تجربة ممتازة وخدمة راقية جداً من فريق رسيل للسياحة..."></textarea>
             </div>
+            <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
+              <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
+              <div class="space-y-3 pt-3" dir="ltr">
+                <label class="block text-xs font-bold text-slate-600">Comment<textarea v-model="drawerData.en.comment" rows="3" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300"></textarea></label>
+              </div>
+            </details>
           </div>
 
           <!-- 5. FAQ DRAWER FORM -->
@@ -1839,6 +1875,14 @@
               <label class="block font-bold text-slate-700 mb-1">نص الإجابة التفصيلية *</label>
               <textarea v-model="drawerData.answer" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300" placeholder="نوفر الدفع الفوري الآمن عبر بطاقات K-Net والفيزا والماستركارد..."></textarea>
             </div>
+            <details class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" :open="drawerMode === 'add'">
+              <summary class="cursor-pointer font-bold text-slate-700 text-xs">النسخة الإنجليزية (English)</summary>
+              <div class="space-y-3 pt-3" dir="ltr">
+                <label class="block text-xs font-bold text-slate-600">Category<input v-model="drawerData.en.category" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300" /></label>
+                <label class="block text-xs font-bold text-slate-600">Question<input v-model="drawerData.en.question" type="text" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300" /></label>
+                <label class="block text-xs font-bold text-slate-600">Answer<textarea v-model="drawerData.en.answer" rows="3" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300"></textarea></label>
+              </div>
+            </details>
           </div>
 
           <!-- 6. PACKAGE DRAWER FORM (COMPLETE CONTROLS FOR ALL PACKAGE DETAILS) -->
@@ -3137,6 +3181,8 @@ const openDestinationDrawer = (dest = null) => {
     drawerMode.value = 'edit'
     drawerTargetId.value = dest.id
     drawerData.value = {
+      // Existing English texts: kept when only the Arabic fields are edited (FE-09)
+      en: { description: dest.description?.en || '' },
       nameAr: dest.name?.ar || dest.name || '',
       nameEn: dest.name?.en || '',
       countryAr: dest.country?.ar || dest.country || '',
@@ -3149,6 +3195,7 @@ const openDestinationDrawer = (dest = null) => {
     drawerMode.value = 'add'
     drawerTargetId.value = null
     drawerData.value = {
+      en: {},
       nameAr: '',
       nameEn: '',
       countryAr: 'مصر',
@@ -3167,6 +3214,8 @@ const openOfferDrawer = (off = null) => {
     drawerMode.value = 'edit'
     drawerTargetId.value = off.id
     drawerData.value = {
+      // Existing English texts: kept when only the Arabic fields are edited (FE-09)
+      en: { title: off.title?.en || '', badge: off.badge?.en || off.tag?.en || '', description: off.description?.en || '' },
       titleAr: off.title?.ar || off.title || '',
       dealPriceKWD: off.dealPriceKWD || off.offerPriceKWD || 120,
       originalPriceKWD: off.originalPriceKWD || 150,
@@ -3179,6 +3228,7 @@ const openOfferDrawer = (off = null) => {
     drawerMode.value = 'add'
     drawerTargetId.value = null
     drawerData.value = {
+      en: {},
       titleAr: '',
       dealPriceKWD: 120,
       originalPriceKWD: 160,
@@ -3197,6 +3247,8 @@ const openBlogDrawer = (post = null) => {
     drawerMode.value = 'edit'
     drawerTargetId.value = post.id
     drawerData.value = {
+      // Existing English texts: kept when only the Arabic fields are edited (FE-09)
+      en: { title: post.title?.en || '', category: post.category?.en || '', excerpt: post.excerpt?.en || post.summary?.en || '', content: post.content?.en || '' },
       titleAr: post.title?.ar || post.title || '',
       category: post.category?.ar || post.category || 'نصائح سفر',
       readTime: post.readTime || '4 دقائق',
@@ -3208,6 +3260,7 @@ const openBlogDrawer = (post = null) => {
     drawerMode.value = 'add'
     drawerTargetId.value = null
     drawerData.value = {
+      en: {},
       titleAr: '',
       category: 'نصائح سفر',
       readTime: '4 دقائق',
@@ -3225,6 +3278,8 @@ const openReviewDrawer = (rev = null) => {
     drawerMode.value = 'edit'
     drawerTargetId.value = rev.id
     drawerData.value = {
+      // Existing English texts: kept when only the Arabic fields are edited (FE-09)
+      en: { comment: rev.comment?.en || rev.comment_en || '' },
       name: rev.name || '',
       location: rev.location || 'الكويت',
       trip: rev.trip || 'عطلة عائلية',
@@ -3236,6 +3291,7 @@ const openReviewDrawer = (rev = null) => {
     drawerMode.value = 'add'
     drawerTargetId.value = null
     drawerData.value = {
+      en: {},
       name: '',
       location: 'الكويت',
       trip: 'رحلة شرم الشيخ',
@@ -3253,6 +3309,8 @@ const openFaqDrawer = (faq = null) => {
     drawerMode.value = 'edit'
     drawerTargetId.value = faq.id
     drawerData.value = {
+      // Existing English texts: kept when only the Arabic fields are edited (FE-09)
+      en: { category: faq.category?.en || '', question: faq.question?.en || '', answer: faq.answer?.en || '' },
       category: faq.category?.ar || faq.category || 'عام',
       question: faq.question?.ar || faq.question || '',
       answer: faq.answer?.ar || faq.answer || ''
@@ -3261,6 +3319,7 @@ const openFaqDrawer = (faq = null) => {
     drawerMode.value = 'add'
     drawerTargetId.value = null
     drawerData.value = {
+      en: {},
       category: 'الحجوزات والدفع',
       question: '',
       answer: ''
@@ -3408,6 +3467,8 @@ const openPackageDrawer = (pkg = null) => {
     else if (pkg.coverImage) galList = [pkg.coverImage]
 
     drawerData.value = {
+      // Existing English texts: kept when only the Arabic fields are edited (FE-09)
+      en: { included: Array.isArray(pkg.included?.en) ? [...pkg.included.en] : null, excluded: Array.isArray(pkg.excluded?.en) ? [...pkg.excluded.en] : null },
       titleAr: pkg.title?.ar || (typeof pkg.title === 'string' ? pkg.title : ''),
       titleEn: pkg.title?.en || '',
       destination: pkg.destinationName?.ar || (typeof pkg.destinationName === 'string' ? pkg.destinationName : ''),
@@ -3439,6 +3500,7 @@ const openPackageDrawer = (pkg = null) => {
     drawerMode.value = 'add'
     drawerTargetId.value = null
     drawerData.value = {
+      en: {},
       titleAr: '',
       titleEn: '',
       destination: 'مصر - شرم الشيخ',
@@ -3552,7 +3614,7 @@ const submitActiveDrawer = async () => {
         title: { ar: `استكشف سحر ${d.nameAr}`, en: `Discover ${d.nameEn || d.nameAr}` },
         country: { ar: d.countryAr, en: d.countryEn || d.countryAr },
         image: d.image,
-        description: { ar: d.descriptionAr, en: d.descriptionAr },
+        description: { ar: d.descriptionAr, en: enOr(d, 'description', d.descriptionAr) },
         popular: d.popular
       })
       if (!saved.success) {
@@ -3566,7 +3628,7 @@ const submitActiveDrawer = async () => {
         title: { ar: `استكشف سحر ${d.nameAr}`, en: `Discover ${d.nameEn || d.nameAr}` },
         country: { ar: d.countryAr, en: d.countryEn || d.countryAr },
         image: d.image,
-        description: { ar: d.descriptionAr, en: d.descriptionAr },
+        description: { ar: d.descriptionAr, en: enOr(d, 'description', d.descriptionAr) },
         popular: d.popular
       })
       if (!saved.success) {
@@ -3582,14 +3644,14 @@ const submitActiveDrawer = async () => {
     }
     if (drawerMode.value === 'edit') {
       const saved = await offersStore.updateOffer(drawerTargetId.value, {
-        title: { ar: d.titleAr, en: d.titleAr },
+        title: { ar: d.titleAr, en: enOr(d, 'title', d.titleAr) },
         dealPriceKWD: d.dealPriceKWD,
         offerPriceKWD: d.dealPriceKWD,
         originalPriceKWD: d.originalPriceKWD,
         discountPercent: d.discountPercent,
-        badge: { ar: d.badge, en: d.badge },
-        tag: { ar: d.badge, en: d.badge },
-        description: { ar: d.descriptionAr || 'عرض سياحي مميز لفترة محدودة من شركة رسيل للسياحة.', en: 'Special limited time travel offer from Raseel Travels.' },
+        badge: { ar: d.badge, en: enOr(d, 'badge', d.badge) },
+        tag: { ar: d.badge, en: enOr(d, 'badge', d.badge) },
+        description: { ar: d.descriptionAr || 'عرض سياحي مميز لفترة محدودة من شركة رسيل للسياحة.', en: enOr(d, 'description', 'Special limited time travel offer from Raseel Travels.') },
         image: d.image
       })
       if (!saved.success) {
@@ -3599,14 +3661,14 @@ const submitActiveDrawer = async () => {
       notifyStore.notify(`تم تحديث العرض (${d.titleAr}) بنجاح`, 'success', 3500, 'العروض الترويجية')
     } else {
       const saved = await offersStore.addOffer({
-        title: { ar: d.titleAr, en: d.titleAr },
+        title: { ar: d.titleAr, en: enOr(d, 'title', d.titleAr) },
         dealPriceKWD: d.dealPriceKWD,
         offerPriceKWD: d.dealPriceKWD,
         originalPriceKWD: d.originalPriceKWD,
         discountPercent: d.discountPercent,
-        badge: { ar: d.badge, en: d.badge },
-        tag: { ar: d.badge, en: d.badge },
-        description: { ar: d.descriptionAr || 'عرض سياحي مميز لفترة محدودة من شركة رسيل للسياحة.', en: 'Special limited time travel offer from Raseel Travels.' },
+        badge: { ar: d.badge, en: enOr(d, 'badge', d.badge) },
+        tag: { ar: d.badge, en: enOr(d, 'badge', d.badge) },
+        description: { ar: d.descriptionAr || 'عرض سياحي مميز لفترة محدودة من شركة رسيل للسياحة.', en: enOr(d, 'description', 'Special limited time travel offer from Raseel Travels.') },
         image: d.image
       })
       if (!saved.success) {
@@ -3622,14 +3684,14 @@ const submitActiveDrawer = async () => {
     }
     if (drawerMode.value === 'edit') {
       const saved = await blogStore.updatePost(drawerTargetId.value, {
-        title: { ar: d.titleAr, en: d.titleAr },
-        category: { ar: d.category, en: d.category },
+        title: { ar: d.titleAr, en: enOr(d, 'title', d.titleAr) },
+        category: { ar: d.category, en: enOr(d, 'category', d.category) },
         readTime: d.readTime,
         coverImage: d.coverImage,
         image: d.coverImage,
-        excerpt: { ar: d.excerpt, en: d.excerpt },
-        summary: { ar: d.excerpt, en: d.excerpt },
-        content: { ar: d.content, en: d.content }
+        excerpt: { ar: d.excerpt, en: enOr(d, 'excerpt', d.excerpt) },
+        summary: { ar: d.excerpt, en: enOr(d, 'excerpt', d.excerpt) },
+        content: { ar: d.content, en: enOr(d, 'content', d.content) }
       })
       if (!saved.success) {
         notifyStore.notify(saved.message, 'error', 5000, 'المدونة السياحية')
@@ -3638,14 +3700,14 @@ const submitActiveDrawer = async () => {
       notifyStore.notify(`تم تحديث المقال بالمدونة بنجاح`, 'success', 3500, 'المدونة السياحية')
     } else {
       const saved = await blogStore.addPost({
-        title: { ar: d.titleAr, en: d.titleAr },
-        category: { ar: d.category, en: d.category },
+        title: { ar: d.titleAr, en: enOr(d, 'title', d.titleAr) },
+        category: { ar: d.category, en: enOr(d, 'category', d.category) },
         readTime: d.readTime,
         coverImage: d.coverImage,
         image: d.coverImage,
-        excerpt: { ar: d.excerpt, en: d.excerpt },
-        summary: { ar: d.excerpt, en: d.excerpt },
-        content: { ar: d.content, en: d.content }
+        excerpt: { ar: d.excerpt, en: enOr(d, 'excerpt', d.excerpt) },
+        summary: { ar: d.excerpt, en: enOr(d, 'excerpt', d.excerpt) },
+        content: { ar: d.content, en: enOr(d, 'content', d.content) }
       })
       if (!saved.success) {
         notifyStore.notify(saved.message, 'error', 5000, 'المدونة السياحية')
@@ -3664,7 +3726,7 @@ const submitActiveDrawer = async () => {
         location: d.location,
         trip: d.trip,
         rating: d.rating,
-        comment: d.comment
+        comment: { ar: d.comment, en: enOr(d, 'comment', d.comment) }
       })
       if (!saved.success) {
         notifyStore.notify(saved.message, 'error', 5000, 'تقييمات العملاء')
@@ -3677,7 +3739,7 @@ const submitActiveDrawer = async () => {
         location: d.location,
         trip: d.trip,
         rating: d.rating,
-        comment: d.comment,
+        comment: { ar: d.comment, en: enOr(d, 'comment', d.comment) },
         avatar: d.avatar
       })
       if (!saved.success) {
@@ -3693,9 +3755,9 @@ const submitActiveDrawer = async () => {
     }
     if (drawerMode.value === 'edit') {
       const saved = await faqStore.updateFaq(drawerTargetId.value, {
-        category: { ar: d.category, en: d.category },
-        question: { ar: d.question, en: d.question },
-        answer: { ar: d.answer, en: d.answer }
+        category: { ar: d.category, en: enOr(d, 'category', d.category) },
+        question: { ar: d.question, en: enOr(d, 'question', d.question) },
+        answer: { ar: d.answer, en: enOr(d, 'answer', d.answer) }
       })
       if (!saved.success) {
         notifyStore.notify(saved.message, 'error', 5000, 'الأسئلة الشائعة')
@@ -3704,9 +3766,9 @@ const submitActiveDrawer = async () => {
       notifyStore.notify(`تم تحديث السؤال بنجاح`, 'success', 3500, 'الأسئلة الشائعة')
     } else {
       const saved = await faqStore.addFaq({
-        category: { ar: d.category, en: d.category },
-        question: { ar: d.question, en: d.question },
-        answer: { ar: d.answer, en: d.answer }
+        category: { ar: d.category, en: enOr(d, 'category', d.category) },
+        question: { ar: d.question, en: enOr(d, 'question', d.question) },
+        answer: { ar: d.answer, en: enOr(d, 'answer', d.answer) }
       })
       if (!saved.success) {
         notifyStore.notify(saved.message, 'error', 5000, 'الأسئلة الشائعة')
@@ -3750,11 +3812,11 @@ const submitActiveDrawer = async () => {
       overview: { ar: d.overviewAr, en: d.overviewEn || d.overviewAr },
       included: {
         ar: Array.isArray(d.includedAr) ? d.includedAr : [],
-        en: Array.isArray(d.includedAr) ? d.includedAr : []
+        en: d.en?.included || (Array.isArray(d.includedAr) ? d.includedAr : [])
       },
       excluded: {
         ar: Array.isArray(d.excludedAr) ? d.excludedAr : [],
-        en: Array.isArray(d.excludedAr) ? d.excludedAr : []
+        en: d.en?.excluded || (Array.isArray(d.excludedAr) ? d.excludedAr : [])
       },
       itinerary: Array.isArray(d.itinerary) ? d.itinerary.map((item, idx) => ({
         day: item.day || idx + 1,
@@ -3880,6 +3942,11 @@ const report = (result, successMessage, title, type = 'success') => {
 
 const saveRobotsTxt = async () => {
   report(await seoStore.saveRobotsTxt(seoStore.robotsTxt), 'تم حفظ ملف Robots.txt على الخادم', 'ملف الفهرسة')
+}
+
+const enOr = (d, key, fallback) => {
+  const v = d.en?.[key]
+  return typeof v === 'string' && v.trim() !== '' ? v : fallback
 }
 
 const triggerDeleteConfirm = (title, message, callback) => {

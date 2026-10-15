@@ -13,7 +13,9 @@ export const useFaqStore = defineStore('faq', () => {
       id: raw.id,
       category: cat,
       question: q,
-      answer: a
+      answer: a,
+      is_active: raw.is_active !== undefined ? Boolean(raw.is_active) : true,
+      sort_order: raw.sort_order
     }
   }
 
@@ -32,7 +34,8 @@ export const useFaqStore = defineStore('faq', () => {
       question_en: qEn,
       answer_ar: aAr,
       answer_en: aEn,
-      is_active: true
+      // Keep the current visibility; editing a hidden FAQ must not publish it again
+      is_active: raw.is_active !== undefined ? Boolean(raw.is_active) : (raw.active !== undefined ? Boolean(raw.active) : true)
     }
   }
 
