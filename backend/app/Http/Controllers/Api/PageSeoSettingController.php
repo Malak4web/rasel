@@ -7,7 +7,6 @@ use App\Http\Requests\PageSeoSettingRequest;
 use App\Http\Resources\PageSeoSettingResource;
 use App\Models\PageSeoSetting;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class PageSeoSettingController extends Controller
 {
@@ -70,18 +69,15 @@ class PageSeoSettingController extends Controller
     /**
      * Update global site SEO settings.
      */
-    public function updateGlobal(Request $request): JsonResponse
+    public function updateGlobal(PageSeoSettingRequest $request): JsonResponse
     {
-        $global = PageSeoSetting::where('page_identifier', 'global')->first();
+        // Only validated SEO fields; the global row's identity (identifier/path/name) is fixed.
+        $data = collect($request->validated())->except(['page_identifier', 'path', 'page_name_ar'])->all();
 
-        if (! $global) {
-            $global = PageSeoSetting::create(array_merge($request->all(), [
-                'page_identifier' => 'global',
-                'page_name_ar' => 'الإعدادات العامة للموقع',
-            ]));
-        } else {
-            $global->update($request->all());
-        }
+        $global = PageSeoSetting::updateOrCreate(
+            ['page_identifier' => 'global'],
+            $data + ['page_name_ar' => 'الإعدادات العامة للموقع']
+        );
 
         return $this->successResponse(
             new PageSeoSettingResource($global->fresh()),
