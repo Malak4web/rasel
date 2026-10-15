@@ -7,11 +7,12 @@ use App\Http\Requests\ReviewRequest;
 use App\Http\Resources\ReviewResource;
 use App\Models\Review;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
     use ApiResponseTrait;
+
+    private const MODERATOR_ROLES = ['super_admin', 'operations_manager', 'content_editor'];
 
     /**
      * Display a listing of public approved reviews.
@@ -46,9 +47,14 @@ class ReviewController extends Controller
     {
         $data = $request->validated();
 
+        // Moderation flags are decided by staff only; a public submission always waits for review.
         $user = $request->user();
-        if (! isset($data['is_approved'])) {
-            $data['is_approved'] = $user && in_array($user->role, ['super_admin', 'operations_manager', 'content_editor'], true);
+        $isModerator = $user && in_array($user->role, self::MODERATOR_ROLES, true);
+        if (! $isModerator) {
+            $data['is_approved'] = false;
+            $data['is_featured'] = false;
+        } else {
+            $data['is_approved'] ??= true;
         }
 
         $review = Review::create($data);
@@ -63,7 +69,7 @@ class ReviewController extends Controller
     /**
      * Update the specified review (e.g. approve/reject or edit).
      */
-    public function update(Request $request, int $id): JsonResponse
+    public function update(ReviewRequest $request, int $id): JsonResponse
     {
         $review = Review::find($id);
 
@@ -71,7 +77,7 @@ class ReviewController extends Controller
             return $this->errorResponse('Review not found.', 404);
         }
 
-        $review->update($request->all());
+        $review->update($request->validated());
 
         return $this->successResponse(
             new ReviewResource($review->fresh()),

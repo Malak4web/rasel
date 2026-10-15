@@ -44,8 +44,9 @@ export const useReviewsStore = defineStore('reviews', () => {
       comment_en: commentEn,
       trip_title: raw.trip || raw.trip_title || 'رحلة سياحية فاخرة',
       avatar: raw.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
-      is_approved: raw.approved !== undefined ? Boolean(raw.approved) : true,
-      is_featured: true
+      // Only sent to the staff endpoint; the server ignores both flags on public submissions
+      ...(raw.approved !== undefined ? { is_approved: Boolean(raw.approved) } : {}),
+      ...(raw.featured !== undefined ? { is_featured: Boolean(raw.featured) } : {})
     }
   }
 
@@ -77,7 +78,7 @@ export const useReviewsStore = defineStore('reviews', () => {
   const addReview = async (newReview) => {
     const payload = prepareReviewPayload(newReview)
     try {
-      const res = await reviewsApi.create(payload)
+      const res = await reviewsApi.createAsStaff(payload)
       const created = res.data?.data || res.data
       if (created) {
         const item = normalizeReview(created)

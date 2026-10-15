@@ -131,6 +131,9 @@ export const reviewsApi = {
   getAll: () => apiClient.get('/reviews'),
   getAdminAll: () => apiClient.get('/admin/reviews'),
   create: (data) => apiClient.post('/reviews', data),
+  // Staff-created reviews may be published directly; the public endpoint always queues for moderation
+  createAsStaff: (data) => apiClient.post('/admin/reviews', data),
+  update: (id, data) => apiClient.put(`/admin/reviews/${id}`, data),
   toggleApproval: (id) => apiClient.patch(`/admin/reviews/${id}/toggle-approval`),
   delete: (id) => apiClient.delete(`/admin/reviews/${id}`)
 }
