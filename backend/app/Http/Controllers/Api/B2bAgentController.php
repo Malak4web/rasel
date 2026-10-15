@@ -32,6 +32,10 @@ class B2bAgentController extends Controller
             $query->where('status', $request->status);
         }
 
+        if ($request->boolean('trashed')) {
+            $query->onlyTrashed();
+        }
+
         if ($request->filled('tier')) {
             $query->where('tier', $request->tier);
         }
@@ -271,7 +275,26 @@ class B2bAgentController extends Controller
     }
 
     /**
-     * Remove the specified B2B agent.
+     * Bring back a soft-deleted agency (its ledger and bookings were never removed).
+     * Its logins stay deactivated until staff re-enable them.
+     */
+    public function restore(string $id): JsonResponse
+    {
+        $agent = B2bAgent::onlyTrashed()
+            ->where(fn ($q) => $q->where('id', is_numeric($id) ? (int) $id : 0)->orWhere('agent_code', $id))
+            ->first();
+
+        if (! $agent) {
+            return $this->errorResponse('Deleted B2B agent not found.', 404);
+        }
+
+        $agent->restore();
+
+        return $this->successResponse(new B2bAgentResource($agent->fresh()), 'B2B agent restored.');
+    }
+
+    /**
+     * Soft-delete the specified B2B agent; wallet history and bookings are kept.
      */
     public function destroy(string $id): JsonResponse
     {

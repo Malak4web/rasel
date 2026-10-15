@@ -148,7 +148,8 @@ class AdversarialMilestone1HarnessTest extends TestCase
         $this->assertInstanceOf(B2bAgent::class, $firstTx->b2bAgent);
         $this->assertEquals('AGT-901', $firstTx->b2bAgent->agent_code);
 
-        // 2. Cascade delete on agent removal
+        // 2. Removing an agent must NOT erase its ledger (FIN-07): soft delete keeps it, and a hard
+        //    delete is refused by the RESTRICT foreign key.
         $tempAgent = B2bAgent::create([
             'agent_code' => 'AGT-TMP-'.Str::random(5),
             'company_name' => 'Temp Agent Co',
@@ -174,8 +175,12 @@ class AdversarialMilestone1HarnessTest extends TestCase
 
         $tempAgent->delete();
 
-        $this->assertNull(B2bAgent::find($tempAgentId));
-        $this->assertNull(WalletTransaction::find($txId), 'WalletTransaction should cascade on B2bAgent delete.');
+        $this->assertNull(B2bAgent::find($tempAgentId), 'Soft-deleted agent is hidden from normal queries.');
+        $this->assertNotNull(B2bAgent::withTrashed()->find($tempAgentId));
+        $this->assertNotNull(WalletTransaction::find($txId), 'Ledger rows must survive agent deletion.');
+
+        $this->expectException(QueryException::class);
+        B2bAgent::withTrashed()->find($tempAgentId)->forceDelete();
     }
 
     /**
@@ -271,9 +276,11 @@ class AdversarialMilestone1HarnessTest extends TestCase
 
         $tempAgent->delete();
 
+        // Agents are soft-deleted (FIN-07): the link is kept for the audit trail, the login is disabled.
         $tempUser->refresh();
         $this->assertNotNull($tempUser, 'User must not be deleted when agent is deleted.');
-        $this->assertNull($tempUser->agent_id, 'User agent_id must become null when agent is deleted.');
+        $this->assertSame($tempAgent->id, $tempUser->agent_id, 'User keeps its agency link after a soft delete.');
+        $this->assertFalse((bool) $tempUser->active, 'Logins of a removed agency must be deactivated.');
 
         // Cleanup
         $tempUser->delete();

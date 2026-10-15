@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('wallet_transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('b2b_agent_id')->constrained('b2b_agents')->cascadeOnDelete();
+            $table->foreignId('b2b_agent_id')->constrained('b2b_agents')->restrictOnDelete();
             $table->enum('type', ['credit', 'debit']);
             $table->decimal('amount_kwd', 10, 3);
             $table->decimal('balance_after_kwd', 10, 3);

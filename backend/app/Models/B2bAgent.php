@@ -6,12 +6,23 @@ use App\Exceptions\InsufficientWalletBalanceException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
 class B2bAgent extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
+
+    /**
+     * A removed agency keeps its ledger and bookings, but its logins stop working immediately.
+     */
+    protected static function booted(): void
+    {
+        static::deleted(function (B2bAgent $agent) {
+            $agent->users()->each(fn (User $user) => $user->update(['active' => false]));
+        });
+    }
 
     protected $table = 'b2b_agents';
 

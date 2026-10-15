@@ -121,6 +121,7 @@ Route::prefix('v1')->group(function () {
             Route::patch('/b2b-agents/{id}/commission', [B2bAgentController::class, 'updateCommission']);
             Route::post('/b2b-agents/{id}/wallet', [B2bAgentController::class, 'adjustWallet']);
             Route::delete('/b2b-agents/{id}', [B2bAgentController::class, 'destroy']);
+            Route::post('/b2b-agents/{id}/restore', [B2bAgentController::class, 'restore']);
 
             Route::get('/wallet-transactions', [WalletTransactionController::class, 'index']);
 
