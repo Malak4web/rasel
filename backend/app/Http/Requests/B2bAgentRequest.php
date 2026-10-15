@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\B2bAgent;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class B2bAgentRequest extends FormRequest
 {
@@ -53,7 +55,9 @@ class B2bAgentRequest extends FormRequest
      */
     public function rules(): array
     {
-        $id = $this->route('id') ?? $this->route('b2b_agent');
+        // The route accepts a numeric id or an agent code (AGT-901); the unique rule needs the numeric id.
+        $ref = $this->route('id') ?? $this->route('b2b_agent');
+        $id = is_numeric($ref) ? (int) $ref : B2bAgent::withTrashed()->where('agent_code', $ref)->value('id');
 
         if ($this->isMethod('POST')) {
             return [
@@ -76,7 +80,7 @@ class B2bAgentRequest extends FormRequest
         return [
             'company_name' => 'sometimes|required|string|max:255',
             'contact_person' => 'sometimes|required|string|max:255',
-            'email' => 'nullable|email|max:191|unique:b2b_agents,email,' . $id,
+            'email' => ['nullable', 'email', 'max:191', Rule::unique('b2b_agents', 'email')->ignore($id)],
             'phone' => 'sometimes|required|string|max:50',
             'country' => 'nullable|string|max:100',
             'city' => 'nullable|string|max:100',
