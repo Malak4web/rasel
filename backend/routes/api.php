@@ -22,7 +22,7 @@ Route::prefix('v1')->group(function () {
     // =========================================================================
     Route::post('/auth/login', [AuthController::class, 'login']);
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout']);
         Route::get('/auth/me', [AuthController::class, 'me']);
     });
@@ -60,7 +60,7 @@ Route::prefix('v1')->group(function () {
     // =========================================================================
     // 3. Customer & B2B Portal Routes (role: customer)
     // =========================================================================
-    Route::prefix('customer')->middleware(['auth:sanctum', 'role:customer'])->group(function () {
+    Route::prefix('customer')->middleware(['auth:sanctum', 'active', 'role:customer'])->group(function () {
         Route::get('/profile', [B2bAgentController::class, 'profile']);
         Route::get('/b2b-profile', [B2bAgentController::class, 'profile']);
         Route::get('/wallet', [WalletTransactionController::class, 'customerTransactions']);
@@ -70,7 +70,7 @@ Route::prefix('v1')->group(function () {
     });
 
     // Direct B2B route aliases for customer portal
-    Route::prefix('b2b')->middleware(['auth:sanctum', 'role:customer'])->group(function () {
+    Route::prefix('b2b')->middleware(['auth:sanctum', 'active', 'role:customer'])->group(function () {
         Route::get('/profile', [B2bAgentController::class, 'profile']);
         Route::get('/wallet', [WalletTransactionController::class, 'customerTransactions']);
         Route::get('/bookings', [BookingController::class, 'customerBookings']);
@@ -80,7 +80,7 @@ Route::prefix('v1')->group(function () {
     // =========================================================================
     // 4. Admin Management Routes (Strict RBAC Isolation)
     // =========================================================================
-    Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
+    Route::prefix('admin')->middleware(['auth:sanctum', 'active'])->group(function () {
 
         // --- 4.1: Super Admin Only (Users & RBAC Management) ---
         Route::middleware('role:super_admin')->group(function () {

@@ -92,14 +92,14 @@ const routes = [
     path: '/customer/dashboard',
     name: 'CustomerDashboard',
     component: () => import('../views/customer/CustomerDashboardView.vue'),
-    meta: { title: 'لوحة تحكم حساب العميل والوكيل | شركة رسيل للسياحة والسفر', requiresAuth: true }
+    meta: { title: 'لوحة تحكم حساب العميل والوكيل | شركة رسيل للسياحة والسفر', requiresAuth: true, requiresCustomer: true }
   },
   // B2B Section
   {
     path: '/b2b',
     name: 'B2BPortal',
     component: () => import('../views/b2b/B2BPortalView.vue'),
-    meta: { title: 'بوابة حجز الوكلاء والشركاء B2B | شركة رسيل للسياحة والسفر' }
+    meta: { title: 'بوابة حجز الوكلاء والشركاء B2B | شركة رسيل للسياحة والسفر', requiresAuth: true, requiresCustomer: true }
   },
   {
     path: '/b2b/register',
@@ -128,31 +128,30 @@ const router = createRouter({
   }
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to) => {
   if (to.meta.title) {
     document.title = to.meta.title
   }
 
+  if (!to.meta.requiresAuth) return true
+
   const authStore = useAuthStore()
+  const toLogin = { path: '/login', query: { redirect: to.fullPath } }
 
-  // 1. Guard /admin: Only authenticated staff allowed, customers redirected to customer dashboard
-  if (to.path.startsWith('/admin')) {
-    if (!authStore.isLoggedIn) {
-      return next({ path: '/login', query: { redirect: to.fullPath } })
-    }
-    if (authStore.currentUser?.role === 'customer') {
-      return next({ path: '/customer/dashboard' })
-    }
+  // A token in localStorage proves nothing on its own: the server must confirm it once per page load.
+  if (!(await authStore.ensureSession())) return toLogin
+
+  const role = authStore.currentUser?.role
+
+  if (to.meta.requiresStaff && role === 'customer') {
+    return { path: '/customer/dashboard' }
   }
 
-  // 2. Guard /customer/dashboard: Authenticated customers (or staff previewing)
-  if (to.path.startsWith('/customer/dashboard')) {
-    if (!authStore.isLoggedIn) {
-      return next({ path: '/login', query: { redirect: to.fullPath } })
-    }
+  if (to.meta.requiresCustomer && role !== 'customer') {
+    return { path: '/admin' }
   }
 
-  next()
+  return true
 })
 
 export default router

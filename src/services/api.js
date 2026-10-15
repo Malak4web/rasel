@@ -1,7 +1,9 @@
 import axios from 'axios'
 
 // 1. Centralized Axios Client Configuration
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/v1'
+// Same-origin by default (the SPA and API are served together in production; Vite proxies /api in dev).
+// Override with VITE_API_URL when the API lives on another host.
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api/v1'
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -37,7 +39,7 @@ apiClient.interceptors.response.use(
     if (status === 401) {
       // Clear token upon unauthenticated response
       localStorage.removeItem('raseel_token')
-      localStorage.setItem('raseel_auth_logged_in', 'false')
+      localStorage.removeItem('raseel_auth_user')
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('raseel_unauthorized', { detail: error.response?.data }))
       }
@@ -58,6 +60,13 @@ export const authApi = {
   login: (credentials) => apiClient.post('/auth/login', credentials),
   logout: () => apiClient.post('/auth/logout'),
   me: () => apiClient.get('/auth/me')
+}
+
+export const usersApi = {
+  getAll: () => apiClient.get('/admin/users'),
+  create: (data) => apiClient.post('/admin/users', data),
+  update: (id, data) => apiClient.put(`/admin/users/${id}`, data),
+  delete: (id) => apiClient.delete(`/admin/users/${id}`)
 }
 
 export const packagesApi = {

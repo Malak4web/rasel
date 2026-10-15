@@ -36,8 +36,8 @@
         <div class="flex items-center gap-3">
           <span class="text-2xl">✨</span>
           <div>
-            <div class="text-xs font-black text-emerald-300">أنت مسجل الدخول حالياً بحساب: {{ authStore.currentUser.name }}</div>
-            <div class="text-[11px] text-slate-300 font-medium">الصلاحية الحالية: {{ authStore.currentRole.nameAr }} ({{ authStore.currentUser.email }})</div>
+            <div class="text-xs font-black text-emerald-300">أنت مسجل الدخول حالياً بحساب: {{ authStore.currentUser?.name }}</div>
+            <div class="text-[11px] text-slate-300 font-medium">الصلاحية الحالية: {{ authStore.currentRole.nameAr }} ({{ authStore.currentUser?.email }})</div>
           </div>
         </div>
         <div class="flex items-center gap-2 w-full sm:w-auto">

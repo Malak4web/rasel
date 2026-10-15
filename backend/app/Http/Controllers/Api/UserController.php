@@ -103,6 +103,11 @@ class UserController extends Controller
         }
 
         $data = $validator->validated();
+
+        if ($user->is($request->user()) && (($data['active'] ?? true) === false || (isset($data['role']) && $data['role'] !== $user->role))) {
+            return $this->errorResponse('You cannot deactivate your own account or change your own role.', 422);
+        }
+
         if (! empty($data['password'])) {
             $data['password'] = Hash::make($data['password']);
         } else {

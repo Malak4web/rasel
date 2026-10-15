@@ -13,10 +13,10 @@
 
       <div class="flex items-center gap-2">
         <span class="text-[10px] px-2 py-0.5 rounded-full font-bold" :class="authStore.currentRole.badgeClass">
-          {{ authStore.currentUser.name.split(' ')[0] }}
+          {{ authStore.currentUser?.name.split(' ')[0] }}
         </span>
-        <button @click="showRoleSwitchModal = true" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-black">
-          تبديل الدور
+        <button @click="handleLogout" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-100 text-[11px] font-black">
+          خروج
         </button>
       </div>
     </header>
@@ -49,19 +49,12 @@
         <!-- Current User Profile Card -->
         <div class="mt-4 p-3 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <img :src="authStore.currentUser.avatar" alt="Avatar" class="w-10 h-10 rounded-xl object-cover border border-amber-400/50" />
+            <img :src="authStore.currentUser?.avatar" alt="Avatar" class="w-10 h-10 rounded-xl object-cover border border-amber-400/50" />
             <div class="overflow-hidden">
-              <div class="text-xs font-bold text-white truncate max-w-[120px]">{{ authStore.currentUser.name }}</div>
+              <div class="text-xs font-bold text-white truncate max-w-[120px]">{{ authStore.currentUser?.name }}</div>
               <div class="text-[10px] text-amber-300 truncate font-medium">{{ authStore.currentRole.nameAr }}</div>
             </div>
           </div>
-          <button
-            @click="showRoleSwitchModal = true"
-            title="تبديل الحساب / فحص الصلاحيات"
-            class="p-1.5 rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-slate-300 text-xs transition-colors"
-          >
-            🔄
-          </button>
         </div>
       </div>
 
@@ -246,13 +239,6 @@
           <span class="text-amber-400">↗</span>
         </router-link>
 
-        <button
-          @click="showRoleSwitchModal = true"
-          class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-amber-400/10 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-xs font-black transition-all border border-amber-400/30"
-        >
-          <span>تبديل الحساب / الصلاحية</span>
-          <span>⇄</span>
-        </button>
       </div>
     </aside>
 
@@ -284,17 +270,13 @@
             <span>الكويت (GMT+3): <strong>{{ kuwaitTime }}</strong></span>
           </div>
 
-          <!-- Role Switcher Quick Pill -->
-          <button
-            @click="showRoleSwitchModal = true"
-            class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition-colors"
-          >
+          <!-- Current account (switching accounts requires signing in again) -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
             <span>الحساب الحالي:</span>
             <span class="px-2 py-0.5 rounded-md bg-amber-200 text-slate-950 font-black text-[10px]">
-              {{ authStore.currentUser.name }} ({{ authStore.currentRole.nameAr }})
+              {{ authStore.currentUser?.name }} ({{ authStore.currentRole.nameAr }})
             </span>
-            <span>⇄</span>
-          </button>
+          </div>
 
           <!-- Notification indicator -->
           <div class="relative">
@@ -347,12 +329,6 @@
           </p>
         </div>
         <div class="pt-4 flex justify-center gap-3">
-          <button
-            @click="showRoleSwitchModal = true"
-            class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md"
-          >
-            تبديل الحساب إلى Super Admin للتجربة
-          </button>
           <button
             @click="goToAllowedHome"
             class="px-6 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs"
@@ -1628,21 +1604,14 @@
                     <td class="p-4 text-center">
                       <div class="flex items-center justify-center gap-1.5">
                         <button
-                          @click="switchAndLogin(u.id)"
-                          class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px]"
-                          title="انتحال الشخصية وتجربة الصلاحية"
-                        >
-                          تبديل للدور 🔄
-                        </button>
-                        <button
-                          @click="authStore.toggleUserActive(u.id)"
+                          @click="toggleUserActiveWithFeedback(u)"
                           class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold"
                         >
                           {{ u.active ? 'تعطيل' : 'تفعيل' }}
                         </button>
                         <button
-                          v-if="u.id !== authStore.currentUser.id"
-                          @click="triggerDeleteConfirm('حذف المستخدم الإداري', `هل أنت متأكد من حذف حساب (${u.name})؟`, () => authStore.deleteUser(u.id))"
+                          v-if="u.id !== authStore.currentUser?.id"
+                          @click="triggerDeleteConfirm('حذف المستخدم الإداري', `هل أنت متأكد من حذف حساب (${u.name})؟`, () => deleteUserWithFeedback(u))"
                           class="p-1 rounded-lg text-slate-400 hover:text-red-600 transition-colors"
                         >
                           🗑️
@@ -2334,6 +2303,13 @@
             </div>
 
             <div>
+              <label for="user-drawer-password" class="block font-bold text-slate-700 mb-1">
+                {{ drawerMode === 'edit' ? 'كلمة مرور جديدة (اتركها فارغة للإبقاء على الحالية)' : 'كلمة المرور *' }}
+              </label>
+              <input id="user-drawer-password" v-model="drawerData.password" type="password" autocomplete="new-password" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono" />
+            </div>
+
+            <div>
               <label class="block font-bold text-slate-700 mb-1">الدور والصلاحية *</label>
               <select v-model="drawerData.role" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold">
                 <option v-for="r in Object.values(authStore.ROLES)" :key="r.id" :value="r.id">
@@ -2413,50 +2389,6 @@
             class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs"
           >
             تراجع
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== ROLE SWITCHER MODAL ==================== -->
-    <div
-      v-if="showRoleSwitchModal"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn"
-    >
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div>
-            <h3 class="text-base font-black text-slate-900">تبديل الحساب الإداري وفحص الصلاحيات</h3>
-            <p class="text-xs text-slate-500">اختر أي مستخدم لمعاينة كيف تتغير الأقسام والصلاحيات فورياً</p>
-          </div>
-          <button @click="showRoleSwitchModal = false" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
-        </div>
-
-        <div class="space-y-3">
-          <div
-            v-for="u in authStore.users"
-            :key="u.id"
-            @click="switchAndLogin(u.id)"
-            class="p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between"
-            :class="u.id === authStore.currentUser.id ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-400/30' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'"
-          >
-            <div class="flex items-center gap-3">
-              <img :src="u.avatar" alt="Avatar" class="w-10 h-10 rounded-xl object-cover" />
-              <div>
-                <div class="text-xs font-bold text-slate-900">{{ u.name }}</div>
-                <div class="text-[10px] text-slate-500">{{ u.email }}</div>
-              </div>
-            </div>
-
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold" :class="authStore.ROLES[u.role]?.badgeClass">
-              {{ authStore.ROLES[u.role]?.nameAr }}
-            </span>
-          </div>
-        </div>
-
-        <div class="pt-2 flex justify-end">
-          <button @click="showRoleSwitchModal = false" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
-            إغلاق
           </button>
         </div>
       </div>
@@ -2743,7 +2675,6 @@ const router = useRouter()
 
 const sidebarOpen = ref(false)
 const seoSubTab = ref('global')
-const showRoleSwitchModal = ref(false)
 const bookingSection = ref('inquiries') // 'inquiries' | 'b2b'
 const bookingStatusFilter = ref('الكل')
 const bookingSearch = ref('')
@@ -2899,17 +2830,23 @@ const selectTab = (tab) => {
   router.replace({ query: { ...route.query, tab } })
 }
 
-const switchAndLogin = (userId) => {
-  const user = authStore.switchUser(userId)
-  showRoleSwitchModal.value = false
-  if (user?.role === 'customer') {
-    notifyStore.notify(`تم التحويل إلى لوحة تحكم العميل الخاصة: ${user.name}`, 'success', 3500)
-    router.push('/customer/dashboard')
-  } else {
-    ensureAllowedTab()
-    notifyStore.notify(`تم تبديل الحساب إلى: ${authStore.currentUser.name}`, 'success', 3500, authStore.currentRole.nameAr)
+const toggleUserActiveWithFeedback = async (u) => {
+  const result = await authStore.toggleUserActive(u.id)
+  if (!result.success) {
+    notifyStore.notify(result.message, 'error', 5000, 'نظام المستخدمين RBAC')
+    return
   }
+  notifyStore.notify(result.user.active ? `تم تفعيل حساب ${u.name}` : `تم إيقاف حساب ${u.name} وإنهاء جلساته`, 'success', 3500, 'نظام المستخدمين RBAC')
 }
+
+const deleteUserWithFeedback = async (u) => {
+  const result = await authStore.deleteUser(u.id)
+  notifyStore.notify(result.success ? `تم حذف حساب ${u.name}` : result.message, result.success ? 'success' : 'error', 4000, 'نظام المستخدمين RBAC')
+}
+
+watch(activeTab, (tab) => {
+  if (tab === 'users' && authStore.can('users.manage')) authStore.fetchUsers()
+}, { immediate: true })
 
 const handleLogout = () => {
   authStore.logout()
@@ -2977,9 +2914,6 @@ const changeInquiryStatus = async (id, newStatus) => {
 
 const approveAgentHandler = async (agentId, tier, commissionRate) => {
   const updated = await b2bStore.updateAgentTier(agentId, tier, commissionRate)
-  if (updated) {
-    authStore.syncAgentUser(updated)
-  }
   notifyStore.notify(`تم اعتماد الوكيل بنجاح وترقيته إلى ${tier} بنسبة ${commissionRate}%`, 'success', 4000, 'بوابة الوكلاء B2B')
 }
 
@@ -3040,9 +2974,6 @@ const saveWalletBalance = async () => {
 
 const changeAgentStatus = async (agentId, status) => {
   const updated = await b2bStore.updateAgentStatus(agentId, status)
-  if (updated) {
-    authStore.syncAgentUser(updated)
-  }
   notifyStore.notify(`تم تحديث حالة الحساب إلى (${status})`, 'success', 3000, 'حالة الحساب')
 }
 
@@ -3052,7 +2983,6 @@ const deleteAgentHandler = (agent) => {
     `هل أنت متأكد من رغبتك في حذف هذا الحساب نهائياً من النظام؟ لا يمكن التراجع عن هذه الخطوة.`,
     async () => {
       await b2bStore.deleteAgent(agent.id)
-      authStore.removeAgentUser(agent.id)
       notifyStore.notify(`تم حذف حساب (${agent.companyName}) من المنظومة بنجاح`, 'info', 3000)
     }
   )
@@ -3538,7 +3468,8 @@ const openUserDrawer = (user = null) => {
       name: user.name || '',
       email: user.email || '',
       phone: user.phone || '',
-      role: user.role || 'booking_agent'
+      role: user.role || 'booking_agent',
+      password: ''
     }
   } else {
     drawerMode.value = 'add'
@@ -3547,7 +3478,8 @@ const openUserDrawer = (user = null) => {
       name: '',
       email: '',
       phone: '+965 ',
-      role: 'booking_agent'
+      role: 'booking_agent',
+      password: ''
     }
   }
   activeDrawer.value = 'user'
@@ -3767,13 +3699,19 @@ const submitActiveDrawer = async () => {
       notifyStore.notify('يرجى إدخال اسم المستخدم والبريد الإلكتروني', 'warning', 3500, 'حقل مطلوب')
       return
     }
-    authStore.addUser({
-      name: d.name,
-      email: d.email,
-      phone: d.phone,
-      role: d.role
-    })
-    notifyStore.notify(`تم إنشاء الحساب الإداري (${d.name}) بنجاح`, 'success', 3500, 'نظام المستخدمين RBAC')
+    if (drawerMode.value !== 'edit' && !d.password) {
+      notifyStore.notify('يرجى إدخال كلمة مرور للحساب الجديد', 'warning', 3500, 'حقل مطلوب')
+      return
+    }
+    const fields = { name: d.name, email: d.email, phone: d.phone, role: d.role, password: d.password }
+    const result = drawerMode.value === 'edit'
+      ? await authStore.updateUser(drawerTargetId.value, fields)
+      : await authStore.addUser(fields)
+    if (!result.success) {
+      notifyStore.notify(result.message, 'error', 5000, 'نظام المستخدمين RBAC')
+      return
+    }
+    notifyStore.notify(drawerMode.value === 'edit' ? `تم تحديث الحساب (${d.name})` : `تم إنشاء الحساب الإداري (${d.name}) بنجاح`, 'success', 3500, 'نظام المستخدمين RBAC')
   } else if (activeDrawer.value === 'agent') {
     if (!d.companyName || !d.contactPerson) {
       notifyStore.notify('يرجى إدخال اسم الشركة واسم الشخص المسؤول', 'warning', 3500, 'حقل مطلوب')
@@ -3794,9 +3732,6 @@ const submitActiveDrawer = async () => {
         walletBalanceKWD: Number(d.walletBalanceKWD) || 0,
         status: d.status
       })
-      if (updated) {
-        authStore.syncAgentUser(updated)
-      }
       notifyStore.notify(`تم تحديث بيانات الوكيل (${d.companyName}) والنسبة المخصصة له بنجاح`, 'success', 3500, 'إدارة الوكلاء والعملاء')
     } else {
       const created = await b2bStore.addAgent({
@@ -3813,9 +3748,6 @@ const submitActiveDrawer = async () => {
         walletBalanceKWD: Number(d.walletBalanceKWD) || 0,
         status: d.status
       })
-      if (created) {
-        authStore.syncAgentUser(created)
-      }
       notifyStore.notify(`تمت إضافة الوكيل/العميل الجديد بنجاح وتفعيل حسابه بالمنظومة مع تحديد النسبة`, 'success', 3500, 'إدارة الوكلاء والعملاء')
     }
   } else if (activeDrawer.value === 'pageSeo') {

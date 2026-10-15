@@ -14,6 +14,18 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
+     * Deactivating an account, or changing its password or role, ends every existing session.
+     */
+    protected static function booted(): void
+    {
+        static::updated(function (User $user) {
+            if ($user->wasChanged(['password', 'role']) || ($user->wasChanged('active') && ! $user->active)) {
+                $user->tokens()->delete();
+            }
+        });
+    }
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>

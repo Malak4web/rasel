@@ -15,17 +15,13 @@
         </div>
 
         <div class="flex items-center gap-3">
-          <!-- Quick Role Switch Pill -->
-          <button
-            @click="showRoleSwitchModal = true"
-            class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-amber-400/30 text-amber-300 text-xs font-bold transition-all"
-          >
-            <span>الحساب: <strong>{{ authStore.currentUser.name }}</strong></span>
+          <!-- Current account -->
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/30 text-amber-300 text-xs font-bold">
+            <span>الحساب: <strong>{{ authStore.currentUser?.name }}</strong></span>
             <span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-black">
               {{ authStore.currentRole.nameAr }}
             </span>
-            <span>⇄</span>
-          </button>
+          </div>
 
           <!-- Back to public site -->
           <router-link
@@ -618,46 +614,6 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 4: ROLE SWITCHER MODAL ==================== -->
-    <div v-if="showRoleSwitchModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 text-slate-900">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div>
-            <h3 class="text-base font-black text-slate-900">تبديل الحساب أو الانتقال للإدارة</h3>
-            <p class="text-xs text-slate-500">اختر أي مستخدم لمعاينة كيف تتغير الأقسام والصلاحيات فورياً</p>
-          </div>
-          <button @click="showRoleSwitchModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
-        </div>
-
-        <div class="space-y-3">
-          <div
-            v-for="u in authStore.users"
-            :key="u.id"
-            @click="switchAndRedirect(u)"
-            class="p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between"
-            :class="u.id === authStore.currentUser.id ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-400/30' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'"
-          >
-            <div class="flex items-center gap-3">
-              <img :src="u.avatar" alt="Avatar" class="w-10 h-10 rounded-xl object-cover" />
-              <div>
-                <div class="text-xs font-bold text-slate-900">{{ u.name }}</div>
-                <div class="text-[10px] text-slate-500">{{ u.email }}</div>
-              </div>
-            </div>
-
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold" :class="authStore.ROLES[u.role]?.badgeClass">
-              {{ authStore.ROLES[u.role]?.nameAr }}
-            </span>
-          </div>
-        </div>
-
-        <div class="pt-2 flex justify-end">
-          <button @click="showRoleSwitchModal = false" class="px-5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
-            إغلاق
-          </button>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -680,7 +636,6 @@ const bookingSearch = ref('')
 const showNewBookingModal = ref(false)
 const showVoucherModal = ref(false)
 const showTopupModal = ref(false)
-const showRoleSwitchModal = ref(false)
 const activeVoucher = ref(null)
 const topupAmount = ref(500)
 
@@ -819,19 +774,6 @@ const handleTopupSubmit = async () => {
   await b2bStore.topupWallet(currentAgent.value.id, topupAmount.value)
   notifyStore.notify(`تم شحن المحفظة بمبلغ ${topupAmount.value} د.ك بنجاح! الرصيد الحالي: ${currentAgent.value.walletBalanceKWD} د.ك`, 'success', 4500, 'شحن المحفظة')
   showTopupModal.value = false
-}
-
-const switchAndRedirect = (user) => {
-  authStore.switchUser(user.id)
-  showRoleSwitchModal.value = false
-
-  if (user.role === 'customer') {
-    if (user.agentId) b2bStore.setCurrentAgent(user.agentId)
-    notifyStore.notify(`تم التبديل إلى حساب العميل: ${user.name}`, 'success', 3500)
-  } else {
-    notifyStore.notify(`تم التبديل إلى: ${user.name} (${authStore.currentRole.nameAr})`, 'success', 3500)
-    router.push('/admin')
-  }
 }
 
 const handleLogout = () => {
