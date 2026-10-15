@@ -44,7 +44,7 @@
     </div>
 
     <!-- Article Body -->
-    <div class="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-sm max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 font-medium" v-html="typeof post.content === 'object' && post.content !== null ? (post.content[langStore.currentLang] || post.content['ar'] || '') : (post.content || '')">
+    <div class="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-sm max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 font-medium" v-html="safeContent">
     </div>
 
     <!-- In-Article Booking CTA -->
@@ -74,11 +74,18 @@ import { useRoute } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useBlogStore } from '../stores/blogStore'
+import { sanitizeHtml } from '../utils/sanitizeHtml'
 
 const route = useRoute()
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const blogStore = useBlogStore()
+
+const safeContent = computed(() => {
+  const content = post.value?.content
+  const raw = typeof content === 'object' && content !== null ? (content[langStore.currentLang] || content.ar || '') : (content || '')
+  return sanitizeHtml(raw)
+})
 
 const post = computed(() => {
   return blogStore.getPostBySlug(route.params.slug) || blogStore.posts[0]
