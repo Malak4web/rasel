@@ -1,0 +1,132 @@
+{
+  "title": "هوية رسيل — جولة جديدة (كل اتجاه معاه صورة لأول شاشة)",
+  "question": "القرعة اختارت «الكشتة». الصور مبدئية لتوضيح الإحساس بس. اختار اتجاه، أو اعمل قرعة جديدة.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "الكشتة — Desert spring camp at dusk",
+      "kicker": "THE ROLL",
+      "lineage": "the Kuwaiti kashta: families camping in the spring desert, striped tents, lanterns, dunes under a night sky",
+      "thesis": "Travel the way Kuwaiti families already love being away together: the evening sky, the tent, the lantern — warm, gathered, unhurried.",
+      "palette": ["#141833", "#2A2D57", "#C9864F", "#A23B2A", "#FFC048", "#F6E9D2"],
+      "materials": ["dusk-to-night sky", "layered dune silhouettes", "striped tent canvas", "lantern glow (the logo gold)"],
+      "viewport": "Night sky and dunes fill the screen; the headline glows in a hand-lettered Arabic display; a package rides as a tent card; the search is a lantern bar on the sand.",
+      "risk": "Can feel like a desert-camp brand rather than a travel agency abroad; gradients of the sky must stay atmospheric, not decorative.",
+      "comp": ".impeccable/mocks/decision/assigned.png",
+      "raised": [
+        { "from": "Fight poster", "raise": "Headlines at collision scale: the Arabic display fills its half of the screen edge to edge." },
+        { "from": "Arcade cabinet", "raise": "Whole-tile grid discipline: cards, search and tents snap to one strict column grid, nothing floats off-grid." },
+        { "from": "Ice press", "raise": "One display face and one text face only — no mixed type salad." },
+        { "from": "Gravity-rain garden", "raise": "Colour carries meaning: each destination owns one tent-stripe colour across the whole site." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "خرائط الملاحة — Kuwaiti sea charts",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "the navigation charts of Kuwait's dhow traders who sailed from Kuwait to the world",
+      "thesis": "Every trip is a route drawn from Kuwait: the home page is the chart, destinations are ports, packages are entries in the voyage log.",
+      "palette": ["#DCE6E1", "#16324A", "#C2412D", "#F1F4EE", "#2D4A60"],
+      "materials": ["chart grid and rhumb lines", "dashed routes", "compass rose", "port labels"],
+      "viewport": "A chart with dashed routes from Kuwait to Cairo, Istanbul, Tbilisi and Dubai; the slogan 'بوابتك من الكويت إلى العالم' large in El Messiri; the voyage log of packages along the bottom.",
+      "risk": "The 'heritage map' idea is a familiar travel move; must stay crisp and modern, not antique.",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-flap",
+      "label": "لوحة المطار — Departures board",
+      "verdict": "wins",
+      "lineage": "airport split-flap departures boards",
+      "thesis": "The site is the departures board a family looks up at in Kuwait airport: every package is a departure row — destination, days, price, availability.",
+      "palette": ["#2B2D31", "#111214", "#F4F4EF", "#FFC048", "#6FD38A"],
+      "materials": ["matte black flaps", "brushed steel", "amber and green status lamps"],
+      "viewport": "The headline set in split-flap tiles; a live board of packages below (KWI → destination, days, price, status) that flips when you filter.",
+      "case": "Families know this board by heart and it shows prices and days at a glance — beats the assigned direction on identification and on clarity.",
+      "risk": "Dark and technical; needs warmth (photos, human WhatsApp) so it doesn't read as an airline or a timetable.",
+      "comp": ".impeccable/mocks/decision/challenger-flap.png",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp"
+    },
+    {
+      "id": "challenger-silk",
+      "label": "مظلات الألوان — Shade canopy",
+      "verdict": "competitive",
+      "lineage": "translucent indigo, madder and saffron shade canopies over a sunlit courtyard",
+      "thesis": "Bright Gulf daylight under coloured shade: bold overlapping bands of colour, white space, big modern type.",
+      "palette": ["#FBFAF6", "#3C4DA8", "#C2452F", "#F2A93B", "#1E2230"],
+      "materials": ["translucent colour bands", "sun-white ground", "clean modern type"],
+      "viewport": "Three colour bands cross the top with the headline on them; below, the intro and packages under coloured top rules.",
+      "case": "Fresh and contemporary, families respond to the colour; loses a little on clarity because the bands compete with content.",
+      "risk": "Can read as a generic colourful startup page if the bands are only decoration.",
+      "comp": ".impeccable/mocks/decision/challenger-silk.png",
+      "hero": "https://impeccable.style/worlds/cards/generative-art-computational-color-chord-counterpoint-hero.webp"
+    },
+    {
+      "id": "challenger-icepress",
+      "label": "Ice press",
+      "verdict": "declined",
+      "lineage": "a newspaper hand-printed on polar ice",
+      "thesis": "Every trip a hand-pulled bulletin.",
+      "palette": ["#1A1A1A", "#E9E4D8"],
+      "materials": ["rag paper", "one black ink"],
+      "viewport": "A hand-set bulletin page.",
+      "case": "Another old-paper world — the kind you just rejected.",
+      "kept": "One display face and one text face only.",
+      "risk": "Retro paper again.",
+      "hero": "https://impeccable.style/worlds/cards/graphic-worlds-publishing-expedition-ice-press-hero.webp"
+    },
+    {
+      "id": "challenger-fight",
+      "label": "Fight poster",
+      "verdict": "declined",
+      "lineage": "boxing fight posters",
+      "thesis": "Two destinations collide at a VS.",
+      "palette": ["#EFE6D2", "#151515", "#D4A62A"],
+      "materials": ["slab caps", "newsprint"],
+      "viewport": "Destinations as headliners.",
+      "case": "Aggressive tone, wrong for family holidays.",
+      "kept": "Collision-scale headlines.",
+      "risk": "Shouty.",
+      "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-fight-poster-hero.webp"
+    },
+    {
+      "id": "challenger-garden",
+      "label": "Gravity-rain garden",
+      "verdict": "declined",
+      "lineage": "surreal gravity garden",
+      "thesis": "Rain falling toward each destination.",
+      "palette": ["#5E6B63", "#3B6FD6", "#C2412D"],
+      "materials": ["coloured rain", "floating ponds"],
+      "viewport": "A surreal garden.",
+      "case": "Pretty but says nothing about trips or trust.",
+      "kept": "Colour carries meaning.",
+      "risk": "Confusing.",
+      "hero": "https://impeccable.style/worlds/cards/dream-surreal-impossible-worlds-gravity-rain-garden-hero.webp"
+    },
+    {
+      "id": "challenger-arcade",
+      "label": "Arcade cabinet",
+      "verdict": "declined",
+      "lineage": "pixel-art arcade screens",
+      "thesis": "Trips as game levels.",
+      "palette": ["#000000", "#FFD23F", "#3EC1D3"],
+      "materials": ["pixels", "scanlines"],
+      "viewport": "A pixel title screen.",
+      "case": "Playful for kids, not trustworthy for parents paying.",
+      "kept": "Strict whole-tile grid.",
+      "risk": "Gimmick.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-crt-arcade-pixel-glow-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "label": "المعيار المعتاد — بس متنفّذ بحرفية",
+    "thesis": "The Gulf travel-site standard (big photo, search, clean white), done impeccably.",
+    "palette": ["#FFFFFF", "#0F172A", "#0E7C86"],
+    "materials": ["full-bleed photo", "white search bar", "clean grid"],
+    "viewport": "Large rounded photo with the headline, a search bar below, short trust line.",
+    "risk": "Looks like every competitor by design.",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}

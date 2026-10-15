@@ -1,63 +1,75 @@
 <template>
-  <section class="space-y-6 animate-fadeIn">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+  <section class="space-y-5 animate-fadeIn">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'إدارة المدونة وأدلة السفر', en: 'Blog & travel guides' }) }}</h2>
-        <p class="text-xs text-slate-500">{{ langStore.t({ ar: 'نشر المقالات السياحية المحسنة للـ SEO وأدلة المسافرين', en: 'Publish SEO-optimized travel articles and traveler guides' }) }}</p>
+        <h2 class="text-xl font-extrabold text-slate-900">{{ langStore.t({ ar: 'إدارة المدونة وأدلة السفر', en: 'Blog & travel guides' }) }}</h2>
+        <p class="mt-1 text-sm text-slate-500">{{ langStore.t({ ar: 'نشر المقالات السياحية المحسنة للـ SEO وأدلة المسافرين', en: 'Publish SEO-optimized travel articles and traveler guides' }) }}</p>
       </div>
 
       <button
         @click="openBlogDrawer()"
-        class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md flex items-center gap-2"
+        class="btn-primary btn-sm shrink-0"
       >
-        <span>{{ langStore.t({ ar: '➕ كتابة مقال سياحي جديد', en: '➕ Write new article' }) }}</span>
+        <AppIcon name="plus" :size="16" />
+        <span>{{ langStore.t({ ar: 'كتابة مقال سياحي جديد', en: 'Write new article' }) }}</span>
       </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div
-        v-for="post in blogStore.posts"
-        :key="post.id"
-        class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between"
-      >
-        <div>
-          <div class="h-40 relative">
-            <img :src="post.coverImage" :alt="langStore.t(post.title)" class="w-full h-full object-cover" />
-            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-bold">
-              {{ langStore.t(post.category) }}
-            </span>
-          </div>
-
-          <div class="p-5 space-y-2">
-            <div class="text-[10px] text-slate-400 font-mono">{{ post.date }} • {{ post.readTime }}</div>
-            <h3 class="font-bold text-slate-900 text-sm line-clamp-2">{{ langStore.t(post.title) }}</h3>
-          </div>
-        </div>
-
-        <div class="p-5 pt-0 border-t border-slate-100 flex items-center justify-between mt-3">
-          <router-link
-            :to="'/blog/' + post.slug"
-            target="_blank"
-            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
-          >
-            {{ langStore.t({ ar: 'معاينة ↗', en: 'Preview ↗' }) }}
-          </router-link>
-
-          <div class="flex items-center gap-1.5">
-            <button
-              @click="openBlogDrawer(post)"
-              class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold border border-amber-200"
+    <div v-if="blogStore.posts.length" class="surface overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-start text-sm">
+          <tbody>
+            <tr
+              v-for="post in blogStore.posts"
+              :key="post.id"
+              class="border-b border-slate-100 last:border-0 transition-colors hover:bg-slate-50"
             >
-              {{ langStore.t({ ar: 'تعديل ✏️', en: 'Edit ✏️' }) }}
-            </button>
-            <button
-              @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف المقال', en: 'Delete article' }), langStore.t({ ar: `هل أنت متأكد من حذف المقال (${langStore.t(post.title)})؟`, en: `Are you sure you want to delete the article (${langStore.t(post.title)})?` }), () => blogStore.deletePost(post.id))"
-              class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold border border-red-200"
-            >
-              {{ langStore.t({ ar: 'حذف', en: 'Delete' }) }}
-            </button>
-          </div>
-        </div>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3 min-w-[280px]">
+                  <img :src="post.coverImage" :alt="langStore.t(post.title)" class="h-11 w-16 shrink-0 rounded-lg object-cover bg-slate-100" />
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-900 line-clamp-1">{{ langStore.t(post.title) }}</div>
+                    <div class="mt-0.5 text-[13px] text-slate-500 tabular">{{ post.date }} • {{ post.readTime }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="rounded-full px-2.5 py-0.5 text-xs font-bold bg-slate-100 text-slate-600">
+                  {{ langStore.t(post.category) }}
+                </span>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex items-center justify-end gap-1">
+                  <router-link
+                    :to="'/blog/' + post.slug"
+                    target="_blank"
+                    :aria-label="langStore.t({ ar: 'معاينة', en: 'Preview' })"
+                    :title="langStore.t({ ar: 'معاينة', en: 'Preview' })"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                  >
+                    <AppIcon name="external" :size="16" />
+                  </router-link>
+                  <button
+                    :aria-label="langStore.t({ ar: 'تعديل', en: 'Edit' })"
+                    :title="langStore.t({ ar: 'تعديل', en: 'Edit' })"
+                    @click="openBlogDrawer(post)"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                  >
+                    <AppIcon name="edit" :size="16" />
+                  </button>
+                  <button
+                    :aria-label="langStore.t({ ar: 'حذف المقال', en: 'Delete article' })"
+                    :title="langStore.t({ ar: 'حذف', en: 'Delete' })"
+                    @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف المقال', en: 'Delete article' }), langStore.t({ ar: `هل أنت متأكد من حذف المقال (${langStore.t(post.title)})؟`, en: `Are you sure you want to delete the article (${langStore.t(post.title)})?` }), () => blogStore.deletePost(post.id))"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                  >
+                    <AppIcon name="trash" :size="16" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>

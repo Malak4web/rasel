@@ -10,14 +10,14 @@ export const ROLES = {
     id: 'super_admin',
     nameAr: 'المدير العام التنفيذي (Super Admin)',
     nameEn: 'Super Administrator',
-    badgeClass: 'bg-purple-100 text-purple-800 border-purple-200',
+    badgeClass: 'bg-slate-900 text-white border-slate-900',
     get description () { return tr('صلاحيات مطلقة لإدارة جميع أقسام المنظومة، المستخدمين، المالية، والسيو.', 'Full authority over every section of the system: users, finance and SEO.') }
   },
   operations_manager: {
     id: 'operations_manager',
     nameAr: 'مدير العمليات والشؤون التشغيلية',
     nameEn: 'Operations Manager',
-    badgeClass: 'bg-blue-100 text-blue-800 border-blue-200',
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
     get description () { return tr('إدارة وتأكيد الحجوزات، اعتماد وكلاء B2B، ومتابعة الأداء التشغيلي.', 'Manage and confirm bookings, approve B2B agents and monitor operational performance.') }
   },
   booking_agent: {
@@ -38,7 +38,7 @@ export const ROLES = {
     id: 'seo_specialist',
     nameAr: 'خبير محركات البحث والأرشفة (SEO)',
     nameEn: 'SEO Specialist',
-    badgeClass: 'bg-teal-100 text-teal-800 border-teal-200',
+    badgeClass: 'bg-gold-soft text-gold-dark border-gold/40',
     get description () { return tr('التحكم بالكلمات المفتاحية، الميتا تاج لكل صفحة، Schema.org وخريطة الموقع.', 'Manage keywords, per-page meta tags, Schema.org and the sitemap.') }
   },
   customer: {

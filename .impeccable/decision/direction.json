@@ -1,0 +1,129 @@
+{
+  "title": "هوية رسيل الجديدة — اختار العالم البصري",
+  "question": "القرعة اختارت «الديوانية». خليها، أو خد بديل، أو اعمل قرعة جديدة.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "الديوانية — Diwaniya",
+      "kicker": "THE ROLL",
+      "lineage": "the Kuwaiti diwaniya: red Sadu-upholstered floor cushions along the walls, brass dallah, the host who pours first",
+      "thesis": "Your trip is planned like an evening in the diwaniya — a host who welcomes you, listens, and arranges everything — not picked off a catalog shelf.",
+      "palette": ["#8E1C1C", "#1E1714", "#FFC048", "#F4EEE6", "#2F6B5E"],
+      "materials": ["Sadu-woven bands (red, black, white geometry)", "goat-hair tent black", "brass of the dallah (the logo gold, used only as metal)", "white undyed wool panels"],
+      "viewport": "A madder-red majlis wall fills the viewport; a long low band of Sadu-striped cushions runs along the bottom edge carrying the three search choices as 'seats'; the slogan sits large in a geometric Kufi face; one brass-ringed WhatsApp action is the host's open door.",
+      "risk": "Heritage motifs can turn into a Ramadan-campaign costume if the Sadu pattern is sprinkled instead of used as structure; red must never read as 'sale/alert' in the back office.",
+      "raised": [
+        { "from": "Hand-processed film", "raise": "Itineraries become strict numbered frames: each day one woven row with its day numeral on the edge, no free-floating cards." },
+        { "from": "Rain-night cityscape", "raise": "The page is time-indexed: scrolling a package unfolds the trip from departure in Kuwait to return, in synchronized bands." },
+        { "from": "Ebru floated pigment", "raise": "One decisive contact per viewport: a single primary action (WhatsApp or booking request), never three competing buttons." },
+        { "from": "Darkroom safelight", "raise": "Sparse labelling: no emoji ornaments, no decorative captions — labels only where the eye needs them." },
+        { "from": "Saturday title card", "raise": "Section changes are announced like bumpers: a woven band slides across before each chapter instead of generic fade-ins." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "السدو — Al Sadu as the whole system",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Al Sadu Bedouin weaving (Al Sadu House, Kuwait) — the woven grid itself as the interface",
+      "thesis": "Everything is woven: the layout grid is the loom's warp, sections are woven bands, and the pattern density tells you where you are.",
+      "palette": ["#7A1F1F", "#141110", "#EDE3D3", "#C8892B", "#3B4E6B"],
+      "materials": ["warp/weft pixel grid", "hand-spun wool texture", "geometric Sadu motifs (shajarah, eyoun) as icons"],
+      "viewport": "A full-width woven band composed of the destinations — each motif a destination — with the slogan woven into the band's centre.",
+      "risk": "It's the obvious 'Kuwait heritage' answer; easy to land in museum-brochure territory and hard to keep the back office calm."
+    },
+    {
+      "id": "challenger-merz",
+      "label": "ألبوم الرحلة — Family trip scrapbook (Merz collage)",
+      "verdict": "competitive",
+      "lineage": "Dada Merz collage pages: tickets, torn paper, mixed type",
+      "thesis": "Each package is the scrapbook page a family keeps after the trip: boarding passes, hotel cards and photos pinned at angles.",
+      "palette": ["#E9DFCC", "#2B2A28", "#B23A2E", "#FFC048"],
+      "materials": ["ticket stock", "torn photo edges", "rubber stamps", "masking tape"],
+      "viewport": "A tilted collage of the featured package: its boarding pass carries price and days, a torn photo shows the place, a stamp marks 'B2B'.",
+      "case": "Families do keep trip albums (audience holds), but the collage fights scanning prices and dates — loses on product clarity.",
+      "risk": "Becomes messy and slow on phones; collage chaos is wrong for the admin.",
+      "hero": "https://impeccable.style/worlds/cards/design-canon-merz-collage-page-hero.webp"
+    },
+    {
+      "id": "challenger-film",
+      "label": "Hand-processed film",
+      "verdict": "declined",
+      "lineage": "16mm hand-processed film strips",
+      "thesis": "The trip as frames on a film strip.",
+      "palette": ["#9A9A96", "#121212", "#E8742A"],
+      "materials": ["emulsion grain", "sprocket margins"],
+      "viewport": "A film strip of destination frames.",
+      "case": "A Kuwaiti family does not recognise itself in film chemistry; product stays clear only by accident.",
+      "kept": "Strict frame-by-frame rows for the itinerary.",
+      "risk": "Art-house mood over a booking task.",
+      "hero": "https://impeccable.style/worlds/cards/cinema-cinematography-editing-hand-processed-film-bloom-hero.webp"
+    },
+    {
+      "id": "challenger-night",
+      "label": "Rain-night cityscape",
+      "verdict": "declined",
+      "lineage": "blue-hour to night city nocturne",
+      "thesis": "The journey as a city's night bands.",
+      "palette": ["#1C2E6B", "#0B0B10", "#F2A93B"],
+      "materials": ["wet reflections", "neon signage"],
+      "viewport": "Skyline bands with transit light.",
+      "case": "Dark + neon is the generic 'premium' default the owner wants gone; weak family identification.",
+      "kept": "Time-indexed banding of the trip.",
+      "risk": "Reads as nightlife, not family holiday.",
+      "hero": "https://impeccable.style/worlds/cards/light-shadow-caustics-rain-night-cityscape-hero.webp"
+    },
+    {
+      "id": "challenger-ebru",
+      "label": "Ebru marbling",
+      "verdict": "declined",
+      "lineage": "Turkish floated-pigment marbling",
+      "thesis": "Every trip a one-of-a-kind marbled sheet.",
+      "palette": ["#1D3F72", "#C9452F", "#E9D8A6"],
+      "materials": ["floated pigment", "combed rings"],
+      "viewport": "A marbled field per destination.",
+      "case": "Speaks for Istanbul only; says nothing about Kuwait, families or WhatsApp follow-up.",
+      "kept": "One decisive contact per viewport.",
+      "risk": "Decorative wallpaper.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-ebru-floated-pigment-hero.webp"
+    },
+    {
+      "id": "challenger-darkroom",
+      "label": "Darkroom safelight",
+      "verdict": "declined",
+      "lineage": "photographic darkroom under amber light",
+      "thesis": "Trips developing slowly into existence.",
+      "palette": ["#B5541C", "#101010", "#E9E4DA"],
+      "materials": ["safelight amber", "wet prints"],
+      "viewport": "Prints drying on a line.",
+      "case": "Slowness is the opposite of booking confidence; no audience link.",
+      "kept": "Sparse labels, nothing decorative.",
+      "risk": "Murky and hard to read.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-darkroom-safelight-bay-hero.webp"
+    },
+    {
+      "id": "challenger-cartoon",
+      "label": "Saturday title card",
+      "verdict": "declined",
+      "lineage": "Saturday-morning cartoon title cards",
+      "thesis": "Every section a cartoon bumper.",
+      "palette": ["#F5D028", "#34B6E4", "#111111"],
+      "materials": ["cel paint", "VHS bleed"],
+      "viewport": "A starburst with the logo mid-leap.",
+      "case": "Speaks to kids, not the parents who decide and pay; undermines 25 years of trust.",
+      "kept": "Bumper-style section transitions.",
+      "risk": "Childish.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-saturday-title-card-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "label": "المعيار المعتاد لمواقع السفر",
+    "thesis": "What Gulf travel sites ship (Almosafer / Booking style), executed cleanly.",
+    "palette": ["#FFFFFF", "#0F172A", "#0E7C86"],
+    "materials": ["full-bleed destination photo", "white search widget", "card grid"],
+    "viewport": "Big beach photo, search box on top, rows of package cards.",
+    "risk": "Indistinguishable from every competitor — the exact 'template' feeling you want to leave."
+  },
+  "steer": true
+}

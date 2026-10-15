@@ -1,104 +1,113 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-    <!-- Page Header Banner with High-Res Travel Photography -->
-    <div class="relative rounded-3xl overflow-hidden py-16 px-6 sm:px-12 text-center shadow-xl border border-slate-800">
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85"
-          alt="Travel Memories & Experiences"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-slate-950/40"></div>
-      </div>
-
-      <div class="relative z-10 max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-lg">
-          📸 {{ langStore.t({ ar: 'تجارب المسافرين الحقيقية', en: 'Traveler Stories & Gallery' }) }}
+  <div class="pb-24">
+    <!-- Page header: title beside a hero photograph -->
+    <section class="bg-slate-50 border-b border-slate-200">
+      <div class="wrap py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            {{ langStore.t({ ar: 'معرض الصور وتجارب عملاء رسيل', en: 'Photo Gallery & Traveler Testimonials' }) }}
+          </h1>
+          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'تجارب المسافرين الحقيقية', en: 'Traveler Stories & Gallery' }) }}</p>
+          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+            {{ langStore.t({
+              ar: 'لحظات حقيقية وذكريات سعيدة عاشها عملاؤنا حول العالم. شاهد الصور واقرأ التقييمات الموثقة.',
+              en: 'Real moments and delightful memories lived by our guests across the globe. Explore photos and authentic feedback.'
+            }) }}
+          </p>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
-          {{ langStore.t({ ar: 'معرض الصور وتجارب عملاء رسيل', en: 'Photo Gallery & Traveler Testimonials' }) }}
-        </h1>
-        <p class="text-sm sm:text-base text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
-          {{ langStore.t({
-            ar: 'لحظات حقيقية وذكريات سعيدة عاشها عملاؤنا حول العالم. شاهد الصور واقرأ التقييمات الموثقة.',
-            en: 'Real moments and delightful memories lived by our guests across the globe. Explore photos and authentic feedback.'
-          }) }}
-        </p>
+        <div class="relative h-56 sm:h-64 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
+          <img
+            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85"
+            alt="Travel Memories & Experiences"
+            class="absolute inset-0 w-full h-full object-cover ken-burns"
+            fetchpriority="high"
+          />
+        </div>
       </div>
-    </div>
 
-    <!-- Stats Banner -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-      <div class="bg-white p-6 rounded-3xl border border-slate-200 text-center shadow-sm">
-        <div class="text-3xl font-black text-amber-600 font-display">4.9 / 5</div>
-        <div class="text-xs text-slate-600 mt-1 font-bold">{{ langStore.t({ ar: 'متوسط التقييم العام', en: 'Average Rating' }) }}</div>
+      <!-- Stats line -->
+      <div class="wrap pb-10 sm:pb-12">
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 border-t border-slate-200 pt-8">
+          <div class="flex flex-col-reverse px-2 sm:px-6">
+            <dt class="mt-1 text-sm text-slate-500">{{ langStore.t({ ar: 'متوسط التقييم العام', en: 'Average Rating' }) }}</dt>
+            <dd class="flex items-center gap-2 text-3xl font-extrabold text-slate-900 tabular">
+              <AppIcon name="star" :size="22" class="fill-current text-gold" />
+              <span dir="ltr">4.9 / 5</span>
+            </dd>
+          </div>
+          <div class="flex flex-col-reverse px-2 sm:px-6 border-s border-slate-200">
+            <dt class="mt-1 text-sm text-slate-500">{{ langStore.t({ ar: 'عميل سعيد في الكويت', en: 'Happy Clients' }) }}</dt>
+            <dd class="text-3xl font-extrabold text-slate-900 tabular"><span dir="ltr">200K+</span></dd>
+          </div>
+          <div class="flex flex-col-reverse px-2 sm:px-6 lg:border-s border-slate-200">
+            <dt class="mt-1 text-sm text-slate-500">{{ langStore.t({ ar: 'نسبة الرضا والعودة', en: 'Retention Rate' }) }}</dt>
+            <dd class="text-3xl font-extrabold text-slate-900 tabular"><span dir="ltr">99%</span></dd>
+          </div>
+          <div class="flex flex-col-reverse px-2 sm:px-6 border-s border-slate-200">
+            <dt class="mt-1 text-sm text-slate-500">{{ langStore.t({ ar: 'رحلة سنوية ناجحة', en: 'Annual Tours' }) }}</dt>
+            <dd class="text-3xl font-extrabold text-slate-900 tabular"><span dir="ltr">300+</span></dd>
+          </div>
+        </dl>
       </div>
-      <div class="bg-white p-6 rounded-3xl border border-slate-200 text-center shadow-sm">
-        <div class="text-3xl font-black text-slate-900 font-display">200K+</div>
-        <div class="text-xs text-slate-600 mt-1 font-bold">{{ langStore.t({ ar: 'عميل سعيد في الكويت', en: 'Happy Clients' }) }}</div>
-      </div>
-      <div class="bg-white p-6 rounded-3xl border border-slate-200 text-center shadow-sm">
-        <div class="text-3xl font-black text-emerald-600 font-display">99%</div>
-        <div class="text-xs text-slate-600 mt-1 font-bold">{{ langStore.t({ ar: 'نسبة الرضا والعودة', en: 'Retention Rate' }) }}</div>
-      </div>
-      <div class="bg-white p-6 rounded-3xl border border-slate-200 text-center shadow-sm">
-        <div class="text-3xl font-black text-amber-500 font-display">300+</div>
-        <div class="text-xs text-slate-600 mt-1 font-bold">{{ langStore.t({ ar: 'رحلة سنوية ناجحة', en: 'Annual Tours' }) }}</div>
-      </div>
-    </div>
+    </section>
 
     <!-- Photo Gallery Showcase -->
-    <div class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
-        <span>🖼️</span>
-        <span>{{ langStore.t({ ar: 'لقطات من رحلات عملائنا السابقة', en: 'Snapshots from Recent Tours' }) }}</span>
+    <section class="wrap pt-16 sm:pt-20">
+      <h2 v-reveal class="text-2xl sm:text-[2rem] font-extrabold text-slate-900 mb-8">
+        {{ langStore.t({ ar: 'لقطات من رحلات عملائنا السابقة', en: 'Snapshots from Recent Tours' }) }}
       </h2>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        <div
+      <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 auto-rows-[180px] sm:auto-rows-[220px] 2xl:auto-rows-[260px] gap-3 sm:gap-4">
+        <figure
           v-for="(photo, pIdx) in galleryPhotos"
           :key="pIdx"
-          class="relative h-60 rounded-3xl overflow-hidden group border border-slate-200 shadow-sm"
+          v-reveal="pIdx % 3"
+          class="group relative rounded-2xl overflow-hidden bg-slate-200"
+          :class="pIdx === 0 ? 'col-span-2 row-span-2' : (pIdx === galleryPhotos.length - 1 ? 'col-span-2' : '')"
         >
-          <img :src="photo.url" :alt="photo.caption" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-            <span class="text-xs text-amber-300 font-extrabold drop-shadow">{{ photo.caption }}</span>
-          </div>
-        </div>
+          <img :src="photo.url" :alt="photo.caption" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+          <div class="absolute inset-0 tile-shade" aria-hidden="true"></div>
+          <figcaption class="absolute bottom-0 inset-x-0 p-3 sm:p-4 text-white font-bold" :class="pIdx === 0 ? 'text-base sm:text-lg' : 'text-[13px] sm:text-sm'">
+            {{ photo.caption }}
+          </figcaption>
+        </figure>
       </div>
-    </div>
+    </section>
 
     <!-- Client Testimonials Grid -->
-    <div class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
-        <span>⭐</span>
-        <span>{{ langStore.t({ ar: 'تقييمات وآراء معتمدة', en: 'Verified Client Reviews' }) }}</span>
+    <section class="wrap pt-20 sm:pt-24">
+      <h2 v-reveal class="text-2xl sm:text-[2rem] font-extrabold text-slate-900 mb-8">
+        {{ langStore.t({ ar: 'تقييمات وآراء معتمدة', en: 'Verified Client Reviews' }) }}
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div
-          v-for="rev in reviewsData"
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <figure
+          v-for="(rev, i) in reviewsData"
           :key="rev.id"
-          class="bg-white p-7 rounded-3xl border border-slate-200 space-y-4 shadow-sm"
+          v-reveal="i % 3"
+          class="lift flex flex-col rounded-2xl bg-slate-50 border border-transparent p-6"
         >
-          <div class="flex items-center text-amber-500 text-sm">
-            ★★★★★
+          <div class="flex gap-0.5 text-gold" :aria-label="langStore.t({ ar: '5 من 5', en: '5 of 5' })">
+            <AppIcon v-for="s in 5" :key="s" name="star" :size="17" class="fill-current" />
           </div>
-          <p class="text-xs text-slate-700 leading-relaxed italic font-medium">
+          <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-slate-700">
             "{{ langStore.t(rev.comment) }}"
-          </p>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <div>
-              <div class="font-bold text-slate-900">{{ rev.name }}</div>
-              <div class="text-slate-500 text-[11px] font-medium">{{ rev.role }} • {{ rev.country }}</div>
+          </blockquote>
+          <figcaption class="mt-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="h-10 w-10 shrink-0 rounded-full bg-white border border-slate-200 flex items-center justify-center font-bold text-amber-600" aria-hidden="true">{{ (rev.name || '?').trim().charAt(0) }}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">{{ rev.name }}</div>
+                <div class="text-[13px] text-slate-500 truncate">{{ rev.role }} • {{ rev.country }}</div>
+              </div>
             </div>
-            <span class="text-[10px] px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold">
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 max-w-[45%] truncate">
               {{ rev.trip }}
             </span>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
@@ -128,3 +137,9 @@ const galleryPhotos = [
   { url: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80', caption: 'استرخاء في منتجعات 5 نجوم' }
 ]
 </script>
+
+<style scoped>
+.tile-shade {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.15) 45%, rgba(15, 23, 42, 0) 65%);
+}
+</style>

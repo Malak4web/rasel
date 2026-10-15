@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 800px; overflow: hidden; font-family: "Readex Pro", sans-serif; background: #2B2D31; color: #F2F2EE; position: relative; }
+  .steel { position: absolute; inset: 0; background: linear-gradient(180deg, #3A3D42, #26282C); }
+  nav { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 56px; font-size: 15px; color: #C9CBC9; }
+  nav .logo { font-family: Alexandria; font-weight: 800; font-size: 26px; color: #FFC048; }
+  nav .links { display: flex; gap: 26px; }
+  .book { background: #FFC048; color: #1A1B1E; padding: 10px 20px; font-weight: 700; }
+  .headline { position: relative; padding: 18px 56px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .flap { display: inline-flex; align-items: center; justify-content: center; background: #111214; color: #F4F4EF; font-family: Alexandria; font-weight: 800; font-size: 54px; height: 82px; padding: 0 16px; border-radius: 4px; position: relative; box-shadow: inset 0 -2px 0 #000, 0 2px 0 #0008; }
+  .flap::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 2px; background: #000; }
+  .flap.gold { color: #FFC048; }
+  .sub { position: relative; padding: 14px 56px 0; font-size: 17px; color: #B9BBB8; max-width: 760px; line-height: 1.7; }
+  .board { position: absolute; bottom: 40px; inset-inline: 56px; background: #151618; border-radius: 6px; padding: 14px 20px 18px; box-shadow: 0 30px 60px -30px #000; }
+  .row { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr 0.9fr; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid #ffffff10; }
+  .head { color: #8E918F; font-size: 12px; letter-spacing: .12em; font-weight: 600; }
+  .cell { display: flex; gap: 3px; }
+  .c { background: #222326; font-family: Alexandria; font-weight: 600; font-size: 19px; padding: 6px 7px; border-radius: 2px; position: relative; }
+  .c::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: #000; }
+  .lamp { width: 10px; height: 10px; border-radius: 50%; background: #FFB238; box-shadow: 0 0 10px #FFB238; display: inline-block; margin-inline-end: 8px; }
+  .status { color: #FFC048; font-weight: 600; font-size: 15px; }
+  .status.green { color: #6FD38A; }
+</style>
+</head>
+<body>
+  <div class="steel"></div>
+  <nav>
+    <div class="logo">RASEEL</div>
+    <div class="links"><span>البرامج</span><span>الوجهات</span><span>العروض</span><span>التقييمات</span><span>تواصل</span></div>
+    <span class="book">احجز الآن</span>
+  </nav>
+  <div class="headline">
+    <span class="flap">السفر</span><span class="flap">ليس</span><span class="flap">مجرد</span><span class="flap">تذكرة..</span>
+    <span class="flap gold">بل تجربة حياة</span>
+  </div>
+  <p class="sub">رحلات متكاملة من الكويت إلى العالم — اختار وجهتك من اللوحة، واحنا نتابعك على الواتساب حتى ترجع بالسلامة.</p>
+  <div class="board">
+    <div class="row head"><span>الرحلة</span><span>من</span><span>المدة</span><span>السعر</span><span>الحالة</span></div>
+    <div class="row"><span class="cell"><span class="c">شرم</span><span class="c">الشيخ</span></span><span class="cell"><span class="c">KWI</span></span><span class="cell"><span class="c">5</span><span class="c">أيام</span></span><span class="cell"><span class="c">145</span><span class="c">د.ك</span></span><span class="status green"><span class="lamp" style="background:#6FD38A;box-shadow:0 0 10px #6FD38A"></span>متاح</span></div>
+    <div class="row"><span class="cell"><span class="c">إسطنبول</span></span><span class="cell"><span class="c">KWI</span></span><span class="cell"><span class="c">7</span><span class="c">أيام</span></span><span class="cell"><span class="c">320</span><span class="c">د.ك</span></span><span class="status"><span class="lamp"></span>أماكن قليلة</span></div>
+    <div class="row"><span class="cell"><span class="c">تبليسي</span></span><span class="cell"><span class="c">KWI</span></span><span class="cell"><span class="c">6</span><span class="c">أيام</span></span><span class="cell"><span class="c">275</span><span class="c">د.ك</span></span><span class="status green"><span class="lamp" style="background:#6FD38A;box-shadow:0 0 10px #6FD38A"></span>متاح</span></div>
+    <div class="row" style="border:0"><span class="cell"><span class="c">نهر</span><span class="c">النيل</span></span><span class="cell"><span class="c">KWI</span></span><span class="cell"><span class="c">5</span><span class="c">أيام</span></span><span class="cell"><span class="c">210</span><span class="c">د.ك</span></span><span class="status green"><span class="lamp" style="background:#6FD38A;box-shadow:0 0 10px #6FD38A"></span>متاح</span></div>
+  </div>
+</body>
+</html>

@@ -2,84 +2,86 @@
   <div
     v-if="showWalletModal && selectedAgentForWallet"
     v-dialog="() => (showWalletModal = false)"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn"
   >
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div>
-          <h3 class="text-base font-black text-slate-900">{{ langStore.t({ ar: 'إدارة وشحن محفظة الوكيل', en: 'Manage & top up agent wallet' }) }}</h3>
-          <p class="text-xs text-slate-500">{{ selectedAgentForWallet.companyName }}</p>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-slate-100">
+        <div class="min-w-0">
+          <h3 class="text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'إدارة وشحن محفظة الوكيل', en: 'Manage & top up agent wallet' }) }}</h3>
+          <p class="mt-0.5 text-[13px] text-slate-500 truncate">{{ selectedAgentForWallet.companyName }}</p>
         </div>
-        <button @click="showWalletModal = false" class="text-slate-400 hover:text-slate-700 font-bold" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })"><span aria-hidden="true">✕</span></button>
+        <button @click="showWalletModal = false" class="w-9 h-9 shrink-0 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-900 flex items-center justify-center transition-colors" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })"><AppIcon name="close" :size="18" /></button>
       </div>
 
-      <div class="space-y-4 text-xs">
-        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
-          <div class="flex items-center justify-between text-emerald-900 font-bold">
-            <span>{{ langStore.t({ ar: 'الرصيد المتاح حالياً:', en: 'Current available balance:' }) }}</span>
-            <span class="text-lg font-black font-display">{{ selectedAgentForWallet.walletBalanceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
-          </div>
+      <div class="px-6 py-5 space-y-5 text-sm">
+        <div class="flex items-center justify-between gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+          <span class="flex items-center gap-2 text-[13px] font-bold text-emerald-900">
+            <AppIcon name="wallet" :size="17" class="text-emerald-600" />
+            {{ langStore.t({ ar: 'الرصيد المتاح حالياً:', en: 'Current available balance:' }) }}
+          </span>
+          <span class="text-xl font-extrabold text-emerald-800 tabular">{{ selectedAgentForWallet.walletBalanceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
         </div>
 
-        <div class="flex items-center gap-2 p-1 bg-slate-100 rounded-xl">
+        <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
           <button
             @click="walletActionType = 'add'"
-            class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all"
-            :class="walletActionType === 'add' ? 'bg-white shadow text-slate-900' : 'text-slate-500'"
+            class="flex-1 py-2 rounded-lg text-[13px] font-bold transition-colors"
+            :class="walletActionType === 'add' ? 'bg-white shadow-card text-slate-900' : 'text-slate-500 hover:text-slate-800'"
           >
             + {{ langStore.t({ ar: 'إضافة رصيد (شحن)', en: 'Add credit (recharge)' }) }}
           </button>
           <button
             @click="walletActionType = 'deduct'"
-            class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all"
-            :class="walletActionType === 'deduct' ? 'bg-white shadow text-slate-900' : 'text-slate-500'"
+            class="flex-1 py-2 rounded-lg text-[13px] font-bold transition-colors"
+            :class="walletActionType === 'deduct' ? 'bg-white shadow-card text-slate-900' : 'text-slate-500 hover:text-slate-800'"
           >
             − {{ langStore.t({ ar: 'خصم رصيد (تسوية)', en: 'Deduct credit (adjustment)' }) }}
           </button>
         </div>
 
-        <div class="space-y-1.5">
-          <label for="admin-dashboard-field-70" class="block font-bold text-slate-700">
+        <div>
+          <label for="admin-dashboard-field-70" class="field-label">
             {{ walletActionType === 'add' ? langStore.t({ ar: 'المبلغ المراد إضافته (د.ك)', en: 'Amount to add (KWD)' }) : langStore.t({ ar: 'المبلغ المراد خصمه (د.ك)', en: 'Amount to deduct (KWD)' }) }}
           </label>
           <input id="admin-dashboard-field-70"
             v-model.number="walletAmountInput"
             type="number"
             min="0"
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold font-mono text-slate-900 text-sm"
+            class="field font-bold font-mono"
           />
         </div>
 
-        <div class="space-y-1.5">
-          <label for="wallet-reason" class="block font-bold text-slate-700">{{ langStore.t({ ar: 'سبب الحركة (يظهر في كشف الحساب) *', en: 'Reason (shown on the account statement) *' }) }}</label>
-          <input id="wallet-reason" v-model="walletReasonInput" type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs" :placeholder="langStore.t({ ar: 'مثال: تحويل بنكي رقم 12345', en: 'e.g. Bank transfer no. 12345' })" />
-        </div>
-
-        <div v-if="walletActionType === 'add'" class="grid grid-cols-4 gap-1.5">
+        <div v-if="walletActionType === 'add'" class="grid grid-cols-4 gap-1.5 -mt-2">
           <button
             v-for="amt in [100, 250, 500, 1000]"
             :key="amt"
             @click="walletAmountInput = amt"
-            class="py-1.5 rounded-lg border text-xs font-bold bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+            class="py-2 rounded-lg border text-xs font-bold bg-white border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors tabular"
           >
             +{{ amt }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}
           </button>
         </div>
 
-        <div class="pt-2 flex items-center gap-2">
-          <button
-            @click="saveWalletBalance"
-            class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-md"
-          >
-            {{ langStore.t({ ar: 'تأكيد العملية وتحديث الرصيد ✓', en: 'Confirm & update balance ✓' }) }}
-          </button>
-          <button
-            @click="showWalletModal = false"
-            class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
-          >
-            {{ langStore.t({ ar: 'إلغاء', en: 'Cancel' }) }}
-          </button>
+        <div>
+          <label for="wallet-reason" class="field-label">{{ langStore.t({ ar: 'سبب الحركة (يظهر في كشف الحساب) *', en: 'Reason (shown on the account statement) *' }) }}</label>
+          <input id="wallet-reason" v-model="walletReasonInput" type="text" class="field" :placeholder="langStore.t({ ar: 'مثال: تحويل بنكي رقم 12345', en: 'e.g. Bank transfer no. 12345' })" />
         </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 flex items-center gap-2.5">
+        <button
+          @click="saveWalletBalance"
+          class="btn-primary btn-sm flex-1"
+        >
+          <AppIcon name="check" :size="17" />
+          {{ langStore.t({ ar: 'تأكيد العملية وتحديث الرصيد', en: 'Confirm & update balance' }) }}
+        </button>
+        <button
+          @click="showWalletModal = false"
+          class="btn-secondary btn-sm"
+        >
+          {{ langStore.t({ ar: 'إلغاء', en: 'Cancel' }) }}
+        </button>
       </div>
     </div>
   </div>

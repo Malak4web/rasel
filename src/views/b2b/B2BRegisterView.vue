@@ -1,132 +1,175 @@
 <template>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-    <!-- Page Header Banner with High-Res Travel Photography -->
-    <div class="relative rounded-3xl overflow-hidden py-16 px-6 sm:px-12 text-center shadow-xl border border-slate-800">
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=2000&q=85"
-          alt="B2B Agent Partnership"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-slate-950/40"></div>
-      </div>
-
-      <div class="relative z-10 max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-lg">
-          💼 {{ langStore.t({ ar: 'بوابة الشركاء والوكلاء B2B', en: 'B2B Partner Network' }) }}
+  <div class="pb-24">
+    <!-- Page header -->
+    <section class="border-b border-slate-100 bg-slate-50">
+      <div class="wrap py-10 sm:py-14">
+        <div v-reveal class="max-w-3xl">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+            {{ langStore.t({ ar: 'انضم لشبكة وكلاء رسيل للسياحة', en: 'Register as an Authorized Travel Partner' }) }}
+          </h1>
+          <p class="mt-1.5 flex items-center gap-1.5 text-slate-500">
+            <AppIcon name="briefcase" :size="17" class="text-amber-500" />
+            <span>{{ langStore.t({ ar: 'بوابة الشركاء والوكلاء B2B', en: 'B2B Partner Network' }) }}</span>
+          </p>
+          <p class="mt-4 text-slate-600 leading-relaxed max-w-2xl">
+            {{ langStore.t({
+              ar: 'سجل وكالتك السياحية الآن للاستفادة من أسعار الجملة التفضيلية، عمولات فورية، ونظام حجز رقمي على مدار الساعة.',
+              en: 'Join our tourism partner program for preferential net wholesale rates and 24/7 direct booking engine access.'
+            }) }}
+          </p>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
-          {{ langStore.t({ ar: 'انضم لشبكة وكلاء رسيل للسياحة', en: 'Register as an Authorized Travel Partner' }) }}
-        </h1>
-        <p class="text-sm sm:text-base text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
-          {{ langStore.t({
-            ar: 'سجل وكالتك السياحية الآن للاستفادة من أسعار الجملة التفضيلية، عمولات فورية، ونظام حجز رقمي على مدار الساعة.',
-            en: 'Join our tourism partner program for preferential net wholesale rates and 24/7 direct booking engine access.'
-          }) }}
-        </p>
       </div>
-    </div>
+    </section>
 
-    <div class="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xl">
-      <div v-if="success" class="text-center py-12 space-y-4">
-        <div class="w-20 h-20 mx-auto rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-4xl text-emerald-600">
-          ✓
-        </div>
-        <h3 class="text-2xl font-bold text-slate-900">{{ langStore.t({ ar: 'تم استلام طلب تسجيل الوكالة بنجاح!', en: 'Agency Application Submitted!' }) }}</h3>
-        <p class="text-sm text-slate-600 max-w-md mx-auto font-medium">
+    <div class="wrap pt-10 grid grid-cols-1 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_420px] gap-8 xl:gap-12 items-start">
+      <!-- Success -->
+      <div v-if="success" class="surface p-8 sm:p-12 text-center">
+        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+          <AppIcon name="check-circle" :size="32" />
+        </span>
+        <h3 class="mt-5 text-2xl font-extrabold text-slate-900">{{ langStore.t({ ar: 'تم استلام طلب تسجيل الوكالة بنجاح!', en: 'Agency Application Submitted!' }) }}</h3>
+        <p class="mt-3 text-slate-600 max-w-md mx-auto leading-relaxed">
           {{ langStore.t({
             ar: 'يقوم قسم علاقات الوكلاء بمراجعة بيانات السجل والترخيص واعتماد الحساب وتفعيل فئة الأسعار الخاصة بكم خلال 24 ساعة.',
             en: 'Our B2B partnership team is reviewing your commercial license to activate your wholesale pricing tier within 24 hours.'
           }) }}
         </p>
-        <router-link to="/b2b" class="inline-block px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow">
+        <router-link to="/b2b" class="btn-primary mt-7">
           {{ langStore.t({ ar: 'الانتقال لبوابة الوكلاء', en: 'Go to Partner Portal' }) }}
+          <AppIcon name="arrow" :size="17" flip />
         </router-link>
       </div>
 
-      <form v-else @submit.prevent="submitRegistration" class="space-y-6 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div>
-            <label for="b2bregister-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اسم شركة / مكتب السياحة *', en: 'Agency / Company Name *' }) }}</label>
-            <input id="b2bregister-field-1" v-model="form.companyName" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" :placeholder="langStore.t({ ar: 'مثال: شركة المسار للسفريات', en: 'e.g. Al-Masar Travel Agency' })" />
-          </div>
+      <!-- Registration form -->
+      <form v-else @submit.prevent="submitRegistration" class="space-y-5">
+        <!-- Agency -->
+        <section class="surface p-5 sm:p-7">
+          <h2 class="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+            <AppIcon name="briefcase" :size="19" class="text-amber-500" />
+            {{ langStore.t({ ar: 'بيانات الوكالة', en: 'Agency details' }) }}
+          </h2>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            <div>
+              <label for="b2bregister-field-1" class="field-label">{{ langStore.t({ ar: 'اسم شركة / مكتب السياحة *', en: 'Agency / Company Name *' }) }}</label>
+              <input id="b2bregister-field-1" v-model="form.companyName" required type="text" class="field" :placeholder="langStore.t({ ar: 'مثال: شركة المسار للسفريات', en: 'e.g. Al-Masar Travel Agency' })" />
+            </div>
 
-          <div>
-            <label for="b2bregister-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'الدولة ومقر العمل *', en: 'Country & Location *' }) }}</label>
-            <select id="b2bregister-field-2" v-model="form.country" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs">
-              <option value="الكويت">{{ langStore.t({ ar: 'الكويت', en: 'Kuwait' }) }}</option>
-              <option value="السعودية">{{ langStore.t({ ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' }) }}</option>
-              <option value="الإمارات">{{ langStore.t({ ar: 'دولة الإمارات العربية المتحدة', en: 'United Arab Emirates' }) }}</option>
-              <option value="قطر">{{ langStore.t({ ar: 'قطر', en: 'Qatar' }) }}</option>
-              <option value="البحرين">{{ langStore.t({ ar: 'البحرين', en: 'Bahrain' }) }}</option>
-              <option value="عمان">{{ langStore.t({ ar: 'سلطنة عمان', en: 'Oman' }) }}</option>
-              <option value="أخرى">{{ langStore.t({ ar: 'أخرى', en: 'Other' }) }}</option>
-            </select>
-          </div>
-        </div>
+            <div>
+              <label for="b2bregister-field-2" class="field-label">{{ langStore.t({ ar: 'الدولة ومقر العمل *', en: 'Country & Location *' }) }}</label>
+              <select id="b2bregister-field-2" v-model="form.country" required class="field">
+                <option value="الكويت">{{ langStore.t({ ar: 'الكويت', en: 'Kuwait' }) }}</option>
+                <option value="السعودية">{{ langStore.t({ ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' }) }}</option>
+                <option value="الإمارات">{{ langStore.t({ ar: 'دولة الإمارات العربية المتحدة', en: 'United Arab Emirates' }) }}</option>
+                <option value="قطر">{{ langStore.t({ ar: 'قطر', en: 'Qatar' }) }}</option>
+                <option value="البحرين">{{ langStore.t({ ar: 'البحرين', en: 'Bahrain' }) }}</option>
+                <option value="عمان">{{ langStore.t({ ar: 'سلطنة عمان', en: 'Oman' }) }}</option>
+                <option value="أخرى">{{ langStore.t({ ar: 'أخرى', en: 'Other' }) }}</option>
+              </select>
+            </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div>
-            <label for="b2bregister-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم السجل التجاري (CR) *', en: 'Commercial Registration (CR) *' }) }}</label>
-            <input id="b2bregister-field-3" v-model="form.crNumber" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="CR-992019" />
-          </div>
+            <div>
+              <label for="b2bregister-field-3" class="field-label">{{ langStore.t({ ar: 'رقم السجل التجاري (CR) *', en: 'Commercial Registration (CR) *' }) }}</label>
+              <input id="b2bregister-field-3" v-model="form.crNumber" required type="text" class="field" placeholder="CR-992019" />
+            </div>
 
-          <div>
-            <label for="b2bregister-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الترخيص السياحي *', en: 'Tourism License Number *' }) }}</label>
-            <input id="b2bregister-field-4" v-model="form.licenseNumber" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="TR-KW-10294" />
+            <div>
+              <label for="b2bregister-field-4" class="field-label">{{ langStore.t({ ar: 'رقم الترخيص السياحي *', en: 'Tourism License Number *' }) }}</label>
+              <input id="b2bregister-field-4" v-model="form.licenseNumber" required type="text" class="field" placeholder="TR-KW-10294" />
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div>
-            <label for="b2bregister-field-5" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'اسم المسؤول / مدير الحسابات *', en: 'Contact Person Name *' }) }}</label>
-            <input id="b2bregister-field-5" v-model="form.contactPerson" required type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
+        <!-- Contact -->
+        <section class="surface p-5 sm:p-7">
+          <h2 class="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+            <AppIcon name="user" :size="19" class="text-amber-500" />
+            {{ langStore.t({ ar: 'بيانات التواصل', en: 'Contact details' }) }}
+          </h2>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            <div>
+              <label for="b2bregister-field-5" class="field-label">{{ langStore.t({ ar: 'اسم المسؤول / مدير الحسابات *', en: 'Contact Person Name *' }) }}</label>
+              <input id="b2bregister-field-5" v-model="form.contactPerson" required type="text" class="field" />
+            </div>
+
+            <div>
+              <label for="b2bregister-field-6" class="field-label">{{ langStore.t({ ar: 'رقم الهاتف والواتساب التجاري *', en: 'Agency Phone / WhatsApp *' }) }}</label>
+              <input id="b2bregister-field-6" v-model="form.phone" required type="tel" dir="ltr" class="field" placeholder="+965 22xxxxxx" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="b2bregister-field-7" class="field-label">{{ langStore.t({ ar: 'البريد الإلكتروني للوكالة *', en: 'Agency Email *' }) }}</label>
+              <input id="b2bregister-field-7" v-model="form.email" required type="email" class="field" placeholder="b2b@youragency.com" />
+            </div>
           </div>
+        </section>
 
-          <div>
-            <label for="b2bregister-field-6" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'رقم الهاتف والواتساب التجاري *', en: 'Agency Phone / WhatsApp *' }) }}</label>
-            <input id="b2bregister-field-6" v-model="form.phone" required type="tel" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="+965 22xxxxxx" />
+        <!-- Account -->
+        <section class="surface p-5 sm:p-7">
+          <h2 class="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+            <AppIcon name="lock" :size="19" class="text-amber-500" />
+            {{ langStore.t({ ar: 'حساب الدخول', en: 'Sign-in account' }) }}
+          </h2>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            <div>
+              <label for="b2b-password" class="field-label">{{ langStore.t({ ar: 'كلمة المرور لحساب الوكالة *', en: 'Account Password *' }) }}</label>
+              <input id="b2b-password" v-model="form.password" required minlength="8" type="password" autocomplete="new-password" dir="ltr" class="field" />
+              <p class="mt-1.5 text-[13px] text-slate-500">{{ langStore.t({ ar: '8 أحرف على الأقل، وتحتوي على حروف وأرقام', en: 'At least 8 characters with letters and numbers' }) }}</p>
+            </div>
+            <div>
+              <label for="b2b-password-confirm" class="field-label">{{ langStore.t({ ar: 'تأكيد كلمة المرور *', en: 'Confirm Password *' }) }}</label>
+              <input id="b2b-password-confirm" v-model="form.passwordConfirmation" required minlength="8" type="password" autocomplete="new-password" dir="ltr" class="field" />
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div>
-          <label for="b2bregister-field-7" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'البريد الإلكتروني للوكالة *', en: 'Agency Email *' }) }}</label>
-          <input id="b2bregister-field-7" v-model="form.email" required type="email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" placeholder="b2b@youragency.com" />
-        </div>
+        <!-- Documents -->
+        <label for="b2b-documents" class="surface group flex cursor-pointer items-center gap-4 border-dashed border-slate-300 p-5 sm:p-6 transition-colors hover:border-amber-300 hover:bg-amber-50/40">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-500 transition-colors group-hover:bg-white group-hover:text-amber-600" aria-hidden="true">
+            <AppIcon name="plus" :size="22" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-sm font-bold text-slate-800">{{ langStore.t({ ar: 'رفع صورة السجل التجاري والترخيص السياحي (اختياري)', en: 'Upload Commercial License (Optional)' }) }}</span>
+            <span class="mt-0.5 block text-[13px] text-slate-500">{{ langStore.t({ ar: 'حتى 3 ملفات · PDF, PNG, JPG · 10MB لكل ملف', en: 'Up to 3 files · PDF, PNG, JPG · 10MB each' }) }}</span>
+            <input id="b2b-documents" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" class="sr-only" @change="onDocumentsSelected" />
+            <ul v-if="form.documents.length" class="mt-2 space-y-0.5 text-[13px] text-slate-700" dir="ltr">
+              <li v-for="f in form.documents" :key="f.name" class="flex items-center gap-1.5"><AppIcon name="check" :size="14" class="text-emerald-600" /> {{ f.name }} ({{ Math.ceil(f.size / 1024) }} KB)</li>
+            </ul>
+          </span>
+        </label>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div>
-            <label for="b2b-password" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'كلمة المرور لحساب الوكالة *', en: 'Account Password *' }) }}</label>
-            <input id="b2b-password" v-model="form.password" required minlength="8" type="password" autocomplete="new-password" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
-            <p class="mt-1 text-[10px] text-slate-500">{{ langStore.t({ ar: '8 أحرف على الأقل، وتحتوي على حروف وأرقام', en: 'At least 8 characters with letters and numbers' }) }}</p>
-          </div>
-          <div>
-            <label for="b2b-password-confirm" class="block text-xs font-bold text-slate-700 mb-1.5">{{ langStore.t({ ar: 'تأكيد كلمة المرور *', en: 'Confirm Password *' }) }}</label>
-            <input id="b2b-password-confirm" v-model="form.passwordConfirmation" required minlength="8" type="password" autocomplete="new-password" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs" />
-          </div>
-        </div>
-
-        <div v-if="errorMessage" role="alert" class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold space-y-1">
-          <div>{{ errorMessage }}</div>
-          <ul v-if="fieldErrors.length" class="list-disc pr-5 font-medium">
+        <div v-if="errorMessage" role="alert" class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-bold space-y-1">
+          <div class="flex items-start gap-2"><AppIcon name="alert" :size="17" class="mt-0.5" /> <span>{{ errorMessage }}</span></div>
+          <ul v-if="fieldErrors.length" class="list-disc ps-10 font-medium">
             <li v-for="msg in fieldErrors" :key="msg">{{ msg }}</li>
           </ul>
         </div>
 
-        <label for="b2b-documents" class="block p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1 cursor-pointer hover:bg-slate-100">
-          <div class="text-xl" aria-hidden="true">📁</div>
-          <div class="text-xs font-bold text-slate-700">{{ langStore.t({ ar: 'رفع صورة السجل التجاري والترخيص السياحي (اختياري)', en: 'Upload Commercial License (Optional)' }) }}</div>
-          <div class="text-[10px] text-slate-500">{{ langStore.t({ ar: 'حتى 3 ملفات · PDF, PNG, JPG · 10MB لكل ملف', en: 'Up to 3 files · PDF, PNG, JPG · 10MB each' }) }}</div>
-          <input id="b2b-documents" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" class="sr-only" @change="onDocumentsSelected" />
-          <ul v-if="form.documents.length" class="pt-2 text-[11px] text-slate-700 font-mono">
-            <li v-for="f in form.documents" :key="f.name">{{ f.name }} ({{ Math.ceil(f.size / 1024) }} KB)</li>
-          </ul>
-        </label>
-
-        <button type="submit" :disabled="submitting" class="w-full disabled:opacity-60 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all">
+        <button type="submit" :disabled="submitting" class="btn-primary w-full sm:w-auto sm:min-w-[320px]">
+          <AppIcon v-if="submitting" name="refresh" :size="17" class="animate-spin" />
           {{ langStore.t({ ar: 'إرسال طلب التسجيل واعتماد الوكالة', en: 'Submit Partner Application' }) }}
         </button>
       </form>
+
+      <!-- Benefits (desktop) -->
+      <aside class="hidden lg:block lg:sticky lg:top-32">
+        <div class="relative h-56 xl:h-64 overflow-hidden rounded-3xl bg-slate-200">
+          <img
+            src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80"
+            alt="B2B Agent Partnership"
+            loading="lazy"
+            class="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        <h2 class="mt-6 text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'لماذا تنضم إلى رسيل؟', en: 'Why partner with Raseel?' }) }}</h2>
+        <ul class="mt-4 space-y-4">
+          <li v-for="b in benefits" :key="b.icon" class="flex items-start gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+              <AppIcon :name="b.icon" :size="17" />
+            </span>
+            <span class="pt-1.5 text-[15px] font-bold text-slate-800">{{ langStore.t(b.label) }}</span>
+          </li>
+        </ul>
+      </aside>
     </div>
   </div>
 </template>
@@ -144,6 +187,14 @@ const b2bStore = useB2BStore()
 const notifyStore = useNotificationStore()
 
 const success = ref(false)
+
+// Short benefits column (desktop)
+const benefits = [
+  { icon: 'tag', label: { ar: 'أسعار جملة تفضيلية', en: 'Preferential wholesale rates' } },
+  { icon: 'wallet', label: { ar: 'عمولات فورية', en: 'Instant commissions' } },
+  { icon: 'clock', label: { ar: 'نظام حجز رقمي على مدار الساعة', en: '24/7 digital booking' } },
+  { icon: 'shield', label: { ar: 'اعتماد الحساب خلال 24 ساعة', en: 'Account approval within 24 hours' } }
+]
 
 const form = ref({
   companyName: '',

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 800px; overflow: hidden; font-family: Almarai, sans-serif; background: #FBFAF6; color: #1E2230; position: relative; }
+  .band { position: absolute; inset-inline: -40px; mix-blend-mode: multiply; opacity: .78; }
+  .indigo { top: 0; height: 230px; background: #3C4DA8; transform: skewY(-4deg); transform-origin: right; }
+  .madder { top: 180px; height: 120px; background: #C2452F; transform: skewY(3deg); }
+  .saffron { top: 260px; height: 150px; background: #F2A93B; transform: skewY(-2deg); }
+  .shade { position: absolute; top: 410px; inset-inline: 0; bottom: 0; background: repeating-linear-gradient(90deg, #00000008 0 2px, transparent 2px 120px); }
+  nav { position: absolute; top: 0; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; padding: 26px 64px; color: #FBFAF6; font-size: 15px; z-index: 2; }
+  nav .logo { font-weight: 800; font-size: 28px; letter-spacing: .02em; }
+  nav .links { display: flex; gap: 32px; font-weight: 300; }
+  .book { background: #FBFAF6; color: #1E2230; padding: 11px 22px; font-weight: 700; }
+  h1 { position: absolute; top: 120px; right: 64px; width: 760px; font-size: 76px; line-height: 1.15; font-weight: 800; color: #FBFAF6; z-index: 2; }
+  .lower { position: absolute; top: 450px; inset-inline: 64px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 28px; z-index: 2; }
+  .intro p { font-size: 19px; line-height: 1.8; font-weight: 300; }
+  .intro .cta { margin-top: 24px; display: flex; gap: 16px; }
+  .intro .cta span { padding: 14px 26px; font-weight: 700; }
+  .a { background: #1E2230; color: #FBFAF6; }
+  .b { border: 2px solid #1E2230; }
+  .pkg { border-top: 6px solid var(--c); padding-top: 16px; }
+  .pkg img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .pkg h3 { font-size: 18px; margin-top: 12px; }
+  .pkg .row { display: flex; justify-content: space-between; align-items: end; margin-top: 6px; color: #5A5F6E; font-size: 14px; }
+  .pkg b { font-size: 28px; color: var(--c); font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="band indigo"></div><div class="band madder"></div><div class="band saffron"></div><div class="shade"></div>
+  <nav>
+    <div class="logo">رسيل</div>
+    <div class="links"><span>البرامج السياحية</span><span>الوجهات</span><span>العروض</span><span>التقييمات</span><span>تواصل معنا</span></div>
+    <span class="book">احجز الآن</span>
+  </nav>
+  <h1>السفر ليس مجرد تذكرة..<br>بل تجربة حياة لا تُنسى</h1>
+  <div class="lower">
+    <div class="intro">
+      <p>نصمم لك رحلات متكاملة تجمع الراحة والشفافية والتخطيط الدقيق. من أول اتصال حتى عودتك بسلام، نحن معك.</p>
+      <div class="cta"><span class="a">استكشف الباقات</span><span class="b">بوابة الوكلاء</span></div>
+    </div>
+    <div class="pkg" style="--c:#C2452F"><img src="https://images.unsplash.com/photo-1544885935-98dd03b09034?auto=format&fit=crop&w=700&q=70" alt=""><h3>رحلة شرم الشيخ الفاخرة</h3><div class="row"><span>مصر · 5 أيام</span><b>145 د.ك</b></div></div>
+    <div class="pkg" style="--c:#3C4DA8"><img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=700&q=70" alt=""><h3>سحر إسطنبول والبوسفور</h3><div class="row"><span>تركيا · 7 أيام</span><b>320 د.ك</b></div></div>
+  </div>
+</body>
+</html>

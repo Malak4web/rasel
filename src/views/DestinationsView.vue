@@ -1,101 +1,110 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-    <!-- Page Header Banner with High-Res Travel Photography -->
-    <div class="relative rounded-3xl overflow-hidden py-16 px-6 sm:px-12 text-center shadow-xl border border-slate-800">
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=2000&q=85"
-          alt="World Destinations"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-slate-950/40"></div>
-      </div>
-
-      <div class="relative z-10 max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-lg">
-          🌍 {{ langStore.t({ ar: 'وجهاتنا السياحية حول العالم', en: 'Global Destinations' }) }}
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
+  <div class="pb-24">
+    <!-- Page header -->
+    <section class="wrap pt-10 sm:pt-12">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
           {{ langStore.t({ ar: 'استكشف أجمل الوجهات السياحية المختارة', en: 'Explore Premier Handpicked Destinations' }) }}
         </h1>
-        <p class="text-sm sm:text-base text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
+        <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'وجهاتنا السياحية حول العالم', en: 'Global Destinations' }) }}</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-slate-600">
           {{ langStore.t({
             ar: 'من شواطئ البحر الأحمر الساحرة إلى عراقة إسطنبول وفخامة دبي وطبيعة القوقاز الخلابة، خطط لرحلتك مع رسيل.',
             en: 'From the Red Sea coast to timeless Istanbul, luxury Dubai, and the Caucasus peaks, plan your journey with Raseel.'
           }) }}
         </p>
       </div>
-    </div>
+
+      <div class="mt-8 relative h-44 sm:h-60 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
+        <img
+          src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=2000&q=85"
+          alt="World Destinations"
+          class="absolute inset-0 w-full h-full object-cover object-center ken-burns"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
 
     <!-- Destinations Showcase -->
-    <div class="space-y-12">
-      <div
-        v-for="dest in destinationsData"
+    <div class="wrap">
+      <section
+        v-for="(dest, dIdx) in destinationsData"
         :key="dest.id"
-        class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 space-y-8 shadow-sm hover:shadow-md transition-shadow"
+        class="pt-16 mt-16 border-t border-slate-200 first:border-t-0 first:mt-0"
       >
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-5 h-72 sm:h-80 rounded-2xl overflow-hidden shadow-sm">
-            <img :src="dest.image" :alt="langStore.t(dest.name)" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div
+            v-reveal
+            class="lg:col-span-6 xl:col-span-5 h-72 sm:h-80 2xl:h-96 rounded-3xl overflow-hidden bg-slate-200 group"
+            :class="dIdx % 2 === 1 ? 'lg:order-2' : ''"
+          >
+            <img :src="dest.image" :alt="langStore.t(dest.name)" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
           </div>
 
-          <div class="lg:col-span-7 space-y-4">
-            <div class="text-xs font-black text-amber-600 uppercase tracking-wider">
-              📍 {{ langStore.t(dest.name) }}
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <div v-reveal="1" class="lg:col-span-6 xl:col-span-7">
+            <h2 class="text-2xl sm:text-[2rem] font-extrabold leading-tight text-slate-900">
               {{ langStore.t(dest.title) }}
             </h2>
-            <p class="text-sm text-slate-600 leading-relaxed font-medium">
+            <p class="mt-1.5 text-slate-500 flex items-center gap-1.5">
+              <AppIcon name="pin" :size="16" class="text-amber-500" />
+              {{ langStore.t(dest.name) }}
+            </p>
+            <p class="mt-4 text-[15px] text-slate-600 leading-relaxed max-w-2xl">
               {{ langStore.t(dest.description) }}
             </p>
 
-            <div class="pt-2">
-              <div class="text-xs font-bold text-slate-700 mb-2">
+            <div class="mt-6">
+              <div class="text-sm font-bold text-slate-900 mb-2.5">
                 {{ langStore.t({ ar: 'أبرز المدن والمناطق:', en: 'Popular Cities & Spots:' }) }}
               </div>
-              <div class="flex flex-wrap gap-2">
-                <span
+              <ul class="flex flex-wrap gap-2">
+                <li
                   v-for="(city, cIdx) in dest.popularCities"
                   :key="cIdx"
-                  class="px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-[13px] font-bold"
                 >
-                  🏙️ {{ city }}
-                </span>
-              </div>
+                  <AppIcon name="pin" :size="13" class="text-slate-400" />
+                  {{ city }}
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
         <!-- Linked Packages to this destination -->
-        <div class="pt-6 border-t border-slate-100">
+        <div class="mt-10">
           <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span>✨</span>
+            <AppIcon name="sparkle" :size="17" class="text-amber-500" />
             <span>{{ langStore.t({ ar: 'البرامج السياحية المتاحة في ' + (dest.name?.ar || dest.name), en: 'Available Packages in ' + (dest.name?.en || dest.name) }) }}</span>
           </h3>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div
-              v-for="pkg in getPackagesForDestination(dest.id)"
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+            <router-link
+              v-for="(pkg, i) in getPackagesForDestination(dest.id)"
               :key="pkg.id"
-              class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between hover:border-amber-400 hover:bg-white transition-all shadow-sm"
+              v-reveal="i % 3"
+              :to="'/packages/' + pkg.slug"
+              class="group lift flex items-center gap-4 rounded-2xl bg-white border border-slate-200 p-3"
             >
-              <div class="space-y-1">
-                <div class="font-bold text-slate-900 text-xs line-clamp-1">{{ langStore.t(pkg.title) }}</div>
-                <div class="text-[11px] text-slate-500 font-medium">⏳ {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }} • ⭐ {{ pkg.rating }}</div>
-                <div class="text-xs font-black text-amber-600">{{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</div>
-              </div>
-
-              <router-link
-                :to="'/packages/' + pkg.slug"
-                class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-all shadow-sm"
-              >
+              <span class="h-16 w-20 shrink-0 rounded-xl overflow-hidden bg-slate-100">
+                <img :src="pkg.coverImage" alt="" loading="lazy" class="w-full h-full object-cover" />
+              </span>
+              <span class="flex-1 min-w-0">
+                <span class="block font-bold text-slate-900 text-sm line-clamp-1 group-hover:text-amber-600 transition-colors">{{ langStore.t(pkg.title) }}</span>
+                <span class="mt-1 flex items-center gap-3 text-[13px] text-slate-500">
+                  <span class="flex items-center gap-1"><AppIcon name="clock" :size="14" class="text-slate-400" /> {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }}</span>
+                  <span class="flex items-center gap-1" dir="ltr"><AppIcon name="star" :size="14" class="fill-current text-gold" /> {{ pkg.rating }}</span>
+                </span>
+                <span class="mt-1 block text-sm font-extrabold text-slate-900 tabular">{{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+              </span>
+              <span class="shrink-0 inline-flex items-center gap-1 text-sm font-bold text-amber-600">
                 {{ langStore.t({ ar: 'عرض', en: 'View' }) }}
-              </router-link>
-            </div>
+                <AppIcon name="arrow" :size="15" flip />
+              </span>
+            </router-link>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </template>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 800px; overflow: hidden; font-family: Tajawal, sans-serif; background: #fff; color: #0F172A; position: relative; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 56px; border-bottom: 1px solid #E5E7EB; }
+  nav .logo { font-weight: 800; font-size: 26px; color: #0E7C86; }
+  nav .links { display: flex; gap: 28px; font-size: 15px; color: #334155; }
+  .book { background: #0E7C86; color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: 700; }
+  .hero { position: relative; margin: 24px 56px 0; height: 470px; border-radius: 20px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; }
+  .hero .shade { position: absolute; inset: 0; background: linear-gradient(270deg, #0F172Acc, #0F172A11 70%); }
+  .hero .txt { position: absolute; top: 80px; right: 56px; color: #fff; width: 560px; }
+  .hero h1 { font-size: 56px; line-height: 1.2; font-weight: 800; }
+  .hero p { margin-top: 14px; font-size: 18px; opacity: .9; line-height: 1.7; }
+  .search { position: absolute; bottom: 66px; inset-inline: 112px; background: #fff; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 0; padding: 10px; box-shadow: 0 20px 40px -18px #0F172A55; }
+  .search div { padding: 10px 20px; border-inline-start: 1px solid #E5E7EB; }
+  .search div:first-child { border: 0; }
+  .search small { display: block; color: #64748B; font-size: 12px; }
+  .search b { font-size: 16px; }
+  .search .go { background: #0E7C86; color: #fff; border-radius: 12px; font-weight: 700; display: flex; align-items: center; padding: 0 30px; border: 0; }
+  .stats { position: absolute; bottom: 0; inset-inline: 56px; display: flex; gap: 46px; padding-bottom: 6px; color: #334155; font-size: 15px; }
+  .stats b { color: #0F172A; font-size: 22px; margin-inline-end: 6px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">رسيل للسياحة</div>
+    <div class="links"><span>الرئيسية</span><span>البرامج</span><span>الوجهات</span><span>العروض</span><span>تواصل معنا</span></div>
+    <span class="book">احجز الآن</span>
+  </nav>
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=70" alt="">
+    <div class="shade"></div>
+    <div class="txt"><h1>السفر ليس مجرد تذكرة..<br>بل تجربة حياة لا تُنسى</h1><p>رحلات متكاملة من الكويت إلى العالم، ومتابعة شخصية حتى عودتك بسلام.</p></div>
+  </div>
+  <div class="search"><div><small>الوجهة</small><b>جميع الوجهات</b></div><div><small>المدة</small><b>أي مدة</b></div><div><small>المسافرون</small><b>2 بالغين</b></div><button class="go">بحث</button></div>
+  <div class="stats"><span><b>25+</b>سنة خبرة</span><span><b>24/7</b>دعم أثناء الرحلة</span><span><b>واتساب</b>متابعة شخصية</span></div>
+</body>
+</html>

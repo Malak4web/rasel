@@ -1,8 +1,8 @@
 <template>
   <div class="fixed bottom-6 left-6 rtl:left-6 rtl:right-auto z-40 flex items-center gap-3">
     <!-- Popover message bubble -->
-    <div class="hidden sm:flex items-center gap-2 bg-white/95 text-slate-800 border border-emerald-400/50 px-3.5 py-2 rounded-2xl shadow-xl text-xs font-bold backdrop-blur-md animate-bounce">
-      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+    <div class="hidden sm:flex items-center gap-2 bg-white text-slate-800 border border-slate-200 px-3.5 py-2 rounded-xl shadow-card text-[13px] font-bold">
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
       <span>{{ langStore.t({ ar: 'تحدث معنا واتساب مباشر', en: 'Chat with us on WhatsApp' }) }}</span>
     </div>
 
@@ -11,7 +11,7 @@
       :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(defaultMessage)"
       target="_blank"
       rel="noopener noreferrer"
-      class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-2xl shadow-emerald-500/40 hover:scale-105 active:scale-95 transition-all"
+      class="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-lift transition-colors"
       :title="langStore.t({ ar: 'واتساب شركة رسيل للسياحة', en: 'WhatsApp Raseel Travels' })"
     >
       <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">

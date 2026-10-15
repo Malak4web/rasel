@@ -1,81 +1,98 @@
 <template>
-  <section class="space-y-6 animate-fadeIn">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+  <section class="space-y-5 animate-fadeIn">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'إدارة كتالوج البرامج والرحلات السياحية', en: 'Tour packages & trips catalog' }) }}</h2>
-        <p class="text-xs text-slate-500">{{ langStore.t({ ar: 'إضافة برامج جديدة، تعديل الأسعار، ومزامنة فورية مع الصفحة العامة', en: 'Add new packages, edit prices and sync instantly with the public site' }) }}</p>
+        <h2 class="text-xl font-extrabold text-slate-900">{{ langStore.t({ ar: 'إدارة كتالوج البرامج والرحلات السياحية', en: 'Tour packages & trips catalog' }) }}</h2>
+        <p class="mt-1 text-sm text-slate-500">{{ langStore.t({ ar: 'إضافة برامج جديدة، تعديل الأسعار، ومزامنة فورية مع الصفحة العامة', en: 'Add new packages, edit prices and sync instantly with the public site' }) }}</p>
       </div>
 
       <button
         @click="openPackageDrawer()"
-        class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md flex items-center gap-2"
+        class="btn-primary btn-sm shrink-0"
       >
-        <span>{{ langStore.t({ ar: '➕ إضافة برنامج سياحي جديد', en: '➕ Add new tour package' }) }}</span>
+        <AppIcon name="plus" :size="16" />
+        <span>{{ langStore.t({ ar: 'إضافة برنامج سياحي جديد', en: 'Add new tour package' }) }}</span>
       </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div
-        v-for="pkg in packagesStore.packages"
-        :key="pkg.id"
-        class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-      >
-        <div>
-          <div class="h-44 relative overflow-hidden">
-            <img :src="pkg.coverImage" :alt="langStore.t(pkg.title)" class="w-full h-full object-cover" />
-            <div class="absolute top-3 right-3 flex items-center gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] shadow">
-                {{ langStore.t(pkg.badge) }}
-              </span>
-              <span v-if="pkg.featured" class="px-2 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-bold">
-                {{ langStore.t({ ar: 'مميز ⭐', en: 'Featured ⭐' }) }}
-              </span>
-            </div>
-          </div>
-
-          <div class="p-5 space-y-3">
-            <div class="text-[11px] text-slate-500 font-bold">
-              📍 {{ langStore.t(pkg.destinationName) }} • ⏳ {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'days' }) }}
-            </div>
-            <h3 class="font-bold text-slate-900 text-sm line-clamp-2">
-              {{ langStore.t(pkg.title) }}
-            </h3>
-            <div class="text-2xl font-black text-amber-600 font-display">
-              {{ pkg.priceKWD }} <span class="text-xs text-slate-500 font-normal">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-5 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-4">
-          <router-link
-            :to="'/packages/' + pkg.slug"
-            target="_blank"
-            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs"
-          >
-            {{ langStore.t({ ar: 'معاينة ↗', en: 'Preview ↗' }) }}
-          </router-link>
-
-          <div class="flex items-center gap-1.5">
-            <button
-              @click="openPackageDrawer(pkg)"
-              class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold border border-amber-200"
+    <div v-if="packagesStore.packages.length" class="surface overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-start text-sm">
+          <tbody>
+            <tr
+              v-for="pkg in packagesStore.packages"
+              :key="pkg.id"
+              class="border-b border-slate-100 last:border-0 transition-colors hover:bg-slate-50"
             >
-              {{ langStore.t({ ar: 'تعديل ✏️', en: 'Edit ✏️' }) }}
-            </button>
-            <button
-              @click="packagesStore.toggleFeatured(pkg.id).then(r => report(r, langStore.t({ ar: 'تم تحديث حالة التمييز', en: 'Featured status updated' }), langStore.t({ ar: 'البرامج السياحية', en: 'Tour packages' })))"
-              class="px-2 py-1.5 rounded-xl border border-slate-200 text-xs font-bold hover:bg-amber-50"
-            >
-              {{ pkg.featured ? '⭐' : '☆' }}
-            </button>
-            <button
-              @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' }), langStore.t({ ar: `هل أنت متأكد من حذف البرنامج (${langStore.t(pkg.title)})؟`, en: `Are you sure you want to delete the package (${langStore.t(pkg.title)})?` }), () => packagesStore.deletePackage(pkg.id))"
-              class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold border border-red-200"
-            >
-              🗑️
-            </button>
-          </div>
-        </div>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3 min-w-[300px]">
+                  <img :src="pkg.coverImage" :alt="langStore.t(pkg.title)" class="h-11 w-16 shrink-0 rounded-lg object-cover bg-slate-100" />
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-900 line-clamp-1">{{ langStore.t(pkg.title) }}</div>
+                    <div class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-slate-500">
+                      <span class="inline-flex items-center gap-1"><AppIcon name="pin" :size="14" /> {{ langStore.t(pkg.destinationName) }}</span>
+                      <span class="inline-flex items-center gap-1"><AppIcon name="clock" :size="14" /> {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'days' }) }}</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span v-if="pkg.badge" class="rounded-full px-2.5 py-0.5 text-xs font-bold bg-amber-50 text-amber-700 whitespace-nowrap">
+                    {{ langStore.t(pkg.badge) }}
+                  </span>
+                  <span v-if="pkg.featured" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold bg-slate-100 text-slate-700 whitespace-nowrap">
+                    <AppIcon name="star" :size="12" class="fill-current text-gold" />
+                    {{ langStore.t({ ar: 'مميز', en: 'Featured' }) }}
+                  </span>
+                </div>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="font-extrabold text-slate-900">{{ pkg.priceKWD }}</span>
+                <span class="ms-1 text-[13px] text-slate-500">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex items-center justify-end gap-1">
+                  <router-link
+                    :to="'/packages/' + pkg.slug"
+                    target="_blank"
+                    :aria-label="langStore.t({ ar: 'معاينة', en: 'Preview' })"
+                    :title="langStore.t({ ar: 'معاينة', en: 'Preview' })"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                  >
+                    <AppIcon name="external" :size="16" />
+                  </router-link>
+                  <button
+                    :aria-label="langStore.t({ ar: 'تعديل', en: 'Edit' })"
+                    :title="langStore.t({ ar: 'تعديل', en: 'Edit' })"
+                    @click="openPackageDrawer(pkg)"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                  >
+                    <AppIcon name="edit" :size="16" />
+                  </button>
+                  <button
+                    :aria-label="langStore.t({ ar: 'مميز', en: 'Featured' })"
+                    :title="langStore.t({ ar: 'مميز', en: 'Featured' })"
+                    :aria-pressed="!!pkg.featured"
+                    @click="packagesStore.toggleFeatured(pkg.id).then(r => report(r, langStore.t({ ar: 'تم تحديث حالة التمييز', en: 'Featured status updated' }), langStore.t({ ar: 'البرامج السياحية', en: 'Tour packages' })))"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-slate-100"
+                    :class="pkg.featured ? 'text-gold-dark' : 'text-slate-400 hover:text-slate-700'"
+                  >
+                    <AppIcon name="star" :size="16" :class="pkg.featured && 'fill-current text-gold'" />
+                  </button>
+                  <button
+                    :aria-label="langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' })"
+                    :title="langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' })"
+                    @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' }), langStore.t({ ar: `هل أنت متأكد من حذف البرنامج (${langStore.t(pkg.title)})؟`, en: `Are you sure you want to delete the package (${langStore.t(pkg.title)})?` }), () => packagesStore.deletePackage(pkg.id))"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                  >
+                    <AppIcon name="trash" :size="16" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>

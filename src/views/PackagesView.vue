@@ -1,175 +1,163 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-    <!-- Page Header Banner with High-Res Travel Photography -->
-    <div class="relative rounded-3xl overflow-hidden py-16 px-6 sm:px-12 text-center shadow-xl border border-slate-800">
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1509299349698-dd22323b5963?auto=format&fit=crop&w=2000&q=85"
-          alt="Tour Packages"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-slate-950/40"></div>
-      </div>
-
-      <div class="relative z-10 max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-lg">
-          ✈️ {{ langStore.t({ ar: 'البرامج والباقات السياحية الفاخرة', en: 'All Tour Packages' }) }}
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
+  <div class="pb-24">
+    <!-- Page header -->
+    <section class="wrap pt-10 sm:pt-12">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
           {{ langStore.t({ ar: 'استكشف عطلتك القادمة بأفضل الأسعار', en: 'Discover Your Dream Vacation' }) }}
         </h1>
-        <p class="text-sm sm:text-base text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
+        <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'البرامج والباقات السياحية الفاخرة', en: 'All Tour Packages' }) }}</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-slate-600">
           {{ langStore.t({
             ar: 'باقات متكاملة تشمل الإقامة الفاخرة، الانتقالات الخاصة VIP، الرحلات والأنشطة، مع إمكانية إضافة الطيران حسب رغبتك.',
             en: 'Comprehensive itineraries including luxury hotels, VIP private transfers, guided excursions, and optional airfare.'
           }) }}
         </p>
       </div>
-    </div>
 
-    <!-- FILTER BAR (Crisp White Card) -->
-    <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Destination Filter -->
-        <div>
-          <label for="packages-field-1" class="block text-xs font-bold text-slate-700 mb-1.5">
-            📍 {{ langStore.t({ ar: 'تصفية حسب الوجهة', en: 'Destination' }) }}
-          </label>
-          <select id="packages-field-1" v-model="filters.destination" data-testid="filter-destination" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-            <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
-            <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
-              {{ langStore.t(dest.name) }}
-            </option>
-          </select>
-        </div>
+      <div class="mt-8 relative h-44 sm:h-60 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
+        <img
+          src="https://images.unsplash.com/photo-1509299349698-dd22323b5963?auto=format&fit=crop&w=2000&q=85"
+          alt="Tour Packages"
+          class="absolute inset-0 w-full h-full object-cover object-center ken-burns"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
 
-        <!-- Duration Filter -->
-        <div>
-          <label for="packages-field-2" class="block text-xs font-bold text-slate-700 mb-1.5">
-            ⏳ {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
-          </label>
-          <select id="packages-field-2" v-model="filters.duration" data-testid="filter-duration" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-            <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
-          </select>
-        </div>
+    <!-- Filter bar -->
+    <section class="wrap relative -mt-10 sm:-mt-12">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lift p-4 sm:p-5 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 lg:items-end">
+          <div>
+            <label for="packages-field-1" class="field-label flex items-center gap-1.5">
+              <AppIcon name="pin" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'تصفية حسب الوجهة', en: 'Destination' }) }}
+            </label>
+            <select id="packages-field-1" v-model="filters.destination" data-testid="filter-destination" class="field">
+              <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
+              <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
+                {{ langStore.t(dest.name) }}
+              </option>
+            </select>
+          </div>
 
-        <!-- Max Price Filter -->
-        <div>
-          <label for="packages-field-3" class="block text-xs font-bold text-slate-700 mb-1.5">
-            💰 {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold">{{ filters.maxPrice }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
-          </label>
-          <input id="packages-field-3" type="range" min="50" :max="MAX_PRICE" step="25" v-model.number="filters.maxPrice" class="w-full accent-amber-500 mt-2" />
-        </div>
+          <div>
+            <label for="packages-field-2" class="field-label flex items-center gap-1.5">
+              <AppIcon name="clock" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
+            </label>
+            <select id="packages-field-2" v-model="filters.duration" data-testid="filter-duration" class="field">
+              <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
+            </select>
+          </div>
 
-        <!-- Sort By -->
-        <div>
-          <label for="packages-field-4" class="block text-xs font-bold text-slate-700 mb-1.5">
-            ⚡ {{ langStore.t({ ar: 'ترتيب حسب', en: 'Sort By' }) }}
-          </label>
-          <select id="packages-field-4" v-model="filters.sort" data-testid="filter-sort" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-            <option value="featured">{{ langStore.t({ ar: 'الأكثر شعبية وتميزاً', en: 'Popularity' }) }}</option>
-            <option value="price-asc">{{ langStore.t({ ar: 'السعر: من الأقل للأعلى', en: 'Price: Low to High' }) }}</option>
-            <option value="price-desc">{{ langStore.t({ ar: 'السعر: من الأعلى للأقل', en: 'Price: High to Low' }) }}</option>
-            <option value="rating">{{ langStore.t({ ar: 'الأعلى تقييماً', en: 'Highest Rated' }) }}</option>
-          </select>
+          <div>
+            <label for="packages-field-3" class="field-label flex flex-wrap items-center gap-1.5">
+              <AppIcon name="wallet" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold tabular">{{ filters.maxPrice }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+            </label>
+            <div class="h-[50px] flex items-center rounded-xl border border-slate-300 bg-white px-4">
+              <input id="packages-field-3" type="range" min="50" :max="MAX_PRICE" step="25" v-model.number="filters.maxPrice" class="w-full accent-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="packages-field-4" class="field-label flex items-center gap-1.5">
+              <AppIcon name="filter" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'ترتيب حسب', en: 'Sort By' }) }}
+            </label>
+            <select id="packages-field-4" v-model="filters.sort" data-testid="filter-sort" class="field">
+              <option value="featured">{{ langStore.t({ ar: 'الأكثر شعبية وتميزاً', en: 'Popularity' }) }}</option>
+              <option value="price-asc">{{ langStore.t({ ar: 'السعر: من الأقل للأعلى', en: 'Price: Low to High' }) }}</option>
+              <option value="price-desc">{{ langStore.t({ ar: 'السعر: من الأعلى للأقل', en: 'Price: High to Low' }) }}</option>
+              <option value="rating">{{ langStore.t({ ar: 'الأعلى تقييماً', en: 'Highest Rated' }) }}</option>
+            </select>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="pt-3 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100">
+    <!-- Results -->
+    <section class="wrap pt-10">
+      <div class="flex items-center justify-between gap-3 mb-6 text-sm text-slate-600">
         <div>
           {{ langStore.t({ ar: 'عدد البرامج المطابقة:', en: 'Matching Packages:' }) }}
-          <span class="font-bold text-slate-900">{{ filteredPackages.length }}</span>
+          <span class="font-bold text-slate-900 tabular">{{ filteredPackages.length }}</span>
         </div>
-        <button @click="resetFilters" class="text-amber-700 font-bold hover:underline">
+        <button @click="resetFilters" class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:text-amber-700 transition-colors">
+          <AppIcon name="refresh" :size="15" />
           {{ langStore.t({ ar: 'إعادة ضبط الفلاتر', en: 'Reset Filters' }) }}
         </button>
       </div>
-    </div>
 
-    <!-- PACKAGES GRID -->
-    <div v-if="filteredPackages.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <div
-        v-for="pkg in filteredPackages"
-        :key="pkg.id"
-        class="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-amber-400 transition-all duration-300 flex flex-col hover:-translate-y-1.5 shadow-sm hover:shadow-xl"
-      >
-        <!-- Image & Badges -->
-        <div class="relative h-60 overflow-hidden">
-          <img
-            :src="pkg.coverImage"
-            :alt="langStore.t(pkg.title)"
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
-          
-          <div class="absolute top-3 right-3 rtl:right-3 rtl:left-auto flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-md">
+      <div v-if="filteredPackages.length > 0" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+        <article
+          v-for="(pkg, i) in filteredPackages"
+          :key="pkg.id"
+          v-reveal="i % 3"
+          class="group lift flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden"
+        >
+          <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="relative block aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden" :aria-label="langStore.t(pkg.title)">
+            <img
+              :src="pkg.coverImage"
+              :alt="langStore.t(pkg.title)"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+            <span v-if="pkg.badge" class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-card">
               {{ langStore.t(pkg.badge) }}
             </span>
-          </div>
+          </router-link>
 
-          <div class="absolute bottom-3 left-3 rtl:left-3 rtl:right-auto text-xs font-bold px-2.5 py-1 rounded-lg bg-white/95 text-slate-900 shadow backdrop-blur-md flex items-center gap-1">
-            <span class="text-amber-500">★ {{ pkg.rating }}</span>
-            <span class="text-slate-500">({{ pkg.reviewsCount }})</span>
-          </div>
-        </div>
-
-        <!-- Content -->
-        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-          <div>
-            <div class="text-xs font-bold text-slate-500 flex items-center gap-2 mb-2">
-              <span>📍 {{ langStore.t(pkg.destinationName) }}</span>
-              <span>•</span>
-              <span>⏳ {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }}</span>
+          <div class="flex-1 flex flex-col p-5">
+            <div class="flex items-center justify-between gap-3 text-[13px] text-slate-500">
+              <span class="flex items-center gap-1.5 min-w-0"><AppIcon name="pin" :size="15" /> <span class="truncate">{{ langStore.t(pkg.destinationName) }}</span></span>
+              <span class="flex items-center gap-1 shrink-0" dir="ltr">
+                <AppIcon name="star" :size="15" class="text-gold fill-current" />
+                <b class="text-slate-900">{{ pkg.rating }}</b>
+                <span>({{ pkg.reviewsCount }})</span>
+              </span>
             </div>
 
-            <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-2">
-              {{ langStore.t(pkg.title) }}
+            <h3 class="mt-2.5 text-[17px] font-bold leading-snug text-slate-900 line-clamp-2">
+              <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="hover:text-amber-600 transition-colors">{{ langStore.t(pkg.title) }}</router-link>
             </h3>
+            <p class="mt-2 text-sm text-slate-500 line-clamp-2 leading-relaxed">{{ langStore.t(pkg.overview) }}</p>
 
-            <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
-              {{ langStore.t(pkg.overview) }}
-            </p>
-          </div>
+            <div class="mt-3 flex items-center gap-1.5 text-[13px] text-slate-600">
+              <AppIcon name="clock" :size="15" class="text-slate-400" />
+              {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }}
+            </div>
 
-          <!-- Price & Buttons -->
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <div>
-              <div class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'يبدأ من', en: 'Starts from' }) }}</div>
-              <div class="text-2xl font-black text-amber-600 font-display">
-                {{ pkg.priceKWD }} <span class="text-xs font-bold text-slate-600">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+            <div class="mt-auto pt-5 flex items-end justify-between gap-3 border-t border-slate-100 mt-5">
+              <div>
+                <div class="text-xs text-slate-500">{{ langStore.t({ ar: 'يبدأ من', en: 'Starts from' }) }}</div>
+                <div class="text-2xl font-extrabold text-slate-900 tabular leading-tight">
+                  {{ pkg.priceKWD }} <span class="text-sm font-medium text-slate-500">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="btn-secondary btn-sm">
+                  {{ langStore.t({ ar: 'التفاصيل', en: 'Details' }) }}
+                </router-link>
+                <button @click="bookingStore.openBookingModal(pkg)" class="btn-primary btn-sm">
+                  {{ langStore.t({ ar: 'احجز الآن', en: 'Book' }) }}
+                </button>
               </div>
             </div>
-
-            <div class="flex items-center gap-2">
-              <router-link
-                :to="'/packages/' + (pkg.slug || pkg.id)"
-                class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
-              >
-                {{ langStore.t({ ar: 'التفاصيل', en: 'Details' }) }}
-              </router-link>
-
-              <button
-                @click="bookingStore.openBookingModal(pkg)"
-                class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-all shadow-md shadow-amber-400/20"
-              >
-                {{ langStore.t({ ar: 'احجز الآن', en: 'Book' }) }}
-              </button>
-            </div>
           </div>
-        </div>
+        </article>
       </div>
-    </div>
 
-    <!-- Empty State -->
-    <div v-else class="text-center py-20 bg-white rounded-3xl border border-slate-200 space-y-4 shadow-sm">
-      <div class="text-4xl">🔍</div>
-      <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'لم يتم العثور على برامج تطابق خياراتك', en: 'No packages found matching criteria' }) }}</h3>
-      <p class="text-xs text-slate-500">{{ langStore.t({ ar: 'جرب تعديل الميزانية أو اختيار وجهة أخرى.', en: 'Try adjusting your budget or selecting all destinations.' }) }}</p>
-      <button @click="resetFilters" class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold">
-        {{ langStore.t({ ar: 'إعادة ضبط الفلاتر', en: 'Reset Filters' }) }}
-      </button>
-    </div>
+      <!-- Empty state -->
+      <div v-else class="surface text-center py-16 px-6 flex flex-col items-center">
+        <span class="h-14 w-14 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center">
+          <AppIcon name="search" :size="24" />
+        </span>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'لم يتم العثور على برامج تطابق خياراتك', en: 'No packages found matching criteria' }) }}</h3>
+        <p class="mt-1.5 text-sm text-slate-500">{{ langStore.t({ ar: 'جرب تعديل الميزانية أو اختيار وجهة أخرى.', en: 'Try adjusting your budget or selecting all destinations.' }) }}</p>
+        <button @click="resetFilters" class="btn-primary btn-sm mt-6">
+          {{ langStore.t({ ar: 'إعادة ضبط الفلاتر', en: 'Reset Filters' }) }}
+        </button>
+      </div>
+    </section>
   </div>
 </template>
 

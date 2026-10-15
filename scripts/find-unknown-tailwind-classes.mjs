@@ -32,7 +32,8 @@ const result = await postcss([tailwind({ ...config, content: [{ raw: candidates.
   .process('@tailwind base; @tailwind components; @tailwind utilities;', { from: undefined })
 
 const css = result.css
-const escape = (c) => c.replace(/([:./\[\]#%(),])/g, '\\$1')
+// Tailwind escapes commas as a code point (\2c ), other specials with a backslash
+const escape = (c) => c.replace(/([:./\[\]#%()])/g, '\\$1').replace(/,/g, '\\2c ')
 // Utility families that only exist in Tailwind v4, or values outside the v3 default scale
 const looksTailwind = /^(-?(?:[a-z]+:)*)(bg|text|border|ring|shadow|rounded|p[xytrbl]?|m[xytrbl]?|w|h|min-w|min-h|max-w|max-h|gap|space-[xy]|flex|grid|col|row|inset|top|bottom|left|right|z|opacity|outline|backdrop|blur|from|via|to|font|leading|tracking|translate|scale|rotate|divide|fill|stroke|line-clamp|aspect|object|overflow|justify|items|self|place|order|duration|ease|delay|animate|cursor|select|pointer|underline|decoration|truncate|shrink|grow)(-|$)/
 

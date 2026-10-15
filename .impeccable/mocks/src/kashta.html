@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 800px; overflow: hidden; font-family: "Readex Pro", sans-serif; background: #1B1F3B; color: #F6E9D2; position: relative; }
+  .sky { position: absolute; inset: 0; background: linear-gradient(#141833 0%, #2A2D57 48%, #B5664A 78%, #E8A86B 100%); }
+  .stars { position: absolute; inset: 0 0 45% 0; background-image: radial-gradient(1.5px 1.5px at 10% 20%, #fff8 50%, transparent), radial-gradient(1px 1px at 30% 40%, #fff9 50%, transparent), radial-gradient(1.5px 1.5px at 55% 15%, #fffa 50%, transparent), radial-gradient(1px 1px at 72% 32%, #fff8 50%, transparent), radial-gradient(1.5px 1.5px at 88% 12%, #fff9 50%, transparent), radial-gradient(1px 1px at 18% 8%, #fff7 50%, transparent), radial-gradient(1px 1px at 64% 44%, #fff6 50%, transparent); }
+  .moon { position: absolute; top: 70px; left: 140px; width: 70px; height: 70px; border-radius: 50%; background: #FFE3A3; box-shadow: 0 0 60px 10px #FFC04855; }
+  svg.dunes { position: absolute; bottom: 0; left: 0; width: 100%; height: 360px; }
+  nav { position: absolute; top: 0; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; padding: 26px 64px; font-size: 15px; }
+  nav .links { display: flex; gap: 30px; opacity: .85; }
+  nav .logo { font-family: Rakkas; font-size: 30px; color: #FFC048; }
+  .book { background: #FFC048; color: #1B1F3B; padding: 11px 22px; border-radius: 999px; font-weight: 700; }
+  .hero { position: absolute; top: 150px; right: 64px; width: 640px; }
+  h1 { font-family: Rakkas; font-weight: 400; font-size: 74px; line-height: 1.12; color: #FFF3DE; }
+  h1 span { color: #FFC048; }
+  p { margin-top: 18px; font-size: 18px; line-height: 1.7; color: #EAD9C0; max-width: 520px; }
+  .lantern { position: absolute; bottom: 70px; right: 64px; display: flex; align-items: center; gap: 0; background: #F6E9D2; color: #1B1F3B; border-radius: 18px; padding: 8px; box-shadow: 0 18px 40px -16px #000a; }
+  .lantern div { padding: 10px 26px; border-inline-start: 1px solid #1B1F3B22; }
+  .lantern div:first-child { border: 0; }
+  .lantern small { display: block; font-size: 12px; opacity: .6; }
+  .lantern b { font-size: 17px; }
+  .lantern .go { background: #A23B2A; color: #FFF3DE; border-radius: 12px; font-weight: 700; padding: 18px 28px; border: 0; }
+  .tent { position: absolute; bottom: 120px; left: 120px; width: 330px; background: #F6E9D2; color: #1B1F3B; border-radius: 16px 16px 4px 4px; overflow: hidden; box-shadow: 0 30px 50px -20px #000b; }
+  .tent .stripe { height: 16px; background: repeating-linear-gradient(90deg, #A23B2A 0 18px, #F6E9D2 18px 36px); }
+  .tent img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .tent .b { padding: 14px 18px; }
+  .tent .b h3 { font-size: 17px; }
+  .tent .b .row { display: flex; justify-content: space-between; align-items: end; margin-top: 8px; }
+  .tent .price { font-family: Rakkas; font-size: 34px; color: #A23B2A; line-height: 1; }
+  .fire { position: absolute; bottom: 110px; left: 500px; width: 14px; height: 14px; border-radius: 50%; background: #FFC048; box-shadow: 0 0 40px 22px #FF9D4D88; }
+</style>
+</head>
+<body>
+  <div class="sky"></div><div class="stars"></div><div class="moon"></div>
+  <svg class="dunes" viewBox="0 0 1280 360" preserveAspectRatio="none">
+    <path d="M0 210 C 220 120, 380 160, 560 200 S 920 110, 1280 170 V360 H0Z" fill="#C9864F"/>
+    <path d="M0 270 C 260 200, 470 240, 700 260 S 1050 210, 1280 240 V360 H0Z" fill="#A9643A"/>
+    <path d="M0 320 C 300 280, 620 300, 900 310 S 1160 290, 1280 300 V360 H0Z" fill="#7E4528"/>
+  </svg>
+  <div class="fire"></div>
+  <nav>
+    <div class="logo">رسيل</div>
+    <div class="links"><span>البرامج السياحية</span><span>الوجهات</span><span>العروض</span><span>التقييمات</span><span>تواصل معنا</span></div>
+    <span class="book">احجز الآن</span>
+  </nav>
+  <div class="hero">
+    <h1>السفر ليس مجرد تذكرة..<br><span>بل تجربة حياة لا تُنسى</span></h1>
+    <p>نصمم لك رحلات سياحية متكاملة بعناية فائقة. من أول اتصال وحتى عودتك بسلام، نحن معك في كل خطوة.</p>
+  </div>
+  <div class="tent">
+    <div class="stripe"></div>
+    <img src="https://images.unsplash.com/photo-1544885935-98dd03b09034?auto=format&fit=crop&w=700&q=70" alt="">
+    <div class="b"><h3>رحلة شرم الشيخ — 5 أيام</h3><div class="row"><small>مصر · شرم الشيخ</small><span class="price">145 <small style="font-size:13px">د.ك</small></span></div></div>
+  </div>
+  <div class="lantern">
+    <div><small>الوجهة</small><b>جميع الوجهات</b></div>
+    <div><small>المدة</small><b>أي مدة</b></div>
+    <div><button class="go">عرض الرحلات</button></div>
+  </div>
+</body>
+</html>

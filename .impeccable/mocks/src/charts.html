@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 800px; overflow: hidden; font-family: "Readex Pro", sans-serif; background: #DCE6E1; color: #16324A; position: relative; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(#16324A14 1px, transparent 1px), linear-gradient(90deg, #16324A14 1px, transparent 1px); background-size: 64px 64px; }
+  svg.chart { position: absolute; inset: 0; }
+  nav { position: absolute; top: 0; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; padding: 24px 60px; border-bottom: 1.5px solid #16324A; background: #DCE6E1; }
+  nav .logo { font-family: "El Messiri"; font-weight: 700; font-size: 28px; }
+  nav .links { display: flex; gap: 28px; font-size: 15px; }
+  .book { border: 1.5px solid #16324A; padding: 9px 20px; font-weight: 600; }
+  .hero { position: absolute; top: 140px; right: 60px; width: 560px; }
+  .coord { font-size: 13px; letter-spacing: .1em; color: #C2412D; font-weight: 600; }
+  h1 { font-family: "El Messiri"; font-size: 64px; line-height: 1.2; margin-top: 10px; }
+  p { margin-top: 16px; font-size: 17px; line-height: 1.75; color: #2D4A60; max-width: 480px; }
+  .cta { display: flex; gap: 14px; margin-top: 26px; }
+  .cta span { padding: 14px 26px; font-weight: 600; }
+  .cta .a { background: #C2412D; color: #F4EFE4; }
+  .cta .b { border: 1.5px solid #16324A; }
+  .label { position: absolute; font-family: "El Messiri"; font-size: 18px; font-weight: 700; background: #DCE6E1; padding: 0 6px; }
+  .label small { display: block; font-family: "Readex Pro"; font-size: 11px; font-weight: 600; color: #C2412D; }
+  .log { position: absolute; bottom: 48px; right: 60px; left: 60px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid #16324A; background: #F1F4EE; }
+  .log div { padding: 16px 22px; border-inline-start: 1.5px solid #16324A; display: flex; justify-content: space-between; align-items: end; }
+  .log div:first-child { border: 0; }
+  .log h4 { font-size: 16px; }
+  .log small { font-size: 12px; color: #2D4A60; }
+  .log b { font-family: "El Messiri"; font-size: 30px; color: #C2412D; line-height: 1; }
+  .rose { position: absolute; top: 120px; left: 120px; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <svg class="chart" viewBox="0 0 1280 800">
+    <g stroke="#16324A" stroke-opacity=".18" stroke-width="1">
+      <line x1="300" y1="230" x2="40" y2="20"/><line x1="300" y1="230" x2="640" y2="10"/><line x1="300" y1="230" x2="40" y2="560"/><line x1="300" y1="230" x2="700" y2="600"/><line x1="300" y1="230" x2="900" y2="300"/>
+    </g>
+    <g fill="none" stroke="#C2412D" stroke-width="2.5" stroke-dasharray="8 7">
+      <path d="M560 470 C 470 360, 350 330, 250 380"/>
+      <path d="M560 470 C 520 330, 420 230, 330 190"/>
+      <path d="M560 470 C 560 380, 520 320, 470 290"/>
+      <path d="M560 470 C 640 450, 690 470, 720 520"/>
+    </g>
+    <circle cx="560" cy="470" r="9" fill="#C2412D"/><circle cx="560" cy="470" r="18" fill="none" stroke="#C2412D" stroke-width="1.5"/>
+    <g fill="#16324A"><circle cx="250" cy="380" r="5"/><circle cx="330" cy="190" r="5"/><circle cx="470" cy="290" r="5"/><circle cx="720" cy="520" r="5"/></g>
+    <g transform="translate(160 170)" stroke="#16324A" fill="none"><circle r="46" stroke-width="1.2"/><path d="M0 -62 L8 0 L0 62 L-8 0Z" fill="#16324A"/><path d="M-62 0 L0 8 L62 0 L0 -8Z" fill="#16324A" fill-opacity=".35"/></g>
+  </svg>
+  <nav>
+    <div class="logo">رسيل للسياحة</div>
+    <div class="links"><span>البرامج</span><span>الوجهات</span><span>العروض</span><span>المدونة</span><span>تواصل معنا</span></div>
+    <span class="book">احجز رحلتك</span>
+  </nav>
+  <div class="hero">
+    <div class="coord">29°22′ ش · 47°58′ ق — الكويت</div>
+    <h1>بوابتك من الكويت<br>إلى العالم</h1>
+    <p>السفر ليس مجرد تذكرة. نخطط مسار رحلتك كاملاً، ونتابعك على الواتساب من أول اتصال حتى عودتك بسلام.</p>
+    <div class="cta"><span class="a">استكشف الباقات</span><span class="b">بوابة الوكلاء B2B</span></div>
+  </div>
+  <div class="label" style="top:528px;left:520px">الكويت<small>نقطة الانطلاق</small></div>
+  <div class="label" style="top:392px;left:190px">القاهرة<small>9 برامج</small></div>
+  <div class="label" style="top:150px;left:300px">إسطنبول<small>6 برامج</small></div>
+  <div class="label" style="top:250px;left:430px">تبليسي<small>4 برامج</small></div>
+  <div class="label" style="top:532px;left:700px">دبي<small>5 برامج</small></div>
+  <div class="log">
+    <div><span><h4>شرم الشيخ — 5 أيام</h4><small>مصر · منتجع 5 نجوم</small></span><b>145 <small>د.ك</small></b></div>
+    <div><span><h4>إسطنبول والبوسفور — 7 أيام</h4><small>تركيا</small></span><b>320 <small>د.ك</small></b></div>
+    <div><span><h4>جبال جورجيا — 6 أيام</h4><small>جورجيا</small></span><b>275 <small>د.ك</small></b></div>
+  </div>
+</body>
+</html>

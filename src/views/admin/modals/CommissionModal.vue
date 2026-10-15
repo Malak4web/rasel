@@ -2,37 +2,37 @@
   <div
     v-if="showCommissionModal && selectedAgentForCommission"
     v-dialog="() => (showCommissionModal = false)"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn"
   >
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div>
-          <h3 class="text-base font-black text-slate-900">{{ langStore.t({ ar: 'تعديل النسبة الخاصة بالوكيل / العميل', en: 'Edit agent / customer rate' }) }}</h3>
-          <p class="text-xs text-slate-500">{{ selectedAgentForCommission.companyName }}</p>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-slate-100">
+        <div class="min-w-0">
+          <h3 class="text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'تعديل النسبة الخاصة بالوكيل / العميل', en: 'Edit agent / customer rate' }) }}</h3>
+          <p class="mt-0.5 text-[13px] text-slate-500 truncate">{{ selectedAgentForCommission.companyName }}</p>
         </div>
-        <button @click="showCommissionModal = false" class="text-slate-400 hover:text-slate-700 font-bold" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })"><span aria-hidden="true">✕</span></button>
+        <button @click="showCommissionModal = false" class="w-9 h-9 shrink-0 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-900 flex items-center justify-center transition-colors" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })"><AppIcon name="close" :size="18" /></button>
       </div>
 
-      <div class="space-y-4 text-xs">
-        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
-          <div class="flex items-center justify-between text-amber-900 font-bold">
+      <div class="px-6 py-5 space-y-5 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center justify-between gap-3 text-slate-700 font-bold text-[13px]">
             <span>{{ langStore.t({ ar: 'نسبة الخصم / العمولة الحالية:', en: 'Current discount / commission rate:' }) }}</span>
-            <span class="text-lg font-black font-mono">{{ selectedAgentForCommission.commissionRate }}%</span>
+            <span class="text-xl font-extrabold text-amber-700 tabular">{{ selectedAgentForCommission.commissionRate }}%</span>
           </div>
-          <p class="text-[11px] text-amber-800 leading-relaxed font-medium">
+          <p class="mt-1.5 text-xs text-slate-500 leading-relaxed">
             {{ langStore.t({ ar: 'سيتم تطبيق النسبة الجديدة فوراً على جميع الحجوزات والأسعار الصافية لهذا الوكيل في حسابه وبوابة B2B.', en: 'The new rate applies immediately to all bookings and net prices for this agent, in their account and the B2B portal.' }) }}
           </p>
         </div>
 
-        <div class="space-y-2">
-          <label for="admin-dashboard-field-69" class="block font-bold text-slate-700">{{ langStore.t({ ar: 'حدد النسبة الجديدة (%)', en: 'Set new rate (%)' }) }}</label>
+        <div>
+          <label for="admin-dashboard-field-69" class="field-label">{{ langStore.t({ ar: 'حدد النسبة الجديدة (%)', en: 'Set new rate (%)' }) }}</label>
           <div class="flex items-center gap-3">
             <input id="admin-dashboard-field-69"
               v-model.number="tempCommissionRate"
               type="number"
               min="1"
               max="50"
-              class="w-28 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-black text-slate-900 font-mono text-base text-center"
+              class="field !w-28 font-extrabold font-mono text-center"
             />
             <input
               v-model.number="tempCommissionRate"
@@ -44,35 +44,36 @@
           </div>
         </div>
 
-        <div class="space-y-1.5">
-          <span class="block text-[11px] font-bold text-slate-500">{{ langStore.t({ ar: 'خيارات سريعة جاهزة:', en: 'Quick presets:' }) }}</span>
+        <div>
+          <span class="block text-xs font-bold text-slate-500 mb-1.5">{{ langStore.t({ ar: 'خيارات سريعة جاهزة:', en: 'Quick presets:' }) }}</span>
           <div class="grid grid-cols-4 gap-1.5">
             <button
               v-for="r in [10, 12, 15, 18, 20, 22, 25, 30]"
               :key="r"
               @click="tempCommissionRate = r"
-              class="py-1.5 rounded-lg border text-xs font-bold transition-all"
-              :class="tempCommissionRate === r ? 'bg-amber-400 text-slate-950 border-amber-400 font-black' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'"
+              class="py-2 rounded-lg border text-[13px] font-bold transition-colors tabular"
+              :class="tempCommissionRate === r ? 'bg-amber-400 text-white border-amber-400' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'"
             >
               {{ r }}%
             </button>
           </div>
         </div>
+      </div>
 
-        <div class="pt-2 flex items-center gap-2">
-          <button
-            @click="saveCommissionRate"
-            class="flex-1 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md"
-          >
-            {{ langStore.t({ ar: 'حفظ وتطبيق النسبة فورياً ✓', en: 'Save & apply rate now ✓' }) }}
-          </button>
-          <button
-            @click="showCommissionModal = false"
-            class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
-          >
-            {{ langStore.t({ ar: 'إلغاء', en: 'Cancel' }) }}
-          </button>
-        </div>
+      <div class="px-6 py-4 border-t border-slate-100 flex items-center gap-2.5">
+        <button
+          @click="saveCommissionRate"
+          class="btn-primary btn-sm flex-1"
+        >
+          <AppIcon name="check" :size="17" />
+          {{ langStore.t({ ar: 'حفظ وتطبيق النسبة فورياً', en: 'Save & apply rate now' }) }}
+        </button>
+        <button
+          @click="showCommissionModal = false"
+          class="btn-secondary btn-sm"
+        >
+          {{ langStore.t({ ar: 'إلغاء', en: 'Cancel' }) }}
+        </button>
       </div>
     </div>
   </div>

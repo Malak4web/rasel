@@ -32,3 +32,10 @@ dist-ssr
 .claude/settings.local.json
 .agents/
 *.cache
+
+# Design working files (screenshots, downloaded references, scratch)
+.impeccable/review/
+.impeccable/ref/
+.impeccable/questions/
+.impeccable/logo-*.png
+.impeccable/seed*.txt

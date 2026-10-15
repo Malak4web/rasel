@@ -1,482 +1,354 @@
 <template>
-  <div class="space-y-20 pb-20">
-    <!-- HERO SECTION (Light, Bright & Inspiring with Curated Travel Photography) -->
-    <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-8 pb-20">
-      <!-- Background High-Res Travel Photography with Luminous Luxury Overlay -->
-      <div class="absolute inset-0 z-0">
+  <div class="pb-24">
+    <!-- ============ HERO ============ -->
+    <section>
+      <div class="relative h-[600px] sm:h-[660px] 2xl:h-[720px] overflow-hidden bg-slate-900">
         <img
-          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85"
-          alt="Luxury Tropical Travel Paradise"
-          class="w-full h-full object-cover object-center scale-105"
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=80"
+          alt=""
+          class="absolute inset-0 w-full h-full object-cover ken-burns"
+          fetchpriority="high"
         />
-        <!-- Soft gradient overlay ensuring 100% crisp readability and bright luxury vibe -->
-        <div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-slate-50/95 backdrop-blur-[1.5px]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-200/30 via-transparent to-transparent pointer-events-none"></div>
-      </div>
+        <!-- Legibility shade on the reading side only -->
+        <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-        <!-- Top Pill Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 text-amber-950 border border-amber-300 text-xs sm:text-sm font-bold shadow-sm backdrop-blur-md">
-          <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-          <span>{{ langStore.t({ ar: 'شركة رسيل للسياحة والسفر – من الكويت إلى العالم', en: 'Raseel Travels & Tours – From Kuwait to the World' }) }}</span>
+        <div class="wrap relative h-full flex flex-col justify-center pb-28">
+          <div class="max-w-3xl hero-in">
+          <h1 class="text-[2.35rem] leading-[1.25] sm:text-5xl sm:leading-[1.2] lg:text-[3.6rem] lg:leading-[1.18] font-extrabold text-white">
+            {{ langStore.t({ ar: 'السفر ليس مجرد تذكرة..', en: 'Travel is More Than Just a Ticket..' }) }}
+            <span class="block text-gold mt-1">{{ langStore.t({ ar: 'بل تجربة حياة استثنائية لا تُنسى', en: 'It’s a Lifetime Experience' }) }}</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+            {{ langStore.t({
+              ar: 'نصمم لك رحلات سياحية متكاملة بعناية فائقة تجمع بين الراحة، الشفافية، والتخطيط الدقيق. من أول اتصال وحتى عودتك بسلام، نحن معك في كل خطوة.',
+              en: 'Crafted travel packages offering comfort, transparent pricing, and meticulous planning. From your first call to your safe return home, we stand by you.'
+            }) }}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <button @click="bookingStore.openBookingModal()" class="btn-primary">
+              {{ langStore.t({ ar: 'استكشف الباقات واحجز الآن', en: 'Explore & Book Now' }) }}
+            </button>
+            <router-link to="/b2b" class="btn-light">
+              <AppIcon name="briefcase" :size="18" class="text-amber-500" />
+              {{ langStore.t({ ar: 'بوابة الوكلاء والشركاء B2B', en: 'B2B Partner Portal' }) }}
+            </router-link>
+          </div>
+          </div>
         </div>
 
-        <!-- Main Heading -->
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 max-w-5xl mx-auto leading-normal sm:leading-relaxed pb-3">
-          {{ langStore.t({ ar: 'السفر ليس مجرد تذكرة..', en: 'Travel is More Than Just a Ticket..' }) }}
-          <span class="block gold-gradient-text mt-3 font-black pb-3">
-            {{ langStore.t({ ar: 'بل تجربة حياة استثنائية لا تُنسى', en: 'It’s a Lifetime Experience' }) }}
-          </span>
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed font-medium">
-          {{ langStore.t({
-            ar: 'نصمم لك رحلات سياحية متكاملة بعناية فائقة تجمع بين الراحة، الشفافية، والتخطيط الدقيق. من أول اتصال وحتى عودتك بسلام، نحن معك في كل خطوة.',
-            en: 'Crafted travel packages offering comfort, transparent pricing, and meticulous planning. From your first call to your safe return home, we stand by you.'
-          }) }}
+        <p class="absolute bottom-24 end-4 sm:end-6 lg:end-10 xl:end-14 2xl:end-20 text-[13px] font-medium text-white/80 hidden md:block">
+          {{ langStore.t({ ar: 'شركة رسيل للسياحة والسفر – من الكويت إلى العالم', en: 'Raseel Travels & Tours – From Kuwait to the World' }) }}
         </p>
+      </div>
 
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <button @click="bookingStore.openBookingModal()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-base shadow-xl shadow-amber-400/30 active:scale-95 transition-all flex items-center gap-2">
-            <span>{{ langStore.t({ ar: 'استكشف الباقات واحجز الآن', en: 'Explore & Book Now' }) }}</span>
-            <span class="text-lg">✨</span>
-          </button>
-
-          <router-link to="/b2b" class="px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-base shadow-sm hover:shadow transition-all flex items-center gap-2">
-            <span>💼</span>
-            <span>{{ langStore.t({ ar: 'بوابة الوكلاء والشركاء B2B', en: 'B2B Partner Portal' }) }}</span>
-          </router-link>
-        </div>
-
-        <!-- QUICK SEARCH BOX (Crisp White Card with Soft Shadow) -->
-        <div class="mt-8 max-w-5xl mx-auto bg-white p-6 sm:p-7 rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200 text-right rtl:text-right ltr:text-left">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Filter 1: Destination -->
-            <div>
-              <label for="home-field-1" class="block text-xs font-bold text-slate-700 mb-2">
-                📍 {{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}
-              </label>
-              <select id="home-field-1" v-model="searchFilter.destination" data-testid="home-destination" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-                <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
-                <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
-                  {{ langStore.t(dest.name) }}
-                </option>
-              </select>
-            </div>
-
-            <!-- Filter 2: Duration -->
-            <div>
-              <label for="home-field-2" class="block text-xs font-bold text-slate-700 mb-2">
-                ⏳ {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
-              </label>
-              <select id="home-field-2" v-model="searchFilter.duration" data-testid="home-duration" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
-                <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
-              </select>
-            </div>
-
-
-            <!-- Search Action -->
-            <div class="flex items-end">
-              <router-link :to="{ path: '/packages', query: filtersToQuery(searchFilter) }" data-testid="home-search" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-amber-400/20">
-                <span>🔍</span>
-                <span>{{ langStore.t({ ar: 'عرض الرحلات المتاحة', en: 'Find Packages' }) }}</span>
-              </router-link>
-            </div>
+      <!-- Search bar overlapping the photo -->
+      <div class="wrap relative -mt-14">
+      <div class="bg-white rounded-2xl shadow-lift border border-slate-200 p-3 sm:p-4 max-w-6xl mx-auto search-in">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-3 lg:gap-0 lg:items-center">
+          <div class="lg:px-4">
+            <label for="home-field-1" class="field-label flex items-center gap-1.5">
+              <AppIcon name="pin" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}
+            </label>
+            <select id="home-field-1" v-model="searchFilter.destination" data-testid="home-destination" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
+              <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
+              <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
+                {{ langStore.t(dest.name) }}
+              </option>
+            </select>
           </div>
-        </div>
 
-        <!-- Trust Stats Ribbon (Light & Elegant) -->
-        <div class="pt-6 grid grid-cols-2 md:grid-cols-4 gap-5 max-w-4xl mx-auto">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-3xl font-black text-amber-600 font-display">200K+</div>
-            <div class="text-xs text-slate-600 mt-1 font-semibold">{{ langStore.t({ ar: 'عميل سعيد ومسافر', en: 'Happy Travelers' }) }}</div>
+          <div class="lg:px-4 lg:border-s lg:border-slate-200">
+            <label for="home-field-2" class="field-label flex items-center gap-1.5">
+              <AppIcon name="clock" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
+            </label>
+            <select id="home-field-2" v-model="searchFilter.duration" data-testid="home-duration" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
+              <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
+            </select>
           </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-3xl font-black text-amber-600 font-display">25+</div>
-            <div class="text-xs text-slate-600 mt-1 font-semibold">{{ langStore.t({ ar: 'سنة خبرة وتميز', en: 'Years Experience' }) }}</div>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-3xl font-black text-emerald-600 font-display">24/7</div>
-            <div class="text-xs text-slate-600 mt-1 font-semibold">{{ langStore.t({ ar: 'دعم حقيقي أثناء الرحلة', en: 'In-Trip Real Support' }) }}</div>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-3xl font-black text-amber-500 font-display">4.9 ★</div>
-            <div class="text-xs text-slate-600 mt-1 font-semibold">{{ langStore.t({ ar: 'تقييم رضا العملاء', en: 'Client Rating' }) }}</div>
+
+          <div class="sm:col-span-2 lg:col-span-1 lg:ps-2">
+            <router-link :to="{ path: '/packages', query: filtersToQuery(searchFilter) }" data-testid="home-search" class="btn-primary w-full lg:w-auto lg:h-[60px] lg:px-8">
+              <AppIcon name="search" :size="18" />
+              <span>{{ langStore.t({ ar: 'عرض الرحلات المتاحة', en: 'Find Packages' }) }}</span>
+            </router-link>
           </div>
         </div>
       </div>
+      </div>
+
+      <!-- Trust line -->
+      <ul class="wrap mt-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-x-6 sm:gap-x-10 gap-y-4 text-sm text-slate-600">
+        <li v-for="(stat, i) in stats" :key="i" class="flex items-start sm:items-center gap-2.5">
+          <span class="h-10 w-10 shrink-0 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center">
+            <AppIcon :name="stat.icon" :size="19" />
+          </span>
+          <span class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 leading-tight">
+            <b class="text-slate-900 text-base tabular" dir="ltr">{{ stat.value }}</b>
+            <span class="text-[13px] sm:text-sm">{{ langStore.t(stat.label) }}</span>
+          </span>
+        </li>
+      </ul>
     </section>
 
-    <!-- FEATURED PACKAGES SECTION (Light Cards with High Contrast) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+    <!-- ============ FEATURED PACKAGES ============ -->
+    <section class="wrap pt-20">
+      <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
         <div>
-          <div class="text-xs font-black text-amber-600 tracking-wider uppercase mb-1.5">
-            {{ langStore.t({ ar: 'أبرز البرامج السياحية', en: 'Popular Travel Packages' }) }}
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+          <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
             {{ langStore.t({ ar: 'رحلات مختارة بأعلى معايير الرفاهية', en: 'Handcrafted Luxury Itineraries' }) }}
           </h2>
+          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'أبرز البرامج السياحية', en: 'Popular Travel Packages' }) }}</p>
         </div>
-        <router-link to="/packages" class="mt-4 md:mt-0 text-sm font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1.5 transition-colors">
-          <span>{{ langStore.t({ ar: 'عرض جميع البرامج', en: 'View All Packages' }) }}</span>
-          <span>→</span>
+        <router-link to="/packages" class="link-arrow">
+          {{ langStore.t({ ar: 'عرض جميع البرامج', en: 'View All Packages' }) }}
+          <AppIcon name="arrow" :size="16" flip />
         </router-link>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div
-          v-for="pkg in featuredPackages"
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article
+          v-for="(pkg, i) in featuredPackages"
           :key="pkg.id"
-          class="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-amber-400/80 transition-all duration-300 flex flex-col hover:-translate-y-1.5 shadow-md hover:shadow-2xl"
+          v-reveal="i % 3"
+          class="group lift flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden"
         >
-          <!-- Image & Badges -->
-          <div class="relative h-60 overflow-hidden">
+          <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="relative block aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden" :aria-label="langStore.t(pkg.title)">
             <img
               :src="pkg.coverImage"
               :alt="langStore.t(pkg.title)"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
-            
-            <div class="absolute top-3 right-3 rtl:right-3 rtl:left-auto flex items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-md">
-                {{ langStore.t(pkg.badge) }}
+            <span v-if="pkg.badge" class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-card">
+              {{ langStore.t(pkg.badge) }}
+            </span>
+          </router-link>
+
+          <div class="flex-1 flex flex-col p-5">
+            <div class="flex items-center justify-between gap-3 text-[13px] text-slate-500">
+              <span class="flex items-center gap-1.5 min-w-0"><AppIcon name="pin" :size="15" /> <span class="truncate">{{ langStore.t(pkg.destinationName) }}</span></span>
+              <span class="flex items-center gap-1 shrink-0" dir="ltr">
+                <AppIcon name="star" :size="15" class="text-gold fill-current" />
+                <b class="text-slate-900">{{ pkg.rating }}</b>
+                <span>({{ pkg.reviewsCount }})</span>
               </span>
             </div>
 
-            <div class="absolute bottom-3 left-3 rtl:left-3 rtl:right-auto text-xs font-bold px-2.5 py-1 rounded-lg bg-white/95 text-slate-900 shadow backdrop-blur-md flex items-center gap-1">
-              <span class="text-amber-500">★ {{ pkg.rating }}</span>
-              <span class="text-slate-500">({{ pkg.reviewsCount }})</span>
-            </div>
-          </div>
+            <h3 class="mt-2.5 text-[17px] font-bold leading-snug text-slate-900 line-clamp-2">
+              <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="hover:text-amber-600 transition-colors">{{ langStore.t(pkg.title) }}</router-link>
+            </h3>
+            <p class="mt-2 text-sm text-slate-500 line-clamp-2 leading-relaxed">{{ langStore.t(pkg.overview) }}</p>
 
-          <!-- Card Content -->
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-            <div>
-              <div class="text-xs font-bold text-slate-500 flex items-center gap-2 mb-2">
-                <span>📍 {{ langStore.t(pkg.destinationName) }}</span>
-                <span>•</span>
-                <span>⏳ {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }}</span>
-              </div>
-
-              <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-2">
-                {{ langStore.t(pkg.title) }}
-              </h3>
-
-              <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
-                {{ langStore.t(pkg.overview) }}
-              </p>
+            <div class="mt-3 flex items-center gap-1.5 text-[13px] text-slate-600">
+              <AppIcon name="clock" :size="15" class="text-slate-400" />
+              {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'Days' }) }}
             </div>
 
-            <!-- Pricing & Action -->
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div class="mt-auto pt-5 flex flex-wrap items-end justify-between gap-3 border-t border-slate-100 mt-5">
               <div>
-                <div class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'يبدأ السعر من', en: 'Starting from' }) }}</div>
-                <div class="text-2xl font-black text-amber-600 font-display">
-                  {{ pkg.priceKWD }} <span class="text-xs font-bold text-slate-600">{{ langStore.t({ ar: 'د.ك / للشخص', en: 'KWD / person' }) }}</span>
+                <div class="text-xs text-slate-500">{{ langStore.t({ ar: 'يبدأ السعر من', en: 'Starting from' }) }}</div>
+                <div class="text-2xl font-extrabold text-slate-900 tabular leading-tight">
+                  {{ pkg.priceKWD }} <span class="text-sm font-medium text-slate-500">{{ langStore.t({ ar: 'د.ك / للشخص', en: 'KWD / person' }) }}</span>
                 </div>
               </div>
-
               <div class="flex items-center gap-2">
-                <router-link
-                  :to="'/packages/' + (pkg.slug || pkg.id)"
-                  class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
+                <a
+                  :href="whatsAppFor(pkg)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl border border-slate-300 text-emerald-600 hover:border-emerald-400 hover:bg-emerald-50 transition-colors"
+                  :aria-label="langStore.t({ ar: 'استفسار عبر واتساب الكويت', en: 'Inquire via Kuwait WhatsApp' })"
+                  :title="langStore.t({ ar: 'استفسار عبر واتساب الكويت', en: 'Inquire via Kuwait WhatsApp' })"
                 >
+                  <AppIcon name="whatsapp" :size="19" />
+                </a>
+                <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="btn-secondary btn-sm">
                   {{ langStore.t({ ar: 'التفاصيل', en: 'Details' }) }}
                 </router-link>
-
-                <button
-                  @click="bookingStore.openBookingModal(pkg)"
-                  class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-all shadow-md shadow-amber-400/20"
-                >
+                <button @click="bookingStore.openBookingModal(pkg)" class="btn-primary btn-sm">
                   {{ langStore.t({ ar: 'احجز الآن', en: 'Book' }) }}
                 </button>
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- B2B AGENT BANNER (Luxury Warm Cream / Amber Style with High-Res Image) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 p-8 sm:p-12 text-slate-950 shadow-xl border border-amber-300">
-        <!-- Background Imagery -->
-        <div class="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80"
-            alt="B2B Aviation Travel"
-            class="w-full h-full object-cover mix-blend-overlay opacity-30"
-          />
-          <div class="absolute inset-0 bg-gradient-to-r from-amber-400/90 via-amber-300/80 to-amber-400/90"></div>
-        </div>
-
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-8 space-y-4 text-slate-950">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 text-amber-950 border border-amber-300/80 text-xs font-black shadow-sm backdrop-blur-md">
-              💼 {{ langStore.t({ ar: 'نظام حجز B2B مخصص للوكلاء والشركات', en: 'B2B Travel Partner Portal' }) }}
-            </div>
-            <h2 class="text-2xl sm:text-4xl font-black leading-tight text-slate-950">
-              {{ langStore.t({ ar: 'هل أنت مكتب أو وكالة سياحية؟ انضم لشبكة وكلاء رسيل', en: 'Are You a Travel Agency? Join Raseel B2B Network' }) }}
-            </h2>
-            <p class="text-sm font-semibold text-slate-900 leading-relaxed max-w-2xl">
-              {{ langStore.t({
-                ar: 'بوابة مستقلة داخل المنصة تتيح للوكلاء والشركاء حجز البرامج السياحية مباشرة بأسعار الجملة وعمولات خاصة، مع لوحة متابعة فورية لحالات الحجز والفواتير.',
-                en: 'An exclusive portal for tourism companies and travel agencies. Direct bookings with custom discounted rates, instant commission tiers, and 24/7 status tracking.'
-              }) }}
-            </p>
-            <div class="flex flex-wrap gap-4 pt-2">
-              <router-link to="/b2b/register" class="px-7 py-3.5 rounded-2xl bg-amber-950 hover:bg-amber-900 text-amber-50 font-black text-sm transition-all shadow-xl active:scale-95">
-                {{ langStore.t({ ar: 'تسجيل حساب وكيل معتمد', en: 'Register B2B Account' }) }}
-              </router-link>
-              <router-link to="/b2b" class="px-7 py-3.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-950 font-black text-sm transition-all shadow-md">
-                {{ langStore.t({ ar: 'دخول بوابة الشركاء', en: 'Agent Login' }) }}
-              </router-link>
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 bg-white/95 backdrop-blur-md p-6 rounded-2xl space-y-3.5 text-xs shadow-lg border border-amber-200">
-            <div class="font-black text-slate-900 text-sm pb-2 border-b border-slate-100">
-              ✨ {{ langStore.t({ ar: 'مزايا بوابة الوكلاء', en: 'Agent Portal Perks' }) }}
-            </div>
-            <div class="flex items-center gap-2.5 text-slate-800 font-semibold">
-              <span class="text-amber-600 font-bold">✓</span>
-              <span>{{ langStore.t({ ar: 'عمولات وأسعار خاصة تصل حتى 15%', en: 'Special rates & commissions up to 15%' }) }}</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-slate-800 font-semibold">
-              <span class="text-amber-600 font-bold">✓</span>
-              <span>{{ langStore.t({ ar: 'محرك حجز فوري مع إضافة بيانات الركاب', en: 'Instant booking engine with passenger manifests' }) }}</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-slate-800 font-semibold">
-              <span class="text-amber-600 font-bold">✓</span>
-              <span>{{ langStore.t({ ar: 'إشعارات لحظية بحالة كل حجز', en: 'Instant status notifications on all bookings' }) }}</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-slate-800 font-semibold">
-              <span class="text-amber-600 font-bold">✓</span>
-              <span>{{ langStore.t({ ar: 'سجل وفواتير كاملة وتقارير مالية', en: 'Full booking ledger & financial statements' }) }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CORE VALUES & WHY RASEEL (Light, Fresh & Uplifting) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14 space-y-2">
-        <div class="text-xs font-black text-amber-600 tracking-wider uppercase">
-          {{ langStore.t({ ar: 'لماذا رسيل للسياحة؟', en: 'Why Choose Us' }) }}
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-          {{ langStore.t({ ar: 'قيمنا وخدماتنا: راحة، شفافية، وعناية فائقة', en: 'Our Core Values: Comfort, Trust & Genuine Care' }) }}
-        </h2>
-        <p class="text-sm text-slate-600">
-          {{ langStore.t({
-            ar: 'في رسيل، لا نكتفي بتنظيم الرحلات؛ بل نعتني بك كفرد من عائلتنا لنوفر لك تجربة استثنائية من البداية وحتى العودة.',
-            en: 'We don’t just plan trips — we craft experiences shaped by comfort, trust, and true hospitality.'
-          }) }}
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white p-7 rounded-3xl border border-slate-200 space-y-3 hover:border-amber-400 hover:shadow-xl transition-all shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl border border-amber-200">
-            🤝
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'نعاملك كفرد من العائلة', en: 'We Care Like Family' }) }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            {{ langStore.t({
-              ar: 'راحتك هي أولويتنا قبل الحجز وأثناء سفرك وحتى بعد عودتك إلى الكويت بسلام.',
-              en: 'Your comfort matters before booking, throughout your stay, and even after you return home safely.'
-            }) }}
-          </p>
-        </div>
-
-        <div class="bg-white p-7 rounded-3xl border border-slate-200 space-y-3 hover:border-amber-400 hover:shadow-xl transition-all shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl border border-amber-200">
-            🔍
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'شفافية كاملة بالأسعار', en: 'Full Price Transparency' }) }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            {{ langStore.t({
-              ar: 'أسعار واضحة، نصيحة صادقة، وتفاصيل دقيقة لكل ما يشمله وما لا يشمله البرنامج بدون أي تكاليف خفية.',
-              en: 'Clear pricing, honest advice, and transparent details with zero hidden fees or unexpected costs.'
-            }) }}
-          </p>
-        </div>
-
-        <div class="bg-white p-7 rounded-3xl border border-slate-200 space-y-3 hover:border-amber-400 hover:shadow-xl transition-all shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl border border-amber-200">
-            ⏰
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'دعم حقيقي 24/7', en: '24/7 Real Support' }) }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            {{ langStore.t({
-              ar: 'فريق متابعة حي يتواصل معك لحظة بلحظة أثناء تواجدك في الوجهة لضمان سلامتك وسلاسة جدولك.',
-              en: 'Actual 24/7 assistance on call whenever you need anything during any leg of your journey.'
-            }) }}
-          </p>
-        </div>
-
-        <div class="bg-white p-7 rounded-3xl border border-slate-200 space-y-3 hover:border-amber-400 hover:shadow-xl transition-all shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl border border-amber-200">
-            🌍
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'خبرة متخصصة بالمسافر الخليجي', en: 'Gulf Travel Expertise' }) }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            {{ langStore.t({
-              ar: 'نعرف الوجهات والفنادق والبرامج التي تناسب متطلبات العائلات الخليجية وتطلعاتها.',
-              en: 'We curate hotels and itineraries perfectly aligned with Kuwaiti and GCC families’ preferences.'
-            }) }}
-          </p>
-        </div>
-
-        <div class="bg-white p-7 rounded-3xl border border-slate-200 space-y-3 hover:border-amber-400 hover:shadow-xl transition-all shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl border border-amber-200">
-            ⚡
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'سرعة ودقة الإجراءات', en: 'Fast & Precise Service' }) }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            {{ langStore.t({
-              ar: 'حجوزات فورية، تأكيدات سريعة، ومساعدة في التأشيرات والانتقالات الخاصة دون أي تعقيد.',
-              en: 'Immediate bookings, prompt confirmations, and seamless visa & VIP transfer arrangements.'
-            }) }}
-          </p>
-        </div>
-
-        <div class="bg-white p-7 rounded-3xl border border-slate-200 space-y-3 hover:border-amber-400 hover:shadow-xl transition-all shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl border border-amber-200">
-            💎
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'قيمة استثنائية لكل رحلة', en: 'Real Added Value' }) }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            {{ langStore.t({
-              ar: 'نهتم بأدق التفاصيل والخدمات الإضافية لنجعل رحلتك ذكرى سعيدة محفورة في الوجدان.',
-              en: 'We craft the little details that turn trips into unforgettable lifelong memories.'
-            }) }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- DESTINATIONS SECTION -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
-        <div class="text-xs font-black text-amber-600 tracking-wider uppercase">
-          {{ langStore.t({ ar: 'وجهاتنا السياحية', en: 'Destinations' }) }}
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+    <!-- ============ DESTINATIONS ============ -->
+    <section v-if="destinationsData.length" class="wrap pt-24">
+      <div v-reveal class="mb-8">
+        <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
           {{ langStore.t({ ar: 'اكتشف أجمل بقاع العالم مع رسيل', en: 'Discover the World’s Finest Spots' }) }}
         </h2>
+        <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'وجهاتنا السياحية', en: 'Destinations' }) }}</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div v-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-4 lg:h-[560px] 2xl:h-[640px]">
         <router-link
-          v-for="dest in destinationsData"
+          v-for="(dest, i) in destinationsData.slice(0, 5)"
           :key="dest.id"
           to="/destinations"
-          class="group relative h-80 rounded-3xl overflow-hidden border border-slate-200 hover:border-amber-400 transition-all shadow-md hover:shadow-xl"
+          class="group relative rounded-2xl overflow-hidden bg-slate-200 min-h-[220px]"
+          :class="i === 0 ? 'lg:col-span-2 lg:row-span-2' : (i === 3 && destinationsData.length === 4 ? 'lg:col-span-2' : '')"
         >
-          <img
-            :src="dest.image"
-            :alt="langStore.t(dest.name)"
-            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent"></div>
-          
-          <div class="absolute bottom-5 left-5 right-5 rtl:left-5 rtl:right-5 space-y-1.5 text-white">
-            <span class="inline-block px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow">
+          <img :src="dest.image" :alt="langStore.t(dest.name)" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+          <div class="absolute inset-0 tile-shade" aria-hidden="true"></div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+            <h3 class="font-extrabold" :class="i === 0 ? 'text-3xl' : 'text-xl'">{{ langStore.t(dest.name) }}</h3>
+            <p v-if="i === 0" class="mt-1.5 text-sm text-white/85 line-clamp-2 max-w-md">{{ langStore.t(dest.description) }}</p>
+            <span class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-bold text-white/90">
               {{ dest.count }} {{ langStore.t({ ar: 'باقات متاحة', en: 'Packages Available' }) }}
+              <AppIcon name="arrow" :size="15" flip />
             </span>
-            <h3 class="text-xl font-black text-white group-hover:text-amber-300 transition-colors drop-shadow">
-              {{ langStore.t(dest.name) }}
-            </h3>
-            <p class="text-xs text-slate-100 font-medium line-clamp-2 drop-shadow-sm">
-              {{ langStore.t(dest.description) }}
-            </p>
           </div>
         </router-link>
       </div>
     </section>
 
-    <!-- TESTIMONIALS SECTION (Light & Clean) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
-        <div class="text-xs font-black text-amber-600 tracking-wider uppercase">
-          {{ langStore.t({ ar: 'آراء وتجارب العملاء', en: 'Customer Testimonials' }) }}
-        </div>
-        <h2 class="text-3xl font-extrabold text-slate-900">
-          {{ langStore.t({ ar: 'ماذا يقول عملاؤنا في الكويت والخليج؟', en: 'What Our Travelers Say' }) }}
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div
-          v-for="rev in reviewsData"
-          :key="rev.id"
-          class="bg-white p-7 rounded-3xl border border-slate-200 space-y-4 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
-        >
-          <div class="space-y-3">
-            <div class="flex items-center text-amber-500 text-sm">
-              ★★★★★
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed italic font-medium">
-              "{{ langStore.t(rev.comment) }}"
+    <!-- ============ B2B ============ -->
+    <section class="wrap pt-24">
+      <div v-reveal class="aurora grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden bg-amber-50 border border-amber-100" style="--aurora-opacity: 0.45">
+        <div class="p-8 sm:p-12 space-y-5">
+          <div>
+            <h2 class="text-2xl sm:text-[2rem] font-extrabold leading-tight text-slate-900">
+              {{ langStore.t({ ar: 'هل أنت مكتب أو وكالة سياحية؟ انضم لشبكة وكلاء رسيل', en: 'Are You a Travel Agency? Join Raseel B2B Network' }) }}
+            </h2>
+            <p class="mt-1.5 flex items-center gap-2 text-slate-500">
+              <AppIcon name="briefcase" :size="17" class="text-amber-500" />
+              {{ langStore.t({ ar: 'نظام حجز B2B مخصص للوكلاء والشركات', en: 'B2B Travel Partner Portal' }) }}
             </p>
           </div>
+          <p class="text-[15px] leading-relaxed text-slate-600 max-w-xl">
+            {{ langStore.t({
+              ar: 'بوابة مستقلة داخل المنصة تتيح للوكلاء والشركاء حجز البرامج السياحية مباشرة بأسعار الجملة وعمولات خاصة، مع لوحة متابعة فورية لحالات الحجز والفواتير.',
+              en: 'An exclusive portal for tourism companies and travel agencies. Direct bookings with custom discounted rates, instant commission tiers, and 24/7 status tracking.'
+            }) }}
+          </p>
 
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <div>
-              <div class="font-bold text-slate-900">{{ rev.name }}</div>
-              <div class="text-slate-500 text-[11px] font-medium">{{ rev.role }} • {{ rev.country }}</div>
-            </div>
-            <span class="text-[10px] px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold">
-              {{ rev.trip }}
-            </span>
+          <div class="pt-1">
+            <div class="text-sm font-bold text-slate-900 mb-3">{{ langStore.t({ ar: 'مزايا بوابة الوكلاء', en: 'Agent Portal Perks' }) }}</div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              <li v-for="(perk, i) in perks" :key="i" class="flex items-start gap-2 text-sm text-slate-700">
+                <AppIcon name="check-circle" :size="18" class="text-amber-500 mt-px" />
+                <span>{{ langStore.t(perk) }}</span>
+              </li>
+            </ul>
           </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <router-link to="/b2b/register" class="btn-primary">
+              {{ langStore.t({ ar: 'تسجيل حساب وكيل معتمد', en: 'Register B2B Account' }) }}
+            </router-link>
+            <router-link to="/b2b" class="btn-secondary">
+              {{ langStore.t({ ar: 'دخول بوابة الشركاء', en: 'Agent Login' }) }}
+            </router-link>
+          </div>
+        </div>
+        <div class="relative min-h-[260px] lg:min-h-full">
+          <img
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80"
+            alt=""
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04]"
+          />
         </div>
       </div>
     </section>
 
-    <!-- CTA STRIP (Warm Luxury Gold with High-Res Resort Imagery) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-400 via-amber-400 to-amber-500 p-8 sm:p-12 text-slate-950 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-amber-300">
-        <!-- Background Imagery -->
-        <div class="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80"
-            alt="Luxury Hotel"
-            class="w-full h-full object-cover mix-blend-overlay opacity-30"
-          />
-          <div class="absolute inset-0 bg-gradient-to-r from-amber-400/85 via-amber-300/80 to-amber-400/85"></div>
+    <!-- ============ VALUES ============ -->
+    <section class="wrap pt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div v-reveal class="lg:col-span-4">
+          <h2 class="text-2xl sm:text-[2rem] font-extrabold leading-tight text-slate-900">
+            {{ langStore.t({ ar: 'قيمنا وخدماتنا: راحة، شفافية، وعناية فائقة', en: 'Our Core Values: Comfort, Trust & Genuine Care' }) }}
+          </h2>
+          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'لماذا رسيل للسياحة؟', en: 'Why Choose Us' }) }}</p>
+          <p class="mt-5 text-[15px] leading-relaxed text-slate-600">
+            {{ langStore.t({
+              ar: 'في رسيل، لا نكتفي بتنظيم الرحلات؛ بل نعتني بك كفرد من عائلتنا لنوفر لك تجربة استثنائية من البداية وحتى العودة.',
+              en: 'We don’t just plan trips — we craft experiences shaped by comfort, trust, and true hospitality.'
+            }) }}
+          </p>
         </div>
 
-        <div class="relative z-10 space-y-2 text-center md:text-right rtl:md:text-right ltr:md:text-left">
-          <h2 class="text-2xl sm:text-3xl font-black">
+        <div class="lg:col-span-8 space-y-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div v-for="(value, i) in leadValues" :key="'lead' + i" v-reveal="i" class="lift rounded-2xl bg-amber-50 border border-amber-100 p-6 sm:p-7">
+            <span class="h-12 w-12 rounded-xl bg-amber-400 text-white flex items-center justify-center">
+              <AppIcon :name="value.icon" :size="24" />
+            </span>
+            <h3 class="mt-5 text-xl font-extrabold text-slate-900">{{ langStore.t(value.title) }}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{{ langStore.t(value.text) }}</p>
+          </div>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+          <li v-for="(value, i) in otherValues" :key="i" v-reveal="i" class="group flex gap-4">
+            <span class="h-11 w-11 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center transition-colors duration-300 group-hover:bg-amber-400 group-hover:text-white">
+              <AppIcon :name="value.icon" :size="21" />
+            </span>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">{{ langStore.t(value.title) }}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ langStore.t(value.text) }}</p>
+            </div>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section v-if="reviewsData.length" class="wrap pt-24">
+      <div v-reveal class="mb-8">
+        <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
+          {{ langStore.t({ ar: 'ماذا يقول عملاؤنا في الكويت والخليج؟', en: 'What Our Travelers Say' }) }}
+        </h2>
+        <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'آراء وتجارب العملاء', en: 'Customer Testimonials' }) }}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <figure v-for="(rev, i) in reviewsData" :key="rev.id" v-reveal="i % 3" class="lift flex flex-col rounded-2xl bg-slate-50 border border-transparent p-6">
+          <div class="flex gap-0.5 text-gold" :aria-label="langStore.t({ ar: '5 من 5', en: '5 of 5' })">
+            <AppIcon v-for="s in 5" :key="s" name="star" :size="17" class="fill-current" />
+          </div>
+          <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-slate-700">“{{ langStore.t(rev.comment) }}”</blockquote>
+          <figcaption class="mt-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="h-10 w-10 shrink-0 rounded-full bg-white border border-slate-200 flex items-center justify-center font-bold text-amber-600">{{ (rev.name || '?').trim().charAt(0) }}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">{{ rev.name }}</div>
+                <div class="text-[13px] text-slate-500 truncate">{{ rev.role }} • {{ rev.country }}</div>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 max-w-[45%] truncate">{{ rev.trip }}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING CTA ============ -->
+    <section class="wrap pt-24">
+      <div v-reveal class="aurora rounded-3xl bg-slate-900 px-8 py-10 sm:px-12 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8" style="--aurora-opacity: 0.28">
+        <div class="text-center md:text-start">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
             {{ langStore.t({ ar: 'جاهز لبدء مغامرتك القادمة؟', en: 'Ready for Your Next Journey?' }) }}
           </h2>
-          <p class="text-sm font-semibold text-slate-900 max-w-xl">
+          <p class="mt-2 text-[15px] text-slate-300 max-w-xl leading-relaxed">
             {{ langStore.t({
               ar: 'تواصل معنا الآن وسيقوم مستشار السفر بتصميم البرنامج المثالي وفق ميزانيتك وموعدك المفضل.',
               en: 'Contact us today and our travel specialists will tailor your itinerary based on your preferences.'
             }) }}
           </p>
         </div>
-
-        <div class="relative z-10 flex flex-wrap items-center gap-3">
-          <button
-            @click="bookingStore.openBookingModal()"
-            class="px-7 py-3.5 rounded-2xl bg-amber-950 hover:bg-amber-900 text-amber-50 font-black text-sm shadow-xl active:scale-95 transition-all"
-          >
+        <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <button @click="bookingStore.openBookingModal()" class="btn-primary">
             {{ langStore.t({ ar: 'طلب استفسار فوري', en: 'Book An Inquiry' }) }}
           </button>
-          <a
-            :href="'tel:' + companyInfo.phone"
-            class="px-7 py-3.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-950 font-black text-sm shadow-md transition-all"
-          >
-            {{ companyInfo.phone }} 📞
+          <a :href="'tel:' + companyInfo.phone" class="btn-light">
+            <AppIcon name="phone" :size="18" class="text-amber-500" />
+            <span class="tabular" dir="ltr">{{ companyInfo.phone }}</span>
           </a>
         </div>
       </div>
@@ -513,7 +385,68 @@ const reviewsData = computed(() => reviewsStore.reviews.filter(r => r.approved !
 // The search box only builds the /packages URL; the packages page does the filtering
 const searchFilter = ref({ destination: 'all', duration: 'all' })
 
+// Pre-filled WhatsApp message for a package (same wording as the package page)
+const whatsAppFor = (pkg) => {
+  const title = langStore.t(pkg.title)
+  const text = langStore.t({ ar: 'مرحباً، أود الاستفسار وحجز برنامج: ' + title, en: 'Hello, I would like to inquire about and book the package: ' + title })
+  return 'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(text)
+}
+
 const featuredPackages = computed(() => {
-  return packagesStore.packages.filter(p => p.featured)
+  // Two full rows at most
+  return packagesStore.packages.filter(p => p.featured).slice(0, 6)
 })
+
+const stats = [
+  { icon: 'users', value: '200K+', label: { ar: 'عميل سعيد ومسافر', en: 'Happy Travelers' } },
+  { icon: 'calendar', value: '25+', label: { ar: 'سنة خبرة وتميز', en: 'Years Experience' } },
+  { icon: 'phone', value: '24/7', label: { ar: 'دعم حقيقي أثناء الرحلة', en: 'In-Trip Real Support' } },
+  { icon: 'star', value: '4.9', label: { ar: 'تقييم رضا العملاء', en: 'Client Rating' } }
+]
+
+const perks = [
+  { ar: 'عمولات وأسعار خاصة تصل حتى 15%', en: 'Special rates & commissions up to 15%' },
+  { ar: 'محرك حجز فوري مع إضافة بيانات الركاب', en: 'Instant booking engine with passenger manifests' },
+  { ar: 'إشعارات لحظية بحالة كل حجز', en: 'Instant status notifications on all bookings' },
+  { ar: 'سجل وفواتير كاملة وتقارير مالية', en: 'Full booking ledger & financial statements' }
+]
+
+// The two items that state Raseel's real differences (people on call, Gulf-family expertise) lead
+const LEAD_VALUE_ICONS = ['clock', 'globe']
+const leadValues = computed(() => values.filter(v => LEAD_VALUE_ICONS.includes(v.icon)))
+const otherValues = computed(() => values.filter(v => !LEAD_VALUE_ICONS.includes(v.icon)))
+
+const values = [
+  { icon: 'heart', title: { ar: 'نعاملك كفرد من العائلة', en: 'We Care Like Family' }, text: { ar: 'راحتك هي أولويتنا قبل الحجز وأثناء سفرك وحتى بعد عودتك إلى الكويت بسلام.', en: 'Your comfort matters before booking, throughout your stay, and even after you return home safely.' } },
+  { icon: 'eye', title: { ar: 'شفافية كاملة بالأسعار', en: 'Full Price Transparency' }, text: { ar: 'أسعار واضحة، نصيحة صادقة، وتفاصيل دقيقة لكل ما يشمله وما لا يشمله البرنامج بدون أي تكاليف خفية.', en: 'Clear pricing, honest advice, and transparent details with zero hidden fees or unexpected costs.' } },
+  { icon: 'clock', title: { ar: 'دعم حقيقي 24/7', en: '24/7 Real Support' }, text: { ar: 'فريق متابعة حي يتواصل معك لحظة بلحظة أثناء تواجدك في الوجهة لضمان سلامتك وسلاسة جدولك.', en: 'Actual 24/7 assistance on call whenever you need anything during any leg of your journey.' } },
+  { icon: 'globe', title: { ar: 'خبرة متخصصة بالمسافر الخليجي', en: 'Gulf Travel Expertise' }, text: { ar: 'نعرف الوجهات والفنادق والبرامج التي تناسب متطلبات العائلات الخليجية وتطلعاتها.', en: 'We curate hotels and itineraries perfectly aligned with Kuwaiti and GCC families’ preferences.' } },
+  { icon: 'bolt', title: { ar: 'سرعة ودقة الإجراءات', en: 'Fast & Precise Service' }, text: { ar: 'حجوزات فورية، تأكيدات سريعة، ومساعدة في التأشيرات والانتقالات الخاصة دون أي تعقيد.', en: 'Immediate bookings, prompt confirmations, and seamless visa & VIP transfer arrangements.' } },
+  { icon: 'gem', title: { ar: 'قيمة استثنائية لكل رحلة', en: 'Real Added Value' }, text: { ar: 'نهتم بأدق التفاصيل والخدمات الإضافية لنجعل رحلتك ذكرى سعيدة محفورة في الوجدان.', en: 'We craft the little details that turn trips into unforgettable lifelong memories.' } }
+]
 </script>
+
+<style scoped>
+/* Shade only where the text sits, so the photo stays bright elsewhere */
+.hero-shade {
+  background: linear-gradient(to left, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
+}
+:global([dir="ltr"] .hero-shade) {
+  background: linear-gradient(to right, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
+}
+/* Opening: headline then search settle in once on load */
+.hero-in { animation: heroIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.search-in { animation: heroIn 0.9s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 767px) {
+  .hero-shade, :global([dir="ltr"] .hero-shade) {
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.7) 55%, rgba(15, 23, 42, 0.45) 100%);
+  }
+}
+.tile-shade {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.2) 55%, rgba(15, 23, 42, 0) 75%);
+}
+</style>

@@ -1,69 +1,68 @@
 <template>
-  <div v-if="post" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-    <!-- Page Header Banner with High-Res Travel Photography -->
-    <div class="relative rounded-3xl overflow-hidden py-14 px-6 sm:px-12 shadow-xl border border-slate-800">
-      <div class="absolute inset-0 z-0">
-        <img
-          :src="post.image"
-          :alt="langStore.t(post.title)"
-          class="w-full h-full object-cover object-center scale-105"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-slate-950/40"></div>
-      </div>
-
-      <div class="relative z-10 max-w-3xl mx-auto text-center space-y-5">
+  <div v-if="post" class="pb-24">
+    <!-- Article header -->
+    <header class="wrap pt-8 sm:pt-12">
+      <div class="max-w-3xl mx-auto">
         <!-- Breadcrumb -->
-        <div class="flex items-center justify-center gap-2 text-xs text-slate-300 font-medium pb-2 border-b border-white/10">
-          <router-link to="/" class="hover:text-amber-400 transition-colors">{{ langStore.t({ ar: 'الرئيسية', en: 'Home' }) }}</router-link>
-          <span>/</span>
-          <router-link to="/blog" class="hover:text-amber-400 transition-colors">{{ langStore.t({ ar: 'المدونة', en: 'Blog' }) }}</router-link>
-          <span>/</span>
-          <span class="text-amber-400 font-bold">{{ langStore.t(post.title) }}</span>
-        </div>
+        <nav class="flex items-center gap-2 text-[13px] text-slate-500 min-w-0">
+          <router-link to="/" class="shrink-0 hover:text-amber-600 transition-colors">{{ langStore.t({ ar: 'الرئيسية', en: 'Home' }) }}</router-link>
+          <AppIcon name="chevron" :size="14" class="text-slate-300" flip />
+          <router-link to="/blog" class="shrink-0 hover:text-amber-600 transition-colors">{{ langStore.t({ ar: 'المدونة', en: 'Blog' }) }}</router-link>
+          <AppIcon name="chevron" :size="14" class="text-slate-300" flip />
+          <span class="truncate font-bold text-slate-700" aria-current="page">{{ langStore.t(post.title) }}</span>
+        </nav>
 
-        <div class="flex items-center justify-center gap-3 text-xs">
-          <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black shadow-md">
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-slate-500">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">
             {{ langStore.t(post.category) }}
           </span>
-          <span class="text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-sm">📅 {{ post.date }}</span>
-          <span class="text-white font-bold bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full shadow-sm">⏱️ {{ post.readTime }}</span>
+          <span class="flex items-center gap-1.5"><AppIcon name="calendar" :size="15" /> {{ post.date }}</span>
+          <span class="flex items-center gap-1.5"><AppIcon name="clock" :size="15" /> {{ post.readTime }}</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-md">
+        <h1 class="mt-4 text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-tight text-slate-900">
           {{ langStore.t(post.title) }}
         </h1>
-        <p class="text-xs sm:text-sm text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
           {{ langStore.t(post.summary) }}
         </p>
       </div>
-    </div>
+    </header>
 
-    <!-- Featured Image -->
-    <div class="h-96 rounded-3xl overflow-hidden border border-slate-200 shadow-md">
-      <img :src="post.image" :alt="langStore.t(post.title)" class="w-full h-full object-cover" />
+    <!-- Cover photograph -->
+    <div class="wrap mt-8 sm:mt-10">
+      <div class="relative max-w-6xl mx-auto h-64 sm:h-[26rem] 2xl:h-[30rem] rounded-3xl overflow-hidden bg-slate-200">
+        <img :src="post.image" :alt="langStore.t(post.title)" class="absolute inset-0 w-full h-full object-cover ken-burns" fetchpriority="high" />
+      </div>
     </div>
 
     <!-- Article Body -->
-    <div class="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-sm max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 font-medium" v-html="safeContent">
+    <div class="wrap pt-10 sm:pt-14">
+      <div class="article-body max-w-3xl mx-auto text-slate-700 text-[17px] leading-[1.9] space-y-5" v-html="safeContent">
+      </div>
     </div>
 
     <!-- In-Article Booking CTA -->
-    <div class="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-amber-100/60 border border-amber-300 p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
-      <div class="space-y-2 text-center sm:text-right rtl:sm:text-right ltr:sm:text-left">
-        <h3 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'هل تخطط لزيارة هذه الوجهة قريباً؟', en: 'Planning to visit this destination soon?' }) }}</h3>
-        <p class="text-xs text-slate-600 font-medium">{{ langStore.t({ ar: 'احصل على جدول رحلة مخصص وعروض حصرية من مستشاري رسيل للسياحة.', en: 'Get a custom itinerary and exclusive rates from Raseel travel specialists.' }) }}</p>
+    <div class="wrap pt-14">
+      <div v-reveal class="aurora max-w-3xl mx-auto rounded-3xl bg-amber-50 border border-amber-100 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6" style="--aurora-opacity: 0.35">
+        <div class="text-center sm:text-start">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">{{ langStore.t({ ar: 'هل تخطط لزيارة هذه الوجهة قريباً؟', en: 'Planning to visit this destination soon?' }) }}</h3>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ langStore.t({ ar: 'احصل على جدول رحلة مخصص وعروض حصرية من مستشاري رسيل للسياحة.', en: 'Get a custom itinerary and exclusive rates from Raseel travel specialists.' }) }}</p>
+        </div>
+        <button @click="bookingStore.openBookingModal()" class="btn-primary shrink-0 whitespace-nowrap">
+          {{ langStore.t({ ar: 'طلب استشارة سياحية مجانية', en: 'Free Travel Consultation' }) }}
+        </button>
       </div>
-      <button @click="bookingStore.openBookingModal()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs whitespace-nowrap shadow-md">
-        {{ langStore.t({ ar: 'طلب استشارة سياحية مجانية', en: 'Free Travel Consultation' }) }}
-      </button>
     </div>
   </div>
 
-  <div v-else-if="postLoading" class="text-center py-24 text-xs text-slate-500" role="status">{{ langStore.t({ ar: 'جاري تحميل المقال…', en: 'Loading article…' }) }}</div>
-  <div v-else class="text-center py-24 space-y-4">
-    <div class="text-4xl">📄</div>
-    <h2 class="text-lg font-bold text-slate-900">{{ langStore.t({ ar: 'المقال غير متوفر', en: 'Article Not Found' }) }}</h2>
-    <router-link to="/blog" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">
+  <div v-else-if="postLoading" class="wrap text-center py-24 text-sm text-slate-500" role="status">{{ langStore.t({ ar: 'جاري تحميل المقال…', en: 'Loading article…' }) }}</div>
+  <div v-else class="wrap py-24 flex flex-col items-center text-center">
+    <span class="h-14 w-14 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center">
+      <AppIcon name="pen" :size="24" />
+    </span>
+    <h2 class="mt-5 text-xl font-extrabold text-slate-900">{{ langStore.t({ ar: 'المقال غير متوفر', en: 'Article Not Found' }) }}</h2>
+    <router-link to="/blog" class="btn-primary btn-sm mt-6">
       {{ langStore.t({ ar: 'العودة للمدونة', en: 'Back to Blog' }) }}
     </router-link>
   </div>
@@ -100,3 +99,36 @@ const loadPost = async () => {
 onMounted(loadPost)
 watch(() => route.params.slug, loadPost)
 </script>
+
+<style scoped>
+/* Typography for the sanitized article HTML */
+.article-body :deep(h2) {
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  font-weight: 800;
+  color: #0F172A;
+}
+.article-body :deep(h3) {
+  margin-top: 1.75rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #0F172A;
+}
+.article-body :deep(strong) { font-weight: 700; color: #0F172A; }
+.article-body :deep(a) { color: #0A5F67; font-weight: 700; text-decoration: underline; }
+.article-body :deep(a:hover) { color: #084F56; }
+.article-body :deep(ul),
+.article-body :deep(ol) { padding-inline-start: 1.4rem; }
+.article-body :deep(ul) { list-style: disc; }
+.article-body :deep(ol) { list-style: decimal; }
+.article-body :deep(li) { margin-top: 0.4rem; }
+.article-body :deep(li::marker) { color: #0E7C86; }
+.article-body :deep(blockquote) {
+  border-inline-start: 3px solid #6FBEC5;
+  padding-inline-start: 1.1rem;
+  color: #334155;
+}
+.article-body :deep(img) { border-radius: 1.125rem; width: 100%; height: auto; }
+</style>

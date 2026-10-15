@@ -1,80 +1,81 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-    <!-- Page Header Banner with High-Res Travel Photography -->
-    <div class="relative rounded-3xl overflow-hidden py-16 px-6 sm:px-12 text-center shadow-xl border border-slate-800">
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2000&q=85"
-          alt="Travel Blog & Guides"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-slate-950/40"></div>
-      </div>
-
-      <div class="relative z-10 max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-lg">
-          📚 {{ langStore.t({ ar: 'مدونة رسيل وأدلة السفر السياحية', en: 'Travel Guides & Articles' }) }}
+  <div class="pb-24">
+    <!-- Page header: title beside a hero photograph -->
+    <section class="bg-slate-50 border-b border-slate-200">
+      <div class="wrap py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            {{ langStore.t({ ar: 'نصائح وأدلة سياحية لرحلة مثالية', en: 'Expert Advice for Seamless Journeys' }) }}
+          </h1>
+          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'مدونة رسيل وأدلة السفر السياحية', en: 'Travel Guides & Articles' }) }}</p>
+          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+            {{ langStore.t({
+              ar: 'مقالات وأدلة سفر حصرية كتبها خبراؤنا لتساعدك في التخطيط لعطلتك، واختيار أفضل الفنادق والأنشطة.',
+              en: 'Curated travel advice and insider tips to help you choose the finest resorts and destinations.'
+            }) }}
+          </p>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
-          {{ langStore.t({ ar: 'نصائح وأدلة سياحية لرحلة مثالية', en: 'Expert Advice for Seamless Journeys' }) }}
-        </h1>
-        <p class="text-sm sm:text-base text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
-          {{ langStore.t({
-            ar: 'مقالات وأدلة سفر حصرية كتبها خبراؤنا لتساعدك في التخطيط لعطلتك، واختيار أفضل الفنادق والأنشطة.',
-            en: 'Curated travel advice and insider tips to help you choose the finest resorts and destinations.'
-          }) }}
-        </p>
+        <div class="relative h-56 sm:h-64 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
+          <img
+            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2000&q=85"
+            alt="Travel Blog & Guides"
+            class="absolute inset-0 w-full h-full object-cover ken-burns"
+            fetchpriority="high"
+          />
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Blog Posts Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <article
-        v-for="post in blogPostsData"
-        :key="post.id"
-        class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:border-amber-400 hover:shadow-xl transition-all flex flex-col justify-between"
-      >
-        <div class="h-64 overflow-hidden relative">
-          <img :src="post.image" :alt="langStore.t(post.title)" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          <div class="absolute top-4 right-4 rtl:right-4 rtl:left-auto">
-            <span class="px-3.5 py-1 rounded-full bg-white/95 text-amber-800 text-xs font-bold shadow backdrop-blur-md">
+    <!-- Posts: the newest one leads, the rest follow in a grid -->
+    <section class="wrap pt-12 sm:pt-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+        <article
+          v-for="(post, i) in blogPostsData"
+          :key="post.id"
+          v-reveal="i % 3"
+          class="group lift flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden"
+          :class="i === 0 ? 'md:col-span-2 xl:col-span-3 2xl:col-span-4 lg:flex-row' : ''"
+        >
+          <div
+            class="relative shrink-0 overflow-hidden bg-slate-200"
+            :class="i === 0 ? 'aspect-[16/9] lg:aspect-auto lg:w-1/2 lg:min-h-[340px] 2xl:w-3/5' : 'aspect-[16/10]'"
+          >
+            <img :src="post.image" :alt="langStore.t(post.title)" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-card">
               {{ langStore.t(post.category) }}
             </span>
           </div>
-        </div>
 
-        <div class="p-8 space-y-4 flex-1 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="text-xs text-slate-500 flex items-center gap-3 font-semibold">
-              <span>📅 {{ post.date }}</span>
-              <span>•</span>
-              <span>⏱️ {{ post.readTime }}</span>
+          <div class="flex-1 flex flex-col" :class="i === 0 ? 'p-6 sm:p-8 lg:p-10 lg:justify-center' : 'p-5'">
+            <div class="flex items-center gap-4 text-[13px] text-slate-500">
+              <span class="flex items-center gap-1.5"><AppIcon name="calendar" :size="15" /> {{ post.date }}</span>
+              <span class="flex items-center gap-1.5"><AppIcon name="clock" :size="15" /> {{ post.readTime }}</span>
             </div>
 
-            <h2 class="text-xl font-bold text-slate-900 hover:text-amber-700 transition-colors">
-              <router-link :to="'/blog/' + post.slug">
+            <h2 class="mt-2.5 font-bold leading-snug text-slate-900" :class="i === 0 ? 'text-2xl sm:text-[1.75rem] font-extrabold' : 'text-[17px] line-clamp-2'">
+              <router-link :to="'/blog/' + post.slug" class="hover:text-amber-600 transition-colors">
                 {{ langStore.t(post.title) }}
               </router-link>
             </h2>
 
-            <p class="text-xs text-slate-600 leading-relaxed font-medium">
+            <p class="mt-2 text-slate-500 leading-relaxed" :class="i === 0 ? 'text-[15px] max-w-xl' : 'text-sm line-clamp-3'">
               {{ langStore.t(post.summary) }}
             </p>
-          </div>
 
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <router-link :to="'/blog/' + post.slug" class="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1">
-              <span>{{ langStore.t({ ar: 'اقرأ الدليل كاملاً', en: 'Read Full Guide' }) }}</span>
-              <span>→</span>
-            </router-link>
+            <div class="pt-5 flex items-center justify-between gap-3" :class="i === 0 ? 'mt-6' : 'mt-auto border-t border-slate-100 mt-5'">
+              <router-link :to="'/blog/' + post.slug" class="link-arrow">
+                <span>{{ langStore.t({ ar: 'اقرأ الدليل كاملاً', en: 'Read Full Guide' }) }}</span>
+                <AppIcon name="arrow" :size="16" flip />
+              </router-link>
 
-            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-mono font-bold">
-              SEO Optimized
-            </span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold" dir="ltr">
+                SEO Optimized
+              </span>
+            </div>
           </div>
-        </div>
-      </article>
-    </div>
+        </article>
+      </div>
+    </section>
   </div>
 </template>
 

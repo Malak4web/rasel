@@ -1,22 +1,21 @@
 <template>
-  <div class="min-h-screen bg-slate-100 flex flex-col lg:flex-row text-slate-900 font-sans" :dir="langStore.isRtl ? 'rtl' : 'ltr'">
+  <div class="min-h-screen bg-slate-50 flex flex-col lg:flex-row text-slate-900 font-sans" :dir="langStore.isRtl ? 'rtl' : 'ltr'">
     <!-- MOBILE TOP BAR -->
-    <header class="lg:hidden bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-850 shadow-md z-40">
-      <div class="flex items-center gap-3">
-        <button @click="sidebarOpen = !sidebarOpen" :aria-expanded="sidebarOpen" :aria-label="sidebarOpen ? langStore.t({ ar: 'إغلاق القائمة', en: 'Close menu' }) : langStore.t({ ar: 'فتح القائمة', en: 'Open menu' })" class="p-2 rounded-xl bg-slate-900 text-amber-400 hover:bg-slate-800 transition-colors">
-          <span class="text-xl" aria-hidden="true">☰</span>
+    <header class="lg:hidden sticky top-0 bg-white px-4 h-14 flex items-center justify-between gap-3 border-b border-slate-200 z-40">
+      <div class="flex items-center gap-3 min-w-0">
+        <button @click="sidebarOpen = !sidebarOpen" :aria-expanded="sidebarOpen" :aria-label="sidebarOpen ? langStore.t({ ar: 'إغلاق القائمة', en: 'Close menu' }) : langStore.t({ ar: 'فتح القائمة', en: 'Open menu' })" class="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors">
+          <AppIcon name="menu" :size="20" />
         </button>
-        <div class="h-9 px-2.5 py-1 bg-slate-950 rounded-xl border border-amber-500/30 flex items-center">
-          <img src="/logo.png" alt="Raseel Travels" class="h-6 w-auto object-contain" />
-        </div>
+        <img src="/logo-on-light.png" alt="Raseel Travels" class="h-8 w-auto object-contain" />
       </div>
 
       <div class="flex items-center gap-2">
-        <LanguageToggle dark />
-        <span class="text-[10px] px-2 py-0.5 rounded-full font-bold" :class="authStore.currentRole.badgeClass">
+        <LanguageToggle />
+        <span class="hidden sm:inline-flex text-[11px] px-2.5 py-0.5 rounded-full font-bold" :class="authStore.currentRole.badgeClass">
           {{ authStore.currentUser?.name.split(' ')[0] }}
         </span>
-        <button @click="handleLogout" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-100 text-[11px] font-black">
+        <button @click="handleLogout" class="h-9 px-3 rounded-xl border border-slate-200 text-slate-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700 text-xs font-bold flex items-center gap-1.5 transition-colors">
+          <AppIcon name="logout" :size="15" flip />
           {{ langStore.t({ ar: 'خروج', en: 'Log out' }) }}
         </button>
       </div>
@@ -29,34 +28,34 @@
     <div
       v-if="sidebarOpen"
       @click="sidebarOpen = false"
-      class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm lg:hidden"
+      class="fixed inset-0 z-40 bg-slate-900/60 lg:hidden"
     ></div>
 
     <!-- MAIN ADMIN CONTENT AREA -->
     <div class="flex-1 flex flex-col min-w-0 min-h-screen">
       <!-- DESKTOP TOP BAR -->
-      <header class="hidden lg:flex bg-white border-b border-slate-200 px-8 py-4 items-center justify-between sticky top-0 z-30 shadow-sm">
-        <div class="flex items-center gap-4">
-          <div>
-            <h1 class="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <span>{{ currentTabTitle.icon }}</span>
-              <span>{{ currentTabTitle.title }}</span>
-            </h1>
-            <div class="text-xs text-slate-500 font-medium">{{ currentTabTitle.subtitle }}</div>
+      <header class="hidden lg:flex bg-white border-b border-slate-200 px-6 xl:px-8 h-[72px] items-center justify-between gap-6 sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="h-10 w-10 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center" aria-hidden="true">
+            <AppIcon :name="tabIcons[activeTab] || 'chart'" :size="20" />
+          </span>
+          <div class="min-w-0">
+            <h1 class="text-lg font-extrabold text-slate-900 truncate">{{ currentTabTitle.title }}</h1>
+            <div class="text-[13px] text-slate-500 truncate">{{ currentTabTitle.subtitle }}</div>
           </div>
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2.5 shrink-0">
           <!-- Kuwait Time -->
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 font-semibold font-mono">
-            <span>🇰🇼</span>
-            <span>{{ langStore.t({ ar: 'الكويت (GMT+3):', en: 'Kuwait (GMT+3):' }) }} <strong>{{ kuwaitTime }}</strong></span>
+          <div class="hidden xl:flex items-center gap-2 px-3 h-9 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            <AppIcon name="clock" :size="15" class="text-slate-400" />
+            <span>{{ langStore.t({ ar: 'الكويت (GMT+3):', en: 'Kuwait (GMT+3):' }) }} <strong class="text-slate-900 tabular" dir="ltr">{{ kuwaitTime }}</strong></span>
           </div>
 
           <!-- Current account (switching accounts requires signing in again) -->
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+          <div class="hidden 2xl:flex items-center gap-2 px-3 h-9 rounded-xl border border-slate-200 text-xs text-slate-500">
             <span>{{ langStore.t({ ar: 'الحساب الحالي:', en: 'Current account:' }) }}</span>
-            <span class="px-2 py-0.5 rounded-md bg-amber-200 text-slate-950 font-black text-[10px]">
+            <span class="font-bold text-slate-900">
               {{ authStore.currentUser?.name }} ({{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }})
             </span>
           </div>
@@ -65,14 +64,15 @@
           <div class="relative">
             <button
               @click="notifyStore.notify(langStore.t({ ar: 'نظام المزامنة الفوري متصل ومحدث بالكامل', en: 'Real-time sync is connected and fully up to date' }), 'success', 3500, langStore.t({ ar: 'حالة النظام', en: 'System status' }))"
-              class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-sm transition-colors"
+              class="w-9 h-9 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors"
               :title="langStore.t({ ar: 'مركز التنبيهات', en: 'Notification center' })"
+              :aria-label="langStore.t({ ar: 'مركز التنبيهات', en: 'Notification center' })"
             >
-              🔔
+              <AppIcon name="info" :size="17" />
             </button>
             <span
               v-if="bookingStore.pendingCount + b2bStore.pendingAgentsCount > 0"
-              class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center animate-pulse"
+              class="absolute -top-1.5 -end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white tabular"
             >
               {{ bookingStore.pendingCount + b2bStore.pendingAgentsCount }}
             </span>
@@ -82,10 +82,10 @@
           <router-link
             to="/"
             target="_blank"
-            class="px-3.5 py-2 rounded-xl bg-slate-950 text-white hover:bg-slate-800 text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5"
+            class="h-9 px-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-amber-700 text-xs font-bold transition-colors flex items-center gap-1.5"
           >
             <span>{{ langStore.t({ ar: 'الموقع العام', en: 'Public site' }) }}</span>
-            <span class="text-amber-400">↗</span>
+            <AppIcon name="external" :size="14" />
           </router-link>
 
           <LanguageToggle />
@@ -93,38 +93,34 @@
           <!-- Logout Button -->
           <button
             @click="handleLogout"
-            class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition-colors border border-red-200"
+            class="h-9 px-3 rounded-xl border border-slate-200 text-slate-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700 text-xs font-bold transition-colors flex items-center gap-1.5"
             :title="langStore.t({ ar: 'تسجيل الخروج', en: 'Log out' })"
           >
+            <AppIcon name="logout" :size="15" flip />
             {{ langStore.t({ ar: 'خروج', en: 'Log out' }) }}
           </button>
         </div>
       </header>
 
       <!-- ROLE PERMISSION WARNING IF ACCESS RESTRICTED -->
-      <div v-if="isTabRestricted" class="p-8 max-w-4xl mx-auto my-12 text-center space-y-6">
-        <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-3xl">
-          🔒
-        </div>
-        <div class="space-y-2">
-          <h2 class="text-2xl font-black text-slate-900">{{ langStore.t({ ar: 'غير مصرح بالوصول لهذا القسم', en: 'You are not authorized to access this section' }) }}</h2>
-          <p class="text-sm text-slate-600 max-w-lg mx-auto">
-            {{ langStore.t({ ar: 'دورك الحالي', en: 'Your current role' }) }} <strong>({{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }})</strong> {{ langStore.t({ ar: 'لا يمتلك الصلاحية الكافية لعرض أو تعديل بيانات هذا القسم. الصلاحية مخصصة للـ', en: 'does not have sufficient permission to view or edit this section. Access is reserved for the' }) }} 
+      <div v-if="isTabRestricted" class="px-4 py-16 sm:py-24">
+        <div class="surface max-w-xl mx-auto p-8 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <AppIcon name="lock" :size="26" />
+          </div>
+          <h2 class="mt-5 text-xl font-extrabold text-slate-900">{{ langStore.t({ ar: 'غير مصرح بالوصول لهذا القسم', en: 'You are not authorized to access this section' }) }}</h2>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            {{ langStore.t({ ar: 'دورك الحالي', en: 'Your current role' }) }} <strong class="text-slate-900">({{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }})</strong> {{ langStore.t({ ar: 'لا يمتلك الصلاحية الكافية لعرض أو تعديل بيانات هذا القسم. الصلاحية مخصصة للـ', en: 'does not have sufficient permission to view or edit this section. Access is reserved for the' }) }}
             <span class="font-bold text-amber-700">Super Admin</span> {{ langStore.t({ ar: 'أو المسؤول المعتمد.', en: 'or an authorized manager.' }) }}
           </p>
-        </div>
-        <div class="pt-4 flex justify-center gap-3">
-          <button
-            @click="goToAllowedHome"
-            class="px-6 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs"
-          >
+          <button @click="goToAllowedHome" class="btn-secondary btn-sm mt-6">
             {{ langStore.t({ ar: 'العودة للقسم المصرح به', en: 'Back to an authorized section' }) }}
           </button>
         </div>
       </div>
 
       <!-- MAIN TAB CONTENT (WHEN AUTHORIZED) -->
-      <main v-else class="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 max-w-7xl w-full mx-auto">
+      <main v-else class="flex-1 w-full px-4 py-5 sm:px-6 sm:py-6 xl:px-8 2xl:px-10 space-y-6">
         <!-- ==================== TAB 1: ANALYTICS & KPIS ==================== -->
         <AnalyticsTab v-if="activeTab === 'analytics'" />
 
@@ -160,10 +156,10 @@
       </main>
     </div>
 
-    <!-- ==================== LUXURY SLIDE-OVER DRAWER (من الجنب بشكل شيك) ==================== -->
+    <!-- ==================== SLIDE-OVER DRAWER ==================== -->
     <AdminDrawer />
 
-    <!-- ==================== LUXURY CONFIRMATION MODAL (بدل confirm المتصفح) ==================== -->
+    <!-- ==================== CONFIRMATION MODAL (instead of the browser confirm) ==================== -->
     <ConfirmModal />
 
     <!-- ==================== COMMISSION ADJUST MODAL ==================== -->
@@ -197,6 +193,9 @@ import CommissionModal from './modals/CommissionModal.vue'
 import WalletModal from './modals/WalletModal.vue'
 import B2BVoucherModal from './modals/B2BVoucherModal.vue'
 import AdminSidebar from './components/AdminSidebar.vue'
+
+// Header icon per tab (AppIcon names)
+const tabIcons = { analytics: 'chart', bookings: 'ticket', b2b: 'briefcase', packages: 'box', destinations: 'globe', offers: 'tag', blog: 'pen', reviews: 'star', faq: 'question', seo: 'search', users: 'users' }
 
 // All dashboard state lives in ./composables and is shared with the tab/editor/modal components
 const { langStore, b2bStore, bookingStore, authStore, notifyStore, sidebarOpen, activeTab, isTabRestricted, goToAllowedHome, kuwaitTime, currentTabTitle, handleLogout } = createAdminContext()

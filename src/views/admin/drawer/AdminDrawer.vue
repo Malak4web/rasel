@@ -7,33 +7,33 @@
     <!-- Backdrop -->
     <div
       @click="closeDrawer"
-      class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity animate-fadeIn"
+      class="absolute inset-0 bg-slate-900/50 transition-opacity animate-fadeIn"
     ></div>
 
     <!-- Slide-Over Panel (From the Left / Side) -->
-    <div class="fixed inset-y-0 left-0 max-w-2xl w-full bg-white shadow-2xl flex flex-col justify-between border-r border-slate-200 z-50 transform transition-transform duration-300 ease-out">
+    <div class="fixed inset-y-0 left-0 max-w-2xl w-full bg-white shadow-2xl flex flex-col border-r border-slate-200 z-50 animate-fadeIn">
       <!-- Drawer Header -->
-      <div class="p-6 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-amber-400 flex items-center justify-center text-slate-950 text-xl font-black shadow-sm">
-            {{ drawerMeta.icon }}
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center" aria-hidden="true">
+            <AppIcon :name="drawerIcons[activeDrawer] || 'edit'" :size="20" />
           </div>
-          <div>
-            <h3 class="text-base font-black text-slate-900">{{ drawerMeta.title }}</h3>
-            <p class="text-xs text-slate-500 font-medium">{{ drawerMeta.subtitle }}</p>
+          <div class="min-w-0">
+            <h3 class="text-lg font-extrabold text-slate-900 truncate">{{ drawerMeta.title }}</h3>
+            <p class="text-[13px] text-slate-500 truncate">{{ drawerMeta.subtitle }}</p>
           </div>
         </div>
 
         <button
           @click="closeDrawer"
-          class="w-8 h-8 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-sm font-bold transition-colors"
+          class="w-9 h-9 shrink-0 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-900 flex items-center justify-center transition-colors"
          :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })">
-          <span aria-hidden="true">✕</span>
+          <AppIcon name="close" :size="18" />
         </button>
       </div>
 
       <!-- Drawer Content (Custom Form per activeDrawer) -->
-      <div class="flex-1 overflow-y-auto p-6 space-y-5 text-xs font-medium">
+      <div class="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-5 text-sm text-slate-700">
         <!-- 1. DESTINATION DRAWER FORM -->
         <DestinationEditor v-if="activeDrawer === 'destination'" />
 
@@ -63,18 +63,19 @@
       </div>
 
       <!-- Drawer Footer Buttons -->
-      <div class="p-5 border-t border-slate-200 bg-slate-50 flex items-center gap-3">
+      <div class="px-5 sm:px-6 py-4 border-t border-slate-200 bg-white flex items-center gap-3">
         <button
           @click="submitActiveDrawer"
           type="button"
-          class="flex-1 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md transition-all flex items-center justify-center gap-2"
+          class="btn-primary btn-sm flex-1"
         >
-          <span>{{ drawerMode === 'edit' ? langStore.t({ ar: 'حفظ التعديلات فورياً ✨', en: 'Save changes ✨' }) : langStore.t({ ar: 'حفظ ونشر العنصر ✨', en: 'Save & publish ✨' }) }}</span>
+          <AppIcon name="check" :size="17" />
+          <span>{{ drawerMode === 'edit' ? langStore.t({ ar: 'حفظ التعديلات فورياً', en: 'Save changes' }) : langStore.t({ ar: 'حفظ ونشر العنصر', en: 'Save & publish' }) }}</span>
         </button>
         <button
           @click="closeDrawer"
           type="button"
-          class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200"
+          class="btn-secondary btn-sm"
         >
           {{ langStore.t({ ar: 'إلغاء', en: 'Cancel' }) }}
         </button>
@@ -95,6 +96,9 @@ import PackageEditor from './PackageEditor.vue'
 import AgentEditor from './AgentEditor.vue'
 import UserEditor from './UserEditor.vue'
 import PageSeoEditor from './PageSeoEditor.vue'
+
+// Header icon per editor (AppIcon names)
+const drawerIcons = { destination: 'globe', offer: 'tag', blog: 'pen', review: 'star', faq: 'question', package: 'box', agent: 'briefcase', user: 'user', pageSeo: 'search' }
 
 const { langStore, activeDrawer, drawerMode, drawerMeta, closeDrawer, submitActiveDrawer } = useAdmin()
 </script>
