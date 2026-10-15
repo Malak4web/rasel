@@ -1,25 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="border-b border-slate-100 bg-slate-50">
-      <div class="wrap py-10 sm:py-14">
-        <div v-reveal class="max-w-3xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-            {{ langStore.t({ ar: 'انضم لشبكة وكلاء رسيل للسياحة', en: 'Register as an Authorized Travel Partner' }) }}
-          </h1>
-          <p class="mt-1.5 flex items-center gap-1.5 text-slate-500">
-            <AppIcon name="briefcase" :size="17" class="text-amber-500" />
-            <span>{{ langStore.t({ ar: 'بوابة الشركاء والوكلاء B2B', en: 'B2B Partner Network' }) }}</span>
-          </p>
-          <p class="mt-4 text-slate-600 leading-relaxed max-w-2xl">
-            {{ langStore.t({
-              ar: 'سجل وكالتك السياحية الآن للاستفادة من أسعار الجملة التفضيلية، عمولات فورية، ونظام حجز رقمي على مدار الساعة.',
-              en: 'Join our tourism partner program for preferential net wholesale rates and 24/7 direct booking engine access.'
-            }) }}
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'انضم لشبكة وكلاء رسيل للسياحة', en: 'Register as an Authorized Travel Partner' })"
+      :subtitle="langStore.t({ ar: 'بوابة الشركاء والوكلاء B2B', en: 'B2B Partner Network' })"
+      :description="langStore.t({ ar: 'سجل وكالتك السياحية الآن للاستفادة من أسعار الجملة التفضيلية، عمولات فورية، ونظام حجز رقمي على مدار الساعة.', en: 'Join our tourism partner program for preferential net wholesale rates and 24/7 direct booking engine access.' })"
+      :crumb="langStore.t({ ar: 'تسجيل وكالة سياحية جديدة', en: 'Agent Registration' })"
+    />
 
     <div class="wrap pt-10 grid grid-cols-1 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_420px] gap-8 xl:gap-12 items-start">
       <!-- Success -->
@@ -45,7 +32,7 @@
         <!-- Agency -->
         <section class="surface p-5 sm:p-7">
           <h2 class="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-            <AppIcon name="briefcase" :size="19" class="text-amber-500" />
+            <AppIcon name="briefcase" :size="19" class="text-amber-600" />
             {{ langStore.t({ ar: 'بيانات الوكالة', en: 'Agency details' }) }}
           </h2>
           <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
@@ -82,7 +69,7 @@
         <!-- Contact -->
         <section class="surface p-5 sm:p-7">
           <h2 class="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-            <AppIcon name="user" :size="19" class="text-amber-500" />
+            <AppIcon name="user" :size="19" class="text-amber-600" />
             {{ langStore.t({ ar: 'بيانات التواصل', en: 'Contact details' }) }}
           </h2>
           <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
@@ -106,7 +93,7 @@
         <!-- Account -->
         <section class="surface p-5 sm:p-7">
           <h2 class="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-            <AppIcon name="lock" :size="19" class="text-amber-500" />
+            <AppIcon name="lock" :size="19" class="text-amber-600" />
             {{ langStore.t({ ar: 'حساب الدخول', en: 'Sign-in account' }) }}
           </h2>
           <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
@@ -175,6 +162,7 @@
 </template>
 
 <script setup>
+import PageHero from '../../components/ui/PageHero.vue'
 import { ref, computed } from 'vue'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'

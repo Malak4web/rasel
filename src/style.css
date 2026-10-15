@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Raseel: clean Gulf travel standard. Navy ink, white surfaces, one teal accent (Tailwind `amber`
-   is remapped to it), the logo gold for ratings and small highlights. */
+/* Raseel: clean Gulf travel standard in the logo colours: gold #FFC048 for actions and highlights
+   (Tailwind `amber` is remapped to it), navy #0F172A for ink and dark bands, white surfaces. */
 
 @layer base {
   html {
@@ -25,18 +25,18 @@
   }
 
   ::selection {
-    background: #CDEBEE;
+    background: #FFE09B;
     color: #0F172A;
   }
 
   :focus-visible {
-    outline: 2px solid #0E7C86;
+    outline: 2px solid #0F172A;
     outline-offset: 2px;
     border-radius: 6px;
   }
 
   input, textarea, select {
-    caret-color: #0E7C86;
+    caret-color: #9A6605;
   }
 
   a {
@@ -53,7 +53,7 @@
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: #F1F5F9; }
 ::-webkit-scrollbar-thumb { background: #CBD5E1; border: 2px solid #F1F5F9; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: #0E7C86; }
+::-webkit-scrollbar-thumb:hover { background: #FFC048; }
 html { scrollbar-color: #CBD5E1 #F1F5F9; }
 
 @layer components {
@@ -62,11 +62,11 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
     @apply w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20;
   }
 
-  /* Primary action: the teal deepens and a soft sheen crosses on hover */
+  /* Primary action: logo gold with navy text; it deepens and a soft sheen crosses on hover */
   .btn-primary {
-    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3.5 text-[15px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-60;
-    background-color: #0E7C86;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), 0 8px 18px -10px rgba(14, 124, 134, 0.55);
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3.5 text-[15px] font-bold text-slate-900 disabled:cursor-not-allowed disabled:opacity-60;
+    background-color: #FFC048;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 8px 18px -10px rgba(214, 148, 20, 0.6);
     transition: background-color 0.3s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
   }
   .btn-primary::after {
@@ -74,17 +74,17 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
     transform: translateX(-110%);
     transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: #0B6C75;
+    background-color: #F5AD22;
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12), 0 14px 26px -12px rgba(14, 124, 134, 0.65);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12), 0 14px 26px -12px rgba(214, 148, 20, 0.7);
   }
   .btn-primary:hover:not(:disabled)::after { transform: translateX(110%); }
-  .btn-primary:active:not(:disabled) { transform: translateY(0); background-color: #0A5F67; }
+  .btn-primary:active:not(:disabled) { transform: translateY(0); background-color: #E9A21F; }
 
   /* Secondary action on white: a light tint fills from the start side */
   .btn-secondary {
@@ -96,13 +96,13 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: #EAF6F6;
+    background: #FFF8E7;
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
   [dir="ltr"] .btn-secondary::before, [dir="ltr"] .btn-light::before { transform-origin: left; }
-  .btn-secondary:hover:not(:disabled) { border-color: #6FBEC5; color: #084F56; transform: translateY(-1px); }
+  .btn-secondary:hover:not(:disabled) { border-color: #FFD272; color: #0F172A; transform: translateY(-1px); }
   .btn-secondary:hover:not(:disabled)::before, .btn-light:hover::before { transform: scaleX(1); }
 
   /* Secondary action on a photo or dark band */
@@ -110,7 +110,7 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
     @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-white px-6 py-3.5 text-[15px] font-bold text-slate-900;
     transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .btn-light:hover { color: #084F56; transform: translateY(-1px); }
+  .btn-light:hover { color: #0F172A; transform: translateY(-1px); }
 
   /* Cards and tiles that rise gently on hover */
   .lift {
@@ -119,10 +119,10 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
   .lift:hover {
     transform: translateY(-4px);
     box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 22px 44px -18px rgba(15, 23, 42, 0.25);
-    border-color: #D2ECED;
+    border-color: #FFEFC6;
   }
 
-  /* Slow-drifting colour light behind a band (teal + gold), very low contrast */
+  /* Slow-drifting gold light behind a band, very low contrast */
   .aurora {
     position: relative;
     isolation: isolate;
@@ -140,13 +140,13 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
     pointer-events: none;
   }
   .aurora::before {
-    background: radial-gradient(circle, #6FBEC5 0%, transparent 68%);
+    background: radial-gradient(circle, #FFD272 0%, transparent 68%);
     top: -30%;
     inset-inline-start: -10%;
     animation: auroraA 18s ease-in-out infinite alternate;
   }
   .aurora::after {
-    background: radial-gradient(circle, #FFC048 0%, transparent 68%);
+    background: radial-gradient(circle, #FFE09B 0%, transparent 68%);
     bottom: -35%;
     inset-inline-end: -12%;
     opacity: calc(var(--aurora-opacity, 0.35) * 0.7);
@@ -163,7 +163,7 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
 
   /* Form field */
   .field {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-[15px] text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-400/15;
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-[15px] text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-400/30;
   }
   .field-label {
     @apply mb-1.5 block text-[13px] font-bold text-slate-700;

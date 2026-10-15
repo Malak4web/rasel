@@ -1,33 +1,17 @@
 <template>
   <div class="pb-24">
-    <!-- Page header: title beside a hero photograph -->
-    <section class="bg-slate-50 border-b border-slate-200">
-      <div class="wrap py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-        <div class="max-w-2xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            {{ langStore.t({ ar: 'معرض الصور وتجارب عملاء رسيل', en: 'Photo Gallery & Traveler Testimonials' }) }}
-          </h1>
-          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'تجارب المسافرين الحقيقية', en: 'Traveler Stories & Gallery' }) }}</p>
-          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'لحظات حقيقية وذكريات سعيدة عاشها عملاؤنا حول العالم. شاهد الصور واقرأ التقييمات الموثقة.',
-              en: 'Real moments and delightful memories lived by our guests across the globe. Explore photos and authentic feedback.'
-            }) }}
-          </p>
-        </div>
-        <div class="relative h-56 sm:h-64 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
-          <img
-            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85"
-            alt="Travel Memories & Experiences"
-            class="absolute inset-0 w-full h-full object-cover ken-burns"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
+    <PageHero
+      image="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'معرض الصور وتجارب عملاء رسيل', en: 'Photo Gallery & Traveler Testimonials' })"
+      :subtitle="langStore.t({ ar: 'تجارب المسافرين الحقيقية', en: 'Traveler Stories & Gallery' })"
+      :description="langStore.t({ ar: 'لحظات حقيقية وذكريات سعيدة عاشها عملاؤنا حول العالم. شاهد الصور واقرأ التقييمات الموثقة.', en: 'Real moments and delightful memories lived by our guests across the globe. Explore photos and authentic feedback.' })"
+      :crumb="langStore.t({ ar: 'التقييمات', en: 'Reviews' })"
+    />
 
-      <!-- Stats line -->
-      <div class="wrap pb-10 sm:pb-12">
-        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 border-t border-slate-200 pt-8">
+    <!-- Stats line -->
+    <section class="bg-slate-50 border-b border-slate-200">
+      <div class="wrap py-8 sm:py-10">
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-y-6">
           <div class="flex flex-col-reverse px-2 sm:px-6">
             <dt class="mt-1 text-sm text-slate-500">{{ langStore.t({ ar: 'متوسط التقييم العام', en: 'Average Rating' }) }}</dt>
             <dd class="flex items-center gap-2 text-3xl font-extrabold text-slate-900 tabular">
@@ -112,6 +96,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useReviewsStore } from '../stores/reviewsStore'

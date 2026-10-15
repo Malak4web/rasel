@@ -1,26 +1,16 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="bg-slate-50 border-b border-slate-200">
-      <div class="wrap py-10 sm:py-14">
-        <div class="max-w-3xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            {{ langStore.t({ ar: 'صمم رحلتك السياحية الفاخرة معنا', en: 'Plan & Customize Your Trip' }) }}
-          </h1>
-          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'حجز واستفسار فوري مباشر', en: 'Direct Booking Request' }) }}</p>
-          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'املأ النموذج بالأسفل وسيقوم مستشار السفر في رسيل بالتواصل معك هاتفياً أو عبر الواتساب بأفضل الخيارات والأسعار.',
-              en: 'Fill in the form below and our travel advisor will contact you via phone or WhatsApp with the best options.'
-            }) }}
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'صمم رحلتك السياحية الفاخرة معنا', en: 'Plan & Customize Your Trip' })"
+      :subtitle="langStore.t({ ar: 'حجز واستفسار فوري مباشر', en: 'Direct Booking Request' })"
+      :description="langStore.t({ ar: 'املأ النموذج بالأسفل وسيقوم مستشار السفر في رسيل بالتواصل معك هاتفياً أو عبر الواتساب بأفضل الخيارات والأسعار.', en: 'Fill in the form below and our travel advisor will contact you via phone or WhatsApp with the best options.' })"
+      :crumb="langStore.t({ ar: 'احجز الآن', en: 'Book Now' })"
+    />
 
-    <!-- Inquiry form beside a travel photograph -->
-    <div class="wrap pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-7 2xl:col-span-8 surface shadow-card p-6 sm:p-10">
+    <!-- Inquiry form (the travel photograph now lives in the page hero) -->
+    <div class="wrap pt-10 sm:pt-14">
+      <div class="max-w-3xl mx-auto surface shadow-card p-6 sm:p-10">
         <!-- Success message -->
         <div v-if="submitted" class="py-10 flex flex-col items-center text-center">
           <span class="h-16 w-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
@@ -107,22 +97,12 @@
           </button>
         </form>
       </div>
-
-      <div class="hidden lg:block lg:col-span-5 2xl:col-span-4 lg:sticky lg:top-28">
-        <div class="relative h-[520px] rounded-3xl overflow-hidden bg-slate-200">
-          <img
-            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=85"
-            alt="Custom Travel Inquiries"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover ken-burns"
-          />
-        </div>
-      </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { ref, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { tr } from '../i18n'

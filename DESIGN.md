@@ -1,15 +1,16 @@
 ---
 name: Raseel Travels & Tourism
-description: The Gulf travel-site standard, executed with care. White, full width, navy ink, one calm teal, the logo gold kept rare.
+description: The Gulf travel-site standard, executed with care. White, full width, in the logo's colours - navy ink, and the logo gold for every action and highlight.
 colors:
-  teal-action: "#0E7C86"
-  teal-hover: "#0B6C75"
-  teal-pressed: "#0A5F67"
-  teal-ink: "#084F56"
-  teal-mist: "#EAF6F6"
-  teal-haze: "#D2ECED"
-  teal-light: "#6FBEC5"
   logo-gold: "#FFC048"
+  gold-hover: "#F5AD22"
+  gold-pressed: "#E9A21F"
+  gold-ink: "#9A6605"
+  gold-ink-deep: "#7A5104"
+  gold-light: "#FFD272"
+  gold-pale: "#FFE09B"
+  gold-haze: "#FFEFC6"
+  gold-mist: "#FFF8E7"
   gold-soft: "#FFF4DC"
   gold-dark: "#B7791F"
   ink: "#0F172A"
@@ -37,7 +38,7 @@ typography:
     lineHeight: 1.25
   page-title:
     fontFamily: "Tajawal, system-ui, sans-serif"
-    fontSize: "2.25rem"
+    fontSize: "3rem"
     fontWeight: 800
     lineHeight: 1.25
   title:
@@ -82,23 +83,23 @@ spacing:
   section-gap: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.teal-action}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.logo-gold}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "14px 24px"
   button-primary-hover:
-    backgroundColor: "{colors.teal-hover}"
+    backgroundColor: "{colors.gold-hover}"
   button-primary-active:
-    backgroundColor: "{colors.teal-pressed}"
+    backgroundColor: "{colors.gold-pressed}"
   button-secondary:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink-heading-alt}"
     rounded: "{rounded.control}"
     padding: "14px 24px"
   button-secondary-hover:
-    backgroundColor: "{colors.teal-mist}"
-    textColor: "{colors.teal-ink}"
+    backgroundColor: "{colors.gold-mist}"
+    textColor: "{colors.ink}"
   button-light:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -128,13 +129,19 @@ components:
     backgroundColor: "{colors.paper}"
     rounded: "{rounded.card}"
     padding: "16px"
+  page-hero:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.page-title}"
+    padding: "56px 0"
+    height: "300px"
   admin-sidebar:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.field-border}"
     width: "288px"
   admin-sidebar-item-active:
-    backgroundColor: "{colors.teal-action}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.logo-gold}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.control}"
 ---
 
@@ -144,46 +151,48 @@ components:
 
 **Creative North Star: "The Well-Run Gulf Travel Desk"**
 
-Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, navy ink and one calm teal for every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and small, quiet motion.
+Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and small, quiet motion.
 
-The system has two modes. **Persuade** (public pages) is airy and photographic, with scroll reveal, card lift, a slow hero zoom and at most one aurora light band per section. **Operate** (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.
+The system has two modes. **Persuade** (public pages) is airy and photographic, with scroll reveal, card lift, a slow zoom on the home hero and on every inner page's photo header, and at most one aurora light band per section. **Operate** (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.
 
-Arabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner.
+Arabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner, and an earlier teal accent was replaced by the logo gold at the owner's request.
 
 **Key Characteristics:**
-- White paper, navy-slate ink, one teal accent; the logo gold is rare.
+- White paper, navy ink, the logo gold for every action and highlight; text on gold is navy.
 - Tajawal everywhere, extra-bold headings, bold labels, tabular figures for money.
 - Full width, edge to edge, with responsive gutters; long text still keeps a measure.
-- Real photography under dark legibility shades; drawn 1.75px line icons.
+- Real photography under navy legibility shades, on the home hero and on every inner page's header; drawn 1.75px line icons.
 - Soft, offset, navy-tinted shadows; corners of 12 / 14 / 18px.
 - Motion is small, eased with `cubic-bezier(0.16, 1, 0.3, 1)`, and switched off under reduced motion.
 
 ## Colors
 
-A restrained palette: neutral slate ink on white, a single teal for actions, and the logo gold kept for the brand mark and ratings.
+A two-colour brand taken from the logo: navy ink on white, and the logo gold for every action. Gold is split into a bright action/highlight tone and a deep readable tone for gold text on white.
 
 ### Primary
-- **Gulf Teal** (teal-action): every primary action, the active nav underline, the focus ring, the text caret, field focus border, the active admin sidebar item, small icon tints next to labels. Text on it is always white. In markup it is Tailwind `amber-400` (the whole `amber` scale is remapped to teal); `amber-500` and `amber-600` are its hover and pressed steps.
-- **Deep Teal Ink** (teal-ink / `amber-700`): accent text on light surfaces (hover text of secondary buttons, link-arrow hover). `amber-600` is the resting accent-text colour.
-- **Teal Mist** (teal-mist / `amber-50`) and **Teal Haze** (teal-haze / `amber-100`): icon chips, the tint that fills secondary buttons on hover, emphasised value cards and the B2B band, the hover border of lifted cards.
+- **Logo Gold** (logo-gold, `amber-400`, also `gold`): every primary action, the active nav underline, the active admin sidebar item, filled icon tiles, rating stars, the logo, the hero headline's second line and PageHero subtitles over photos, footer icons on navy, the scrollbar thumb hover. Text on it is always navy (`text-slate-900`). The whole Tailwind `amber` scale is remapped to the logo gold; `amber-500` (#F5AD22) is the hover step and #E9A21F the pressed step.
+- **Gold Ink** (gold-ink / `amber-600`, #9A6605) and **Deep Gold Ink** (gold-ink-deep / `amber-700`, #7A5104): the readable gold for text and icons on white and light surfaces - icon tints beside labels, `link-arrow` (600 resting, 700 hover), hover text of utility links, the text caret, the field focus border, chip text.
+- **Gold Mist** (gold-mist / `amber-50`) and **Gold Haze** (gold-haze / `amber-100`): icon chips, the tint that fills secondary and light buttons on hover, emphasised value cards and the B2B / FAQ / About bands (mist fill, haze border), the hover border of lifted cards.
+- **Gold Light / Gold Pale** (`amber-300` #FFD272, `amber-200` #FFE09B): the secondary button's hover border, the two aurora lights; gold-pale is also the text selection colour.
 
 ### Secondary
-- **Logo Gold** (logo-gold, `gold`): the logo, filled rating stars, the second line of the hero headline over the photo, footer icons and the footer B2B link on navy.
 - **Gold Soft / Gold Dark** (`gold-soft`, `gold-dark`): the warning toast only.
 
 ### Neutral
-- **Navy Ink** (ink, `slate-900`): headings, prices, the closing CTA band, the footer, the admin sidebar, the photo shade colour (as `rgba(15, 23, 42, …)`).
+- **Navy Ink** (ink, `slate-900`): headings, prices, text on gold, the focus outline, the active nav link text, the closing CTA band, the footer, the admin sidebar, the PageHero base and the photo shade colour (as `rgba(15, 23, 42, …)`).
 - **Body Slate** (`slate-600`): body copy. **Meta Slate** (`slate-500`): subtitles under headings, meta lines, table headers. **Hint Slate** (`slate-400`): placeholders and quiet icons.
 - **Field Border** (`slate-300`), **Hairline** (`slate-200`), **Divider** (`slate-100`): control borders, card borders, row and card-footer dividers.
 - **Soft Surface** (`slate-50`): utility bar, table headers, review cards, row hover.
 - **Success / Error** (`emerald-*`, `red-*`): status chips, toasts, WhatsApp icon buttons use emerald.
 
 ### Named Rules
-**The One Teal Rule.** Every action is teal. No second action colour exists; secondary actions are white with a slate border.
+**The Logo Gold Rule.** Every action is the logo gold with navy text. No second action colour exists; secondary actions are white with a slate border.
 
-**The Rare Gold Rule.** Gold is never a button, a background fill or a gradient. It appears on the logo, stars, the hero's second line, footer icons on navy and the warning toast, and nowhere else.
+**The Two-Golds Rule.** Bright gold (#FFC048, `amber-400` / `gold`) is a fill, a bar, a star, or text on navy and photos only. Gold as text or an icon on white is always the deep gold `amber-600` / `amber-700` (#9A6605 / #7A5104, 4.9:1 and 7:1 on white), never the bright tone.
 
-**The Remap Rule.** Write `amber-*` for teal and `gold` for gold. Never use the unused `brand` scale; never assume `amber` is yellow.
+**The Navy Focus Rule.** The keyboard focus outline is navy (2px, offset 2px), never gold, so it stays visible on gold buttons and white alike.
+
+**The Remap Rule.** Write `amber-*` for the action gold and `gold` for the bright logo gold on dark or photo surfaces. Never use the unused `brand` scale; never assume `amber` is stock Tailwind amber.
 
 ## Typography
 
@@ -194,17 +203,17 @@ A restrained palette: neutral slate ink on white, a single teal for actions, and
 **Character:** One Arabic-first grotesque in three weights. Extra-bold carries headings, bold carries labels and buttons, regular carries reading text; hierarchy comes from size and weight, never from a second family.
 
 ### Hierarchy
-- **Display** (800, 2.35rem mobile to 3.6rem at lg, line-height 1.18 to 1.25): the hero headline only, white on the photo, second line in gold.
-- **Page title** (800, `text-3xl sm:text-4xl`): the h1 of every inner page's title band.
+- **Display** (800, 2.35rem mobile to 3.6rem at lg, line-height 1.18 to 1.25): the home hero headline only, white on the photo, second line in gold.
+- **Page title** (800, `text-3xl sm:text-4xl lg:text-5xl`, 1.875 / 2.25 / 3rem, `leading-tight`): the white h1 of every inner page's PageHero, followed by a bold gold subtitle (16 to 18px).
 - **Headline** (800, 1.5rem to 2rem): section h2s. A subtitle sits under it (`mt-1.5`, meta slate), never above.
 - **Title** (700, 17px, snug): card titles; modal titles at 1.25rem/800.
 - **Body** (400, 15px, relaxed 1.625): paragraphs, max width around `max-w-xl` to `max-w-3xl`. Card blurbs drop to 14px.
 - **Label** (700, 13px): field labels, footer column heads (15px), toast titles (14px).
-- **Meta** (400, 13px, meta slate): locations, durations, captions, table headers.
+- **Meta** (400, 13px, meta slate): locations, durations, captions, table headers, breadcrumbs.
 - **Price** (800, 1.5rem, tabular): "from" prices on cards, with the unit at 14px/500 in meta slate.
 
 ### Named Rules
-**The Subtitle-Below Rule.** A heading is never preceded by a small label. Supporting text goes beneath it as a subtitle.
+**The Subtitle-Below Rule.** A heading is never preceded by a small label. Supporting text goes beneath it as a subtitle. (The PageHero breadcrumb is navigation, not a label: it is a `nav` with `aria-current`, and the gold subtitle sits below the h1.)
 
 **The Aligned Money Rule.** Prices, amounts, phone numbers and table cells use tabular figures; numbers that read left-to-right inside Arabic text are wrapped in `dir="ltr"`.
 
@@ -213,22 +222,25 @@ A restrained palette: neutral slate ink on white, a single teal for actions, and
 - **Full width.** Pages use the `wrap` container: full width with side gutters of 16 / 24 / 40 / 56 / 80px at base / sm / lg / xl / 2xl. Boxed `max-w-7xl` containers are not used. Reading text and the hero copy keep a measure (`max-w-xl` to `max-w-3xl`); the home search bar caps at `max-w-6xl`.
 - **Rhythm.** Public sections stack at `pt-20` to `pt-24` (80 to 96px); section header to content `mb-8`; card grids `gap-6`, tile mosaics `gap-4`.
 - **Grids gain columns, cards do not stretch:** `md:grid-cols-2 lg:grid-cols-3`, extending to `xl:3 / 2xl:4` where content allows. Values use a 4/8 split on a 12-column grid.
-- **Hero.** 600 / 660 / 720px tall, full-bleed photo, copy on the start side, the white search bar overlapping its bottom edge (`-mt-14`), then a trust line.
+- **Home hero.** 600 / 660 / 720px tall, full-bleed photo, copy on the start side, the white search bar overlapping its bottom edge (`-mt-14`), then a trust line.
+- **Inner-page header.** Every inner public page opens with `PageHero`: full width, at least 300px (360px from sm), padding 56 / 80 / 96px, content anchored to the bottom.
 - **Header.** Sticky white bar 76px tall, a 40px slate-50 utility bar above it from lg, full nav from xl, hamburger below.
 - **Operate.** Admin uses a fixed 288px navy sidebar on the start side and a full-width content area with tables and editors in drawers.
 - **Responsive floor and ceiling:** every surface works at 390px and at 1600px and wider.
 
 ### Named Rules
-**The Mirror Rule.** Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero shade and the secondary-button fill change direction under `[dir="ltr"]`.
+**The Mirror Rule.** Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades and the secondary-button fill change direction under `[dir="ltr"]`.
+
+**The Photo Header Rule.** Every inner public page (About, Contact, FAQ, Policies, Blog, Offers, Destinations, Packages, Reviews/Gallery, Booking inquiry, B2B registration) opens with `PageHero` and its own photograph, chosen for that page. No plain title band, and no two pages share a header photo.
 
 ## Elevation & Depth
 
-A hybrid: surfaces are flat and bordered at rest, and soft, offset, navy-tinted shadows mark things that float or respond. Shadows never glow and are never coloured, except the faint teal under the primary button.
+A hybrid: surfaces are flat and bordered at rest, and soft, offset, navy-tinted shadows mark things that float or respond. Shadows never glow and are never coloured, except the faint gold under the primary button.
 
 ### Shadow Vocabulary
 - **Card** (`box-shadow: 0 1px 2px rgba(15,23,42,0.06), 0 6px 20px -8px rgba(15,23,42,0.12)`): the scrolled header, badges on photos, resting raised items.
 - **Lift** (`box-shadow: 0 2px 4px rgba(15,23,42,0.06), 0 18px 40px -16px rgba(15,23,42,0.22)`): the hero search bar and toasts.
-- **Lift hover** (`0 2px 4px rgba(15,23,42,0.06), 0 22px 44px -18px rgba(15,23,42,0.25)` with `translateY(-4px)`): cards and tiles with `lift` on hover.
+- **Lift hover** (`0 2px 4px rgba(15,23,42,0.06), 0 22px 44px -18px rgba(15,23,42,0.25)` with `translateY(-4px)`, border to gold-haze): cards and tiles with `lift` on hover.
 - **Modal** (`shadow-2xl`, `0 6px 12px -4px rgba(15,23,42,0.08), 0 28px 48px -18px rgba(15,23,42,0.24)`): dialogs over a `slate-900/50` scrim.
 
 ### Named Rules
@@ -236,24 +248,24 @@ A hybrid: surfaces are flat and bordered at rest, and soft, offset, navy-tinted 
 
 ## Shapes
 
-Gently rounded and consistent by size: 8px for badges and small tags, 12px (`rounded-xl`) for buttons, fields and icon chips, 14px (`rounded-2xl`) for cards, surfaces, tiles, toasts and modals, 18px (`rounded-3xl`) for large bands and photo panels, full pill for status chips, avatars and stat icons. Photos are always clipped to their container's radius and `object-cover`.
+Gently rounded and consistent by size: 8px for badges and small tags, 12px (`rounded-xl`) for buttons, fields and icon chips, 14px (`rounded-2xl`) for cards, surfaces, tiles, toasts and modals, 18px (`rounded-3xl`) for large bands and photo panels, full pill for status chips, avatars and stat icons. Photos are always clipped to their container's radius and `object-cover`; the full-bleed hero and PageHero photos are square-edged.
 
 ## Components
 
 ### Buttons
 - **Shape:** gently rounded (12px), bold 15px label, 14px by 24px padding, icon gap 8px; `btn-sm` is 10px by 16px at 14px.
-- **Primary:** teal fill, white text, faint teal under-shadow. Hover deepens to teal-hover, rises 1px and sends a soft white sheen across (0.8s); press returns to rest at teal-pressed. Disabled at 60% opacity.
-- **Secondary:** white with a `slate-300` border and slate-800 text. Hover fills a teal-mist tint from the start side (0.45s), border to teal-light, text to deep teal.
-- **Light:** white button for photos and navy bands, same tint fill on hover.
+- **Primary:** logo-gold fill, navy text, faint gold under-shadow. Hover deepens to #F5AD22, rises 1px and sends a soft white sheen across (0.8s); press returns to rest at #E9A21F. Disabled at 60% opacity.
+- **Secondary:** white with a `slate-300` border and slate-800 text. Hover fills a gold-mist tint from the start side (0.45s), border to gold-light, text to navy.
+- **Light:** white button with navy text for photos and navy bands, same gold-mist fill on hover.
 - **Icon button:** 40px square, 12px radius, bordered; always carries `aria-label` (and `title`). WhatsApp icon buttons are emerald.
 
 ### Chips
-- **Status chips (Operate):** full pill, 2px by 10px, 12px bold, tinted pairs (`emerald-50/700`, teal `amber-50/700`, `red-50/700`, `slate-100/600`).
+- **Status chips (Operate):** full pill, 2px by 10px, 12px bold, tinted pairs (`emerald-50/700`, gold `amber-50/700`, `red-50/700`, `slate-100/600`).
 - **Photo badge:** 8px radius, white, 12px bold, card shadow, placed `top-3 start-3`.
 
 ### Cards / Containers
 - **Corner Style:** 14px.
-- **Background:** white; `slate-50` for quotes; teal-mist with teal-haze border for the one emphasised group.
+- **Background:** white; `slate-50` for quotes; gold-mist with gold-haze border for the one emphasised group.
 - **Shadow Strategy:** border at rest, `lift` on hover (see Elevation).
 - **Border:** 1px `slate-200`; card footers split by `slate-100`.
 - **Internal Padding:** 20px on package cards, 24 to 28px on value cards, 32 to 48px on bands.
@@ -262,50 +274,59 @@ Gently rounded and consistent by size: 8px for badges and small tags, 12px (`rou
 
 ### Inputs / Fields
 - **Style:** `field`: white, 1px `slate-300`, 12px radius, 12px by 16px, 15px text, `slate-400` placeholder; hover border `slate-400`.
-- **Focus:** border turns teal and a 4px teal ring at 15% opacity appears.
+- **Focus:** border turns deep gold (`amber-600`) and a 4px logo-gold ring at 30% opacity appears; the caret is deep gold.
 - **Label:** `field-label`, 13px bold slate-700, 6px above the control, always linked by `for`/`id` (enforced by test).
 
 ### Navigation
-- **Public header:** white, sticky, gains the card shadow on scroll. Nav links are 15px bold slate-700 with 10px-radius hover on slate-50; the active link turns teal-pressed with a 3px teal bar sitting on the header's bottom border. The small primary "Book now" button stays at the end. Mobile: a 40px bordered menu button opening a stacked list with chevrons and a two-column action grid.
-- **Footer:** navy (`slate-900`), 12-column layout, `slate-300` links turning white on hover, gold icons, `slate-800` divider.
-- **Admin sidebar:** navy, 13px items with 17px icons, 12px-radius rows; active row teal with white text and `aria-current="page"`; group labels 11px bold slate-500.
+- **Public header:** white, sticky, gains the card shadow on scroll. Nav links are 15px bold slate-700 with 10px-radius hover on slate-50; the active link turns navy with a 3px logo-gold bar sitting on the header's bottom border. Utility links hover to deep gold with deep-gold icons. The small primary "Book now" button stays at the end. Mobile: a 40px bordered menu button opening a stacked list with chevrons (active item deep gold) and a two-column action grid.
+- **Footer:** navy (`slate-900`), 12-column layout, `slate-300` links turning white on hover, bright gold icons and B2B link, `slate-800` divider.
+- **Admin sidebar:** navy, 13px items with 17px icons, 12px-radius rows; active row logo gold with navy bold text and `aria-current="page"`; group labels 11px bold slate-500.
+
+### Page Hero (PageHero)
+`src/components/ui/PageHero.vue`, the inner-page header. Props: `image` (required), `title` (required), `subtitle`, `description`, `crumb` (short breadcrumb label when the title is long), and a default slot for actions.
+- **Photo:** full-width `object-cover` image with `ken-burns`, `alt=""`, `fetchpriority="high"`, over a `slate-900` base.
+- **Shade:** navy, bottom-up (0.9 at the bottom, 0.55 at mid, 0.3 at the top) plus a start-side wash (0.45 fading out by 70%); the side wash mirrors under `[dir="ltr"]`.
+- **Content** (inside `wrap`, anchored to the bottom): a breadcrumb `nav` (13px white/75, Home link hovering to gold, flipped chevron, current page white bold with `aria-current="page"`), the white extra-bold h1 (page-title, `max-w-4xl`), a bold gold subtitle, an optional 15 to 16px white/85 description at `max-w-2xl`, and the optional slot.
+- **Motion:** h1, subtitle, description and slot fade up 14px over 0.8s on load.
 
 ### Toasts
-White, 14px radius, slate-200 border, lift shadow, max 384px wide, stacked at the bottom-left (above the WhatsApp button on public pages). A 36px round tinted icon (success emerald / error red / warning gold-soft / info teal), a 14px bold title, slate-600 text, a named close button. `role="status"`; they slide up and scale in over 300ms.
+White, 14px radius, slate-200 border, lift shadow, max 384px wide, stacked at the bottom-left (above the WhatsApp button on public pages). A 36px round tinted icon (success emerald / error red / warning gold-soft with gold-dark / info gold-mist with deep gold), a 14px bold title, slate-600 text, a named close button. `role="status"`; they slide up and scale in over 300ms.
 
 ### Modals
-Every full-screen overlay uses `v-dialog`: `role="dialog"`, `aria-modal`, labelled by its first heading, focus moves to the first field, Tab is trapped, Escape closes and focus returns to the opener. Visual: `slate-900/50` scrim, white 14px-radius panel up to `max-w-xl` and 92vh, header with a teal-mist icon chip, 20px extra-bold title, 13px subtitle, close icon button; enters with a 0.22s fade-up.
+Every full-screen overlay uses `v-dialog`: `role="dialog"`, `aria-modal`, labelled by its first heading, focus moves to the first field, Tab is trapped, Escape closes and focus returns to the opener. Visual: `slate-900/50` scrim, white 14px-radius panel up to `max-w-xl` and 92vh, header with a gold-mist icon chip, 20px extra-bold title, 13px subtitle, close icon button; enters with a 0.22s fade-up.
 
 ### Icons (AppIcon)
-One drawn line set: 24px grid, 1.75px stroke, round caps and joins, `currentColor`, `aria-hidden`. Usual sizes 15 to 24px. `flip` mirrors directional icons in RTL. Filled star: `class="fill-current text-gold"`. Names: arrow, chevron, chevron-down, pin, clock, search, phone, whatsapp, briefcase, check, check-circle, star, close, menu, plus, edit, trash, user, users, logout, globe, calendar, wallet, ticket, plane, shield, heart, bolt, gem, eye, mail, instagram, chart, box, tag, pen, question, lock, external, print, copy, download, filter, info, alert, camera, refresh, moon, sparkle.
+One drawn line set: 24px grid, 1.75px stroke, round caps and joins, `currentColor`, `aria-hidden`. Usual sizes 15 to 24px. `flip` mirrors directional icons in RTL. Filled star: `class="fill-current text-gold"`. Icon tints on white use `text-amber-600`. Names: arrow, chevron, chevron-down, pin, clock, search, phone, whatsapp, briefcase, check, check-circle, star, close, menu, plus, edit, trash, user, users, logout, globe, calendar, wallet, ticket, plane, shield, heart, bolt, gem, eye, mail, instagram, chart, box, tag, pen, question, lock, external, print, copy, download, filter, info, alert, camera, refresh, moon, sparkle.
 
 ### Signature: Hero and Search
 Full-bleed photo with `ken-burns` (scale 1 to 1.08 over 24s, alternating), a navy legibility shade only on the reading side (end-to-start gradient from 0.78 to 0.05; bottom-up on mobile), white display headline with the gold second line, 18px white/85 lead, primary + light buttons. The copy and the search bar settle in once on load (0.9s fade-up, search delayed 0.18s).
 
 ### Signature: Aurora Band
-`aurora`: two blurred radial lights (teal-light at start-top, logo gold at end-bottom) drifting over 18s and 22s behind a band, opacity set per band with `--aurora-opacity` (0.28 on navy, 0.45 on teal-mist). Public pages only; one per section, never on Operate surfaces.
+`aurora`: two blurred radial lights, both gold (gold-light #FFD272 at start-top, gold-pale #FFE09B at end-bottom at 0.7x), drifting over 18s and 22s behind a band, opacity set per band with `--aurora-opacity` (default 0.35; 0.28 on navy, 0.35 to 0.45 on gold-mist). Public pages only; one per section, never on Operate surfaces.
 
 ### Motion Grammar
-Easing `cubic-bezier(0.16, 1, 0.3, 1)` for movement, `ease` for colour. Colour 0.15 to 0.3s; button rise 0.25s; card lift 0.35s; photo zoom in cards 0.5 to 0.7s; `v-reveal` 0.7s fade-up of 18px with an 80ms stagger per index (capped at 6; use `i % 3` in grids). `v-reveal` only prepares elements below the fold and does nothing without IntersectionObserver or under reduced motion, so content is never hidden. `prefers-reduced-motion: reduce` collapses every animation and transition to 0.01ms site-wide.
+Easing `cubic-bezier(0.16, 1, 0.3, 1)` for movement, `ease` for colour. Colour 0.15 to 0.3s; button rise 0.25s; card lift 0.35s; photo zoom in cards 0.5 to 0.7s; PageHero text 0.8s fade-up of 14px; `v-reveal` 0.7s fade-up of 18px with an 80ms stagger per index (capped at 6; use `i % 3` in grids). `v-reveal` only prepares elements below the fold and does nothing without IntersectionObserver or under reduced motion, so content is never hidden. `prefers-reduced-motion: reduce` collapses every animation and transition to 0.01ms site-wide.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use `btn-primary` / `btn-secondary` / `btn-light` (+ `btn-sm`), `field` + `field-label`, `surface`, `lift` and `link-arrow` instead of ad-hoc classes.
+- **Do** use `btn-primary` / `btn-secondary` / `btn-light` (+ `btn-sm`), `field` + `field-label`, `surface`, `lift`, `link-arrow` and `PageHero` instead of ad-hoc classes.
+- **Do** open every inner public page with `PageHero` and a photograph of its own.
 - **Do** wrap every page in `wrap` and keep long reading text at a measure.
-- **Do** put text on teal in white, and keep prices, phones and amounts tabular and `dir="ltr"`.
+- **Do** put text on gold in navy, use `amber-600` / `amber-700` for gold text and icons on white, and keep prices, phones and amounts tabular and `dir="ltr"`.
 - **Do** write layout with logical properties and pass `flip` to directional icons.
-- **Do** keep Persuade effects (`v-reveal`, `lift`, `ken-burns` on the hero photo only, one `aurora` per section) on public pages, and keep Operate surfaces dense and still with `transition-colors` only.
+- **Do** keep Persuade effects (`v-reveal`, `lift`, `ken-burns` on the home hero and PageHero photos only, one `aurora` per section) on public pages, and keep Operate surfaces dense and still with `transition-colors` only.
 - **Do** style Operate tables with a `slate-50` header at 13px meta slate and rows divided by `slate-100` with `slate-50` hover.
 - **Do** give every icon-only button an `aria-label`, link every label to its control, and put `v-dialog` on every full-screen overlay; tests enforce all three.
 - **Do** keep every string bilingual through `langStore.t({ ar, en })` or `tr()`.
 
 ### Don't:
-- **Don't** use gradients, except the navy legibility shades over photos, the aurora drift lights and the primary button's hover sheen.
+- **Don't** use gradients, except the navy legibility shades over photos, the gold aurora drift lights and the primary button's hover sheen.
 - **Don't** use glass or `backdrop-blur`, coloured glow shadows, gradient text, pulsing or pinging dots, or `animate-bounce`.
 - **Don't** use emoji as icons; use `AppIcon`.
 - **Don't** put an eyebrow label above a heading.
-- **Don't** use gold for buttons, fills or large areas.
+- **Don't** reintroduce teal or any second accent colour; the brand is navy and the logo gold.
+- **Don't** put white text on gold, or bright `#FFC048` text on white.
 - **Don't** fill a section with a wall of identical white icon-tile cards; give one item emphasis, or use a list or split layout.
-- **Don't** use `aurora`, `ken-burns` or `v-reveal` in admin, the customer dashboard or the B2B portal.
+- **Don't** use `aurora`, `ken-burns`, `PageHero` or `v-reveal` in admin, the customer dashboard or the B2B portal.
 - **Don't** use the legacy `glass-panel`, `glass-panel-gold`, `gold-gradient-text` or `gold-border-glow` helpers or the `brand` colour scale in new markup.

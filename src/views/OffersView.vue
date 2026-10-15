@@ -1,29 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="wrap pt-10 sm:pt-12">
-      <div class="max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-          {{ langStore.t({ ar: 'خصومات وباقات سفر لفترة محدودة', en: 'Limited-Time Vacation Offers' }) }}
-        </h1>
-        <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'عروض حصرية وموسمية استثنائية', en: 'Exclusive Seasonal Deals' }) }}</p>
-        <p class="mt-4 text-[15px] leading-relaxed text-slate-600">
-          {{ langStore.t({
-            ar: 'استفد من أسعارنا الحصرية لشتاء وخريف 2026 مع امتيازات استثنائية تشمل ترقيات الغرف والأنشطة الإضافية المجانية.',
-            en: 'Take advantage of our promotional 2026 packages featuring complimentary room upgrades and free excursions.'
-          }) }}
-        </p>
-      </div>
-
-      <div class="mt-8 relative h-44 sm:h-60 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
-        <img
-          src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=2000&q=85"
-          alt="Exclusive Travel Offers"
-          class="absolute inset-0 w-full h-full object-cover object-center ken-burns"
-          fetchpriority="high"
-        />
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'خصومات وباقات سفر لفترة محدودة', en: 'Limited-Time Vacation Offers' })"
+      :subtitle="langStore.t({ ar: 'عروض حصرية وموسمية استثنائية', en: 'Exclusive Seasonal Deals' })"
+      :description="langStore.t({ ar: 'استفد من أسعارنا الحصرية لشتاء وخريف 2026 مع امتيازات استثنائية تشمل ترقيات الغرف والأنشطة الإضافية المجانية.', en: 'Take advantage of our promotional 2026 packages featuring complimentary room upgrades and free excursions.' })"
+      :crumb="langStore.t({ ar: 'العروض', en: 'Offers' })"
+    />
 
     <!-- Offers Grid -->
     <section class="wrap pt-12">
@@ -36,7 +19,7 @@
         >
           <div class="relative aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden">
             <img :src="offer.image" :alt="langStore.t(offer.title)" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-amber-400 text-white text-xs font-bold shadow-card">
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 text-xs font-bold shadow-card">
               {{ offer.discount }}
             </span>
             <span class="absolute bottom-3 start-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-card">
@@ -72,6 +55,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'

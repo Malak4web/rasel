@@ -52,7 +52,7 @@
               :key="r"
               @click="tempCommissionRate = r"
               class="py-2 rounded-lg border text-[13px] font-bold transition-colors tabular"
-              :class="tempCommissionRate === r ? 'bg-amber-400 text-white border-amber-400' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'"
+              :class="tempCommissionRate === r ? 'bg-amber-400 text-slate-900 border-amber-400' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'"
             >
               {{ r }}%
             </button>

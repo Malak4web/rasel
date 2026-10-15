@@ -38,7 +38,7 @@
     </div>
 
     <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
-      <input type="checkbox" id="popularDest" v-model="drawerData.popular" class="w-4 h-4 text-amber-500 rounded accent-amber-500 cursor-pointer" />
+      <input type="checkbox" id="popularDest" v-model="drawerData.popular" class="w-4 h-4 text-amber-600 rounded accent-amber-500 cursor-pointer" />
       <label for="popularDest" class="text-[13px] font-bold text-slate-800 cursor-pointer">{{ langStore.t({ ar: 'تمييز كـ "وجهة شائعة ومطلوبة" في الصفحة الرئيسية', en: 'Feature as a "Popular destination" on the home page' }) }}</label>
     </div>
     <details class="rounded-xl border border-slate-200 bg-slate-50 p-4" :open="drawerMode === 'add'">

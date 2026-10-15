@@ -1,22 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="bg-slate-50 border-b border-slate-200">
-      <div class="wrap py-10 sm:py-14">
-        <div class="max-w-3xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            {{ langStore.t({ ar: 'يسعدنا تواصلك وخدمتك على مدار الساعة', en: 'We’re Always Here for You' }) }}
-          </h1>
-          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'تواصل مع فريق رسيل على مدار الساعة', en: 'Get in Touch' }) }}</p>
-          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'سواء كنت مسافراً فردياً أو مكتب سياحة شريك، فريقنا جاهز لتقديم كل الدعم والإجابة على استفساراتك.',
-              en: 'Whether you are an individual traveler or a B2B travel partner, we are ready to assist you.'
-            }) }}
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'يسعدنا تواصلك وخدمتك على مدار الساعة', en: 'We’re Always Here for You' })"
+      :subtitle="langStore.t({ ar: 'تواصل مع فريق رسيل على مدار الساعة', en: 'Get in Touch' })"
+      :description="langStore.t({ ar: 'سواء كنت مسافراً فردياً أو مكتب سياحة شريك، فريقنا جاهز لتقديم كل الدعم والإجابة على استفساراتك.', en: 'Whether you are an individual traveler or a B2B travel partner, we are ready to assist you.' })"
+      :crumb="langStore.t({ ar: 'تواصل معنا', en: 'Contact' })"
+    />
 
     <!-- Contact form beside the contact details and map -->
     <div class="wrap pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -183,6 +173,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { ref } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { tr } from '../i18n'

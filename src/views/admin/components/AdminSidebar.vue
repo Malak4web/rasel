@@ -42,7 +42,7 @@
               v-if="isTabAllowed(item.tab)"
               @click="selectTab(item.tab)"
               class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition-colors"
-              :class="activeTab === item.tab ? 'bg-amber-400 text-white font-bold' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
+              :class="activeTab === item.tab ? 'bg-amber-400 text-slate-900 font-bold' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
               :aria-current="activeTab === item.tab ? 'page' : undefined"
             >
               <span class="flex items-center gap-2.5 min-w-0">

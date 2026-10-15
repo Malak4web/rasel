@@ -71,7 +71,7 @@
             </span>
           </li>
           <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-amber-50" aria-current="step">
-            <span class="h-6 w-6 shrink-0 rounded-full bg-amber-400 text-white text-xs font-bold flex items-center justify-center tabular">03</span>
+            <span class="h-6 w-6 shrink-0 rounded-full bg-amber-400 text-slate-900 text-xs font-bold flex items-center justify-center tabular">03</span>
             <span class="min-w-0">
               <span class="block font-bold text-amber-800"><span class="sr-only">03. </span>{{ langStore.t({ ar: 'التصفح والاختيار', en: 'Browse & Select' }) }}</span>
               <span class="block text-xs text-amber-700">{{ langStore.t({ ar: 'عرض أسعار الوكلاء الصافية', en: 'View wholesale net rates' }) }}</span>

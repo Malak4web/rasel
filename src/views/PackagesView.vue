@@ -1,29 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="wrap pt-10 sm:pt-12">
-      <div class="max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-          {{ langStore.t({ ar: 'استكشف عطلتك القادمة بأفضل الأسعار', en: 'Discover Your Dream Vacation' }) }}
-        </h1>
-        <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'البرامج والباقات السياحية الفاخرة', en: 'All Tour Packages' }) }}</p>
-        <p class="mt-4 text-[15px] leading-relaxed text-slate-600">
-          {{ langStore.t({
-            ar: 'باقات متكاملة تشمل الإقامة الفاخرة، الانتقالات الخاصة VIP، الرحلات والأنشطة، مع إمكانية إضافة الطيران حسب رغبتك.',
-            en: 'Comprehensive itineraries including luxury hotels, VIP private transfers, guided excursions, and optional airfare.'
-          }) }}
-        </p>
-      </div>
-
-      <div class="mt-8 relative h-44 sm:h-60 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
-        <img
-          src="https://images.unsplash.com/photo-1509299349698-dd22323b5963?auto=format&fit=crop&w=2000&q=85"
-          alt="Tour Packages"
-          class="absolute inset-0 w-full h-full object-cover object-center ken-burns"
-          fetchpriority="high"
-        />
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'استكشف عطلتك القادمة بأفضل الأسعار', en: 'Discover Your Dream Vacation' })"
+      :subtitle="langStore.t({ ar: 'البرامج والباقات السياحية الفاخرة', en: 'All Tour Packages' })"
+      :description="langStore.t({ ar: 'باقات متكاملة تشمل الإقامة الفاخرة، الانتقالات الخاصة VIP، الرحلات والأنشطة، مع إمكانية إضافة الطيران حسب رغبتك.', en: 'Comprehensive itineraries including luxury hotels, VIP private transfers, guided excursions, and optional airfare.' })"
+      :crumb="langStore.t({ ar: 'البرامج السياحية', en: 'Packages' })"
+    />
 
     <!-- Filter bar -->
     <section class="wrap relative -mt-10 sm:-mt-12">
@@ -31,7 +14,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 lg:items-end">
           <div>
             <label for="packages-field-1" class="field-label flex items-center gap-1.5">
-              <AppIcon name="pin" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'تصفية حسب الوجهة', en: 'Destination' }) }}
+              <AppIcon name="pin" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'تصفية حسب الوجهة', en: 'Destination' }) }}
             </label>
             <select id="packages-field-1" v-model="filters.destination" data-testid="filter-destination" class="field">
               <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
@@ -43,7 +26,7 @@
 
           <div>
             <label for="packages-field-2" class="field-label flex items-center gap-1.5">
-              <AppIcon name="clock" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
+              <AppIcon name="clock" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
             </label>
             <select id="packages-field-2" v-model="filters.duration" data-testid="filter-duration" class="field">
               <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
@@ -52,7 +35,7 @@
 
           <div>
             <label for="packages-field-3" class="field-label flex flex-wrap items-center gap-1.5">
-              <AppIcon name="wallet" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold tabular">{{ filters.maxPrice }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+              <AppIcon name="wallet" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'الحد الأقصى للسعر (د.ك)', en: 'Max Price (KWD)' }) }}: <span class="text-amber-600 font-extrabold tabular">{{ filters.maxPrice }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </label>
             <div class="h-[50px] flex items-center rounded-xl border border-slate-300 bg-white px-4">
               <input id="packages-field-3" type="range" min="50" :max="MAX_PRICE" step="25" v-model.number="filters.maxPrice" class="w-full accent-amber-400" />
@@ -61,7 +44,7 @@
 
           <div>
             <label for="packages-field-4" class="field-label flex items-center gap-1.5">
-              <AppIcon name="filter" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'ترتيب حسب', en: 'Sort By' }) }}
+              <AppIcon name="filter" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'ترتيب حسب', en: 'Sort By' }) }}
             </label>
             <select id="packages-field-4" v-model="filters.sort" data-testid="filter-sort" class="field">
               <option value="featured">{{ langStore.t({ ar: 'الأكثر شعبية وتميزاً', en: 'Popularity' }) }}</option>
@@ -162,6 +145,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { reactive, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'

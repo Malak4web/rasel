@@ -5,7 +5,7 @@
       <div class="wrap h-10 flex justify-between items-center">
         <div class="flex items-center gap-6">
           <a :href="'tel:' + companyInfo.phone" class="flex items-center gap-2 hover:text-amber-600 transition-colors">
-            <AppIcon name="phone" :size="15" class="text-amber-500" />
+            <AppIcon name="phone" :size="15" class="text-amber-600" />
             <span>{{ langStore.t({ ar: 'خدمة العملاء على مدار الساعة:', en: '24/7 Hotline:' }) }}</span>
             <span dir="ltr" class="font-bold text-slate-900 tabular">{{ companyInfo.phone }}</span>
           </a>
@@ -60,7 +60,7 @@
           </template>
 
           <router-link to="/b2b" class="whitespace-nowrap flex items-center gap-1.5 font-bold text-slate-800 hover:text-amber-600 transition-colors">
-            <AppIcon name="briefcase" :size="15" class="text-amber-500" />
+            <AppIcon name="briefcase" :size="15" class="text-amber-600" />
             <span>{{ langStore.t({ ar: 'بوابة الوكلاء B2B', en: 'B2B Partner Portal' }) }}</span>
           </router-link>
 
@@ -236,7 +236,7 @@ onUnmounted(() => {
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 .nav-link:hover { color: #0F172A; background-color: #F8FAFC; }
-.nav-link.is-active { color: #0A5F67; }
+.nav-link.is-active { color: #0F172A; }
 .nav-link.is-active::after {
   content: "";
   position: absolute;
@@ -244,6 +244,6 @@ onUnmounted(() => {
   bottom: -19px;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: #0E7C86;
+  background: #FFC048;
 }
 </style>

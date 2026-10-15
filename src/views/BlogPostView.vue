@@ -117,16 +117,16 @@ watch(() => route.params.slug, loadPost)
   color: #0F172A;
 }
 .article-body :deep(strong) { font-weight: 700; color: #0F172A; }
-.article-body :deep(a) { color: #0A5F67; font-weight: 700; text-decoration: underline; }
-.article-body :deep(a:hover) { color: #084F56; }
+.article-body :deep(a) { color: #7A5104; font-weight: 700; text-decoration: underline; }
+.article-body :deep(a:hover) { color: #5C3D03; }
 .article-body :deep(ul),
 .article-body :deep(ol) { padding-inline-start: 1.4rem; }
 .article-body :deep(ul) { list-style: disc; }
 .article-body :deep(ol) { list-style: decimal; }
 .article-body :deep(li) { margin-top: 0.4rem; }
-.article-body :deep(li::marker) { color: #0E7C86; }
+.article-body :deep(li::marker) { color: #F5AD22; }
 .article-body :deep(blockquote) {
-  border-inline-start: 3px solid #6FBEC5;
+  border-inline-start: 3px solid #FFC048;
   padding-inline-start: 1.1rem;
   color: #334155;
 }

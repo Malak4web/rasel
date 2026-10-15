@@ -1,29 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="wrap pt-10 sm:pt-12">
-      <div class="max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-          {{ langStore.t({ ar: 'استكشف أجمل الوجهات السياحية المختارة', en: 'Explore Premier Handpicked Destinations' }) }}
-        </h1>
-        <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'وجهاتنا السياحية حول العالم', en: 'Global Destinations' }) }}</p>
-        <p class="mt-4 text-[15px] leading-relaxed text-slate-600">
-          {{ langStore.t({
-            ar: 'من شواطئ البحر الأحمر الساحرة إلى عراقة إسطنبول وفخامة دبي وطبيعة القوقاز الخلابة، خطط لرحلتك مع رسيل.',
-            en: 'From the Red Sea coast to timeless Istanbul, luxury Dubai, and the Caucasus peaks, plan your journey with Raseel.'
-          }) }}
-        </p>
-      </div>
-
-      <div class="mt-8 relative h-44 sm:h-60 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
-        <img
-          src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=2000&q=85"
-          alt="World Destinations"
-          class="absolute inset-0 w-full h-full object-cover object-center ken-burns"
-          fetchpriority="high"
-        />
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'استكشف أجمل الوجهات السياحية المختارة', en: 'Explore Premier Handpicked Destinations' })"
+      :subtitle="langStore.t({ ar: 'وجهاتنا السياحية حول العالم', en: 'Global Destinations' })"
+      :description="langStore.t({ ar: 'من شواطئ البحر الأحمر الساحرة إلى عراقة إسطنبول وفخامة دبي وطبيعة القوقاز الخلابة، خطط لرحلتك مع رسيل.', en: 'From the Red Sea coast to timeless Istanbul, luxury Dubai, and the Caucasus peaks, plan your journey with Raseel.' })"
+      :crumb="langStore.t({ ar: 'الوجهات', en: 'Destinations' })"
+    />
 
     <!-- Destinations Showcase -->
     <div class="wrap">
@@ -46,7 +29,7 @@
               {{ langStore.t(dest.title) }}
             </h2>
             <p class="mt-1.5 text-slate-500 flex items-center gap-1.5">
-              <AppIcon name="pin" :size="16" class="text-amber-500" />
+              <AppIcon name="pin" :size="16" class="text-amber-600" />
               {{ langStore.t(dest.name) }}
             </p>
             <p class="mt-4 text-[15px] text-slate-600 leading-relaxed max-w-2xl">
@@ -74,7 +57,7 @@
         <!-- Linked Packages to this destination -->
         <div class="mt-10">
           <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <AppIcon name="sparkle" :size="17" class="text-amber-500" />
+            <AppIcon name="sparkle" :size="17" class="text-amber-600" />
             <span>{{ langStore.t({ ar: 'البرامج السياحية المتاحة في ' + (dest.name?.ar || dest.name), en: 'Available Packages in ' + (dest.name?.en || dest.name) }) }}</span>
           </h3>
 
@@ -110,6 +93,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useDestinationsStore } from '../stores/destinationsStore'

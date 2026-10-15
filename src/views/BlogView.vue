@@ -1,30 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header: title beside a hero photograph -->
-    <section class="bg-slate-50 border-b border-slate-200">
-      <div class="wrap py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-        <div class="max-w-2xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            {{ langStore.t({ ar: 'نصائح وأدلة سياحية لرحلة مثالية', en: 'Expert Advice for Seamless Journeys' }) }}
-          </h1>
-          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'مدونة رسيل وأدلة السفر السياحية', en: 'Travel Guides & Articles' }) }}</p>
-          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'مقالات وأدلة سفر حصرية كتبها خبراؤنا لتساعدك في التخطيط لعطلتك، واختيار أفضل الفنادق والأنشطة.',
-              en: 'Curated travel advice and insider tips to help you choose the finest resorts and destinations.'
-            }) }}
-          </p>
-        </div>
-        <div class="relative h-56 sm:h-64 2xl:h-72 rounded-3xl overflow-hidden bg-slate-200">
-          <img
-            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2000&q=85"
-            alt="Travel Blog & Guides"
-            class="absolute inset-0 w-full h-full object-cover ken-burns"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'نصائح وأدلة سياحية لرحلة مثالية', en: 'Expert Advice for Seamless Journeys' })"
+      :subtitle="langStore.t({ ar: 'مدونة رسيل وأدلة السفر السياحية', en: 'Travel Guides & Articles' })"
+      :description="langStore.t({ ar: 'مقالات وأدلة سفر حصرية كتبها خبراؤنا لتساعدك في التخطيط لعطلتك، واختيار أفضل الفنادق والأنشطة.', en: 'Curated travel advice and insider tips to help you choose the finest resorts and destinations.' })"
+      :crumb="langStore.t({ ar: 'المدونة', en: 'Blog' })"
+    />
 
     <!-- Posts: the newest one leads, the rest follow in a grid -->
     <section class="wrap pt-12 sm:pt-16">
@@ -80,6 +62,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBlogStore } from '../stores/blogStore'

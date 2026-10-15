@@ -1,22 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="bg-slate-50 border-b border-slate-200">
-      <div class="wrap py-10 sm:py-14">
-        <div class="max-w-3xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            {{ langStore.t({ ar: 'الشروط والأحكام وسياسة الإلغاء والاسترداد', en: 'Terms, Conditions & Refund Policy' }) }}
-          </h1>
-          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'السياسات والشفافية القانونية المعتمدة', en: 'Policies & Legal Terms' }) }}</p>
-          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'نلتزم في شركة رسيل للسياحة بأعلى معايير النزاهة والوضوح مع جميع عملائنا وشركائنا.',
-              en: 'We adhere to the highest transparency standards with all our travelers and partners.'
-            }) }}
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1500835556837-99ac94a94552?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'الشروط والأحكام وسياسة الإلغاء والاسترداد', en: 'Terms, Conditions & Refund Policy' })"
+      :subtitle="langStore.t({ ar: 'السياسات والشفافية القانونية المعتمدة', en: 'Policies & Legal Terms' })"
+      :description="langStore.t({ ar: 'نلتزم في شركة رسيل للسياحة بأعلى معايير النزاهة والوضوح مع جميع عملائنا وشركائنا.', en: 'We adhere to the highest transparency standards with all our travelers and partners.' })"
+      :crumb="langStore.t({ ar: 'الشروط والأحكام', en: 'Terms & Conditions' })"
+    />
 
     <div class="wrap pt-8 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
       <!-- Section list: a row of tabs on small screens, a side table of contents on desktop -->
@@ -130,6 +120,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { ref } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 

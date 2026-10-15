@@ -31,7 +31,7 @@
               {{ langStore.t({ ar: 'استكشف الباقات واحجز الآن', en: 'Explore & Book Now' }) }}
             </button>
             <router-link to="/b2b" class="btn-light">
-              <AppIcon name="briefcase" :size="18" class="text-amber-500" />
+              <AppIcon name="briefcase" :size="18" class="text-amber-600" />
               {{ langStore.t({ ar: 'بوابة الوكلاء والشركاء B2B', en: 'B2B Partner Portal' }) }}
             </router-link>
           </div>
@@ -49,7 +49,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-3 lg:gap-0 lg:items-center">
           <div class="lg:px-4">
             <label for="home-field-1" class="field-label flex items-center gap-1.5">
-              <AppIcon name="pin" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}
+              <AppIcon name="pin" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}
             </label>
             <select id="home-field-1" v-model="searchFilter.destination" data-testid="home-destination" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
               <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
@@ -61,7 +61,7 @@
 
           <div class="lg:px-4 lg:border-s lg:border-slate-200">
             <label for="home-field-2" class="field-label flex items-center gap-1.5">
-              <AppIcon name="clock" :size="15" class="text-amber-500" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
+              <AppIcon name="clock" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
             </label>
             <select id="home-field-2" v-model="searchFilter.duration" data-testid="home-duration" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
               <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
@@ -217,7 +217,7 @@
               {{ langStore.t({ ar: 'هل أنت مكتب أو وكالة سياحية؟ انضم لشبكة وكلاء رسيل', en: 'Are You a Travel Agency? Join Raseel B2B Network' }) }}
             </h2>
             <p class="mt-1.5 flex items-center gap-2 text-slate-500">
-              <AppIcon name="briefcase" :size="17" class="text-amber-500" />
+              <AppIcon name="briefcase" :size="17" class="text-amber-600" />
               {{ langStore.t({ ar: 'نظام حجز B2B مخصص للوكلاء والشركات', en: 'B2B Travel Partner Portal' }) }}
             </p>
           </div>
@@ -232,7 +232,7 @@
             <div class="text-sm font-bold text-slate-900 mb-3">{{ langStore.t({ ar: 'مزايا بوابة الوكلاء', en: 'Agent Portal Perks' }) }}</div>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
               <li v-for="(perk, i) in perks" :key="i" class="flex items-start gap-2 text-sm text-slate-700">
-                <AppIcon name="check-circle" :size="18" class="text-amber-500 mt-px" />
+                <AppIcon name="check-circle" :size="18" class="text-amber-600 mt-px" />
                 <span>{{ langStore.t(perk) }}</span>
               </li>
             </ul>
@@ -277,7 +277,7 @@
         <div class="lg:col-span-8 space-y-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div v-for="(value, i) in leadValues" :key="'lead' + i" v-reveal="i" class="lift rounded-2xl bg-amber-50 border border-amber-100 p-6 sm:p-7">
-            <span class="h-12 w-12 rounded-xl bg-amber-400 text-white flex items-center justify-center">
+            <span class="h-12 w-12 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center">
               <AppIcon :name="value.icon" :size="24" />
             </span>
             <h3 class="mt-5 text-xl font-extrabold text-slate-900">{{ langStore.t(value.title) }}</h3>
@@ -286,7 +286,7 @@
         </div>
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
           <li v-for="(value, i) in otherValues" :key="i" v-reveal="i" class="group flex gap-4">
-            <span class="h-11 w-11 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center transition-colors duration-300 group-hover:bg-amber-400 group-hover:text-white">
+            <span class="h-11 w-11 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center transition-colors duration-300 group-hover:bg-amber-400 group-hover:text-slate-900">
               <AppIcon :name="value.icon" :size="21" />
             </span>
             <div>
@@ -347,7 +347,7 @@
             {{ langStore.t({ ar: 'طلب استفسار فوري', en: 'Book An Inquiry' }) }}
           </button>
           <a :href="'tel:' + companyInfo.phone" class="btn-light">
-            <AppIcon name="phone" :size="18" class="text-amber-500" />
+            <AppIcon name="phone" :size="18" class="text-amber-600" />
             <span class="tabular" dir="ltr">{{ companyInfo.phone }}</span>
           </a>
         </div>

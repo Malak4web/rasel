@@ -124,7 +124,7 @@
 
       <div class="max-w-2xl space-y-2 rounded-xl border border-slate-200 bg-white p-5 font-sans">
         <div class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[10px] font-extrabold text-white">R</span>
+          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[10px] font-extrabold text-slate-900">R</span>
           <span class="font-medium">raseeltravels.com.kw</span>
           <span class="text-slate-400">› kuwait › luxury-tours</span>
         </div>

@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 // Raseel: the Gulf travel-site standard, executed with care (craft bar: Almosafer).
-// White surfaces, navy ink (Tailwind slate), one calm teal accent for actions, and the logo
-// gold kept for the logo, ratings and small highlights. The stock `amber` scale that the
-// markup uses for primary actions is remapped to the teal accent.
+// Brand colours are the logo's: gold #FFC048 for every action and highlight, navy #0F172A
+// (Tailwind slate-900) for ink and dark bands, on white surfaces. The stock `amber` scale the
+// markup uses for primary actions is remapped to the logo gold.
 export default {
   content: [
     "./index.html",
@@ -19,19 +19,20 @@ export default {
         slate: {
           850: '#172032',
         },
-        // Primary accent (was gold). 400 is the action colour.
+        // Primary accent = the logo gold. 400 is the action colour (navy text on it);
+        // 600/700 are the readable gold for text and icons on white.
         amber: {
-          50: '#EAF6F6',
-          100: '#D2ECED',
-          200: '#A6D8DC',
-          300: '#6FBEC5',
-          400: '#0E7C86',
-          500: '#0B6C75',
-          600: '#0A5F67',
-          700: '#084F56',
-          800: '#063F45',
-          900: '#053236',
-          950: '#032226',
+          50: '#FFF8E7',
+          100: '#FFEFC6',
+          200: '#FFE09B',
+          300: '#FFD272',
+          400: '#FFC048',
+          500: '#F5AD22',
+          600: '#9A6605',
+          700: '#7A5104',
+          800: '#5C3D03',
+          900: '#3F2A02',
+          950: '#261901',
         },
         // The logo gold, for the logo, stars and small highlights only
         gold: {

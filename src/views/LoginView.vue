@@ -72,7 +72,7 @@
             {{ langStore.t({ ar: 'استخدم بيانات حسابك للدخول إلى لوحة التحكم المخصصة لصلاحياتك.', en: 'Use your account credentials to access the dashboard for your role.' }) }}
           </p>
           <p class="mt-1.5 flex items-center gap-1.5 text-[13px] text-slate-500">
-            <AppIcon name="shield" :size="15" class="text-amber-500" />
+            <AppIcon name="shield" :size="15" class="text-amber-600" />
             <span>{{ langStore.t({ ar: 'نظام الدخول الموحد وفق الصلاحيات (RBAC)', en: 'Unified Role-Based Sign-In (RBAC)' }) }}</span>
           </p>
 
@@ -176,7 +176,7 @@
                 to="/b2b/register"
                 class="btn-secondary btn-sm w-full"
               >
-                <AppIcon name="briefcase" :size="17" class="text-amber-500" />
+                <AppIcon name="briefcase" :size="17" class="text-amber-600" />
                 <span>{{ langStore.t({ ar: 'تقديم طلب تسجيل وكيل سياحي B2B جديد', en: 'Apply as a New B2B Travel Agent' }) }}</span>
               </router-link>
             </div>

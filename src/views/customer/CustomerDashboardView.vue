@@ -19,7 +19,7 @@
           <div class="hidden md:flex items-center gap-2 text-[13px] text-slate-300">
             <AppIcon name="user" :size="16" class="text-slate-400" />
             <span>{{ langStore.t({ ar: 'الحساب:', en: 'Account:' }) }} <strong class="text-white">{{ authStore.currentUser?.name }}</strong></span>
-            <span class="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-bold text-white">
+            <span class="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-bold text-slate-900">
               {{ langStore.t({ ar: authStore.currentRole.nameAr, en: authStore.currentRole.nameEn }) }}
             </span>
           </div>

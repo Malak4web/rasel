@@ -1,30 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header: title beside a hero photograph -->
-    <section class="bg-slate-50 border-b border-slate-200">
-      <div class="wrap py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-        <div class="max-w-2xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            {{ langStore.t({ ar: 'بوابتك الموثوقة من الكويت إلى العالم', en: 'Your Trusted Gateway from Kuwait to the World' }) }}
-          </h1>
-          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'عن شركة رسيل للسياحة والسفر', en: 'About Raseel Travels' }) }}</p>
-          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'منذ انطلاقتنا في دولة الكويت، وضعنا هدفاً أساسياً: أن نحوّل السفر من مجرد رحلة عادية إلى تجربة استثنائية محفورة في الذاكرة بأرقى معايير الضيافة والشفافية.',
-              en: 'Since our establishment in Kuwait, our mission has been to turn travel into an unforgettable journey shaped by luxury hospitality and absolute transparency.'
-            }) }}
-          </p>
-        </div>
-        <div class="relative h-60 sm:h-72 2xl:h-80 rounded-3xl overflow-hidden bg-slate-200">
-          <img
-            src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=2000&q=85"
-            alt="Kuwait Skyline & World Gateway"
-            class="absolute inset-0 w-full h-full object-cover ken-burns"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'بوابتك الموثوقة من الكويت إلى العالم', en: 'Your Trusted Gateway from Kuwait to the World' })"
+      :subtitle="langStore.t({ ar: 'عن شركة رسيل للسياحة والسفر', en: 'About Raseel Travels' })"
+      :description="langStore.t({ ar: 'منذ انطلاقتنا في دولة الكويت، وضعنا هدفاً أساسياً: أن نحوّل السفر من مجرد رحلة عادية إلى تجربة استثنائية محفورة في الذاكرة بأرقى معايير الضيافة والشفافية.', en: 'Since our establishment in Kuwait, our mission has been to turn travel into an unforgettable journey shaped by luxury hospitality and absolute transparency.' })"
+      :crumb="langStore.t({ ar: 'من نحن', en: 'About' })"
+    />
 
     <!-- Company story -->
     <section class="wrap pt-16 sm:pt-20">
@@ -108,6 +90,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { useLanguageStore } from '../stores/languageStore'
 
 const langStore = useLanguageStore()

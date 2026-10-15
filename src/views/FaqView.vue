@@ -1,22 +1,12 @@
 <template>
   <div class="pb-24">
-    <!-- Page header -->
-    <section class="bg-slate-50 border-b border-slate-200">
-      <div class="wrap py-10 sm:py-14">
-        <div class="max-w-3xl">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            {{ langStore.t({ ar: 'كل ما تحتاج لمعرفته قبل الحجز', en: 'Everything You Need to Know' }) }}
-          </h1>
-          <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'الأسئلة الشائعة وإجاباتها المعتمدة', en: 'Frequently Asked Questions' }) }}</p>
-          <p class="mt-5 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'جمعنا لك أهم الإجابات عن إجراءات السفر، الأسعار، بوابة الوكلاء B2B، وسياسات التعديل والإلغاء.',
-              en: 'Answers to the most common inquiries regarding bookings, pricing, B2B portal, and cancellation rules.'
-            }) }}
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      image="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=2000&q=80"
+      :title="langStore.t({ ar: 'كل ما تحتاج لمعرفته قبل الحجز', en: 'Everything You Need to Know' })"
+      :subtitle="langStore.t({ ar: 'الأسئلة الشائعة وإجاباتها المعتمدة', en: 'Frequently Asked Questions' })"
+      :description="langStore.t({ ar: 'جمعنا لك أهم الإجابات عن إجراءات السفر، الأسعار، بوابة الوكلاء B2B، وسياسات التعديل والإلغاء.', en: 'Answers to the most common inquiries regarding bookings, pricing, B2B portal, and cancellation rules.' })"
+      :crumb="langStore.t({ ar: 'الأسئلة الشائعة', en: 'FAQ' })"
+    />
 
     <div class="wrap pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
       <div class="lg:col-span-8 2xl:col-span-7">
@@ -57,7 +47,7 @@
                 </span>
                 <span
                   class="h-8 w-8 shrink-0 rounded-full flex items-center justify-center transition-all duration-300"
-                  :class="activeIndex === index ? 'bg-amber-400 text-white rotate-180' : 'bg-slate-100 text-slate-500 group-hover:bg-amber-50 group-hover:text-amber-600'"
+                  :class="activeIndex === index ? 'bg-amber-400 text-slate-900 rotate-180' : 'bg-slate-100 text-slate-500 group-hover:bg-amber-50 group-hover:text-amber-600'"
                 >
                   <AppIcon name="chevron-down" :size="17" />
                 </span>
@@ -96,6 +86,7 @@
 </template>
 
 <script setup>
+import PageHero from '../components/ui/PageHero.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useFaqStore } from '../stores/faqStore'

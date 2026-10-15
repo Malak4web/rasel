@@ -1,70 +1,509 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-15T00:00:00Z",
+  "generatedAt": "2026-10-16T00:00:00Z",
   "title": "Design System: Raseel Travels & Tourism",
   "extensions": {
     "colorMeta": {
-      "teal-action": { "role": "primary", "displayName": "Gulf Teal", "canonical": "#0E7C86", "tonalRamp": ["#032226", "#053236", "#063F45", "#084F56", "#0A5F67", "#0E7C86", "#6FBEC5", "#EAF6F6"] },
-      "teal-hover": { "role": "primary", "displayName": "Gulf Teal Hover", "canonical": "#0B6C75", "tonalRamp": ["#032226", "#053236", "#063F45", "#084F56", "#0B6C75", "#6FBEC5", "#A6D8DC", "#EAF6F6"] },
-      "teal-pressed": { "role": "primary", "displayName": "Gulf Teal Pressed", "canonical": "#0A5F67", "tonalRamp": ["#032226", "#053236", "#063F45", "#084F56", "#0A5F67", "#6FBEC5", "#A6D8DC", "#EAF6F6"] },
-      "teal-ink": { "role": "primary", "displayName": "Deep Teal Ink", "canonical": "#084F56", "tonalRamp": ["#032226", "#053236", "#063F45", "#084F56", "#0A5F67", "#0E7C86", "#A6D8DC", "#EAF6F6"] },
-      "teal-mist": { "role": "primary", "displayName": "Teal Mist", "canonical": "#EAF6F6", "tonalRamp": ["#053236", "#084F56", "#0E7C86", "#6FBEC5", "#A6D8DC", "#D2ECED", "#EAF6F6", "#F6FBFB"] },
-      "teal-haze": { "role": "primary", "displayName": "Teal Haze", "canonical": "#D2ECED", "tonalRamp": ["#053236", "#084F56", "#0E7C86", "#6FBEC5", "#A6D8DC", "#D2ECED", "#EAF6F6", "#F6FBFB"] },
-      "teal-light": { "role": "primary", "displayName": "Teal Light", "canonical": "#6FBEC5", "tonalRamp": ["#053236", "#084F56", "#0E7C86", "#6FBEC5", "#A6D8DC", "#D2ECED", "#EAF6F6", "#F6FBFB"] },
-      "logo-gold": { "role": "secondary", "displayName": "Logo Gold", "canonical": "#FFC048", "tonalRamp": ["#3D2A06", "#6B4A0C", "#B7791F", "#E5A824", "#FFC048", "#FFD98A", "#FFF4DC", "#FFFBF2"] },
-      "gold-soft": { "role": "secondary", "displayName": "Gold Soft", "canonical": "#FFF4DC", "tonalRamp": ["#3D2A06", "#6B4A0C", "#B7791F", "#E5A824", "#FFC048", "#FFD98A", "#FFF4DC", "#FFFBF2"] },
-      "gold-dark": { "role": "secondary", "displayName": "Gold Dark", "canonical": "#B7791F", "tonalRamp": ["#3D2A06", "#6B4A0C", "#B7791F", "#E5A824", "#FFC048", "#FFD98A", "#FFF4DC", "#FFFBF2"] },
-      "ink": { "role": "neutral", "displayName": "Navy Ink", "canonical": "#0F172A", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#E2E8F0", "#F8FAFC"] },
-      "ink-heading-alt": { "role": "neutral", "displayName": "Slate 800", "canonical": "#1E293B", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#E2E8F0", "#F8FAFC"] },
-      "body-slate": { "role": "neutral", "displayName": "Body Slate", "canonical": "#475569", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#E2E8F0", "#F8FAFC"] },
-      "meta-slate": { "role": "neutral", "displayName": "Meta Slate", "canonical": "#64748B", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#E2E8F0", "#F8FAFC"] },
-      "hint-slate": { "role": "neutral", "displayName": "Hint Slate", "canonical": "#94A3B8", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#E2E8F0", "#F8FAFC"] },
-      "field-border": { "role": "neutral", "displayName": "Field Border", "canonical": "#CBD5E1", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#CBD5E1", "#E2E8F0", "#F8FAFC"] },
-      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#E2E8F0", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#CBD5E1", "#E2E8F0", "#F8FAFC"] },
-      "divider": { "role": "neutral", "displayName": "Divider", "canonical": "#F1F5F9", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#CBD5E1", "#F1F5F9", "#F8FAFC"] },
-      "soft-surface": { "role": "neutral", "displayName": "Soft Surface", "canonical": "#F8FAFC", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#CBD5E1", "#F1F5F9", "#F8FAFC"] },
-      "paper": { "role": "neutral", "displayName": "Paper White", "canonical": "#FFFFFF", "tonalRamp": ["#0F172A", "#334155", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0", "#F8FAFC", "#FFFFFF"] },
-      "success": { "role": "neutral", "displayName": "Success Emerald", "canonical": "#059669", "tonalRamp": ["#022C22", "#064E3B", "#047857", "#059669", "#10B981", "#6EE7B7", "#D1FAE5", "#ECFDF5"] },
-      "error": { "role": "neutral", "displayName": "Error Red", "canonical": "#DC2626", "tonalRamp": ["#450A0A", "#7F1D1D", "#B91C1C", "#DC2626", "#EF4444", "#FCA5A5", "#FEE2E2", "#FEF2F2"] }
+      "logo-gold": {
+        "role": "primary",
+        "displayName": "Logo Gold",
+        "canonical": "#FFC048",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-hover": {
+        "role": "primary",
+        "displayName": "Logo Gold Hover",
+        "canonical": "#F5AD22",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-pressed": {
+        "role": "primary",
+        "displayName": "Logo Gold Pressed",
+        "canonical": "#E9A21F",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-ink": {
+        "role": "primary",
+        "displayName": "Gold Ink",
+        "canonical": "#9A6605",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-ink-deep": {
+        "role": "primary",
+        "displayName": "Deep Gold Ink",
+        "canonical": "#7A5104",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-light": {
+        "role": "primary",
+        "displayName": "Gold Light",
+        "canonical": "#FFD272",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-pale": {
+        "role": "primary",
+        "displayName": "Gold Pale",
+        "canonical": "#FFE09B",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-haze": {
+        "role": "primary",
+        "displayName": "Gold Haze",
+        "canonical": "#FFEFC6",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-mist": {
+        "role": "primary",
+        "displayName": "Gold Mist",
+        "canonical": "#FFF8E7",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-soft": {
+        "role": "secondary",
+        "displayName": "Gold Soft",
+        "canonical": "#FFF4DC",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "gold-dark": {
+        "role": "secondary",
+        "displayName": "Gold Dark",
+        "canonical": "#B7791F",
+        "tonalRamp": [
+          "#261901",
+          "#3F2A02",
+          "#7A5104",
+          "#9A6605",
+          "#FFC048",
+          "#FFD272",
+          "#FFEFC6",
+          "#FFF8E7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#0F172A",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      },
+      "ink-heading-alt": {
+        "role": "neutral",
+        "displayName": "Slate 800",
+        "canonical": "#1E293B",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      },
+      "body-slate": {
+        "role": "neutral",
+        "displayName": "Body Slate",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      },
+      "meta-slate": {
+        "role": "neutral",
+        "displayName": "Meta Slate",
+        "canonical": "#64748B",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      },
+      "hint-slate": {
+        "role": "neutral",
+        "displayName": "Hint Slate",
+        "canonical": "#94A3B8",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "canonical": "#CBD5E1",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#CBD5E1",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E2E8F0",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#CBD5E1",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#F1F5F9",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#CBD5E1",
+          "#F1F5F9",
+          "#F8FAFC"
+        ]
+      },
+      "soft-surface": {
+        "role": "neutral",
+        "displayName": "Soft Surface",
+        "canonical": "#F8FAFC",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#CBD5E1",
+          "#F1F5F9",
+          "#F8FAFC"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0F172A",
+          "#334155",
+          "#64748B",
+          "#94A3B8",
+          "#CBD5E1",
+          "#E2E8F0",
+          "#F8FAFC",
+          "#FFFFFF"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success Emerald",
+        "canonical": "#059669",
+        "tonalRamp": [
+          "#022C22",
+          "#064E3B",
+          "#047857",
+          "#059669",
+          "#10B981",
+          "#6EE7B7",
+          "#D1FAE5",
+          "#ECFDF5"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#DC2626",
+        "tonalRamp": [
+          "#450A0A",
+          "#7F1D1D",
+          "#B91C1C",
+          "#DC2626",
+          "#EF4444",
+          "#FCA5A5",
+          "#FEE2E2",
+          "#FEF2F2"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headline only; white on the photo, second line in logo gold." },
-      "page-title": { "displayName": "Page Title", "purpose": "h1 of inner page title bands (text-3xl sm:text-4xl)." },
-      "headline": { "displayName": "Headline", "purpose": "Section h2s, with a meta-slate subtitle beneath." },
-      "title": { "displayName": "Title", "purpose": "Card titles." },
-      "body": { "displayName": "Body", "purpose": "Reading text, kept at a measure." },
-      "label": { "displayName": "Label", "purpose": "Field labels, buttons, column heads." },
-      "meta": { "displayName": "Meta", "purpose": "Locations, durations, captions, table headers." },
-      "price": { "displayName": "Price", "purpose": "Card 'from' prices; tabular figures." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only; white on the photo, second line in logo gold."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "White h1 of every inner page PageHero (text-3xl sm:text-4xl lg:text-5xl), with a bold gold subtitle beneath."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s, with a meta-slate subtitle beneath."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, kept at a measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, buttons, column heads."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Locations, durations, captions, table headers."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Card 'from' prices; tabular figures."
+      }
     },
     "shadows": [
-      { "name": "card", "value": "0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 20px -8px rgba(15, 23, 42, 0.12)", "purpose": "Scrolled header, photo badges, resting raised items." },
-      { "name": "lift", "value": "0 2px 4px rgba(15, 23, 42, 0.06), 0 18px 40px -16px rgba(15, 23, 42, 0.22)", "purpose": "Hero search bar, toasts." },
-      { "name": "lift-hover", "value": "0 2px 4px rgba(15, 23, 42, 0.06), 0 22px 44px -18px rgba(15, 23, 42, 0.25)", "purpose": "Cards with .lift on hover, paired with translateY(-4px)." },
-      { "name": "modal", "value": "0 6px 12px -4px rgba(15, 23, 42, 0.08), 0 28px 48px -18px rgba(15, 23, 42, 0.24)", "purpose": "Dialog panels (shadow-2xl)." },
-      { "name": "btn-primary", "value": "0 1px 2px rgba(15, 23, 42, 0.12), 0 8px 18px -10px rgba(14, 124, 134, 0.55)", "purpose": "Faint teal under-shadow of the primary button." }
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 20px -8px rgba(15, 23, 42, 0.12)",
+        "purpose": "Scrolled header, photo badges, resting raised items."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgba(15, 23, 42, 0.06), 0 18px 40px -16px rgba(15, 23, 42, 0.22)",
+        "purpose": "Hero search bar, toasts."
+      },
+      {
+        "name": "lift-hover",
+        "value": "0 2px 4px rgba(15, 23, 42, 0.06), 0 22px 44px -18px rgba(15, 23, 42, 0.25)",
+        "purpose": "Cards with .lift on hover, paired with translateY(-4px)."
+      },
+      {
+        "name": "modal",
+        "value": "0 6px 12px -4px rgba(15, 23, 42, 0.08), 0 28px 48px -18px rgba(15, 23, 42, 0.24)",
+        "purpose": "Dialog panels (shadow-2xl)."
+      },
+      {
+        "name": "btn-primary",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.1), 0 8px 18px -10px rgba(214, 148, 20, 0.6)",
+        "purpose": "Faint gold under-shadow of the primary button."
+      }
     ],
     "motion": [
-      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All movement: button rise, card lift, sheen, tint fill, reveal, hero entrance." },
-      { "name": "color", "value": "0.15s-0.3s ease", "purpose": "Colour and border transitions; the only motion on Operate surfaces." },
-      { "name": "button-rise", "value": "translateY(-1px) 0.25s", "purpose": "Primary, secondary and light button hover." },
-      { "name": "sheen", "value": "0.8s", "purpose": "White sheen across the primary button on hover." },
-      { "name": "tint-fill", "value": "scaleX 0 to 1, 0.45s, from the start side", "purpose": "Secondary and light button hover." },
-      { "name": "card-lift", "value": "translateY(-4px) 0.35s", "purpose": ".lift cards and tiles." },
-      { "name": "reveal", "value": "opacity + 18px translate, 0.7s, 80ms stagger capped at 6", "purpose": "v-reveal on public section headers and card lists; below the fold only." },
-      { "name": "hero-in", "value": "0.9s fade-up, search delayed 0.18s", "purpose": "Home hero copy and search bar on load." },
-      { "name": "ken-burns", "value": "scale 1 to 1.08, 24s alternate", "purpose": "Hero photograph only." },
-      { "name": "aurora", "value": "18s / 22s alternate drift, blur 60px", "purpose": "Teal and gold light behind one band per section on public pages." },
-      { "name": "fade-in", "value": "0.22s ease-out, 6px rise", "purpose": "Modals, drawers, admin tabs, mobile menu." },
-      { "name": "toast", "value": "enter 300ms ease-out translate-y-4 scale-95; leave 200ms", "purpose": "Toast stack." },
-      { "name": "reduced-motion", "value": "all animation and transition durations 0.01ms", "purpose": "prefers-reduced-motion: reduce, site-wide; v-reveal disables itself." }
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All movement: button rise, card lift, sheen, tint fill, reveal, hero entrance."
+      },
+      {
+        "name": "color",
+        "value": "0.15s-0.3s ease",
+        "purpose": "Colour and border transitions; the only motion on Operate surfaces."
+      },
+      {
+        "name": "button-rise",
+        "value": "translateY(-1px) 0.25s",
+        "purpose": "Primary, secondary and light button hover."
+      },
+      {
+        "name": "sheen",
+        "value": "0.8s",
+        "purpose": "White sheen across the primary button on hover."
+      },
+      {
+        "name": "tint-fill",
+        "value": "scaleX 0 to 1, 0.45s, from the start side",
+        "purpose": "Secondary and light button hover."
+      },
+      {
+        "name": "card-lift",
+        "value": "translateY(-4px) 0.35s",
+        "purpose": ".lift cards and tiles."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity + 18px translate, 0.7s, 80ms stagger capped at 6",
+        "purpose": "v-reveal on public section headers and card lists; below the fold only."
+      },
+      {
+        "name": "hero-in",
+        "value": "0.9s fade-up, search delayed 0.18s",
+        "purpose": "Home hero copy and search bar on load."
+      },
+      {
+        "name": "page-hero-in",
+        "value": "0.8s fade-up of 14px",
+        "purpose": "PageHero title, subtitle, description and slot on load."
+      },
+      {
+        "name": "ken-burns",
+        "value": "scale 1 to 1.08, 24s alternate",
+        "purpose": "Home hero photograph and PageHero photographs only."
+      },
+      {
+        "name": "aurora",
+        "value": "18s / 22s alternate drift, blur 60px",
+        "purpose": "Two gold lights (#FFD272, #FFE09B) behind one band per section on public pages."
+      },
+      {
+        "name": "fade-in",
+        "value": "0.22s ease-out, 6px rise",
+        "purpose": "Modals, drawers, admin tabs, mobile menu."
+      },
+      {
+        "name": "toast",
+        "value": "enter 300ms ease-out translate-y-4 scale-95; leave 200ms",
+        "purpose": "Toast stack."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce, site-wide; v-reveal disables itself."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" },
-      { "name": "2xl", "value": "1536px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
     ]
   },
   "components": [
@@ -72,17 +511,17 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Every primary action; teal with white text, sheen and 1px rise on hover.",
+      "description": "Every primary action; logo gold with navy text, sheen and 1px rise on hover.",
       "html": "<button class=\"ds-btn-primary\">احجز الآن</button>",
-      "css": ".ds-btn-primary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #FFFFFF; background-color: #0E7C86; box-shadow: 0 1px 2px rgba(15,23,42,0.12), 0 8px 18px -10px rgba(14,124,134,0.55); cursor: pointer; transition: background-color 0.3s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease; } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%); transform: translateX(-110%); transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background-color: #0B6C75; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15,23,42,0.12), 0 14px 26px -12px rgba(14,124,134,0.65); } .ds-btn-primary:hover::after { transform: translateX(110%); } .ds-btn-primary:active { transform: translateY(0); background-color: #0A5F67; } .ds-btn-primary:focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; background-color: #FFC048; box-shadow: 0 1px 2px rgba(15,23,42,0.1), 0 8px 18px -10px rgba(214,148,20,0.6); cursor: pointer; transition: background-color 0.3s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease; } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%); transform: translateX(-110%); transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background-color: #F5AD22; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15,23,42,0.12), 0 14px 26px -12px rgba(214,148,20,0.7); } .ds-btn-primary:hover::after { transform: translateX(110%); } .ds-btn-primary:active { transform: translateY(0); background-color: #E9A21F; } .ds-btn-primary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary action on white; slate border, teal-mist tint fills from the start side on hover.",
+      "description": "Secondary action on white; slate border, gold-mist tint fills from the start side on hover.",
       "html": "<button class=\"ds-btn-secondary\">التفاصيل</button>",
-      "css": ".ds-btn-secondary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #1E293B; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #EAF6F6; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary:hover { border-color: #6FBEC5; color: #084F56; transform: translateY(-1px); } .ds-btn-secondary:hover::before { transform: scaleX(1); } .ds-btn-secondary:focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #1E293B; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary:hover { border-color: #FFD272; color: #0F172A; transform: translateY(-1px); } .ds-btn-secondary:hover::before { transform: scaleX(1); } .ds-btn-secondary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
     },
     {
       "name": "Light Button",
@@ -90,31 +529,39 @@
       "refersTo": "button-light",
       "description": "Secondary action on a photo or navy band.",
       "html": "<div style=\"background:#0F172A;padding:24px;border-radius:18px\"><button class=\"ds-btn-light\">بوابة الوكلاء B2B</button></div>",
-      "css": ".ds-btn-light { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background: #FFFFFF; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; cursor: pointer; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #EAF6F6; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light:hover { color: #084F56; transform: translateY(-1px); } .ds-btn-light:hover::before { transform: scaleX(1); } .ds-btn-light:focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }"
+      "css": ".ds-btn-light { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background: #FFFFFF; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; cursor: pointer; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light:hover { color: #0F172A; transform: translateY(-1px); } .ds-btn-light:hover::before { transform: scaleX(1); } .ds-btn-light:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
     },
     {
       "name": "Field",
       "kind": "input",
       "refersTo": "field",
-      "description": "Text input, select or textarea with a linked bold label; teal border and soft ring on focus.",
+      "description": "Text input, select or textarea with a linked bold label; deep-gold border and soft gold ring on focus.",
       "html": "<div dir=\"rtl\"><label for=\"ds-f1\" class=\"ds-field-label\">الاسم الكامل</label><input id=\"ds-f1\" class=\"ds-field\" placeholder=\"اكتب اسمك\" /></div>",
-      "css": ".ds-field-label { display: block; margin-bottom: 6px; font: 700 13px/1.4 Tajawal, system-ui, sans-serif; color: #334155; } .ds-field { width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 12px 16px; font: 400 15px/1.5 Tajawal, system-ui, sans-serif; color: #0F172A; caret-color: #0E7C86; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-field::placeholder { color: #94A3B8; } .ds-field:hover { border-color: #94A3B8; } .ds-field:focus { outline: none; border-color: #0E7C86; box-shadow: 0 0 0 4px rgba(14,124,134,0.15); }"
+      "css": ".ds-field-label { display: block; margin-bottom: 6px; font: 700 13px/1.4 Tajawal, system-ui, sans-serif; color: #334155; } .ds-field { width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 12px 16px; font: 400 15px/1.5 Tajawal, system-ui, sans-serif; color: #0F172A; caret-color: #9A6605; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-field::placeholder { color: #94A3B8; } .ds-field:hover { border-color: #94A3B8; } .ds-field:focus { outline: none; border-color: #9A6605; box-shadow: 0 0 0 4px rgba(255,192,72,0.3); }"
     },
     {
       "name": "Public Navigation",
       "kind": "nav",
       "refersTo": "nav",
-      "description": "Sticky white header; bold slate links, active link teal with a 3px bar on the bottom border.",
+      "description": "Sticky white header; bold slate links, active link navy with a 3px logo-gold bar on the bottom border.",
       "html": "<header class=\"ds-nav\" dir=\"rtl\"><nav class=\"ds-nav-links\"><a class=\"ds-nav-link is-active\" href=\"#\">الرئيسية</a><a class=\"ds-nav-link\" href=\"#\">البرامج السياحية</a><a class=\"ds-nav-link\" href=\"#\">الوجهات</a><a class=\"ds-nav-link\" href=\"#\">تواصل معنا</a></nav></header>",
-      "css": ".ds-nav { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; height: 76px; display: flex; align-items: center; padding: 0 24px; font-family: Tajawal, system-ui, sans-serif; } .ds-nav-links { display: flex; gap: 4px; } .ds-nav-link { position: relative; padding: 0.6rem 0.8rem; font-size: 15px; font-weight: 700; white-space: nowrap; color: #334155; text-decoration: none; border-radius: 10px; transition: color 0.15s ease, background-color 0.15s ease; } .ds-nav-link:hover { color: #0F172A; background-color: #F8FAFC; } .ds-nav-link.is-active { color: #0A5F67; } .ds-nav-link.is-active::after { content: ''; position: absolute; inset-inline: 0.8rem; bottom: -19px; height: 3px; border-radius: 3px 3px 0 0; background: #0E7C86; } .ds-nav-link:focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }"
+      "css": ".ds-nav { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; height: 76px; display: flex; align-items: center; padding: 0 24px; font-family: Tajawal, system-ui, sans-serif; } .ds-nav-links { display: flex; gap: 4px; } .ds-nav-link { position: relative; padding: 0.6rem 0.8rem; font-size: 15px; font-weight: 700; white-space: nowrap; color: #334155; text-decoration: none; border-radius: 10px; transition: color 0.15s ease, background-color 0.15s ease; } .ds-nav-link:hover { color: #0F172A; background-color: #F8FAFC; } .ds-nav-link.is-active { color: #0F172A; } .ds-nav-link.is-active::after { content: ''; position: absolute; inset-inline: 0.8rem; bottom: -19px; height: 3px; border-radius: 3px 3px 0 0; background: #FFC048; } .ds-nav-link:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
     },
     {
       "name": "Status Chip",
       "kind": "chip",
       "refersTo": "status-chip",
       "description": "Operate-mode status pills in tinted pairs.",
-      "html": "<div style=\"display:flex;gap:8px\"><span class=\"ds-chip ds-chip-ok\">مؤكد</span><span class=\"ds-chip ds-chip-teal\">جديد</span><span class=\"ds-chip ds-chip-err\">ملغي</span><span class=\"ds-chip ds-chip-muted\">مؤرشف</span></div>",
-      "css": ".ds-chip { display: inline-block; border-radius: 9999px; padding: 2px 10px; font: 700 12px/1.6 Tajawal, system-ui, sans-serif; white-space: nowrap; transition: background-color 0.15s ease; } .ds-chip-ok { background: #ECFDF5; color: #047857; } .ds-chip-teal { background: #EAF6F6; color: #084F56; } .ds-chip-err { background: #FEF2F2; color: #B91C1C; } .ds-chip-muted { background: #F1F5F9; color: #475569; }"
+      "html": "<div style=\"display:flex;gap:8px\"><span class=\"ds-chip ds-chip-ok\">مؤكد</span><span class=\"ds-chip ds-chip-gold\">جديد</span><span class=\"ds-chip ds-chip-err\">ملغي</span><span class=\"ds-chip ds-chip-muted\">مؤرشف</span></div>",
+      "css": ".ds-chip { display: inline-block; border-radius: 9999px; padding: 2px 10px; font: 700 12px/1.6 Tajawal, system-ui, sans-serif; white-space: nowrap; transition: background-color 0.15s ease; } .ds-chip-ok { background: #ECFDF5; color: #047857; } .ds-chip-gold { background: #FFF8E7; color: #7A5104; } .ds-chip-err { background: #FEF2F2; color: #B91C1C; } .ds-chip-muted { background: #F1F5F9; color: #475569; }"
+    },
+    {
+      "name": "Page Hero",
+      "kind": "custom",
+      "refersTo": "page-hero",
+      "description": "Inner-page header: full-width photo with slow zoom under a navy shade, breadcrumb, white h1, gold subtitle, optional description.",
+      "html": "<section class=\"ds-ph\" dir=\"rtl\"><div class=\"ds-ph-photo\"></div><div class=\"ds-ph-shade\"></div><div class=\"ds-ph-in\"><nav class=\"ds-ph-crumb\" aria-label=\"مسار الصفحة\"><a href=\"#\">الرئيسية</a><span aria-hidden=\"true\">&lsaquo;</span><span class=\"ds-ph-cur\" aria-current=\"page\">تواصل معنا</span></nav><h1 class=\"ds-ph-title\">يسعدنا تواصلك وخدمتك على مدار الساعة</h1><p class=\"ds-ph-sub\">تواصل مع فريق رسيل على مدار الساعة</p><p class=\"ds-ph-desc\">فريقنا جاهز لتقديم كل الدعم والإجابة على استفساراتك.</p></div></section>",
+      "css": ".ds-ph { position: relative; overflow: hidden; background: #0F172A; color: #FFFFFF; font-family: Tajawal, system-ui, sans-serif; } .ds-ph-photo { position: absolute; inset: 0; background: #475569; animation: dsKb 24s ease-in-out infinite alternate; } @keyframes dsKb { from { transform: scale(1); } to { transform: scale(1.08); } } .ds-ph-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.55) 55%, rgba(15,23,42,0.3) 100%), linear-gradient(to left, rgba(15,23,42,0.45) 0%, rgba(15,23,42,0) 70%); } .ds-ph-in { position: relative; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px 24px; } .ds-ph-crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); } .ds-ph-crumb a { color: inherit; text-decoration: none; transition: color 0.15s ease; } .ds-ph-crumb a:hover { color: #FFC048; } .ds-ph-crumb a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; } .ds-ph-cur { color: #FFFFFF; font-weight: 700; } .ds-ph-title { margin: 16px 0 0; max-width: 56rem; font-size: 2.25rem; font-weight: 800; line-height: 1.25; } .ds-ph-sub { margin: 8px 0 0; font-size: 18px; font-weight: 700; color: #FFC048; } .ds-ph-desc { margin: 16px 0 0; max-width: 42rem; font-size: 16px; line-height: 1.625; color: rgba(255,255,255,0.85); } @media (prefers-reduced-motion: reduce) { .ds-ph-photo { animation: none; } }"
     },
     {
       "name": "Package Card",
@@ -122,7 +569,7 @@
       "refersTo": "package-card",
       "description": "Bordered white card with photo, meta line, gold rating, tabular price and actions; lifts on hover.",
       "html": "<article class=\"ds-card\" dir=\"rtl\"><div class=\"ds-card-photo\"></div><div class=\"ds-card-body\"><div class=\"ds-card-meta\"><span>شرم الشيخ</span><span class=\"ds-card-rating\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"><path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z\"/></svg><b>4.9</b></span></div><h3 class=\"ds-card-title\">رحلة عائلية إلى شرم الشيخ</h3><div class=\"ds-card-foot\"><div><div class=\"ds-card-from\">يبدأ السعر من</div><div class=\"ds-card-price\">245.000 <span>د.ك / للشخص</span></div></div></div></div></article>",
-      "css": ".ds-card { max-width: 360px; border: 1px solid #E2E8F0; border-radius: 14px; background: #FFFFFF; overflow: hidden; font-family: Tajawal, system-ui, sans-serif; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.35s ease; } .ds-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(15,23,42,0.06), 0 22px 44px -18px rgba(15,23,42,0.25); border-color: #D2ECED; } .ds-card-photo { aspect-ratio: 4/3; background: #CBD5E1; } .ds-card-body { padding: 20px; } .ds-card-meta { display: flex; justify-content: space-between; font-size: 13px; color: #64748B; } .ds-card-rating { display: inline-flex; align-items: center; gap: 4px; color: #FFC048; } .ds-card-rating b { color: #0F172A; } .ds-card-title { margin: 10px 0 0; font-size: 17px; font-weight: 700; line-height: 1.375; color: #0F172A; } .ds-card-foot { margin-top: 20px; padding-top: 20px; border-top: 1px solid #F1F5F9; } .ds-card-from { font-size: 12px; color: #64748B; } .ds-card-price { font-size: 1.5rem; font-weight: 800; color: #0F172A; font-variant-numeric: tabular-nums; } .ds-card-price span { font-size: 14px; font-weight: 500; color: #64748B; }"
+      "css": ".ds-card { max-width: 360px; border: 1px solid #E2E8F0; border-radius: 14px; background: #FFFFFF; overflow: hidden; font-family: Tajawal, system-ui, sans-serif; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.35s ease; } .ds-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(15,23,42,0.06), 0 22px 44px -18px rgba(15,23,42,0.25); border-color: #FFEFC6; } .ds-card-photo { aspect-ratio: 4/3; background: #CBD5E1; } .ds-card-body { padding: 20px; } .ds-card-meta { display: flex; justify-content: space-between; font-size: 13px; color: #64748B; } .ds-card-rating { display: inline-flex; align-items: center; gap: 4px; color: #FFC048; } .ds-card-rating b { color: #0F172A; } .ds-card-title { margin: 10px 0 0; font-size: 17px; font-weight: 700; line-height: 1.375; color: #0F172A; } .ds-card-foot { margin-top: 20px; padding-top: 20px; border-top: 1px solid #F1F5F9; } .ds-card-from { font-size: 12px; color: #64748B; } .ds-card-price { font-size: 1.5rem; font-weight: 800; color: #0F172A; font-variant-numeric: tabular-nums; } .ds-card-price span { font-size: 14px; font-weight: 500; color: #64748B; }"
     },
     {
       "name": "Toast",
@@ -130,55 +577,95 @@
       "refersTo": "toast",
       "description": "White status toast with a round tinted icon, bold title and named close button.",
       "html": "<div class=\"ds-toast\" role=\"status\" dir=\"rtl\"><span class=\"ds-toast-icon\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/></svg></span><div><h4 class=\"ds-toast-title\">تم إرسال طلبك</h4><p class=\"ds-toast-text\">سيتواصل معك فريق رسيل قريباً.</p></div><button class=\"ds-toast-close\" aria-label=\"إغلاق\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>",
-      "css": ".ds-toast { display: flex; align-items: flex-start; gap: 12px; max-width: 384px; padding: 16px; border: 1px solid #E2E8F0; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(15,23,42,0.06), 0 18px 40px -16px rgba(15,23,42,0.22); font-family: Tajawal, system-ui, sans-serif; } .ds-toast-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 9999px; background: #ECFDF5; color: #059669; } .ds-toast-title { margin: 0; font-size: 14px; font-weight: 700; color: #0F172A; } .ds-toast-text { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: #475569; } .ds-toast-close { margin-inline-start: auto; padding: 4px; border: 0; border-radius: 8px; background: transparent; color: #94A3B8; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; } .ds-toast-close:hover { color: #334155; background: #F1F5F9; } .ds-toast-close:focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }"
+      "css": ".ds-toast { display: flex; align-items: flex-start; gap: 12px; max-width: 384px; padding: 16px; border: 1px solid #E2E8F0; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(15,23,42,0.06), 0 18px 40px -16px rgba(15,23,42,0.22); font-family: Tajawal, system-ui, sans-serif; } .ds-toast-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 9999px; background: #ECFDF5; color: #059669; } .ds-toast-title { margin: 0; font-size: 14px; font-weight: 700; color: #0F172A; } .ds-toast-text { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: #475569; } .ds-toast-close { margin-inline-start: auto; padding: 4px; border: 0; border-radius: 8px; background: transparent; color: #94A3B8; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; } .ds-toast-close:hover { color: #334155; background: #F1F5F9; } .ds-toast-close:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
     },
     {
       "name": "Admin Sidebar Item",
       "kind": "nav",
       "refersTo": "admin-sidebar-item-active",
-      "description": "Operate-mode navy sidebar rows; the active row is teal with white text.",
+      "description": "Operate-mode navy sidebar rows; the active row is logo gold with navy bold text.",
       "html": "<nav class=\"ds-side\" dir=\"rtl\"><button class=\"ds-side-item is-active\" aria-current=\"page\">الحجوزات</button><button class=\"ds-side-item\">الباقات</button><button class=\"ds-side-item\">الوكلاء B2B</button></nav>",
-      "css": ".ds-side { display: flex; flex-direction: column; gap: 2px; width: 288px; padding: 16px 12px; background: #0F172A; font: 400 13px/1.4 Tajawal, system-ui, sans-serif; } .ds-side-item { display: flex; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: #CBD5E1; text-align: start; font: inherit; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-side-item:hover { background: rgba(255,255,255,0.05); color: #FFFFFF; } .ds-side-item.is-active { background: #0E7C86; color: #FFFFFF; font-weight: 700; } .ds-side-item:focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }"
+      "css": ".ds-side { display: flex; flex-direction: column; gap: 2px; width: 288px; padding: 16px 12px; background: #0F172A; font: 400 13px/1.4 Tajawal, system-ui, sans-serif; } .ds-side-item { display: flex; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: #CBD5E1; text-align: start; font: inherit; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-side-item:hover { background: rgba(255,255,255,0.05); color: #FFFFFF; } .ds-side-item.is-active { background: #FFC048; color: #0F172A; font-weight: 700; } .ds-side-item:focus-visible { outline: 2px solid #FFC048; outline-offset: 2px; }"
     }
   ],
   "narrative": {
     "northStar": "The Well-Run Gulf Travel Desk",
-    "overview": "Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, navy ink and one calm teal for every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and small, quiet motion.\n\nThe system has two modes. Persuade (public pages) is airy and photographic, with scroll reveal, card lift, a slow hero zoom and at most one aurora light band per section. Operate (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.\n\nArabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner.",
+    "overview": "Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and small, quiet motion.\n\nThe system has two modes. Persuade (public pages) is airy and photographic, with scroll reveal, card lift, a slow zoom on the home hero and on every inner page's photo header, and at most one aurora light band per section. Operate (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.\n\nArabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner, and an earlier teal accent was replaced by the logo gold at the owner's request.",
     "keyCharacteristics": [
-      "White paper, navy-slate ink, one teal accent; the logo gold is rare.",
+      "White paper, navy ink, the logo gold for every action and highlight; text on gold is navy.",
       "Tajawal everywhere, extra-bold headings, bold labels, tabular figures for money.",
       "Full width, edge to edge, with responsive gutters; long text still keeps a measure.",
-      "Real photography under dark legibility shades; drawn 1.75px line icons.",
+      "Real photography under navy legibility shades, on the home hero and on every inner page's header; drawn 1.75px line icons.",
       "Soft, offset, navy-tinted shadows; corners of 12 / 14 / 18px.",
       "Motion is small, eased with `cubic-bezier(0.16, 1, 0.3, 1)`, and switched off under reduced motion."
     ],
     "rules": [
-      { "name": "The One Teal Rule", "body": "Every action is teal. No second action colour exists; secondary actions are white with a slate border.", "section": "colors" },
-      { "name": "The Rare Gold Rule", "body": "Gold is never a button, a background fill or a gradient. It appears on the logo, stars, the hero's second line, footer icons on navy and the warning toast, and nowhere else.", "section": "colors" },
-      { "name": "The Remap Rule", "body": "Write `amber-*` for teal and `gold` for gold. Never use the unused `brand` scale; never assume `amber` is yellow.", "section": "colors" },
-      { "name": "The Subtitle-Below Rule", "body": "A heading is never preceded by a small label. Supporting text goes beneath it as a subtitle.", "section": "typography" },
-      { "name": "The Aligned Money Rule", "body": "Prices, amounts, phone numbers and table cells use tabular figures; numbers that read left-to-right inside Arabic text are wrapped in `dir=\"ltr\"`.", "section": "typography" },
-      { "name": "The Mirror Rule", "body": "Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero shade and the secondary-button fill change direction under `[dir=\"ltr\"]`.", "section": "layout" },
-      { "name": "The Border-First Rule", "body": "Group content with a 1px `slate-200` border before reaching for a shadow; a shadow is earned by floating (search bar, toast, modal) or by hover.", "section": "elevation" }
+      {
+        "name": "The Logo Gold Rule",
+        "body": "Every action is the logo gold with navy text. No second action colour exists; secondary actions are white with a slate border.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Golds Rule",
+        "body": "Bright gold (#FFC048, `amber-400` / `gold`) is a fill, a bar, a star, or text on navy and photos only. Gold as text or an icon on white is always the deep gold `amber-600` / `amber-700` (#9A6605 / #7A5104, 4.9:1 and 7:1 on white), never the bright tone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy Focus Rule",
+        "body": "The keyboard focus outline is navy (2px, offset 2px), never gold, so it stays visible on gold buttons and white alike.",
+        "section": "colors"
+      },
+      {
+        "name": "The Remap Rule",
+        "body": "Write `amber-*` for the action gold and `gold` for the bright logo gold on dark or photo surfaces. Never use the unused `brand` scale; never assume `amber` is stock Tailwind amber.",
+        "section": "colors"
+      },
+      {
+        "name": "The Subtitle-Below Rule",
+        "body": "A heading is never preceded by a small label. Supporting text goes beneath it as a subtitle. (The PageHero breadcrumb is navigation, not a label: it is a `nav` with `aria-current`, and the gold subtitle sits below the h1.)",
+        "section": "typography"
+      },
+      {
+        "name": "The Aligned Money Rule",
+        "body": "Prices, amounts, phone numbers and table cells use tabular figures; numbers that read left-to-right inside Arabic text are wrapped in `dir=\"ltr\"`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mirror Rule",
+        "body": "Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades and the secondary-button fill change direction under `[dir=\"ltr\"]`.",
+        "section": "layout"
+      },
+      {
+        "name": "The Photo Header Rule",
+        "body": "Every inner public page (About, Contact, FAQ, Policies, Blog, Offers, Destinations, Packages, Reviews/Gallery, Booking inquiry, B2B registration) opens with `PageHero` and its own photograph, chosen for that page. No plain title band, and no two pages share a header photo.",
+        "section": "layout"
+      },
+      {
+        "name": "The Border-First Rule",
+        "body": "Group content with a 1px `slate-200` border before reaching for a shadow; a shadow is earned by floating (search bar, toast, modal) or by hover.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "Do use `btn-primary` / `btn-secondary` / `btn-light` (+ `btn-sm`), `field` + `field-label`, `surface`, `lift` and `link-arrow` instead of ad-hoc classes.",
+      "Do use `btn-primary` / `btn-secondary` / `btn-light` (+ `btn-sm`), `field` + `field-label`, `surface`, `lift`, `link-arrow` and `PageHero` instead of ad-hoc classes.",
+      "Do open every inner public page with `PageHero` and a photograph of its own.",
       "Do wrap every page in `wrap` and keep long reading text at a measure.",
-      "Do put text on teal in white, and keep prices, phones and amounts tabular and `dir=\"ltr\"`.",
+      "Do put text on gold in navy, use `amber-600` / `amber-700` for gold text and icons on white, and keep prices, phones and amounts tabular and `dir=\"ltr\"`.",
       "Do write layout with logical properties and pass `flip` to directional icons.",
-      "Do keep Persuade effects (`v-reveal`, `lift`, `ken-burns` on the hero photo only, one `aurora` per section) on public pages, and keep Operate surfaces dense and still with `transition-colors` only.",
+      "Do keep Persuade effects (`v-reveal`, `lift`, `ken-burns` on the home hero and PageHero photos only, one `aurora` per section) on public pages, and keep Operate surfaces dense and still with `transition-colors` only.",
       "Do style Operate tables with a `slate-50` header at 13px meta slate and rows divided by `slate-100` with `slate-50` hover.",
       "Do give every icon-only button an `aria-label`, link every label to its control, and put `v-dialog` on every full-screen overlay; tests enforce all three.",
       "Do keep every string bilingual through `langStore.t({ ar, en })` or `tr()`."
     ],
     "donts": [
-      "Don't use gradients, except the navy legibility shades over photos, the aurora drift lights and the primary button's hover sheen.",
+      "Don't use gradients, except the navy legibility shades over photos, the gold aurora drift lights and the primary button's hover sheen.",
       "Don't use glass or `backdrop-blur`, coloured glow shadows, gradient text, pulsing or pinging dots, or `animate-bounce`.",
       "Don't use emoji as icons; use `AppIcon`.",
       "Don't put an eyebrow label above a heading.",
-      "Don't use gold for buttons, fills or large areas.",
+      "Don't reintroduce teal or any second accent colour; the brand is navy and the logo gold.",
+      "Don't put white text on gold, or bright `#FFC048` text on white.",
       "Don't fill a section with a wall of identical white icon-tile cards; give one item emphasis, or use a list or split layout.",
-      "Don't use `aurora`, `ken-burns` or `v-reveal` in admin, the customer dashboard or the B2B portal.",
+      "Don't use `aurora`, `ken-burns`, `PageHero` or `v-reveal` in admin, the customer dashboard or the B2B portal.",
       "Don't use the legacy `glass-panel`, `glass-panel-gold`, `gold-gradient-text` or `gold-border-glow` helpers or the `brand` colour scale in new markup."
     ]
   }
