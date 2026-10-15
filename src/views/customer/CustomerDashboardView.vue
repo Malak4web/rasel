@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-slate-50 text-slate-900 font-sans" dir="rtl">
+  <div class="min-h-screen bg-slate-50 text-slate-900 font-sans" :dir="langStore.isRtl ? 'rtl' : 'ltr'">
     <!-- TOP BAR: B2B CLIENT PORTAL -->
     <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
@@ -31,6 +31,8 @@
             <span>الموقع العام</span>
             <span class="text-amber-400">↗</span>
           </router-link>
+
+          <LanguageToggle dark />
 
           <!-- Logout -->
           <button
@@ -638,6 +640,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/authStore'
+import { useLanguageStore } from '../../stores/languageStore'
+import LanguageToggle from '../../components/LanguageToggle.vue'
 import { useB2BStore } from '../../stores/b2bStore'
 import { usePackagesStore } from '../../stores/packagesStore'
 import { useNotificationStore } from '../../stores/notificationStore'
@@ -647,6 +651,7 @@ import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const langStore = useLanguageStore()
 const b2bStore = useB2BStore()
 const packagesStore = usePackagesStore()
 const notifyStore = useNotificationStore()

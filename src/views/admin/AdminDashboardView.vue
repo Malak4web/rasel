@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-slate-100 flex flex-col lg:flex-row text-slate-900 font-sans" dir="rtl">
+  <div class="min-h-screen bg-slate-100 flex flex-col lg:flex-row text-slate-900 font-sans" :dir="langStore.isRtl ? 'rtl' : 'ltr'">
     <!-- MOBILE TOP BAR -->
     <header class="lg:hidden bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-850 shadow-md z-40">
       <div class="flex items-center gap-3">
@@ -12,6 +12,7 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <LanguageToggle dark />
         <span class="text-[10px] px-2 py-0.5 rounded-full font-bold" :class="authStore.currentRole.badgeClass">
           {{ authStore.currentUser?.name.split(' ')[0] }}
         </span>
@@ -86,6 +87,8 @@
             <span>الموقع العام</span>
             <span class="text-amber-400">↗</span>
           </router-link>
+
+          <LanguageToggle />
 
           <!-- Logout Button -->
           <button
@@ -176,6 +179,7 @@
 
 <script setup>
 import { createAdminContext } from './adminContext'
+import LanguageToggle from '../../components/LanguageToggle.vue'
 import AnalyticsTab from './tabs/AnalyticsTab.vue'
 import BookingsTab from './tabs/BookingsTab.vue'
 import B2BTab from './tabs/B2BTab.vue'
@@ -195,5 +199,5 @@ import B2BVoucherModal from './modals/B2BVoucherModal.vue'
 import AdminSidebar from './components/AdminSidebar.vue'
 
 // All dashboard state lives in ./composables and is shared with the tab/editor/modal components
-const { b2bStore, bookingStore, authStore, notifyStore, sidebarOpen, activeTab, isTabRestricted, goToAllowedHome, kuwaitTime, currentTabTitle, handleLogout } = createAdminContext()
+const { langStore, b2bStore, bookingStore, authStore, notifyStore, sidebarOpen, activeTab, isTabRestricted, goToAllowedHome, kuwaitTime, currentTabTitle, handleLogout } = createAdminContext()
 </script>

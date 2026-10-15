@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center space-y-6" dir="rtl">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center space-y-6" :dir="langStore.isRtl ? 'rtl' : 'ltr'">
     <div class="text-6xl font-black text-amber-500 font-display" aria-hidden="true">404</div>
     <h1 class="text-2xl font-black text-slate-900">
       {{ langStore.t({ ar: 'الصفحة غير موجودة', en: 'Page not found' }) }}
