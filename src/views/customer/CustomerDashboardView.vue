@@ -473,15 +473,15 @@
           <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs font-medium">
             <div class="flex justify-between text-slate-600">
               <span>سعر البيع الإجمالي للجمهور:</span>
-              <span class="font-bold text-slate-900">{{ calculatedTotalPublic }} د.ك</span>
+              <span class="font-bold text-slate-900">{{ formatKwd(calculatedTotalPublic) }} د.ك</span>
             </div>
             <div class="flex justify-between text-amber-800 font-bold">
               <span>نسبة عمولة الوكالة المعتمدة ({{ currentAgent.commissionRate }}%):</span>
-              <span>+{{ calculatedAgencyProfit }} د.ك</span>
+              <span>+{{ formatKwd(calculatedAgencyProfit) }} د.ك</span>
             </div>
             <div class="pt-2 border-t border-amber-200 flex justify-between text-sm font-black text-emerald-800">
               <span>المبلغ المطلوب سداده (الصافي لك):</span>
-              <span>{{ calculatedNetRequired }} د.ك</span>
+              <span>{{ formatKwd(calculatedNetRequired) }} د.ك</span>
             </div>
           </div>
 
@@ -641,6 +641,7 @@ import { useAuthStore } from '../../stores/authStore'
 import { useB2BStore } from '../../stores/b2bStore'
 import { usePackagesStore } from '../../stores/packagesStore'
 import { useNotificationStore } from '../../stores/notificationStore'
+import { quoteB2B, netUnitPrice, formatKwd } from '../../utils/pricing'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -704,14 +705,10 @@ const totalAgentProfits = computed(() => {
 })
 
 // Calculator helpers
-const calculateNetPrice = (price) => {
-  const discountRate = (currentAgent.value?.commissionRate || 15) / 100
-  return Math.round(price * (1 - discountRate))
-}
-
-const calculateProfit = (price) => {
-  return price - calculateNetPrice(price)
-}
+// Same rounding as the server (3 decimals per step), so the quote equals the wallet charge.
+const commissionRate = computed(() => Number(currentAgent.value?.commissionRate) || 0)
+const calculateNetPrice = (price) => formatKwd(netUnitPrice(price, commissionRate.value))
+const calculateProfit = (price) => formatKwd(quoteB2B(price, 1, commissionRate.value).profit)
 
 // Booking form
 const selectedPkg = ref(packagesStore.packages[0] || null)
@@ -722,17 +719,13 @@ const bookingForm = ref({
   travelDate: '2026-11-20'
 })
 
-const calculatedTotalPublic = computed(() => {
-  return (selectedPkg.value?.priceKWD || 0) * (bookingForm.value.passengersCount || 1)
-})
+const quote = computed(() => quoteB2B(selectedPkg.value?.priceKWD || 0, bookingForm.value.passengersCount || 1, commissionRate.value))
 
-const calculatedNetRequired = computed(() => {
-  return calculateNetPrice(selectedPkg.value?.priceKWD || 0) * (bookingForm.value.passengersCount || 1)
-})
+const calculatedTotalPublic = computed(() => quote.value.total)
 
-const calculatedAgencyProfit = computed(() => {
-  return calculatedTotalPublic.value - calculatedNetRequired.value
-})
+const calculatedNetRequired = computed(() => quote.value.net)
+
+const calculatedAgencyProfit = computed(() => quote.value.profit)
 
 const openNewBookingModal = (pkg = null) => {
   if (pkg) selectedPkg.value = pkg

@@ -265,15 +265,15 @@
           <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2 text-xs font-medium">
             <div class="flex justify-between text-slate-600">
               <span>إجمالي سعر البيع للجمهور:</span>
-              <span class="font-bold text-slate-900">{{ calculatedTotalPublic }} د.ك</span>
+              <span class="font-bold text-slate-900">{{ formatKwd(calculatedTotalPublic) }} د.ك</span>
             </div>
             <div class="flex justify-between text-amber-800 font-bold">
               <span>نسبة عمولة الوكالة ({{ b2bStore.currentAgent?.commissionRate || 15 }}%):</span>
-              <span>+{{ calculatedAgencyProfit }} د.ك</span>
+              <span>+{{ formatKwd(calculatedAgencyProfit) }} د.ك</span>
             </div>
             <div class="pt-2 border-t border-amber-200 flex justify-between text-sm font-black text-emerald-800">
               <span>المبلغ المطلوب سداده لرسيل (الصافي):</span>
-              <span>{{ calculatedNetRequired }} د.ك</span>
+              <span>{{ formatKwd(calculatedNetRequired) }} د.ك</span>
             </div>
           </div>
 
@@ -290,6 +290,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
+import { quoteB2B, netUnitPrice, formatKwd } from '../../utils/pricing'
 import { packagesData } from '../../data/travelData'
 
 const langStore = useLanguageStore()
@@ -314,26 +315,19 @@ const bookingForm = ref({
   travelDate: '2026-11-15'
 })
 
-const calculateNetPrice = (price) => {
-  const discountRate = (b2bStore.currentAgent?.commissionRate || 15) / 100
-  return Math.round(price * (1 - discountRate))
-}
+// Same rounding as the server (3 decimals per step), so the quote equals the wallet charge.
+const commissionRate = computed(() => Number(b2bStore.currentAgent?.commissionRate) || 0)
+const calculateNetPrice = (price) => formatKwd(netUnitPrice(price, commissionRate.value))
 
-const calculateProfit = (price) => {
-  return price - calculateNetPrice(price)
-}
+const calculateProfit = (price) => formatKwd(quoteB2B(price, 1, commissionRate.value).profit)
 
-const calculatedTotalPublic = computed(() => {
-  return (bookingForm.value.selectedPkg?.priceKWD || 0) * bookingForm.value.passengersCount
-})
+const quote = computed(() => quoteB2B(bookingForm.value.selectedPkg?.priceKWD || 0, bookingForm.value.passengersCount, commissionRate.value))
 
-const calculatedNetRequired = computed(() => {
-  return calculateNetPrice(bookingForm.value.selectedPkg?.priceKWD || 0) * bookingForm.value.passengersCount
-})
+const calculatedTotalPublic = computed(() => quote.value.total)
 
-const calculatedAgencyProfit = computed(() => {
-  return calculatedTotalPublic.value - calculatedNetRequired.value
-})
+const calculatedNetRequired = computed(() => quote.value.net)
+
+const calculatedAgencyProfit = computed(() => quote.value.profit)
 
 const submitError = ref('')
 
