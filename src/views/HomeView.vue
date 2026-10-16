@@ -3,12 +3,22 @@
     <!-- ============ HERO ============ -->
     <section>
       <div class="relative h-[600px] sm:h-[660px] 2xl:h-[720px] overflow-hidden bg-slate-900">
-        <img
-          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=80"
-          alt=""
-          class="absolute inset-0 w-full h-full object-cover ken-burns"
-          fetchpriority="high"
-        />
+        <!-- The beach photo with its sea gently moving (a seamless 8s loop rendered from the same
+             photo), under a slow endless ken-burns zoom in and out. The poster is the still photo. -->
+        <div class="absolute inset-0 ken-burns">
+          <video
+            class="absolute inset-0 w-full h-full object-cover"
+            src="/media/hero-sea.mp4"
+            poster="/media/hero-sea-poster.jpg"
+            :autoplay="!prefersReducedMotion"
+            muted
+            loop
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+            aria-hidden="true"
+          ></video>
+        </div>
         <!-- Legibility shade on the reading side only -->
         <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
         <HeroFlight />
@@ -367,6 +377,9 @@ import { useReviewsStore } from '../stores/reviewsStore'
 import { companyInfo } from '../data/travelData.js'
 import { DURATION_OPTIONS, filtersToQuery } from '../utils/packageFilters'
 import HeroFlight from '../components/ui/HeroFlight.vue'
+
+// The hero sea video only plays when the visitor has not asked for reduced motion
+const prefersReducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()

@@ -62,16 +62,31 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
     @apply w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20;
   }
 
-  /* Primary action: logo gold with navy text; it deepens and a soft sheen crosses on hover */
+  /* Buttons carry a drifting brand gradient (owner request: "moving, to evoke travel").
+     The gradient lives on a wide ::before layer that slides with transform only, so it runs on the
+     compositor instead of repainting the button every frame. */
+
+  /* Primary action: logo gold with navy text; a soft sheen crosses on hover */
   .btn-primary {
     @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3.5 text-[15px] font-bold text-slate-900 disabled:cursor-not-allowed disabled:opacity-60;
-    /* Brand gradient that keeps drifting, like a journey in motion */
     background-color: #FFC048;
-    background-image: linear-gradient(110deg, #FFC048 0%, #FFD98A 22%, #F5AD22 48%, #FFC048 72%, #FFE09B 100%);
-    background-size: 260% 100%;
-    animation: travelGradient 7s ease-in-out infinite alternate;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 8px 18px -10px rgba(214, 148, 20, 0.6);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  }
+  .btn-primary::before, .btn-secondary::before, .btn-light::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260%;
+    z-index: -2;
+    animation: travelDrift 7s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .btn-primary::before {
+    background: linear-gradient(110deg, #FFC048 0%, #FFD98A 22%, #F5AD22 48%, #FFC048 72%, #FFE09B 100%);
   }
   .btn-primary::after {
     content: "";
@@ -81,51 +96,48 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
     background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
     transform: translateX(-110%);
     transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
   }
   .btn-primary:hover:not(:disabled) {
-    animation-duration: 2.4s;
-    filter: saturate(1.08);
     transform: translateY(-1px);
     box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12), 0 14px 26px -12px rgba(214, 148, 20, 0.7);
   }
   .btn-primary:hover:not(:disabled)::after { transform: translateX(110%); }
-  .btn-primary:active:not(:disabled) { transform: translateY(0); background-color: #E9A21F; }
+  .btn-primary:active:not(:disabled) { transform: translateY(0); }
 
-  /* Secondary action on white: a light tint fills from the start side */
+  /* Secondary action on white: white face inside a moving gold-to-navy gradient border */
   .btn-secondary {
     @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3.5 text-[15px] font-bold text-slate-800 disabled:cursor-not-allowed disabled:opacity-60;
-    /* White face, moving gold-to-navy gradient border */
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(#fff, #fff) padding-box,
-      linear-gradient(110deg, #FFC048, #0F172A 30%, #FFD272 55%, #0F172A 80%, #FFC048) border-box;
-    background-size: 100% 100%, 260% 100%;
-    animation: travelGradientBorder 8s ease-in-out infinite alternate;
+    background-color: #CBD5E1;
     transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .btn-secondary::before, .btn-light::before {
+  .btn-secondary::before {
+    background: linear-gradient(110deg, #FFC048 0%, #0F172A 30%, #FFD272 55%, #0F172A 80%, #FFC048 100%);
+    animation-duration: 8s;
+  }
+  /* The white face sits 1.5px inside, so the moving gradient shows as the border */
+  .btn-secondary::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 1.5px;
     z-index: -1;
-    background: #FFF8E7;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: calc(0.75rem - 1.5px);
+    background: #FFFFFF;
+    transition: background-color 0.3s ease;
+    pointer-events: none;
   }
-  [dir="ltr"] .btn-secondary::before, [dir="ltr"] .btn-light::before { transform-origin: left; }
-  .btn-secondary:hover:not(:disabled) { border-color: #FFD272; color: #0F172A; transform: translateY(-1px); }
-  .btn-secondary:hover:not(:disabled)::before, .btn-light:hover::before { transform: scaleX(1); }
+  .btn-secondary:hover:not(:disabled) { color: #0F172A; transform: translateY(-1px); }
+  .btn-secondary:hover:not(:disabled)::after { background-color: #FFF8E7; }
 
-  /* Secondary action on a photo or dark band */
+  /* Secondary action on a photo or dark band: white with a faint gold haze drifting across */
   .btn-light {
     @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3.5 text-[15px] font-bold text-slate-900;
-    /* On photos and navy bands: white with a faint gold haze drifting across */
-    background-color: #fff;
-    background-image: linear-gradient(110deg, #FFFFFF 0%, #FFF3D6 35%, #FFFFFF 60%, #FFECC2 85%, #FFFFFF 100%);
-    background-size: 260% 100%;
-    animation: travelGradient 8s ease-in-out infinite alternate;
+    background-color: #FFFFFF;
     transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-light::before {
+    background: linear-gradient(110deg, #FFFFFF 0%, #FFF3D6 35%, #FFFFFF 60%, #FFECC2 85%, #FFFFFF 100%);
+    animation-duration: 8s;
   }
   .btn-light:hover { color: #0F172A; transform: translateY(-1px); }
 
@@ -199,20 +211,14 @@ html { scrollbar-color: #CBD5E1 #F1F5F9; }
 }
 
 /* ---- Motion ------------------------------------------------------------- */
-/* Buttons: the brand gradient drifts back and forth (travelGradient) */
-@keyframes travelGradient {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
+/* Buttons: the brand gradient layer slides back and forth (transform only) */
+@keyframes travelDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-61.5%, 0, 0); }
 }
-@keyframes travelGradientBorder {
-  from { background-position: 0 0, 0% 50%; }
-  to { background-position: 0 0, 100% 50%; }
-}
-/* Older markup that paints gold buttons with utilities gets the same moving gradient */
+/* Older markup that paints gold buttons with utilities gets the brand gradient (static: no repaint cost) */
 button.bg-amber-400, a.bg-amber-400 {
-  background-image: linear-gradient(110deg, #FFC048 0%, #FFD98A 22%, #F5AD22 48%, #FFC048 72%, #FFE09B 100%);
-  background-size: 260% 100%;
-  animation: travelGradient 7s ease-in-out infinite alternate;
+  background-image: linear-gradient(110deg, #FFC048 0%, #FFD98A 45%, #F5AD22 100%);
 }
 @keyframes auroraA {
   from { transform: translate(0, 0) scale(1); }
@@ -223,12 +229,14 @@ button.bg-amber-400, a.bg-amber-400 {
   to { transform: translate(-16%, -10%) scale(0.95); }
 }
 
-/* Very slow zoom on hero photography */
+/* Endless, unhurried zoom in and out on hero and background photography (sine-like easing so it
+   never seems to stop or start) */
 @keyframes kenBurns {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.12) translate3d(-1.6%, -1%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
 }
-.ken-burns { animation: kenBurns 24s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+.ken-burns { animation: kenBurns 36s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 55% 50%; will-change: transform; }
 
 /* Scroll reveal (v-reveal): only elements below the fold are prepared, so content is never hidden without JS */
 .reveal-pending { opacity: 0; translate: 0 18px; }
