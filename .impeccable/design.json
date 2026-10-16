@@ -418,14 +418,9 @@
         "purpose": "All movement: button rise, card lift, sheen, tint fill, reveal, hero entrance, dropdown panel."
       },
       {
-        "name": "travel-gradient",
-        "value": "background-position 0% to 100% of a 260% gradient, ease-in-out, infinite alternate; 7s primary (2.4s on hover), 8s light",
-        "purpose": "Drifting brand gradient on every button (owner request)."
-      },
-      {
-        "name": "travel-gradient-border",
-        "value": "same drift on the border-box layer, 8s",
-        "purpose": "Moving gold-to-navy border of the secondary button."
+        "name": "travel-drift",
+        "value": "translate3d(0) to translate3d(-61.5%) of a 260%-wide ::before gradient layer (transform only), cubic-bezier(0.45, 0, 0.55, 1), infinite alternate; 7s primary, 8s secondary and light",
+        "purpose": "Drifting brand gradient on every button (owner request), compositor-only."
       },
       {
         "name": "color",
@@ -444,8 +439,8 @@
       },
       {
         "name": "tint-fill",
-        "value": "scaleX 0 to 1, 0.45s, from the start side",
-        "purpose": "Secondary and light button hover."
+        "value": "::after face background-color to gold-mist, 0.3s ease",
+        "purpose": "Secondary button hover."
       },
       {
         "name": "card-lift",
@@ -469,18 +464,18 @@
       },
       {
         "name": "ken-burns",
-        "value": "scale 1 to 1.08, 24s alternate",
+        "value": "scale 1 to 1.12 (slight translate) and back, 36s, cubic-bezier(0.45, 0, 0.55, 1), infinite",
         "purpose": "Every hero and background photograph on public pages: home hero, PageHero, home B2B panel, About story, B2B registration, login, blog post, package detail."
       },
       {
         "name": "hero-flight",
-        "value": "SMIL animateMotion along a curved route, ~64% flight then rest; 14s home hero, 16s PageHero",
-        "purpose": "Decorative white plane with a dashed gold contrail across hero photos."
+        "value": "SMIL animateMotion looping a closed infinity route inside a box, linear, no rest; contrail by moving stroke-dashoffset; 16s home hero, 18s PageHero",
+        "purpose": "Decorative white plane with a dotted gold contrail looping inside hero photos; hidden below md and under reduced motion."
       },
       {
-        "name": "scroll-flight",
-        "value": "width / inset-inline-start 0.15s linear, driven by scroll progress",
-        "purpose": "Reading-progress route and gold plane along the header's bottom edge."
+        "name": "hero-sea",
+        "value": "8s seamless video loop (muted, loop, playsinline), inside the ken-burns wrapper",
+        "purpose": "Home hero: only the sea band of the beach photo moves; poster is the still photo; no autoplay under reduced motion."
       },
       {
         "name": "aurora",
@@ -505,7 +500,7 @@
       {
         "name": "reduced-motion",
         "value": "all animation and transition durations 0.01ms",
-        "purpose": "prefers-reduced-motion: reduce, site-wide; button gradients come to rest, HeroFlight is hidden, v-reveal disables itself."
+        "purpose": "prefers-reduced-motion: reduce, site-wide; button gradients and ken-burns come to rest, the hero video does not autoplay, HeroFlight is hidden, v-reveal disables itself."
       }
     ],
     "breakpoints": [
@@ -536,25 +531,25 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Every primary action; a drifting gold brand gradient with navy text; faster drift, sheen and 1px rise on hover.",
+      "description": "Every primary action; a gold brand gradient drifting on a transform-only layer, navy text; sheen and 1px rise on hover.",
       "html": "<button class=\"ds-btn-primary\">احجز الآن</button>",
-      "css": ".ds-btn-primary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; background-color: #FFC048; background-image: linear-gradient(110deg, #FFC048 0%, #FFD98A 22%, #F5AD22 48%, #FFC048 72%, #FFE09B 100%); background-size: 260% 100%; animation: dsTravel 7s ease-in-out infinite alternate; box-shadow: 0 1px 2px rgba(15,23,42,0.1), 0 8px 18px -10px rgba(214,148,20,0.6); cursor: pointer; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease, filter 0.25s ease; } @keyframes dsTravel { from { background-position: 0% 50%; } to { background-position: 100% 50%; } } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%); transform: translateX(-110%); transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { animation-duration: 2.4s; filter: saturate(1.08); transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15,23,42,0.12), 0 14px 26px -12px rgba(214,148,20,0.7); } .ds-btn-primary:hover::after { transform: translateX(110%); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-primary { animation: none; } }"
+      "css": ".ds-btn-primary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; cursor: pointer; color: #0F172A; background-color: #FFC048; box-shadow: 0 1px 2px rgba(15,23,42,0.1), 0 8px 18px -10px rgba(214,148,20,0.6); transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease; } .ds-btn-primary::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 260%; z-index: -2; animation: dsTravelDrift 7s cubic-bezier(0.45,0,0.55,1) infinite alternate; will-change: transform; pointer-events: none; background: linear-gradient(110deg, #FFC048 0%, #FFD98A 22%, #F5AD22 48%, #FFC048 72%, #FFE09B 100%); } @keyframes dsTravelDrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-61.5%,0,0); } } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%); transform: translateX(-110%); transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); pointer-events: none; } .ds-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15,23,42,0.12), 0 14px 26px -12px rgba(214,148,20,0.7); } .ds-btn-primary:hover::after { transform: translateX(110%); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-primary::before { animation: none; } }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary action on white; white face inside a moving gold-to-navy gradient border, gold-mist tint fills from the start side on hover.",
+      "description": "Secondary action on white; a moving gold-to-navy gradient shows as a 1.5px border around a white face that tints gold-mist on hover.",
       "html": "<button class=\"ds-btn-secondary\">التفاصيل</button>",
-      "css": ".ds-btn-secondary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 1.5px solid transparent; border-radius: 12px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(110deg, #FFC048, #0F172A 30%, #FFD272 55%, #0F172A 80%, #FFC048) border-box; background-size: 100% 100%, 260% 100%; animation: dsTravelBorder 8s ease-in-out infinite alternate; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #1E293B; cursor: pointer; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } @keyframes dsTravelBorder { from { background-position: 0 0, 0% 50%; } to { background-position: 0 0, 100% 50%; } } .ds-btn-secondary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary:hover { border-color: #FFD272; color: #0F172A; transform: translateY(-1px); } .ds-btn-secondary:hover::before { transform: scaleX(1); } .ds-btn-secondary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-secondary { animation: none; } }"
+      "css": ".ds-btn-secondary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; cursor: pointer; color: #1E293B; background-color: #CBD5E1; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 260%; z-index: -2; animation: dsTravelDrift 7s cubic-bezier(0.45,0,0.55,1) infinite alternate; will-change: transform; pointer-events: none; background: linear-gradient(110deg, #FFC048 0%, #0F172A 30%, #FFD272 55%, #0F172A 80%, #FFC048 100%); animation-duration: 8s; } @keyframes dsTravelDrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-61.5%,0,0); } } .ds-btn-secondary::after { content: ''; position: absolute; inset: 1.5px; z-index: -1; border-radius: 10.5px; background: #FFFFFF; transition: background-color 0.3s ease; pointer-events: none; } .ds-btn-secondary:hover { color: #0F172A; transform: translateY(-1px); } .ds-btn-secondary:hover::after { background-color: #FFF8E7; } .ds-btn-secondary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-secondary::before { animation: none; } }"
     },
     {
       "name": "Light Button",
       "kind": "button",
       "refersTo": "button-light",
-      "description": "Secondary action on a photo or navy band; white with a faint gold haze drifting across.",
+      "description": "Secondary action on a photo or navy band; white with a faint gold haze drifting on a transform-only layer.",
       "html": "<div style=\"background:#0F172A;padding:24px;border-radius:18px\"><button class=\"ds-btn-light\">بوابة الوكلاء B2B</button></div>",
-      "css": ".ds-btn-light { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background-color: #FFFFFF; background-image: linear-gradient(110deg, #FFFFFF 0%, #FFF3D6 35%, #FFFFFF 60%, #FFECC2 85%, #FFFFFF 100%); background-size: 260% 100%; animation: dsTravelLight 8s ease-in-out infinite alternate; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; cursor: pointer; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } @keyframes dsTravelLight { from { background-position: 0% 50%; } to { background-position: 100% 50%; } } .ds-btn-light::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light:hover { color: #0F172A; transform: translateY(-1px); } .ds-btn-light:hover::before { transform: scaleX(1); } .ds-btn-light:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-light { animation: none; } }"
+      "css": ".ds-btn-light { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; cursor: pointer; color: #0F172A; background-color: #FFFFFF; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 260%; z-index: -2; animation: dsTravelDrift 7s cubic-bezier(0.45,0,0.55,1) infinite alternate; will-change: transform; pointer-events: none; background: linear-gradient(110deg, #FFFFFF 0%, #FFF3D6 35%, #FFFFFF 60%, #FFECC2 85%, #FFFFFF 100%); animation-duration: 8s; } @keyframes dsTravelDrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-61.5%,0,0); } } .ds-btn-light:hover { color: #0F172A; transform: translateY(-1px); } .ds-btn-light:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-light::before { animation: none; } }"
     },
     {
       "name": "Field",
@@ -594,7 +589,7 @@
       "refersTo": "page-hero",
       "description": "Inner-page header: full-width photo with slow zoom under a navy shade, breadcrumb, white h1, gold subtitle, optional description.",
       "html": "<section class=\"ds-ph\" dir=\"rtl\"><div class=\"ds-ph-photo\"></div><div class=\"ds-ph-shade\"></div><div class=\"ds-ph-in\"><nav class=\"ds-ph-crumb\" aria-label=\"مسار الصفحة\"><a href=\"#\">الرئيسية</a><span aria-hidden=\"true\">&lsaquo;</span><span class=\"ds-ph-cur\" aria-current=\"page\">تواصل معنا</span></nav><h1 class=\"ds-ph-title\">يسعدنا تواصلك وخدمتك على مدار الساعة</h1><p class=\"ds-ph-sub\">تواصل مع فريق رسيل على مدار الساعة</p><p class=\"ds-ph-desc\">فريقنا جاهز لتقديم كل الدعم والإجابة على استفساراتك.</p></div></section>",
-      "css": ".ds-ph { position: relative; overflow: hidden; background: #0F172A; color: #FFFFFF; font-family: Tajawal, system-ui, sans-serif; } .ds-ph-photo { position: absolute; inset: 0; background: #475569; animation: dsKb 24s ease-in-out infinite alternate; } @keyframes dsKb { from { transform: scale(1); } to { transform: scale(1.08); } } .ds-ph-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.55) 55%, rgba(15,23,42,0.3) 100%), linear-gradient(to left, rgba(15,23,42,0.45) 0%, rgba(15,23,42,0) 70%); } .ds-ph-in { position: relative; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px 24px; } .ds-ph-crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); } .ds-ph-crumb a { color: inherit; text-decoration: none; transition: color 0.15s ease; } .ds-ph-crumb a:hover { color: #FFC048; } .ds-ph-crumb a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; } .ds-ph-cur { color: #FFFFFF; font-weight: 700; } .ds-ph-title { margin: 16px 0 0; max-width: 56rem; font-size: 2.25rem; font-weight: 800; line-height: 1.25; } .ds-ph-sub { margin: 8px 0 0; font-size: 18px; font-weight: 700; color: #FFC048; } .ds-ph-desc { margin: 16px 0 0; max-width: 42rem; font-size: 16px; line-height: 1.625; color: rgba(255,255,255,0.85); } @media (prefers-reduced-motion: reduce) { .ds-ph-photo { animation: none; } }"
+      "css": ".ds-ph { position: relative; overflow: hidden; background: #0F172A; color: #FFFFFF; font-family: Tajawal, system-ui, sans-serif; } .ds-ph-photo { position: absolute; inset: 0; background: #475569; transform-origin: 55% 50%; animation: dsKb 36s cubic-bezier(0.45,0,0.55,1) infinite; } @keyframes dsKb { 0%, 100% { transform: scale(1) translate3d(0,0,0); } 50% { transform: scale(1.12) translate3d(-1.6%,-1%,0); } } .ds-ph-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.55) 55%, rgba(15,23,42,0.3) 100%), linear-gradient(to left, rgba(15,23,42,0.45) 0%, rgba(15,23,42,0) 70%); } .ds-ph-in { position: relative; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px 24px; } .ds-ph-crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); } .ds-ph-crumb a { color: inherit; text-decoration: none; transition: color 0.15s ease; } .ds-ph-crumb a:hover { color: #FFC048; } .ds-ph-crumb a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; } .ds-ph-cur { color: #FFFFFF; font-weight: 700; } .ds-ph-title { margin: 16px 0 0; max-width: 56rem; font-size: 2.25rem; font-weight: 800; line-height: 1.25; } .ds-ph-sub { margin: 8px 0 0; font-size: 18px; font-weight: 700; color: #FFC048; } .ds-ph-desc { margin: 16px 0 0; max-width: 42rem; font-size: 16px; line-height: 1.625; color: rgba(255,255,255,0.85); } @media (prefers-reduced-motion: reduce) { .ds-ph-photo { animation: none; } }"
     },
     {
       "name": "Package Card",
@@ -624,21 +619,21 @@
       "name": "Hero Flight",
       "kind": "custom",
       "refersTo": "page-hero",
-      "description": "Decorative plane flying a curved route over a hero photo, drawing a dashed gold contrail; rests between flights, hidden under reduced motion.",
-      "html": "<div class=\"ds-hf\"><svg class=\"ds-hf-svg\" viewBox=\"0 0 800 320\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><path id=\"ds-hf-r\" d=\"M -30 300 C 90 260, 190 150, 310 125 S 490 60, 620 -20\"/><mask id=\"ds-hf-m\" maskUnits=\"userSpaceOnUse\"><path d=\"M -30 300 C 90 260, 190 150, 310 125 S 490 60, 620 -20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" pathLength=\"1\" stroke-dasharray=\"1 1\" stroke-dashoffset=\"1\"><animate attributeName=\"stroke-dashoffset\" values=\"1;0;0\" keyTimes=\"0;0.64;1\" dur=\"14s\" repeatCount=\"indefinite\"/></path></mask></defs><g mask=\"url(#ds-hf-m)\"><path d=\"M -30 300 C 90 260, 190 150, 310 125 S 490 60, 620 -20\" fill=\"none\" stroke=\"#FFC048\" stroke-opacity=\"0.85\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"2 13\"/></g><g><animateMotion dur=\"14s\" repeatCount=\"indefinite\" rotate=\"auto\" keyPoints=\"0;1;1\" keyTimes=\"0;0.64;1\" calcMode=\"linear\"><mpath href=\"#ds-hf-r\"/></animateMotion><g transform=\"translate(-26 -24) scale(2.1)\"><path d=\"M3 12.1 L9.5 11 L13.2 4.5 H15 L13.4 11 H19.2 C21.6 11 21.6 13 19.2 13 H13.4 L15 19.5 H13.2 L9.5 13 L3 11.9 Z\" fill=\"#FFFFFF\"/></g></g></svg></div>",
-      "css": ".ds-hf { position: relative; height: 320px; overflow: hidden; border-radius: 18px; background: linear-gradient(to top, rgba(15,23,42,0.9), rgba(15,23,42,0.45)), #475569; } .ds-hf-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(15,23,42,0.35)); } @media (prefers-reduced-motion: reduce) { .ds-hf-svg { display: none; } }"
+      "description": "Decorative plane looping a closed infinity route inside a box over a hero photo, never leaving it, with a dotted gold contrail; hidden below md and under reduced motion.",
+      "html": "<div class=\"ds-hf\"><div class=\"ds-hf-box\"><svg class=\"ds-hf-svg\" viewBox=\"0 0 640 360\" preserveAspectRatio=\"xMidYMid meet\" aria-hidden=\"true\" focusable=\"false\"><defs><path id=\"ds-hf-r\" d=\"M 320 180 C 390 80, 560 80, 570 180 C 580 280, 390 280, 320 180 C 250 80, 80 80, 70 180 C 60 280, 250 280, 320 180 Z\"/></defs><path d=\"M 320 180 C 390 80, 560 80, 570 180 C 580 280, 390 280, 320 180 C 250 80, 80 80, 70 180 C 60 280, 250 280, 320 180 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.16\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"1 11\"/><path d=\"M 320 180 C 390 80, 560 80, 570 180 C 580 280, 390 280, 320 180 C 250 80, 80 80, 70 180 C 60 280, 250 280, 320 180 Z\" fill=\"none\" stroke=\"#FFC048\" stroke-width=\"2.8\" stroke-linecap=\"round\" pathLength=\"1\" stroke-dasharray=\"0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0.004 0.016 0 0.76\"><animate attributeName=\"stroke-dashoffset\" from=\"0.24\" to=\"-0.76\" dur=\"16s\" repeatCount=\"indefinite\" calcMode=\"linear\"/></path><g><animateMotion dur=\"16s\" repeatCount=\"indefinite\" rotate=\"auto\" calcMode=\"linear\"><mpath href=\"#ds-hf-r\"/></animateMotion><g transform=\"translate(-22 -21) scale(1.8)\"><path d=\"M3 12.1 L9.5 11 L13.2 4.5 H15 L13.4 11 H19.2 C21.6 11 21.6 13 19.2 13 H13.4 L15 19.5 H13.2 L9.5 13 L3 11.9 Z\" fill=\"#FFFFFF\"/><path d=\"M3.4 11.6 L1.8 8.2 H3.5 L5.8 11.2 Z M3.4 12.4 L1.8 15.8 H3.5 L5.8 12.8 Z\" fill=\"#FFFFFF\"/></g></g></svg></div></div>",
+      "css": ".ds-hf { position: relative; height: 320px; overflow: hidden; border-radius: 18px; background: linear-gradient(to top, rgba(15,23,42,0.9), rgba(15,23,42,0.45)), #475569; } .ds-hf-box { position: absolute; top: 12%; inset-inline-end: 3%; width: 44%; height: 56%; pointer-events: none; } .ds-hf-svg { width: 100%; height: 100%; overflow: visible; } @media (prefers-reduced-motion: reduce) { .ds-hf-box { display: none; } }"
     }
   ],
   "narrative": {
     "northStar": "The Well-Run Gulf Travel Desk",
-    "overview": "Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and motion that evokes travel: buttons whose brand gradient keeps drifting, slow-zooming photographs, and a small plane that flies across each hero and tracks reading progress under the header.\n\nThe system has two modes. Persuade (public pages) is airy and photographic, with drifting gradient buttons, scroll reveal, card lift, a slow zoom on every hero and background photograph, a plane flight across each hero, and at most one aurora light band per section. Operate (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.\n\nArabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner, and an earlier teal accent was replaced by the logo gold at the owner's request.",
+    "overview": "Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and motion that evokes travel: buttons whose brand gradient keeps drifting, photographs that slowly zoom in and out (the home hero's sea also moves), and a small plane that loops an infinity route inside each hero.\n\nThe system has two modes. Persuade (public pages) is airy and photographic, with drifting gradient buttons, scroll reveal, card lift, a slow zoom on every hero and background photograph, a plane looping inside each hero, and at most one aurora light band per section. Operate (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.\n\nArabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner, and an earlier teal accent was replaced by the logo gold at the owner's request.",
     "keyCharacteristics": [
       "White paper, navy ink, the logo gold for every action and highlight; text on gold is navy.",
       "Tajawal everywhere, extra-bold headings, bold labels, tabular figures for money.",
       "Full width, edge to edge, with responsive gutters; long text still keeps a measure.",
       "Real photography under navy legibility shades, on the home hero and on every inner page's header; drawn 1.75px line icons.",
       "Soft, offset, navy-tinted shadows; corners of 12 / 14 / 18px.",
-      "Motion evokes travel (drifting button gradients, photo zoom, hero and reading-progress flights), is eased with `cubic-bezier(0.16, 1, 0.3, 1)`, and is switched off under reduced motion.",
+      "Motion evokes travel (drifting button gradients, photo zoom, a moving sea, hero flights), is eased with `cubic-bezier(0.16, 1, 0.3, 1)`, stays compositor-friendly (transform, opacity, video), and is switched off under reduced motion.",
       "Every dropdown is searchable (`v-searchable` over the native `<select>`)."
     ],
     "rules": [
@@ -674,7 +669,7 @@
       },
       {
         "name": "The Mirror Rule",
-        "body": "Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades, the secondary/light button fill and the HeroFlight route change direction under `[dir=\"ltr\"]`, and the ScrollFlight plane always points toward the inline end.",
+        "body": "Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades and the HeroFlight loop (`scaleX(-1)`) change direction under `[dir=\"ltr\"]`, and the HeroFlight box is placed with logical `end-*` offsets.",
         "section": "layout"
       },
       {
@@ -686,6 +681,11 @@
         "name": "The Border-First Rule",
         "body": "Group content with a 1px `slate-200` border before reaching for a shadow; a shadow is earned by floating (search bar, toast, modal) or by hover.",
         "section": "elevation"
+      },
+      {
+        "name": "The Compositor Rule",
+        "body": "Motion stays compositor-friendly: animate `transform` and `opacity`, or play a video. Never animate filters, masks or `background-position` on large areas (measured on the home hero: about 28fps with those, about 57fps after moving to transform-only layers and a video).",
+        "section": "components"
       }
     ],
     "dos": [
@@ -701,7 +701,7 @@
       "Do keep every string bilingual through `langStore.t({ ar, en })` or `tr()`."
     ],
     "donts": [
-      "Don't use gradients, except the navy legibility shades over photos, the gold aurora drift lights, the drifting brand gradients on buttons (gold fill, gold-to-navy border, gold haze) and the primary button's hover sheen.",
+      "Don't use gradients, except the navy legibility shades over photos, the gold aurora drift lights, the drifting brand gradients on buttons (gold fill, gold-to-navy border, gold haze, the static legacy gold) and the primary button's hover sheen.",
       "Don't use glass or `backdrop-blur`, coloured glow shadows, gradient text, pulsing or pinging dots, or `animate-bounce`.",
       "Don't use emoji as icons; use `AppIcon`.",
       "Don't put an eyebrow label above a heading.",

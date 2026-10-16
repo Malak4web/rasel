@@ -147,9 +147,9 @@ components:
 
 **Creative North Star: "The Well-Run Gulf Travel Desk"**
 
-Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and motion that evokes travel: buttons whose brand gradient keeps drifting, slow-zooming photographs, and a small plane that flies across each hero and tracks reading progress under the header.
+Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and motion that evokes travel: buttons whose brand gradient keeps drifting, photographs that slowly zoom in and out (the home hero's sea also moves), and a small plane that loops an infinity route inside each hero.
 
-The system has two modes. **Persuade** (public pages) is airy and photographic, with drifting gradient buttons, scroll reveal, card lift, a slow zoom on every hero and background photograph, a plane flight across each hero, and at most one aurora light band per section. **Operate** (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.
+The system has two modes. **Persuade** (public pages) is airy and photographic, with drifting gradient buttons, scroll reveal, card lift, a slow zoom on every hero and background photograph, a plane looping inside each hero, and at most one aurora light band per section. **Operate** (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.
 
 Arabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner, and an earlier teal accent was replaced by the logo gold at the owner's request.
 
@@ -159,7 +159,7 @@ Arabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper
 - Full width, edge to edge, with responsive gutters; long text still keeps a measure.
 - Real photography under navy legibility shades, on the home hero and on every inner page's header; drawn 1.75px line icons.
 - Soft, offset, navy-tinted shadows; corners of 12 / 14 / 18px.
-- Motion evokes travel (drifting button gradients, photo zoom, hero and reading-progress flights), is eased with `cubic-bezier(0.16, 1, 0.3, 1)`, and is switched off under reduced motion.
+- Motion evokes travel (drifting button gradients, photo zoom, a moving sea, hero flights), is eased with `cubic-bezier(0.16, 1, 0.3, 1)`, stays compositor-friendly (transform, opacity, video), and is switched off under reduced motion.
 - Every dropdown is searchable (`v-searchable` over the native `<select>`).
 
 ## Colors
@@ -169,9 +169,9 @@ A two-colour brand taken from the logo: navy ink on white, and the logo gold for
 ### Primary
 - **Logo Gold** (logo-gold, `amber-400`, also `gold`): every primary action, the active nav underline, the active admin sidebar item, filled icon tiles, rating stars, the logo, the hero headline's second line and PageHero subtitles over photos, footer icons on navy, the scrollbar thumb hover. Text on it is always navy (`text-slate-900`). The whole Tailwind `amber` scale is remapped to the logo gold; `amber-500` (#F5AD22) is the deep stop of the button gradient.
 - **Gold Ink** (gold-ink / `amber-600`, #9A6605) and **Deep Gold Ink** (gold-ink-deep / `amber-700`, #7A5104): the readable gold for text and icons on white and light surfaces - icon tints beside labels, `link-arrow` (600 resting, 700 hover), hover text of utility links, the text caret, the field focus border, chip text.
-- **Gold Mist** (gold-mist / `amber-50`) and **Gold Haze** (gold-haze / `amber-100`): icon chips, the tint that fills secondary and light buttons on hover, emphasised value cards and the B2B / FAQ / About bands (mist fill, haze border), the hover border of lifted cards.
-- **Gold Light / Gold Pale** (`amber-300` #FFD272, `amber-200` #FFE09B): the secondary button's hover border and a stop in its moving border, stops in the primary button gradient, the two aurora lights; gold-pale is also the text selection colour.
-- **Gold Hover** (`amber-500`, #F5AD22): the deep stop of the primary button gradient and the ScrollFlight plane.
+- **Gold Mist** (gold-mist / `amber-50`) and **Gold Haze** (gold-haze / `amber-100`): icon chips, the face the secondary button tints to on hover, emphasised value cards and the B2B / FAQ / About bands (mist fill, haze border), the hover border of lifted cards.
+- **Gold Light / Gold Pale** (`amber-300` #FFD272, `amber-200` #FFE09B): a stop in the secondary button's moving border, stops in the primary button gradient, the two aurora lights; gold-pale is also the text selection colour.
+- **Gold Hover** (`amber-500`, #F5AD22): the deep stop of the primary button gradient.
 
 ### Secondary
 - **Gold Soft / Gold Dark** (`gold-soft`, `gold-dark`): the warning toast only.
@@ -227,13 +227,13 @@ A two-colour brand taken from the logo: navy ink on white, and the logo gold for
 - **Responsive floor and ceiling:** every surface works at 390px and at 1600px and wider.
 
 ### Named Rules
-**The Mirror Rule.** Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades, the secondary/light button fill and the HeroFlight route change direction under `[dir="ltr"]`, and the ScrollFlight plane always points toward the inline end.
+**The Mirror Rule.** Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades and the HeroFlight loop (`scaleX(-1)`) change direction under `[dir="ltr"]`, and the HeroFlight box is placed with logical `end-*` offsets.
 
 **The Photo Header Rule.** Every inner public page (About, Contact, FAQ, Policies, Blog, Offers, Destinations, Packages, Reviews/Gallery, Booking inquiry, B2B registration) opens with `PageHero` and its own photograph, chosen for that page. No plain title band, and no two pages share a header photo.
 
 ## Elevation & Depth
 
-A hybrid: surfaces are flat and bordered at rest, and soft, offset, navy-tinted shadows mark things that float or respond. Shadows never glow and are never coloured, except the faint gold under the primary button (the flight planes carry a soft navy drop shadow).
+A hybrid: surfaces are flat and bordered at rest, and soft, offset, navy-tinted shadows mark things that float or respond. Shadows never glow and are never coloured, except the faint gold under the primary button; the flight plane carries no shadow (no animated filters).
 
 ### Shadow Vocabulary
 - **Card** (`box-shadow: 0 1px 2px rgba(15,23,42,0.06), 0 6px 20px -8px rgba(15,23,42,0.12)`): the scrolled header, badges on photos, resting raised items.
@@ -252,10 +252,10 @@ Gently rounded and consistent by size: 8px for badges and small tags, 12px (`rou
 
 ### Buttons
 - **Shape:** gently rounded (12px), bold 15px label, 14px by 24px padding, icon gap 8px; `btn-sm` is 10px by 16px at 14px.
-- **Never flat (owner request):** every button carries a brand gradient that keeps drifting back and forth (`travelGradient`: `background-size: 260%`, `background-position` 0% to 100%, ease-in-out, infinite alternate) to evoke a journey in motion.
-- **Primary:** a 110deg gold gradient (#FFC048, #FFD98A, #F5AD22, #FFC048, #FFE09B) drifting over 7s on a #FFC048 base, navy text, faint gold under-shadow. Hover speeds the drift to 2.4s, saturates slightly (`saturate(1.08)`), rises 1px and sends a soft white sheen across (0.8s); press returns to rest. Disabled at 60% opacity. Legacy `button.bg-amber-400` / `a.bg-amber-400` get the same gradient.
-- **Secondary:** white face inside a 1.5px moving gold-to-navy gradient border (white padding-box over a border-box gradient #FFC048, #0F172A, #FFD272, #0F172A, #FFC048; `travelGradientBorder` 8s), slate-800 text. Hover fills a gold-mist tint from the start side (0.45s), border to solid gold-light, text to navy.
-- **Light:** white button with navy text for photos and navy bands, a faint gold haze (#FFF3D6 / #FFECC2 stops on white) drifting over 8s, same gold-mist fill on hover.
+- **Never flat (owner request):** every button carries a brand gradient that keeps drifting back and forth to evoke a journey in motion. The gradient lives on a `::before` layer 260% of the button's width that slides with transform only (`travelDrift`: `translate3d(0)` to `translate3d(-61.5%)`, `cubic-bezier(0.45, 0, 0.55, 1)`, infinite alternate), so it runs on the compositor instead of repainting the button.
+- **Primary:** a 110deg gold gradient (#FFC048, #FFD98A, #F5AD22, #FFC048, #FFE09B) drifting over 7s on a #FFC048 base, navy text, faint gold under-shadow. Hover rises 1px, deepens the gold under-shadow and sends a soft white sheen across (`::after`, 0.8s); press returns to rest. Disabled at 60% opacity. Legacy `button.bg-amber-400` / `a.bg-amber-400` get a static gold gradient (#FFC048, #FFD98A, #F5AD22) with no animation.
+- **Secondary:** a 1.5px moving gold-to-navy gradient border (#FFC048, #0F172A, #FFD272, #0F172A, #FFC048 on the drifting `::before`, 8s) around a white `::after` face inset 1.5px, slate-800 text. Hover tints the face to gold-mist (0.3s), rises 1px and turns the text navy.
+- **Light:** white button with navy text for photos and navy bands, a faint gold haze (#FFF3D6 / #FFECC2 stops on white) drifting on the `::before` layer over 8s; hover rises 1px.
 - **Icon button:** 40px square, 12px radius, bordered; always carries `aria-label` (and `title`). WhatsApp icon buttons are emerald.
 
 ### Chips
@@ -290,7 +290,7 @@ Gently rounded and consistent by size: 8px for badges and small tags, 12px (`rou
 
 ### Page Hero (PageHero)
 `src/components/ui/PageHero.vue`, the inner-page header. Props: `image` (required), `title` (required), `subtitle`, `description`, `crumb` (short breadcrumb label when the title is long), and a default slot for actions.
-- **Photo:** full-width `object-cover` image with `ken-burns`, `alt=""`, `fetchpriority="high"`, over a `slate-900` base, with a `HeroFlight` (`variant="low"`, 16s cycle) over the shade.
+- **Photo:** full-width `object-cover` image with `ken-burns`, `alt=""`, `fetchpriority="high"`, over a `slate-900` base, with a `HeroFlight` (`box-class="top-[10%] end-[3%] w-[34%] h-[62%]"`, 18s loop) over the shade.
 - **Shade:** navy, bottom-up (0.9 at the bottom, 0.55 at mid, 0.3 at the top) plus a start-side wash (0.45 fading out by 70%); the side wash mirrors under `[dir="ltr"]`.
 - **Content** (inside `wrap`, anchored to the bottom): a breadcrumb `nav` (13px white/75, Home link hovering to gold, flipped chevron, current page white bold with `aria-current="page"`), the white extra-bold h1 (page-title, `max-w-4xl`), a bold gold subtitle, an optional 15 to 16px white/85 description at `max-w-2xl`, and the optional slot.
 - **Motion:** h1, subtitle, description and slot fade up 14px over 0.8s on load.
@@ -305,17 +305,18 @@ Every full-screen overlay uses `v-dialog`: `role="dialog"`, `aria-modal`, labell
 One drawn line set: 24px grid, 1.75px stroke, round caps and joins, `currentColor`, `aria-hidden`. Usual sizes 15 to 24px. `flip` mirrors directional icons in RTL. Filled star: `class="fill-current text-gold"`. Icon tints on white use `text-amber-600`. Names: arrow, chevron, chevron-down, pin, clock, search, phone, whatsapp, briefcase, check, check-circle, star, close, menu, plus, edit, trash, user, users, logout, globe, calendar, wallet, ticket, plane, shield, heart, bolt, gem, eye, mail, instagram, chart, box, tag, pen, question, lock, external, print, copy, download, filter, info, alert, camera, refresh, moon, sparkle.
 
 ### Signature: Hero and Search
-Full-bleed photo with `ken-burns` (scale 1 to 1.08 over 24s, alternating), a navy legibility shade only on the reading side (end-to-start gradient from 0.78 to 0.05; bottom-up on mobile), white display headline with the gold second line, 18px white/85 lead, primary + light buttons, and a `HeroFlight` (wide arc, 14s cycle) over the open side of the photo. The copy and the search bar settle in once on load (0.9s fade-up, search delayed 0.18s).
+Full-bleed moving photo under `ken-burns`: a `<video>` of the beach (`public/media/hero-sea.mp4`, an 8s seamless loop rendered from the same photo with only the sea band moving; poster `public/media/hero-sea-poster.jpg`; `muted`, `loop`, `playsinline`, `aria-hidden`, and no autoplay under reduced motion, so the still poster shows). Over it, a navy legibility shade only on the reading side (end-to-start gradient from 0.78 to 0.05; bottom-up on mobile), white display headline with the gold second line, 18px white/85 lead, primary + light buttons, and a `HeroFlight` (default box, 16s loop) over the open side of the photo. The copy and the search bar settle in once on load (0.9s fade-up, search delayed 0.18s).
 
-### Signature: Flights (HeroFlight, ScrollFlight)
-- **HeroFlight** (`src/components/ui/HeroFlight.vue`): a decorative SVG (`aria-hidden`, `pointer-events-none`) over a hero photo. A small white plane with a soft navy drop shadow flies a curved route on the side away from the text, drawing a dashed gold contrail (#FFC048 at 0.85, 2.4px, dash 2/13) revealed behind it by a mask; it flies for about 64% of the cycle, the trail fades, and it rests before the next flight (SMIL `animateMotion` + `animate`). Props: `variant` (`wide` on the home hero, `low` in PageHero) and `seconds`. Mirrored with `scaleX(-1)` in LTR; hidden under reduced motion.
-- **ScrollFlight** (`src/components/ui/ScrollFlight.vue`, in the Navbar): reading progress as a flight along the header's bottom edge, a 2px dashed gold route (#FFC048, 10px repeat) growing from the start side with a 22px gold plane (#F5AD22) at its tip, pointing toward the inline end. Shown only when the page scrolls more than 200px; re-measured on route change; decorative (`aria-hidden`).
+### Signature: Hero Flight (HeroFlight)
+`src/components/ui/HeroFlight.vue`: a decorative SVG (`aria-hidden`, `pointer-events-none`) over a hero photo. A small white plane loops a closed infinity route inside a box on the side away from the text and never leaves it, with no rest between laps (SMIL `animateMotion`, `rotate="auto"`, linear). Behind it, a faint full route (white at 0.16, 1.6px, dotted 1/11) and a dotted gold contrail (#FFC048, 2.8px, 12 round dots over the last 24% of the loop) drawn with a dash pattern and a moving `stroke-dashoffset`: no mask and no drop shadow. Props: `boxClass` (logical placement; default `top-[12%] end-[3%] w-[44%] h-[56%]` on the home hero) and `seconds` (default 16; PageHero 18). Mirrored with `scaleX(-1)` in LTR; hidden below `md` and under reduced motion.
 
 ### Signature: Aurora Band
 `aurora`: two blurred radial lights, both gold (gold-light #FFD272 at start-top, gold-pale #FFE09B at end-bottom at 0.7x), drifting over 18s and 22s behind a band, opacity set per band with `--aurora-opacity` (default 0.35; 0.28 on navy, 0.35 to 0.45 on gold-mist). Public pages only; one per section, never on Operate surfaces.
 
 ### Motion Grammar
-Easing `cubic-bezier(0.16, 1, 0.3, 1)` for movement, `ease` for colour. Colour 0.15 to 0.3s; button rise 0.25s; card lift 0.35s; photo zoom in cards 0.5 to 0.7s; PageHero text 0.8s fade-up of 14px; `v-reveal` 0.7s fade-up of 18px with an 80ms stagger per index (capped at 6; use `i % 3` in grids). Button gradients drift over 7 to 8s (2.4s on primary hover); `ken-burns` 24s; HeroFlight 14 to 16s cycles; dropdown panels open in 0.16s. `v-reveal` only prepares elements below the fold and does nothing without IntersectionObserver or under reduced motion, so content is never hidden. `prefers-reduced-motion: reduce` collapses every animation and transition to 0.01ms site-wide (the button gradients come to rest), and HeroFlight is hidden.
+Easing `cubic-bezier(0.16, 1, 0.3, 1)` for movement, `ease` for colour, `cubic-bezier(0.45, 0, 0.55, 1)` (sine-like) for the endless loops. Colour 0.15 to 0.3s; button rise 0.25s; card lift 0.35s; photo zoom in cards 0.5 to 0.7s; PageHero text 0.8s fade-up of 14px; `v-reveal` 0.7s fade-up of 18px with an 80ms stagger per index (capped at 6; use `i % 3` in grids). Button gradients drift over 7 to 8s; `ken-burns` zooms in and out endlessly (scale 1 to 1.12 with a slight translate and back, 36s, infinite, origin 55% 50%); the home hero sea loops every 8s; HeroFlight loops every 16 to 18s; dropdown panels open in 0.16s. `v-reveal` only prepares elements below the fold and does nothing without IntersectionObserver or under reduced motion, so content is never hidden. `prefers-reduced-motion: reduce` collapses every animation and transition to 0.01ms site-wide (the button gradients and ken-burns come to rest), the hero video does not autoplay, and HeroFlight is hidden.
+
+**The Compositor Rule.** Motion stays compositor-friendly: animate `transform` and `opacity`, or play a video. Never animate filters, masks or `background-position` on large areas (measured on the home hero: about 28fps with those, about 57fps after moving to transform-only layers and a video).
 
 ## Do's and Don'ts
 
@@ -332,7 +333,7 @@ Easing `cubic-bezier(0.16, 1, 0.3, 1)` for movement, `ease` for colour. Colour 0
 - **Do** keep every string bilingual through `langStore.t({ ar, en })` or `tr()`.
 
 ### Don't:
-- **Don't** use gradients, except the navy legibility shades over photos, the gold aurora drift lights, the drifting brand gradients on buttons (gold fill, gold-to-navy border, gold haze) and the primary button's hover sheen.
+- **Don't** use gradients, except the navy legibility shades over photos, the gold aurora drift lights, the drifting brand gradients on buttons (gold fill, gold-to-navy border, gold haze, the static legacy gold) and the primary button's hover sheen.
 - **Don't** use glass or `backdrop-blur`, coloured glow shadows, gradient text, pulsing or pinging dots, or `animate-bounce`.
 - **Don't** use emoji as icons; use `AppIcon`.
 - **Don't** put an eyebrow label above a heading.
