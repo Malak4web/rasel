@@ -33,9 +33,9 @@
         </div>
         <!-- Legibility shade on the reading side only -->
         <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
-        <HeroFlight box-class="top-[14%] right-[2%] w-[30%] h-[50%] 2xl:w-[34%]" />
+        <HeroFlight box-class="top-[14%] end-[2%] w-[30%] h-[50%] 2xl:w-[34%]" />
 
-        <div class="wrap relative h-full flex flex-col justify-center md:rtl:items-end pb-20 sm:pb-28">
+        <div class="wrap relative h-full flex flex-col justify-center pb-20 sm:pb-28">
           <div class="max-w-3xl hero-in">
           <h1 class="text-[2.35rem] leading-[1.25] sm:text-5xl sm:leading-[1.2] lg:text-[3.6rem] lg:leading-[1.18] font-extrabold text-white">
             {{ langStore.t({ ar: 'السفر ليس مجرد تذكرة..', en: 'Travel is More Than Just a Ticket..' }) }}
@@ -61,7 +61,7 @@
           </div>
         </div>
 
-        <p class="absolute bottom-24 right-4 sm:right-6 lg:right-10 xl:right-14 2xl:right-20 text-[13px] font-medium text-white/80 hidden md:block">
+        <p class="absolute bottom-24 end-4 sm:end-6 lg:end-10 xl:end-14 2xl:end-20 text-[13px] font-medium text-white/80 hidden md:block">
           {{ langStore.t({ ar: 'شركة رسيل للسياحة والسفر – من الكويت إلى العالم', en: 'Raseel Travels & Tours – From Kuwait to the World' }) }}
         </p>
       </div>
@@ -465,6 +465,9 @@ const values = [
   aspect-ratio: 3000 / 1994;
   transform: translate(-50%, -50%);
 }
+/* Arabic: the photo (still and sea band together) is mirrored so the sea sits on the left, away
+   from the right-aligned copy; English keeps the original with the sea on the right */
+:global([dir="rtl"] .hero-cover) { transform: translate(-50%, -50%) scaleX(-1); }
 /* The moving sea: rows 858-1656 of the 3000x1994 source; soft edges hide any seam */
 .hero-sea-band {
   position: absolute;
@@ -476,9 +479,12 @@ const values = [
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
-/* Shade only where the text sits (the start of the photo on the left in both languages, so the sea
-   and the plane on the right stay bright) */
+/* Shade only where the text sits: the start side (right in Arabic, left in English), so the sea
+   and the plane on the other side stay bright */
 .hero-shade {
+  background: linear-gradient(to left, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
+}
+:global([dir="ltr"] .hero-shade) {
   background: linear-gradient(to right, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
 }
 /* Opening: headline then search settle in once on load */
@@ -489,7 +495,7 @@ const values = [
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 767px) {
-  .hero-shade {
+  .hero-shade, :global([dir="ltr"] .hero-shade) {
     background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.7) 55%, rgba(15, 23, 42, 0.45) 100%);
   }
 }
