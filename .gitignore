@@ -39,3 +39,6 @@ dist-ssr
 .impeccable/questions/
 .impeccable/logo-*.png
 .impeccable/seed*.txt
+
+# Local database backups (contain real data)
+backend/storage/backups/
