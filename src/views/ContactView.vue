@@ -45,7 +45,7 @@
 
             <div>
               <label for="contact-field-4" class="field-label">{{ langStore.t({ ar: 'موضوع الرسالة', en: 'Subject' }) }}</label>
-              <select id="contact-field-4" v-model="contactForm.subject" class="field">
+              <select v-searchable id="contact-field-4" v-model="contactForm.subject" class="field">
                 <option value="استفسار عن حجز برنامج">{{ langStore.t({ ar: 'استفسار عن حجز برنامج', en: 'Package Booking Inquiry' }) }}</option>
                 <option value="انضمام وكيل B2B">{{ langStore.t({ ar: 'انضمام وكيل سياحي B2B', en: 'B2B Partner Join' }) }}</option>
                 <option value="طلب رحلة خاصة مخصصة">{{ langStore.t({ ar: 'طلب رحلة خاصة مخصصة', en: 'Custom Itinerary Request' }) }}</option>

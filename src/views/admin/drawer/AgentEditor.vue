@@ -51,7 +51,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <div>
         <label for="admin-dashboard-field-59" class="field-label">{{ langStore.t({ ar: 'فئة الشريك', en: 'Partner tier' }) }}</label>
-        <select id="admin-dashboard-field-59" v-model="drawerData.tier" class="field font-bold">
+        <select v-searchable id="admin-dashboard-field-59" v-model="drawerData.tier" class="field font-bold">
           <option value="Gold Partner">Gold Partner</option>
           <option value="Silver Partner">Silver Partner</option>
           <option value="Platinum VIP">Platinum VIP</option>
@@ -74,7 +74,7 @@
 
     <div>
       <label for="admin-dashboard-field-61" class="field-label">{{ langStore.t({ ar: 'حالة الحساب', en: 'Account status' }) }}</label>
-      <select id="admin-dashboard-field-61" v-model="drawerData.status" class="field font-bold">
+      <select v-searchable id="admin-dashboard-field-61" v-model="drawerData.status" class="field font-bold">
         <option value="معتمد">{{ langStore.t({ ar: 'معتمد (مفعل بالكامل)', en: 'Approved (fully active)' }) }}</option>
         <option value="قيد المراجعة">{{ langStore.t({ ar: 'قيد المراجعة (معلق)', en: 'Under review (pending)' }) }}</option>
         <option value="موقوف">{{ langStore.t({ ar: 'موقوف مؤقتاً', en: 'Temporarily suspended' }) }}</option>

@@ -8,6 +8,7 @@
       fetchpriority="high"
     />
     <div class="absolute inset-0 page-hero-shade" aria-hidden="true"></div>
+    <HeroFlight variant="low" :seconds="16" />
 
     <div class="wrap relative py-14 sm:py-20 lg:py-24 min-h-[300px] sm:min-h-[360px] flex flex-col justify-end">
       <nav class="flex items-center gap-2 text-[13px] text-white/75" :aria-label="langStore.t({ ar: 'مسار الصفحة', en: 'Breadcrumb' })">
@@ -28,6 +29,7 @@
 
 <script setup>
 import { useLanguageStore } from '../../stores/languageStore'
+import HeroFlight from './HeroFlight.vue'
 
 defineProps({
   image: { type: String, required: true },

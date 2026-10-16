@@ -35,5 +35,11 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by(strtolower((string) $request->input('email')).'|'.$request->ip()),
             Limit::perMinute(20)->by($request->ip()),
         ]);
+
+        // Public booking requests need no account, so they are capped per visitor: 5 a minute and 30 an hour per IP.
+        RateLimiter::for('public-booking', fn (Request $request) => [
+            Limit::perMinute(5)->by($request->ip()),
+            Limit::perHour(30)->by($request->ip()),
+        ]);
     }
 }

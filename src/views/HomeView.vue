@@ -11,6 +11,7 @@
         />
         <!-- Legibility shade on the reading side only -->
         <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
+        <HeroFlight />
 
         <div class="wrap relative h-full flex flex-col justify-center pb-28">
           <div class="max-w-3xl hero-in">
@@ -51,7 +52,7 @@
             <label for="home-field-1" class="field-label flex items-center gap-1.5">
               <AppIcon name="pin" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}
             </label>
-            <select id="home-field-1" v-model="searchFilter.destination" data-testid="home-destination" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
+            <select v-searchable id="home-field-1" v-model="searchFilter.destination" data-testid="home-destination" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
               <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
               <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
                 {{ langStore.t(dest.name) }}
@@ -63,7 +64,7 @@
             <label for="home-field-2" class="field-label flex items-center gap-1.5">
               <AppIcon name="clock" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
             </label>
-            <select id="home-field-2" v-model="searchFilter.duration" data-testid="home-duration" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
+            <select v-searchable id="home-field-2" v-model="searchFilter.duration" data-testid="home-duration" class="field !border-slate-200 lg:!border-transparent lg:!px-0 lg:!py-1 lg:!text-base lg:font-bold lg:hover:!border-transparent lg:focus:!ring-0">
               <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
             </select>
           </div>
@@ -252,7 +253,7 @@
             src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80"
             alt=""
             loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04]"
+            class="absolute inset-0 w-full h-full object-cover ken-burns"
           />
         </div>
       </div>
@@ -365,6 +366,7 @@ import { useDestinationsStore } from '../stores/destinationsStore'
 import { useReviewsStore } from '../stores/reviewsStore'
 import { companyInfo } from '../data/travelData.js'
 import { DURATION_OPTIONS, filtersToQuery } from '../utils/packageFilters'
+import HeroFlight from '../components/ui/HeroFlight.vue'
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()

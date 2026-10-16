@@ -71,7 +71,7 @@
             <label for="quick-booking-modal-field-4" class="field-label">
               {{ langStore.t({ ar: 'البرنامج أو الوجهة *', en: 'Package / Destination *' }) }}
             </label>
-            <select id="quick-booking-modal-field-4" v-model="form.packageId" class="field">
+            <select v-searchable id="quick-booking-modal-field-4" v-model="form.packageId" class="field">
               <option v-for="pkg in packagesStore.packages" :key="pkg.slug" :value="pkg.slug">{{ langStore.t(pkg.title) }}</option>
               <option value="">{{ langStore.t({ ar: 'تصميم برنامج مخصص آخر', en: 'Customized Itinerary' }) }}</option>
             </select>

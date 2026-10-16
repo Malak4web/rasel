@@ -40,7 +40,7 @@
               src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80"
               alt="Raseel Travels Story"
               loading="lazy"
-              class="w-full h-80 sm:h-96 2xl:h-[28rem] object-cover"
+              class="w-full h-80 sm:h-96 2xl:h-[28rem] object-cover ken-burns"
             />
           </div>
           <div class="absolute bottom-0 start-4 sm:start-6 flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200 shadow-lift max-w-xs">

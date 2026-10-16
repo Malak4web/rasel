@@ -5,6 +5,7 @@ import router from './router'
 import { dialogDirective } from './directives/dialog'
 import AppIcon from './components/ui/AppIcon.vue'
 import { revealDirective } from './directives/reveal'
+import { searchableSelectDirective } from './directives/searchableSelect'
 import './style.css'
 
 const app = createApp(App)
@@ -15,5 +16,6 @@ app.use(router)
 app.directive('dialog', dialogDirective)
 app.component('AppIcon', AppIcon)
 app.directive('reveal', revealDirective)
+app.directive('searchable', searchableSelectDirective)
 
 app.mount('#app')

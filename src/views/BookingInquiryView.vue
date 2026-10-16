@@ -58,7 +58,7 @@
               <label for="booking-inquiry-field-4" class="field-label">
                 {{ langStore.t({ ar: 'الوجهة أو البرنامج المطلوب *', en: 'Package / Destination *' }) }}
               </label>
-              <select id="booking-inquiry-field-4" v-model="form.packageId" class="field">
+              <select v-searchable id="booking-inquiry-field-4" v-model="form.packageId" class="field">
                 <option v-for="pkg in packagesStore.packages" :key="pkg.slug" :value="pkg.slug">{{ langStore.t(pkg.title) }}</option>
                 <option value="">{{ langStore.t({ ar: 'رحلة مخصصة خاصة', en: 'Custom trip' }) }}</option>
               </select>

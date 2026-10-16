@@ -24,7 +24,7 @@
 
     <div>
       <label for="admin-dashboard-field-65" class="field-label">{{ langStore.t({ ar: 'الدور والصلاحية *', en: 'Role & permissions *' }) }}</label>
-      <select id="admin-dashboard-field-65" v-model="drawerData.role" class="field font-bold">
+      <select v-searchable id="admin-dashboard-field-65" v-model="drawerData.role" class="field font-bold">
         <option v-for="r in Object.values(authStore.ROLES)" :key="r.id" :value="r.id">
           {{ langStore.t({ ar: r.nameAr, en: r.nameEn }) }}
         </option>

@@ -43,7 +43,7 @@
 
             <div>
               <label for="b2bregister-field-2" class="field-label">{{ langStore.t({ ar: 'الدولة ومقر العمل *', en: 'Country & Location *' }) }}</label>
-              <select id="b2bregister-field-2" v-model="form.country" required class="field">
+              <select v-searchable id="b2bregister-field-2" v-model="form.country" required class="field">
                 <option value="الكويت">{{ langStore.t({ ar: 'الكويت', en: 'Kuwait' }) }}</option>
                 <option value="السعودية">{{ langStore.t({ ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' }) }}</option>
                 <option value="الإمارات">{{ langStore.t({ ar: 'دولة الإمارات العربية المتحدة', en: 'United Arab Emirates' }) }}</option>
@@ -144,7 +144,7 @@
             src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80"
             alt="B2B Agent Partnership"
             loading="lazy"
-            class="absolute inset-0 h-full w-full object-cover"
+            class="absolute inset-0 h-full w-full object-cover ken-burns"
           />
         </div>
         <h2 class="mt-6 text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'لماذا تنضم إلى رسيل؟', en: 'Why partner with Raseel?' }) }}</h2>

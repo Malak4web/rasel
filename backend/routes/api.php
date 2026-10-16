@@ -54,8 +54,8 @@ Route::prefix('v1')->group(function () {
     Route::get('/seo/{identifier}', [PageSeoSettingController::class, 'showByRoute']);
 
     // Public inquiries & booking submissions
-    Route::post('/bookings', [BookingController::class, 'store']);
-    Route::post('/inquiries', [BookingController::class, 'store']);
+    Route::post('/bookings', [BookingController::class, 'store'])->middleware('throttle:public-booking');
+    Route::post('/inquiries', [BookingController::class, 'store'])->middleware('throttle:public-booking');
 
     // Public "contact us" messages (kept apart from bookings)
     Route::post('/contact-messages', [ContactMessageController::class, 'store'])->middleware('throttle:10,1');

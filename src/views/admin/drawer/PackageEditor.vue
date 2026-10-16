@@ -49,18 +49,16 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label for="admin-dashboard-field-36" class="field-label">{{ langStore.t({ ar: 'الوجهة السياحية بالعربية *', en: 'Destination (Arabic) *' }) }}</label>
-          <input id="admin-dashboard-field-36" list="packageDestList" v-model="drawerData.destination" type="text" class="field" :placeholder="langStore.t({ ar: 'مثال: مصر - شرم الشيخ', en: 'e.g. Egypt - Sharm El Sheikh' })" />
-          <datalist id="packageDestList">
-            <option v-for="dst in destStore.destinations" :key="dst.id" :value="langStore.t(dst.name)" />
-          </datalist>
-        </div>
-        <div>
-          <label for="admin-dashboard-field-37" class="field-label">{{ langStore.t({ ar: 'الوجهة بالإنجليزية', en: 'Destination (English)' }) }}</label>
-          <input id="admin-dashboard-field-37" v-model="drawerData.destinationEn" type="text" dir="ltr" class="field" placeholder="Egypt - Sharm El Sheikh" />
-        </div>
+      <div>
+        <label for="admin-dashboard-field-36" class="field-label">{{ langStore.t({ ar: 'الوجهة السياحية *', en: 'Destination *' }) }}</label>
+        <!-- Packages belong to a destination record; the list is the destinations managed in the Destinations tab -->
+        <select v-searchable id="admin-dashboard-field-36" v-model="drawerData.destinationId" data-testid="package-destination" class="field">
+          <option value="" disabled>{{ langStore.t({ ar: 'اختر الوجهة', en: 'Destination' }) }}</option>
+          <option v-for="dst in destStore.destinations" :key="dst.id" :value="dst.id">{{ langStore.t(dst.name) }}</option>
+        </select>
+        <p v-if="!destStore.destinations.length" class="mt-1.5 text-[13px] text-red-600">
+          {{ langStore.t({ ar: 'أضف وجهة أولاً من تبويب الوجهات السياحية.', en: 'Add a destination first in the Destinations tab.' }) }}
+        </p>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">

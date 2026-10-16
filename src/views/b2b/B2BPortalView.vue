@@ -253,7 +253,7 @@
           </div>
           <div>
             <label for="b2bportal-field-1" class="field-label">{{ langStore.t({ ar: 'اختر البرنامج السياحي *', en: 'Select Tour Package *' }) }}</label>
-            <select id="b2bportal-field-1" v-model="bookingForm.selectedPkg" required class="field">
+            <select v-searchable id="b2bportal-field-1" v-model="bookingForm.selectedPkg" required class="field">
               <option v-for="pkg in packagesData" :key="pkg.id" :value="pkg">
                 {{ pkg.title.ar }} - ({{ langStore.t({ ar: 'سعر الجمهور:', en: 'Public price:' }) }} {{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }} / {{ langStore.t({ ar: 'صافي الوكيل:', en: 'Agent net:' }) }} {{ calculateNetPrice(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }})
               </option>

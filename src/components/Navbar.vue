@@ -170,6 +170,8 @@
         </button>
       </div>
     </div>
+    <!-- Reading progress as a flight along the header edge -->
+    <ScrollFlight />
   </header>
 </template>
 
@@ -179,6 +181,7 @@ import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useAuthStore } from '../stores/authStore'
 import { companyInfo } from '../data/travelData'
+import ScrollFlight from './ui/ScrollFlight.vue'
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()

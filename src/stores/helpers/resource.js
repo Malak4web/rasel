@@ -5,7 +5,9 @@ import { useLanguageStore } from '../languageStore'
 // Shared result shape for every store mutation: { success: true, item? } or { success: false, message, errors }.
 export const apiFailure = (err, fallback) => ({
   success: false,
-  message: err?.response
+  message: err?.response?.status === 429
+    ? tr('طلبات كثيرة خلال وقت قصير. انتظر دقيقة ثم حاول مرة أخرى.', 'Too many requests in a short time. Wait a minute and try again.')
+    : err?.response
     ? (err.response.data?.message || fallback)
     : tr('تعذر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.', 'Could not reach the server. Check your connection and try again.'),
   errors: err?.response?.data?.errors || {},

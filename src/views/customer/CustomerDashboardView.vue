@@ -406,7 +406,7 @@
           <!-- Package Selector -->
           <div>
             <label for="customer-dashboard-field-1" class="field-label">{{ langStore.t({ ar: 'اختر البرنامج السياحي *', en: 'Select Tour Package *' }) }}</label>
-            <select id="customer-dashboard-field-1" v-model="selectedPkg" required class="field text-sm">
+            <select v-searchable id="customer-dashboard-field-1" v-model="selectedPkg" required class="field text-sm">
               <option v-for="pkg in packagesStore.packages" :key="pkg.id" :value="pkg">
                 {{ pkg.title?.ar || pkg.title }} — ({{ langStore.t({ ar: 'سعر الجمهور:', en: 'Public price:' }) }} {{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }} | {{ langStore.t({ ar: 'صافيك:', en: 'Your net:' }) }} {{ calculateNetPrice(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }})
               </option>

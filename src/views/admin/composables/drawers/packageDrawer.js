@@ -150,7 +150,7 @@ export function usePackageDrawer(ctx) {
         titleEn: pkg.title?.en || '',
         destination: pkg.destinationName?.ar || (typeof pkg.destinationName === 'string' ? pkg.destinationName : ''),
         destinationEn: pkg.destinationName?.en || '',
-        destinationId: pkg.destinationId || 'all',
+        destinationId: pkg.destinationId || '',
         durationDays: pkg.durationDays || 5,
         durationNights: pkg.durationNights || Math.max(1, (pkg.durationDays || 5) - 1),
         priceKWD: pkg.priceKWD || 145,
@@ -182,7 +182,7 @@ export function usePackageDrawer(ctx) {
         titleEn: '',
         destination: 'مصر - شرم الشيخ',
         destinationEn: 'Egypt - Sharm El Sheikh',
-        destinationId: 'egypt',
+        destinationId: destStore.destinations[0]?.id ?? '',
         durationDays: 5,
         durationNights: 4,
         priceKWD: 150,
@@ -241,11 +241,13 @@ export function usePackageDrawer(ctx) {
       notifyStore.notify(tr('يرجى كتابة عنوان البرنامج السياحي للمتابعة', 'Please enter the tour package title to continue'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
-    const matchedDest = destStore.destinations.find(dst => 
-      (dst.name?.ar && (dst.name.ar.includes(d.destination) || d.destination.includes(dst.name.ar))) || 
-      (dst.name && typeof dst.name === 'string' && dst.name.includes(d.destination))
-    )
-    const targetDestId = matchedDest ? matchedDest.id : (d.destination ? d.destination.toLowerCase().replace(/\s+/g, '-') : 'all')
+    // The package must point at an existing destination (picked from the list, never guessed from text)
+    const matchedDest = destStore.destinations.find(dst => String(dst.id) === String(d.destinationId))
+    if (!matchedDest) {
+      notifyStore.notify(tr('اختر الوجهة السياحية من القائمة للمتابعة', 'Choose the destination from the list to continue'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
+      return false
+    }
+    const targetDestId = matchedDest.id
 
     const daysCount = Number(d.durationDays) || 5
     const nightsCount = Number(d.durationNights) || Math.max(1, daysCount - 1)
@@ -255,7 +257,7 @@ export function usePackageDrawer(ctx) {
 
     const payload = {
       title: { ar: d.titleAr, en: d.titleEn || d.titleAr },
-      destinationName: { ar: d.destination, en: d.destinationEn || d.destination },
+      destinationName: matchedDest.name,
       destinationId: targetDestId,
       durationDays: daysCount,
       durationNights: nightsCount,

@@ -16,7 +16,7 @@
             <label for="packages-field-1" class="field-label flex items-center gap-1.5">
               <AppIcon name="pin" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'تصفية حسب الوجهة', en: 'Destination' }) }}
             </label>
-            <select id="packages-field-1" v-model="filters.destination" data-testid="filter-destination" class="field">
+            <select v-searchable id="packages-field-1" v-model="filters.destination" data-testid="filter-destination" class="field">
               <option value="all">{{ langStore.t({ ar: 'جميع الوجهات', en: 'All Destinations' }) }}</option>
               <option v-for="dest in destinationsData" :key="dest.id" :value="dest.id">
                 {{ langStore.t(dest.name) }}
@@ -28,7 +28,7 @@
             <label for="packages-field-2" class="field-label flex items-center gap-1.5">
               <AppIcon name="clock" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
             </label>
-            <select id="packages-field-2" v-model="filters.duration" data-testid="filter-duration" class="field">
+            <select v-searchable id="packages-field-2" v-model="filters.duration" data-testid="filter-duration" class="field">
               <option v-for="opt in DURATION_OPTIONS" :key="opt.value" :value="opt.value">{{ langStore.t(opt.label) }}</option>
             </select>
           </div>
@@ -46,7 +46,7 @@
             <label for="packages-field-4" class="field-label flex items-center gap-1.5">
               <AppIcon name="filter" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'ترتيب حسب', en: 'Sort By' }) }}
             </label>
-            <select id="packages-field-4" v-model="filters.sort" data-testid="filter-sort" class="field">
+            <select v-searchable id="packages-field-4" v-model="filters.sort" data-testid="filter-sort" class="field">
               <option value="featured">{{ langStore.t({ ar: 'الأكثر شعبية وتميزاً', en: 'Popularity' }) }}</option>
               <option value="price-asc">{{ langStore.t({ ar: 'السعر: من الأقل للأعلى', en: 'Price: Low to High' }) }}</option>
               <option value="price-desc">{{ langStore.t({ ar: 'السعر: من الأعلى للأقل', en: 'Price: High to Low' }) }}</option>
