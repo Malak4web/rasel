@@ -75,9 +75,9 @@
     <!-- Main bar -->
     <div class="border-b border-slate-200">
       <div class="wrap">
-        <div class="flex items-center justify-between h-[76px] gap-6">
+        <div class="flex items-center justify-between h-16 md:h-[76px] gap-6">
           <router-link to="/" class="flex-shrink-0" :title="langStore.t({ ar: 'الرئيسية - شركة رسيل للسياحة', en: 'Home - Raseel Travels' })">
-            <img src="/logo-on-light.png" alt="Raseel Travels Logo" class="h-10 sm:h-11 w-auto object-contain" />
+            <img src="/logo-on-light.png" alt="Raseel Travels Logo" class="h-9 md:h-11 w-auto object-contain" />
           </router-link>
 
           <nav class="hidden xl:flex items-center gap-1 flex-1 justify-center" :aria-label="langStore.t({ ar: 'القائمة الرئيسية', en: 'Main navigation' })">
@@ -122,10 +122,20 @@
           </div>
 
           <div class="flex items-center gap-2 xl:hidden">
+            <!-- Phones: the page menu lives in the bottom tab bar, so the header keeps only quick actions -->
+            <a
+              :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '')"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="md:hidden h-10 w-10 flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+              :aria-label="langStore.t({ ar: 'واتساب شركة رسيل للسياحة', en: 'WhatsApp Raseel Travels' })"
+            >
+              <AppIcon name="whatsapp" :size="21" />
+            </a>
             <button @click="langStore.toggleLanguage" class="h-10 px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 sm:hidden">
               {{ langStore.currentLang === 'ar' ? 'EN' : 'عربي' }}
             </button>
-            <button @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen" aria-controls="mobile-menu" :aria-label="mobileMenuOpen ? langStore.t({ ar: 'إغلاق القائمة', en: 'Close menu' }) : langStore.t({ ar: 'فتح القائمة', en: 'Open menu' })" class="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors">
+            <button @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen" aria-controls="mobile-menu" :aria-label="mobileMenuOpen ? langStore.t({ ar: 'إغلاق القائمة', en: 'Close menu' }) : langStore.t({ ar: 'فتح القائمة', en: 'Open menu' })" class="hidden md:flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors">
               <AppIcon :name="mobileMenuOpen ? 'close' : 'menu'" :size="22" />
             </button>
           </div>
@@ -134,7 +144,7 @@
     </div>
 
     <!-- Mobile menu -->
-    <div v-if="mobileMenuOpen" id="mobile-menu" class="xl:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-5 shadow-xl animate-fadeIn">
+    <div v-if="mobileMenuOpen" id="mobile-menu" class="hidden md:block xl:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-5 shadow-xl animate-fadeIn">
       <nav class="flex flex-col" :aria-label="langStore.t({ ar: 'القائمة الرئيسية', en: 'Main navigation' })">
         <router-link
           v-for="link in mobileLinks"

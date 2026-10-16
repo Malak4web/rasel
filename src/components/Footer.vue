@@ -1,9 +1,9 @@
 <template>
   <footer class="bg-slate-900 text-slate-300 text-sm">
-    <div class="wrap pt-16 pb-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+    <div class="wrap pt-10 md:pt-16 pb-8">
+      <div class="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-9 md:gap-10 pb-10 md:pb-12 border-b border-slate-800">
         <!-- Brand -->
-        <div class="lg:col-span-5 space-y-5">
+        <div class="col-span-2 md:col-span-1 lg:col-span-5 space-y-5">
           <img src="/logo.png" alt="Raseel Travels" class="h-12 w-auto object-contain" />
           <p class="text-[15px] leading-relaxed text-slate-400 max-w-md">
             {{ langStore.t({
@@ -45,7 +45,7 @@
         </div>
 
         <!-- Contact -->
-        <div class="lg:col-span-3 space-y-4">
+        <div class="col-span-2 md:col-span-1 lg:col-span-3 space-y-4">
           <h2 class="text-[15px] font-bold text-white">{{ langStore.t({ ar: 'تواصل معنا في الكويت', en: 'Contact in Kuwait' }) }}</h2>
           <a :href="'tel:' + companyInfo.phone" class="flex items-start gap-3 group">
             <AppIcon name="phone" :size="18" class="mt-0.5 text-gold" />
@@ -74,13 +74,13 @@
       </div>
 
       <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] text-slate-500">
-        <div>
+        <div class="text-center md:text-start">
           {{ langStore.t({
             ar: 'جميع الحقوق محفوظة © 2026 شركة رسيل للسياحة والسفر (Raseel Travels & Tourism) - الكويت.',
             en: 'Copyright © 2026 Raseel Travel & Tourism. All Rights Reserved.'
           }) }}
         </div>
-        <div class="flex items-center gap-6">
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           <router-link to="/policies" class="footer-link">{{ langStore.t({ ar: 'الشروط والأحكام', en: 'Terms & Conditions' }) }}</router-link>
           <router-link to="/policies" class="footer-link">{{ langStore.t({ ar: 'سياسة الخصوصية', en: 'Privacy Policy' }) }}</router-link>
           <router-link to="/policies" class="footer-link">{{ langStore.t({ ar: 'سياسة الاسترداد', en: 'Refund Policy' }) }}</router-link>

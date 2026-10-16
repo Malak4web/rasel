@@ -12,6 +12,7 @@ const makeRouter = () => createRouter({
   routes: [
     { path: '/', component: Page },
     { path: '/packages', component: Page },
+    { path: '/packages/:slug', name: 'PackageDetail', component: Page },
     { path: '/login', component: Page, meta: { layout: 'app' } },
     { path: '/customer/dashboard', component: Page, meta: { layout: 'app' } },
     { path: '/admin', component: Page, meta: { layout: 'app' } }
@@ -22,7 +23,8 @@ const stubs = {
   Navbar: { template: '<nav data-testid="navbar"/>' },
   Footer: { template: '<footer data-testid="footer"/>' },
   QuickBookingModal: { template: '<div data-testid="quick-booking"/>' },
-  WhatsAppFloatingButton: { template: '<div data-testid="whatsapp"/>' }
+  WhatsAppFloatingButton: { template: '<div data-testid="whatsapp"/>' },
+  MobileTabBar: { props: ['hidden'], template: '<nav data-testid="tabbar" :data-hidden="hidden"/>' }
 }
 
 async function mountAt(path) {
@@ -39,12 +41,14 @@ beforeEach(() => setActivePinia(createPinia()))
 describe('App layout', () => {
   it.each(['/', '/packages'])('shows the public Navbar, Footer and WhatsApp on %s', async (path) => {
     const w = await mountAt(path)
-    for (const id of ['navbar', 'footer', 'whatsapp', 'quick-booking']) expect(w.find(`[data-testid="${id}"]`).exists()).toBe(true)
+    for (const id of ['navbar', 'footer', 'whatsapp', 'quick-booking', 'tabbar']) expect(w.find(`[data-testid="${id}"]`).exists()).toBe(true)
+    expect(w.classes()).toContain('has-tabbar')
   })
 
   it.each(['/login', '/customer/dashboard', '/admin'])('hides the public chrome on %s', async (path) => {
     const w = await mountAt(path)
-    for (const id of ['navbar', 'footer', 'whatsapp', 'quick-booking']) expect(w.find(`[data-testid="${id}"]`).exists()).toBe(false)
+    for (const id of ['navbar', 'footer', 'whatsapp', 'quick-booking', 'tabbar']) expect(w.find(`[data-testid="${id}"]`).exists()).toBe(false)
+    expect(w.classes()).not.toContain('has-tabbar')
   })
 
   it('stacks toasts above the WhatsApp button on public pages', async () => {
@@ -52,8 +56,14 @@ describe('App layout', () => {
     useNotificationStore().notifications.push({ id: 1, type: 'success', title: 't', message: 'm' })
     await flushPromises()
     const stack = w.find('[data-testid="toast-stack"]')
-    expect(stack.classes()).toContain('bottom-24')
+    expect(stack.classes()).toContain('md:bottom-24') // above the phone tab bar below md
     expect(stack.classes()).not.toContain('bottom-6')
+  })
+
+  it('swaps the phone tabs for the page action bar on package details', async () => {
+    const w = await mountAt('/packages/turkey')
+    expect(w.find('[data-testid="tabbar"]').attributes('data-hidden')).toBe('true')
+    expect(w.classes()).toContain('has-actionbar')
   })
 
   it('keeps toasts at the bottom where no WhatsApp button is shown', async () => {

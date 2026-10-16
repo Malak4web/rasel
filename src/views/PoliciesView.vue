@@ -11,7 +11,7 @@
     <div class="wrap pt-8 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
       <!-- Section list: a row of tabs on small screens, a side table of contents on desktop -->
       <nav class="lg:col-span-3 xl:col-span-3">
-        <div class="lg:sticky lg:top-28 flex lg:flex-col gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 lg:pb-0 lg:border-s lg:border-slate-200">
+        <div class="lg:sticky lg:top-28 flex lg:flex-col gap-2 overflow-x-auto [scrollbar-width:none] -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 lg:pb-0 lg:border-s lg:border-slate-200">
           <button
             v-for="section in sections"
             :key="section.key"

@@ -98,6 +98,7 @@ describe('untranslated text guard', () => {
   it('keeps the login, admin, customer and B2B pages translated (only default record content may stay Arabic-only)', () => {
     const out = execFileSync(process.execPath, ['scripts/find-untranslated.mjs', 'src/views/admin', 'src/views/LoginView.vue', 'src/views/customer', 'src/views/b2b', 'src/components', 'src/stores/notificationStore.js'], { encoding: 'utf8' })
     const total = Number(out.match(/(\d+) untranslated strings/)[1])
-    expect(total).toBeLessThanOrEqual(84)
+    // 85: includes the language switch label "عربي" (a language is named in its own script) in the Navbar and the phone "More" sheet
+    expect(total).toBeLessThanOrEqual(85)
   })
 })

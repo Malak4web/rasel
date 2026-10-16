@@ -1,5 +1,5 @@
 <template>
-  <div v-if="pkg" class="pb-24">
+  <div v-if="pkg" class="pb-12 md:pb-24">
     <!-- Quick Admin Action Bar (staff who can edit packages only) -->
     <div v-if="canManage" class="bg-slate-50 border-b border-slate-200">
       <div class="wrap py-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
@@ -17,7 +17,7 @@
     </div>
 
     <!-- Full-bleed photo header -->
-    <section class="relative h-[460px] sm:h-[520px] 2xl:h-[580px] overflow-hidden bg-slate-900">
+    <section class="relative h-[400px] sm:h-[520px] 2xl:h-[580px] overflow-hidden bg-slate-900">
       <img
         :src="pkg.coverImage"
         :alt="packageTitleString"
@@ -264,7 +264,7 @@
             </button>
 
             <a
-              :href="'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(langStore.t({ ar: 'مرحباً، أود الاستفسار وحجز برنامج: ' + packageTitleString, en: 'Hello, I would like to inquire about and book the package: ' + packageTitleString }))"
+              :href="whatsAppUrl"
               target="_blank"
               class="btn-secondary w-full"
             >
@@ -315,6 +315,31 @@
           </div>
         </div>
       </aside>
+    </div>
+
+    <!-- Phones: the price and the booking actions stay at hand in a bar at the bottom (it takes the
+         place of the tab bar on this page) -->
+    <div class="actionbar md:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-slate-200">
+      <div class="h-[76px] px-4 flex items-center gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] text-slate-500 leading-none">{{ langStore.t({ ar: 'يبدأ السعر من', en: 'Starting from' }) }}</div>
+          <div class="mt-1 text-xl font-extrabold text-slate-900 tabular leading-none whitespace-nowrap">
+            {{ pkg.priceKWD }} <span class="text-xs font-bold text-slate-500">{{ langStore.t({ ar: 'د.ك / للشخص', en: 'KWD / person' }) }}</span>
+          </div>
+        </div>
+        <a
+          :href="whatsAppUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-12 w-12 shrink-0 flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+          :aria-label="langStore.t({ ar: 'استفسار عبر واتساب الكويت', en: 'Inquire via Kuwait WhatsApp' })"
+        >
+          <AppIcon name="whatsapp" :size="22" />
+        </a>
+        <button @click="bookingStore.openBookingModal(pkg)" class="btn-primary shrink-0 h-12 px-5">
+          {{ langStore.t({ ar: 'احجز الآن', en: 'Book Now' }) }}
+        </button>
+      </div>
     </div>
 
     <!-- Lightbox Modal for Gallery Images -->
@@ -412,6 +437,11 @@ const packageTitleString = computed(() => {
   return pkg.value.title[langStore.currentLang] || pkg.value.title.ar || pkg.value.title.en || ''
 })
 
+const whatsAppUrl = computed(() => 'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(langStore.t({
+  ar: 'مرحباً، أود الاستفسار وحجز برنامج: ' + packageTitleString.value,
+  en: 'Hello, I would like to inquire about and book the package: ' + packageTitleString.value
+})))
+
 const packageOverviewString = computed(() => {
   if (!pkg.value?.overview) return ''
   if (typeof pkg.value.overview === 'string') return pkg.value.overview
@@ -461,6 +491,10 @@ const itineraryItems = computed(() => {
 </script>
 
 <style scoped>
+.actionbar {
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -6px 20px -14px rgba(15, 23, 42, 0.35);
+}
 /* Legibility shade: top for the breadcrumb, bottom for the title and facts */
 .detail-shade {
   background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.15) 70%, rgba(15, 23, 42, 0.45) 100%);

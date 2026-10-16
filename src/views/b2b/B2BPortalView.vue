@@ -186,7 +186,33 @@
           </button>
         </div>
 
-        <div class="overflow-x-auto">
+        <!-- Phones: each booking is a card -->
+        <ul class="sm:hidden divide-y divide-slate-100">
+          <li v-for="booking in myBookings" :key="booking.id" class="p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-mono text-[13px] font-bold text-amber-700">{{ booking.id }}</div>
+                <div class="mt-0.5 font-bold text-slate-900 leading-snug">{{ booking.packageName }}</div>
+              </div>
+              <span
+                class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
+                :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'"
+              >
+                {{ bookingStatusLabel(booking.status) }}
+              </span>
+            </div>
+            <div class="text-[13px] text-slate-600">
+              {{ booking.leadPassenger }} · {{ booking.passengersCount }} {{ langStore.t({ ar: 'مسافرين', en: 'passengers' }) }} · {{ booking.travelDate }}
+            </div>
+            <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-[13px]">
+              <span><span class="text-slate-500">{{ langStore.t({ ar: 'صافي الوكيل', en: 'Net Total' }) }}:</span> <b class="text-slate-900 tabular">{{ booking.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</b></span>
+              <span class="font-bold text-emerald-700 tabular">+{{ booking.agentProfitKWD }}</span>
+            </div>
+            <div class="text-xs text-slate-500">{{ langStore.t({ ar: 'حالة السداد', en: 'Payment' }) }}: {{ booking.paymentStatus }}</div>
+          </li>
+        </ul>
+
+        <div class="hidden sm:block overflow-x-auto">
           <table class="w-full text-sm text-start text-slate-700">
             <thead class="bg-slate-50 text-[13px] text-slate-500 border-b border-slate-200">
               <tr>
@@ -230,8 +256,8 @@
     </div>
 
     <!-- MODAL: SUBMIT NEW B2B BOOKING (Light Theme) -->
-    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn">
-      <div class="relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+      <div class="phone-sheet relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 pb-5 border-b border-slate-100">
           <div class="min-w-0">
             <h3 class="text-xl font-extrabold text-slate-900">{{ langStore.t({ ar: 'إدخال حجز فوري للمسافر', en: 'New B2B Booking Engine' }) }}</h3>

@@ -335,3 +335,58 @@ button.bg-amber-400, a.bg-amber-400 {
 .ss-option.is-selected { font-weight: 700; color: #7A5104; }
 .ss-option.is-disabled { opacity: 0.45; cursor: default; }
 .ss-empty { padding: 0.8rem; font-size: 13px; color: #64748B; text-align: center; }
+
+/* ---- Phone: app-style layer ------------------------------------------- */
+/* WhatsApp action (green, the colour people recognise) */
+.btn-whatsapp {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-600 px-6 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-emerald-500;
+}
+
+/* Taps feel physical: no grey flash, a small press on every action */
+a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+.btn-primary:active, .btn-secondary:active, .btn-light:active, .btn-whatsapp:active { transform: scale(0.97); }
+
+@media (max-width: 767px) {
+  /* The bottom tab bar (64px + the home indicator) never covers the end of a page */
+  .has-tabbar { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .has-actionbar { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 639px) {
+  /* 16px text in fields so iOS does not zoom the page on focus */
+  .field, .ss-trigger, .ss-search input { font-size: 16px; }
+  .ss-option { padding-top: 0.75rem; padding-bottom: 0.75rem; font-size: 15px; }
+
+  /* Swipe rails: a grid becomes one row of cards that snap, with the next card peeking in */
+  .swipe-rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .swipe-rail::-webkit-scrollbar { display: none; }
+  .swipe-rail > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
+  .swipe-rail.is-narrow > * { flex-basis: 64%; }
+
+  /* Modals open as bottom sheets */
+  .phone-sheet-host { align-items: flex-end !important; padding: 0 !important; }
+  .phone-sheet {
+    max-height: 92vh;
+    border-radius: 1.5rem 1.5rem 0 0 !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: mSheetUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes mSheetUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-sheet { animation: none; }
+}

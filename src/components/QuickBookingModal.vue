@@ -1,6 +1,6 @@
 <template>
-  <div v-if="bookingStore.isModalOpen" v-dialog="bookingStore.closeBookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn">
-    <div class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl" @click.stop>
+  <div v-if="bookingStore.isModalOpen" v-dialog="bookingStore.closeBookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+    <div class="phone-sheet relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl" @click.stop>
       <!-- Modal Header -->
       <div class="flex items-start justify-between gap-4 px-6 sm:px-7 pt-6 pb-5 border-b border-slate-100">
         <div class="flex items-start gap-3 min-w-0">

@@ -1,5 +1,6 @@
 <template>
-  <div class="fixed bottom-6 left-6 rtl:left-6 rtl:right-auto z-40 flex items-center gap-3">
+  <!-- Tablets and desktops; on phones WhatsApp lives in the header and the "More" sheet -->
+  <div class="fixed bottom-6 left-6 rtl:left-6 rtl:right-auto z-40 hidden md:flex items-center gap-3">
     <!-- Popover message bubble -->
     <div class="hidden sm:flex items-center gap-2 bg-white text-slate-800 border border-slate-200 px-3.5 py-2 rounded-xl shadow-card text-[13px] font-bold">
       <span class="w-2 h-2 rounded-full bg-emerald-500"></span>

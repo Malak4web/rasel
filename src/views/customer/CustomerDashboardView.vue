@@ -27,9 +27,10 @@
           <!-- Back to public site -->
           <router-link
             to="/"
-            class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            :aria-label="langStore.t({ ar: 'الموقع العام', en: 'Main Website' })"
           >
-            <span>{{ langStore.t({ ar: 'الموقع العام', en: 'Main Website' }) }}</span>
+            <span class="max-sm:hidden">{{ langStore.t({ ar: 'الموقع العام', en: 'Main Website' }) }}</span>
             <AppIcon name="external" :size="14" />
           </router-link>
 
@@ -183,8 +184,53 @@
           </div>
         </div>
 
+        <!-- Phones: each booking is a card (the full table needs a wide screen) -->
+        <ul class="sm:hidden border-t border-slate-200 divide-y divide-slate-100">
+          <li v-for="booking in filteredAgentBookings" :key="booking.id" class="p-4 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-mono text-[13px] font-bold text-amber-700">{{ booking.id }}</div>
+                <div class="mt-0.5 font-bold text-slate-900 leading-snug">{{ booking.packageName }}</div>
+              </div>
+              <span
+                class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
+                :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'"
+              >
+                {{ bookingStatusLabel(booking.status) }}
+              </span>
+            </div>
+            <div class="text-[13px] text-slate-600">
+              {{ booking.leadPassenger }} · {{ booking.passengersCount }} {{ langStore.t({ ar: 'مسافرين', en: 'passengers' }) }} · {{ booking.travelDate }}
+            </div>
+            <dl class="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center">
+              <div>
+                <dt class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'سعر الجمهور', en: 'Public Price' }) }}</dt>
+                <dd class="mt-0.5 text-[13px] text-slate-400 line-through tabular">{{ booking.regularTotalKWD }}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'صافي الوكيل', en: 'Agent Net' }) }}</dt>
+                <dd class="mt-0.5 text-[13px] font-bold text-emerald-700 tabular">{{ booking.agentNetTotalKWD }}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'ربحك المباشر', en: 'Your Profit' }) }}</dt>
+                <dd class="mt-0.5 text-[13px] font-bold text-amber-700 tabular">+{{ booking.agentProfitKWD }}</dd>
+              </div>
+            </dl>
+            <button
+              @click="viewVoucher(booking)"
+              class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white h-11 text-[13px] font-bold text-slate-700"
+            >
+              <AppIcon name="ticket" :size="16" />
+              <span>{{ langStore.t({ ar: 'عرض القسيمة والفاتورة', en: 'View Voucher & Invoice' }) }}</span>
+            </button>
+          </li>
+          <li v-if="filteredAgentBookings.length === 0" class="py-12 px-4 text-center text-sm text-slate-500">
+            {{ langStore.t({ ar: 'لا توجد حجوزات مسجلة تطابق البحث حالياً. يمكنك إدخال حجز جديد عبر الزر أعلاه.', en: 'No bookings match your search. You can add a new booking using the button above.' }) }}
+          </li>
+        </ul>
+
         <!-- Bookings Table -->
-        <div class="overflow-x-auto border-t border-slate-200">
+        <div class="hidden sm:block overflow-x-auto border-t border-slate-200">
           <table class="w-full text-sm text-start text-slate-700">
             <thead class="bg-slate-50 text-[13px] text-slate-500">
               <tr class="border-b border-slate-200">
@@ -389,8 +435,8 @@
     </main>
 
     <!-- ==================== MODAL 1: NEW BOOKING ENGINE ==================== -->
-    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn">
-      <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl">
+    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+      <div class="phone-sheet relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-5 border-b border-slate-100">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'إدخال حجز فوري للمسافر', en: 'Instant Passenger Booking' }) }}</h3>
@@ -462,8 +508,8 @@
     </div>
 
     <!-- ==================== MODAL 2: OFFICIAL VOUCHER & INVOICE ==================== -->
-    <div v-if="showVoucherModal && activeVoucher" v-dialog="() => (showVoucherModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn">
-      <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl text-slate-900 printable-voucher">
+    <div v-if="showVoucherModal && activeVoucher" v-dialog="() => (showVoucherModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+      <div class="phone-sheet relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl text-slate-900 printable-voucher">
         <div class="flex items-center justify-between gap-4 px-6 pt-6 pb-5 border-b border-slate-100">
           <div class="flex items-center gap-3 min-w-0">
             <img src="/logo-on-light.png" alt="Raseel Travels" class="h-9 w-auto object-contain" />
@@ -542,8 +588,8 @@
     </div>
 
     <!-- ==================== MODAL 3: TOPUP WALLET REQUEST ==================== -->
-    <div v-if="showTopupModal" v-dialog="() => (showTopupModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn">
-      <div class="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl text-slate-900">
+    <div v-if="showTopupModal" v-dialog="() => (showTopupModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+      <div class="phone-sheet relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl text-slate-900">
         <div class="flex items-center justify-between gap-4 px-6 pt-6 pb-5 border-b border-slate-100">
           <h3 class="text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'شحن رصيد المحفظة الائتمانية', en: 'Top Up Credit Wallet' }) }}</h3>
           <button @click="showTopupModal = false" class="-me-2 p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors" :aria-label="langStore.t({ ar: 'إغلاق', en: 'Close' })"><AppIcon name="close" :size="20" /></button>

@@ -17,10 +17,10 @@
           v-reveal="i % 3"
           class="group lift flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden"
         >
-          <div class="relative aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden">
+          <div class="relative aspect-[16/10] sm:aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden">
             <img :src="offer.image" :alt="langStore.t(offer.title)" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 text-xs font-bold shadow-card">
-              {{ offer.discount }}
+            <span v-if="offer.discountPercent" class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 text-xs font-bold shadow-card tabular">
+              {{ langStore.t({ ar: 'خصم ' + offer.discountPercent + '%', en: offer.discountPercent + '% off' }) }}
             </span>
             <span class="absolute bottom-3 start-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-card">
               <AppIcon name="clock" :size="14" class="text-amber-600" />

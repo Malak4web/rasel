@@ -1,5 +1,5 @@
 <template>
-  <div :dir="langStore.isRtl ? 'rtl' : 'ltr'" class="min-h-screen flex flex-col bg-white text-slate-900">
+  <div :dir="langStore.isRtl ? 'rtl' : 'ltr'" class="min-h-screen flex flex-col bg-white text-slate-900" :class="showPublicChrome ? (hasActionBar ? 'has-actionbar' : 'has-tabbar') : ''">
     <!-- Public chrome is hidden on pages with their own header (login, dashboards) -->
     <Navbar v-if="showPublicChrome" />
     
@@ -10,9 +10,11 @@
     <Footer v-if="showPublicChrome" />
     <QuickBookingModal v-if="showPublicChrome" />
     <WhatsAppFloatingButton v-if="showPublicChrome" />
+    <!-- Phones: app-style bottom tabs (pages with their own bottom action bar hide them) -->
+    <MobileTabBar v-if="showPublicChrome" :hidden="hasActionBar" />
 
     <!-- Toasts (stacked above the WhatsApp button when it is shown) -->
-    <div data-testid="toast-stack" :class="showPublicChrome ? 'bottom-24' : 'bottom-6'" class="fixed left-6 z-50 flex flex-col gap-3 pointer-events-none max-w-md w-[92vw] sm:w-96">
+    <div data-testid="toast-stack" :class="showPublicChrome ? 'bottom-[calc(84px+env(safe-area-inset-bottom))] md:bottom-24' : 'bottom-6'" class="fixed left-4 sm:left-6 z-50 flex flex-col gap-3 pointer-events-none max-w-md w-[92vw] sm:w-96">
       <transition-group
         enter-active-class="transform transition ease-out duration-300"
         enter-from-class="translate-y-4 opacity-0 scale-95"
@@ -61,6 +63,7 @@ import Navbar from './components/Navbar.vue'
 import Footer from './components/Footer.vue'
 import QuickBookingModal from './components/QuickBookingModal.vue'
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton.vue'
+import MobileTabBar from './components/MobileTabBar.vue'
 
 const route = useRoute()
 const langStore = useLanguageStore()
@@ -72,6 +75,8 @@ const toastTone = { success: 'bg-emerald-50 text-emerald-600', error: 'bg-red-50
 const toastIcon = { success: 'check-circle', error: 'alert', warning: 'info', info: 'info' }
 
 const showPublicChrome = computed(() => route.meta.layout !== 'app')
+// Package details carry their own sticky booking bar on phones instead of the tabs
+const hasActionBar = computed(() => route.name === 'PackageDetail')
 
 // Pages with their own layout take the title from the route; switching language re-titles them right away
 // (public pages get their title from the SEO settings on navigation)

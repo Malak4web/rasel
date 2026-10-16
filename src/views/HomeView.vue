@@ -2,7 +2,7 @@
   <div class="pb-24">
     <!-- ============ HERO ============ -->
     <section>
-      <div class="hero-frame relative h-[clamp(560px,78vh,780px)] overflow-hidden bg-slate-900">
+      <div class="hero-frame relative h-[540px] sm:h-[clamp(560px,78vh,780px)] overflow-hidden bg-slate-900">
         <!-- The beach photo at full resolution with only its sea moving: a box with the photo's exact
              aspect covers the hero (like object-cover), the sharp still fills it, and a seamless 8s
              loop of the sea band alone sits over the same rows of the photo, so sky and sand stay
@@ -33,9 +33,9 @@
         </div>
         <!-- Legibility shade on the reading side only -->
         <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
-        <HeroFlight box-class="top-[14%] end-[2%] w-[30%] h-[50%] 2xl:w-[34%]" />
+        <HeroFlight box-class="top-[14%] right-[2%] w-[30%] h-[50%] 2xl:w-[34%]" />
 
-        <div class="wrap relative h-full flex flex-col justify-center pb-28">
+        <div class="wrap relative h-full flex flex-col justify-center md:rtl:items-end pb-20 sm:pb-28">
           <div class="max-w-3xl hero-in">
           <h1 class="text-[2.35rem] leading-[1.25] sm:text-5xl sm:leading-[1.2] lg:text-[3.6rem] lg:leading-[1.18] font-extrabold text-white">
             {{ langStore.t({ ar: 'السفر ليس مجرد تذكرة..', en: 'Travel is More Than Just a Ticket..' }) }}
@@ -49,7 +49,7 @@
             }) }}
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-8 flex flex-wrap items-center gap-3 max-sm:*:w-full">
             <button @click="bookingStore.openBookingModal()" class="btn-primary">
               {{ langStore.t({ ar: 'استكشف الباقات واحجز الآن', en: 'Explore & Book Now' }) }}
             </button>
@@ -61,7 +61,7 @@
           </div>
         </div>
 
-        <p class="absolute bottom-24 end-4 sm:end-6 lg:end-10 xl:end-14 2xl:end-20 text-[13px] font-medium text-white/80 hidden md:block">
+        <p class="absolute bottom-24 right-4 sm:right-6 lg:right-10 xl:right-14 2xl:right-20 text-[13px] font-medium text-white/80 hidden md:block">
           {{ langStore.t({ ar: 'شركة رسيل للسياحة والسفر – من الكويت إلى العالم', en: 'Raseel Travels & Tours – From Kuwait to the World' }) }}
         </p>
       </div>
@@ -116,7 +116,7 @@
     </section>
 
     <!-- ============ FEATURED PACKAGES ============ -->
-    <section class="wrap pt-20">
+    <section class="wrap pt-12 md:pt-20">
       <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
         <div>
           <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
@@ -130,7 +130,8 @@
         </router-link>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Phones: one swipeable row with the next card peeking in -->
+      <div class="swipe-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <article
           v-for="(pkg, i) in featuredPackages"
           :key="pkg.id"
@@ -201,7 +202,7 @@
     </section>
 
     <!-- ============ DESTINATIONS ============ -->
-    <section v-if="destinationsData.length" class="wrap pt-24">
+    <section v-if="destinationsData.length" class="wrap pt-14 md:pt-24">
       <div v-reveal class="mb-8">
         <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
           {{ langStore.t({ ar: 'اكتشف أجمل بقاع العالم مع رسيل', en: 'Discover the World’s Finest Spots' }) }}
@@ -209,20 +210,20 @@
         <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'وجهاتنا السياحية', en: 'Destinations' }) }}</p>
       </div>
 
-      <div v-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-4 lg:h-[560px] 2xl:h-[640px]">
+      <div v-reveal class="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 sm:gap-4 lg:h-[560px] 2xl:h-[640px]">
         <router-link
           v-for="(dest, i) in destinationsData.slice(0, 5)"
           :key="dest.id"
           to="/destinations"
-          class="group relative rounded-2xl overflow-hidden bg-slate-200 min-h-[220px]"
-          :class="i === 0 ? 'lg:col-span-2 lg:row-span-2' : (i === 3 && destinationsData.length === 4 ? 'lg:col-span-2' : '')"
+          class="group relative rounded-2xl overflow-hidden bg-slate-200 min-h-[168px] sm:min-h-[220px]"
+          :class="i === 0 ? 'col-span-2 lg:row-span-2 max-sm:min-h-[230px]' : (i === 3 && destinationsData.length === 4 ? 'col-span-2' : '')"
         >
           <img :src="dest.image" :alt="langStore.t(dest.name)" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div class="absolute inset-0 tile-shade" aria-hidden="true"></div>
-          <div class="absolute bottom-0 inset-x-0 p-5 text-white">
-            <h3 class="font-extrabold" :class="i === 0 ? 'text-3xl' : 'text-xl'">{{ langStore.t(dest.name) }}</h3>
+          <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white">
+            <h3 class="font-extrabold" :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'">{{ langStore.t(dest.name) }}</h3>
             <p v-if="i === 0" class="mt-1.5 text-sm text-white/85 line-clamp-2 max-w-md">{{ langStore.t(dest.description) }}</p>
-            <span class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-bold text-white/90">
+            <span class="mt-1.5 sm:mt-2 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-white/90">
               {{ dest.count }} {{ langStore.t({ ar: 'باقات متاحة', en: 'Packages Available' }) }}
               <AppIcon name="arrow" :size="15" flip />
             </span>
@@ -232,9 +233,9 @@
     </section>
 
     <!-- ============ B2B ============ -->
-    <section class="wrap pt-24">
+    <section class="wrap pt-14 md:pt-24">
       <div v-reveal class="aurora grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden bg-amber-50 border border-amber-100" style="--aurora-opacity: 0.45">
-        <div class="p-8 sm:p-12 space-y-5">
+        <div class="p-6 sm:p-12 space-y-5">
           <div>
             <h2 class="text-2xl sm:text-[2rem] font-extrabold leading-tight text-slate-900">
               {{ langStore.t({ ar: 'هل أنت مكتب أو وكالة سياحية؟ انضم لشبكة وكلاء رسيل', en: 'Are You a Travel Agency? Join Raseel B2B Network' }) }}
@@ -282,7 +283,7 @@
     </section>
 
     <!-- ============ VALUES ============ -->
-    <section class="wrap pt-24">
+    <section class="wrap pt-14 md:pt-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div v-reveal class="lg:col-span-4">
           <h2 class="text-2xl sm:text-[2rem] font-extrabold leading-tight text-slate-900">
@@ -323,7 +324,7 @@
     </section>
 
     <!-- ============ REVIEWS ============ -->
-    <section v-if="reviewsData.length" class="wrap pt-24">
+    <section v-if="reviewsData.length" class="wrap pt-14 md:pt-24">
       <div v-reveal class="mb-8">
         <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
           {{ langStore.t({ ar: 'ماذا يقول عملاؤنا في الكويت والخليج؟', en: 'What Our Travelers Say' }) }}
@@ -331,7 +332,7 @@
         <p class="mt-1.5 text-slate-500">{{ langStore.t({ ar: 'آراء وتجارب العملاء', en: 'Customer Testimonials' }) }}</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="swipe-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <figure v-for="(rev, i) in reviewsData" :key="rev.id" v-reveal="i % 3" class="lift flex flex-col rounded-2xl bg-slate-50 border border-transparent p-6">
           <div class="flex gap-0.5 text-gold" :aria-label="langStore.t({ ar: '5 من 5', en: '5 of 5' })">
             <AppIcon v-for="s in 5" :key="s" name="star" :size="17" class="fill-current" />
@@ -352,8 +353,8 @@
     </section>
 
     <!-- ============ CLOSING CTA ============ -->
-    <section class="wrap pt-24">
-      <div v-reveal class="aurora rounded-3xl bg-slate-900 px-8 py-10 sm:px-12 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8" style="--aurora-opacity: 0.28">
+    <section class="wrap pt-14 md:pt-24">
+      <div v-reveal class="aurora rounded-3xl bg-slate-900 px-6 py-9 sm:px-12 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8" style="--aurora-opacity: 0.28">
         <div class="text-center md:text-start">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
             {{ langStore.t({ ar: 'جاهز لبدء مغامرتك القادمة؟', en: 'Ready for Your Next Journey?' }) }}
@@ -475,11 +476,9 @@ const values = [
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
-/* Shade only where the text sits, so the photo stays bright elsewhere */
+/* Shade only where the text sits (the start of the photo on the left in both languages, so the sea
+   and the plane on the right stay bright) */
 .hero-shade {
-  background: linear-gradient(to left, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
-}
-:global([dir="ltr"] .hero-shade) {
   background: linear-gradient(to right, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
 }
 /* Opening: headline then search settle in once on load */
@@ -490,7 +489,7 @@ const values = [
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 767px) {
-  .hero-shade, :global([dir="ltr"] .hero-shade) {
+  .hero-shade {
     background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.7) 55%, rgba(15, 23, 42, 0.45) 100%);
   }
 }

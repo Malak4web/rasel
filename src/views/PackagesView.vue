@@ -24,6 +24,23 @@
             </select>
           </div>
 
+          <!-- Phones: destination stays visible; duration, price and sorting fold behind one button -->
+          <button
+            type="button"
+            class="sm:hidden -mt-1 flex items-center justify-between gap-2 h-11 px-4 rounded-xl bg-slate-50 text-sm font-bold text-slate-800"
+            :aria-expanded="moreFilters"
+            aria-controls="packages-more-filters"
+            @click="moreFilters = !moreFilters"
+          >
+            <span class="flex items-center gap-2">
+              <AppIcon name="filter" :size="16" class="text-amber-600" />
+              {{ langStore.t({ ar: 'المدة والسعر والترتيب', en: 'Duration, price & sort' }) }}
+              <span v-if="extraFiltersActive" class="h-5 min-w-5 px-1.5 rounded-full bg-amber-400 text-slate-900 text-[11px] flex items-center justify-center tabular">{{ extraFiltersActive }}</span>
+            </span>
+            <AppIcon name="chevron" :size="18" class="text-slate-400 transition-transform" :class="moreFilters ? '-rotate-90' : 'rotate-90'" />
+          </button>
+
+          <div id="packages-more-filters" class="contents" :class="moreFilters ? '' : 'max-sm:!hidden'">
           <div>
             <label for="packages-field-2" class="field-label flex items-center gap-1.5">
               <AppIcon name="clock" :size="15" class="text-amber-600" /> {{ langStore.t({ ar: 'المدة بالأيام', en: 'Duration' }) }}
@@ -53,12 +70,13 @@
               <option value="rating">{{ langStore.t({ ar: 'الأعلى تقييماً', en: 'Highest Rated' }) }}</option>
             </select>
           </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Results -->
-    <section class="wrap pt-10">
+    <section class="wrap pt-6 sm:pt-10">
       <div class="flex items-center justify-between gap-3 mb-6 text-sm text-slate-600">
         <div>
           {{ langStore.t({ ar: 'عدد البرامج المطابقة:', en: 'Matching Packages:' }) }}
@@ -77,7 +95,7 @@
           v-reveal="i % 3"
           class="group lift flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden"
         >
-          <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="relative block aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden" :aria-label="langStore.t(pkg.title)">
+          <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="relative block aspect-[16/10] sm:aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden" :aria-label="langStore.t(pkg.title)">
             <img
               :src="pkg.coverImage"
               :alt="langStore.t(pkg.title)"
@@ -146,7 +164,7 @@
 
 <script setup>
 import PageHero from '../components/ui/PageHero.vue'
-import { reactive, computed, onMounted, watch } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
@@ -176,6 +194,13 @@ watch(filters, () => router.replace({ query: filtersToQuery(filters) }), { deep:
 watch(() => route.query, (q) => Object.assign(filters, filtersFromQuery(q)))
 
 const resetFilters = () => Object.assign(filters, defaultFilters())
+
+// Phones fold duration, price and sorting behind one button that counts the ones in use
+const moreFilters = ref(false)
+const extraFiltersActive = computed(() => {
+  const d = defaultFilters()
+  return ['duration', 'maxPrice', 'sort'].filter(k => filters[k] !== d[k]).length
+})
 
 const filteredPackages = computed(() => filterPackages(packagesStore.packages, filters))
 </script>

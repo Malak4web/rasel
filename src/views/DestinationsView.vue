@@ -13,12 +13,12 @@
       <section
         v-for="(dest, dIdx) in destinationsData"
         :key="dest.id"
-        class="pt-16 mt-16 border-t border-slate-200 first:border-t-0 first:mt-0"
+        class="pt-10 mt-10 sm:pt-16 sm:mt-16 border-t border-slate-200 first:border-t-0 first:mt-0"
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div
             v-reveal
-            class="lg:col-span-6 xl:col-span-5 h-72 sm:h-80 2xl:h-96 rounded-3xl overflow-hidden bg-slate-200 group"
+            class="lg:col-span-6 xl:col-span-5 h-56 sm:h-80 2xl:h-96 rounded-3xl overflow-hidden bg-slate-200 group"
             :class="dIdx % 2 === 1 ? 'lg:order-2' : ''"
           >
             <img :src="dest.image" :alt="langStore.t(dest.name)" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -36,7 +36,7 @@
               {{ langStore.t(dest.description) }}
             </p>
 
-            <div class="mt-6">
+            <div v-if="dest.popularCities?.length" class="mt-6">
               <div class="text-sm font-bold text-slate-900 mb-2.5">
                 {{ langStore.t({ ar: 'أبرز المدن والمناطق:', en: 'Popular Cities & Spots:' }) }}
               </div>

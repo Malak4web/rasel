@@ -70,7 +70,8 @@
       </section>
 
       <!-- Contact details, map and hours -->
-      <aside class="lg:col-span-5 space-y-8">
+      <!-- Phones: call, WhatsApp and address come before the form -->
+      <aside class="lg:col-span-5 space-y-8 max-lg:order-first">
         <ul class="divide-y divide-slate-200 border-y border-slate-200">
           <li v-reveal class="py-5 flex items-start gap-4">
             <span class="h-11 w-11 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
