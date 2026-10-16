@@ -183,7 +183,7 @@ const whatsAppUrl = computed(() => 'https://wa.me/' + companyInfo.whatsapp.repla
   border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.tab-label { font-size: 11px; font-weight: 700; line-height: 1; }
+.tab-label { font-size: 12px; font-weight: 700; line-height: 1; }
 .tab.is-active { color: #0F172A; }
 .tab.is-active .tab-icon { background: #FFEFC6; color: #7A5104; }
 .tab:active .tab-icon { transform: scale(0.9); }

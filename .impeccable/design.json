@@ -473,9 +473,9 @@
         "purpose": "Decorative white plane with a dotted gold contrail looping inside hero photos; hidden below md and under reduced motion."
       },
       {
-        "name": "hero-sea",
-        "value": "2560px still + 2048x544 sea-band video (8s seamless loop, 20fps) placed on the photo rows 43.03%-83.05% inside an aspect-locked cover box, inside the ken-burns wrapper (scale 1.06, 40s)",
-        "purpose": "Home hero: only the sea band of the beach photo moves, at full sharpness; the still shows alone under reduced motion."
+        "name": "hero-footage",
+        "value": "Real 4K sunset-waves footage (Mixkit 44496), seamless 7.09s loop: 2560x1440 on tablets/desktops, 1080x1496 portrait crop on phones, inside the ken-burns wrapper (scale 1.06, 40s); mirrored in Arabic",
+        "purpose": "Home hero opening shot; poster is the first frame and shows alone under reduced motion."
       },
       {
         "name": "aurora",

@@ -390,3 +390,13 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; 
 @media (prefers-reduced-motion: reduce) {
   .phone-sheet { animation: none; }
 }
+
+/* Phone type scale. Tajawal sets small on screen, so below 640px the small steps go up one notch:
+   meta and badges never drop under 13px, secondary text reads at 14px, body at 15px. Headings get
+   their own phone sizes in the markup. */
+@media (max-width: 639px) {
+  .text-\[11px\] { font-size: 12px; }
+  .text-xs { font-size: 13px; line-height: 1.15rem; }
+  .text-\[13px\] { font-size: 14px; }
+  .text-sm { font-size: 15px; line-height: 1.4rem; }
+}

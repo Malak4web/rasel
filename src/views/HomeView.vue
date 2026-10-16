@@ -2,34 +2,26 @@
   <div class="pb-24">
     <!-- ============ HERO ============ -->
     <section>
-      <div class="hero-frame relative h-[540px] sm:h-[clamp(560px,78vh,780px)] overflow-hidden bg-slate-900">
-        <!-- The beach photo at full resolution with only its sea moving: a box with the photo's exact
-             aspect covers the hero (like object-cover), the sharp still fills it, and a seamless 8s
-             loop of the sea band alone sits over the same rows of the photo, so sky and sand stay
-             crisp and the band's edges blend into the still. A slow endless ken-burns zoom moves the
-             whole box. Under reduced motion only the still shows. -->
+      <div class="relative h-[540px] sm:h-[clamp(560px,78vh,780px)] overflow-hidden bg-slate-900">
+        <!-- Real 4K sunset footage of waves on a beach (Mixkit 44496), a seamless 7s loop under the slow
+             ken-burns zoom: 2560px wide on tablets and desktops, a sharp portrait crop on phones. The
+             poster is its first frame; under reduced motion only the poster shows. In Arabic the frame is
+             mirrored (owner request). -->
         <div class="absolute inset-0 ken-burns">
-          <div class="hero-cover">
-            <img
-              src="/media/hero-sea-2560.jpg"
-              alt=""
-              class="absolute inset-0 w-full h-full"
-              fetchpriority="high"
-              decoding="async"
-            />
-            <video
-              v-if="!prefersReducedMotion"
-              class="hero-sea-band"
-              src="/media/hero-sea-band.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
-              disablepictureinpicture
-              aria-hidden="true"
-            ></video>
-          </div>
+          <video
+            v-if="!prefersReducedMotion"
+            class="hero-media"
+            :src="heroMedia.video"
+            :poster="heroMedia.poster"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+            aria-hidden="true"
+          ></video>
+          <img v-else :src="heroMedia.poster" alt="" class="hero-media" fetchpriority="high" />
         </div>
         <!-- Legibility shade on the reading side only -->
         <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
@@ -37,12 +29,12 @@
 
         <div class="wrap relative h-full flex flex-col justify-center pb-20 sm:pb-28">
           <div class="max-w-3xl hero-in">
-          <h1 class="text-[2.35rem] leading-[1.25] sm:text-5xl sm:leading-[1.2] lg:text-[3.6rem] lg:leading-[1.18] font-extrabold text-white">
+          <h1 class="text-[2rem] leading-[1.3] sm:text-5xl sm:leading-[1.2] lg:text-[3.6rem] lg:leading-[1.18] font-extrabold text-white">
             {{ langStore.t({ ar: 'السفر ليس مجرد تذكرة..', en: 'Travel is More Than Just a Ticket..' }) }}
             <span class="block text-gold mt-1">{{ langStore.t({ ar: 'بل تجربة حياة استثنائية لا تُنسى', en: 'It’s a Lifetime Experience' }) }}</span>
           </h1>
 
-          <p class="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+          <p class="mt-4 sm:mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
             {{ langStore.t({
               ar: 'نصمم لك رحلات سياحية متكاملة بعناية فائقة تجمع بين الراحة، الشفافية، والتخطيط الدقيق. من أول اتصال وحتى عودتك بسلام، نحن معك في كل خطوة.',
               en: 'Crafted travel packages offering comfort, transparent pricing, and meticulous planning. From your first call to your safe return home, we stand by you.'
@@ -392,6 +384,11 @@ import { DURATION_OPTIONS, filtersToQuery } from '../utils/packageFilters'
 import HeroFlight from '../components/ui/HeroFlight.vue'
 
 // The hero sea video only plays when the visitor has not asked for reduced motion
+// Phones get the portrait crop (a third of the pixels, sharp at 3x); everything wider the 2560px loop
+const isPhone = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 639px)').matches
+const heroMedia = isPhone
+  ? { video: '/media/hero-beach-phone.mp4', poster: '/media/hero-beach-phone-poster.jpg' }
+  : { video: '/media/hero-beach-2560.mp4', poster: '/media/hero-beach-poster.jpg' }
 const prefersReducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 const langStore = useLanguageStore()
@@ -455,30 +452,9 @@ const values = [
 </script>
 
 <style scoped>
-/* Cover box with the photo's exact aspect (3000x1994), centred and covering the hero */
-.hero-frame { container-type: size; }
-.hero-cover {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(100cqw, calc(100cqh * 3000 / 1994));
-  aspect-ratio: 3000 / 1994;
-  transform: translate(-50%, -50%);
-}
-/* Arabic: the photo (still and sea band together) is mirrored so the sea sits on the left, away
-   from the right-aligned copy; English keeps the original with the sea on the right */
-:global([dir="rtl"] .hero-cover) { transform: translate(-50%, -50%) scaleX(-1); }
-/* The moving sea: rows 858-1656 of the 3000x1994 source; soft edges hide any seam */
-.hero-sea-band {
-  position: absolute;
-  left: 0;
-  top: 43.03%;
-  width: 100%;
-  height: 40.02%;
-  object-fit: fill;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
-}
+.hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Arabic: the footage is mirrored (owner request); English shows it as shot */
+:global([dir="rtl"] .hero-media) { transform: scaleX(-1); }
 /* Shade only where the text sits: the start side (right in Arabic, left in English), so the sea
    and the plane on the other side stay bright */
 .hero-shade {
@@ -496,7 +472,7 @@ const values = [
 }
 @media (max-width: 767px) {
   .hero-shade, :global([dir="ltr"] .hero-shade) {
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.7) 55%, rgba(15, 23, 42, 0.45) 100%);
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.48) 45%, rgba(15, 23, 42, 0.22) 100%);
   }
 }
 .tile-shade {

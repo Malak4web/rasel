@@ -46,7 +46,7 @@
           <span v-if="pkg.badge" class="inline-block px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-card">
             {{ langStore.t(pkg.badge) }}
           </span>
-          <h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+          <h1 class="mt-3 text-[1.75rem] sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
             {{ packageTitleString }}
           </h1>
           <p class="mt-3 text-[15px] sm:text-base text-white/85 leading-relaxed max-w-2xl line-clamp-3">
@@ -247,7 +247,7 @@
           <div class="pb-5 border-b border-slate-100">
             <div class="text-[13px] text-slate-500">{{ langStore.t({ ar: 'السعر للشخص في غرفة مزدوجة', en: 'Price per person in double room' }) }}</div>
             <div class="mt-1 flex flex-wrap items-baseline gap-2">
-              <span class="text-3xl font-extrabold text-slate-900 tabular">{{ pkg.priceKWD }}</span>
+              <span class="text-[1.75rem] sm:text-3xl font-extrabold text-slate-900 tabular">{{ pkg.priceKWD }}</span>
               <span class="text-sm font-bold text-slate-700">{{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
               <span class="text-xs text-slate-400 tabular">({{ pkg.priceUSD }} $ / {{ pkg.priceEGP }} {{ langStore.t({ ar: 'ج.م', en: 'EGP' }) }})</span>
             </div>
