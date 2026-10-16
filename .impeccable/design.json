@@ -415,7 +415,17 @@
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All movement: button rise, card lift, sheen, tint fill, reveal, hero entrance."
+        "purpose": "All movement: button rise, card lift, sheen, tint fill, reveal, hero entrance, dropdown panel."
+      },
+      {
+        "name": "travel-gradient",
+        "value": "background-position 0% to 100% of a 260% gradient, ease-in-out, infinite alternate; 7s primary (2.4s on hover), 8s light",
+        "purpose": "Drifting brand gradient on every button (owner request)."
+      },
+      {
+        "name": "travel-gradient-border",
+        "value": "same drift on the border-box layer, 8s",
+        "purpose": "Moving gold-to-navy border of the secondary button."
       },
       {
         "name": "color",
@@ -460,7 +470,17 @@
       {
         "name": "ken-burns",
         "value": "scale 1 to 1.08, 24s alternate",
-        "purpose": "Home hero photograph and PageHero photographs only."
+        "purpose": "Every hero and background photograph on public pages: home hero, PageHero, home B2B panel, About story, B2B registration, login, blog post, package detail."
+      },
+      {
+        "name": "hero-flight",
+        "value": "SMIL animateMotion along a curved route, ~64% flight then rest; 14s home hero, 16s PageHero",
+        "purpose": "Decorative white plane with a dashed gold contrail across hero photos."
+      },
+      {
+        "name": "scroll-flight",
+        "value": "width / inset-inline-start 0.15s linear, driven by scroll progress",
+        "purpose": "Reading-progress route and gold plane along the header's bottom edge."
       },
       {
         "name": "aurora",
@@ -473,6 +493,11 @@
         "purpose": "Modals, drawers, admin tabs, mobile menu."
       },
       {
+        "name": "dropdown-in",
+        "value": "0.16s, 4px rise",
+        "purpose": "v-searchable panel."
+      },
+      {
         "name": "toast",
         "value": "enter 300ms ease-out translate-y-4 scale-95; leave 200ms",
         "purpose": "Toast stack."
@@ -480,7 +505,7 @@
       {
         "name": "reduced-motion",
         "value": "all animation and transition durations 0.01ms",
-        "purpose": "prefers-reduced-motion: reduce, site-wide; v-reveal disables itself."
+        "purpose": "prefers-reduced-motion: reduce, site-wide; button gradients come to rest, HeroFlight is hidden, v-reveal disables itself."
       }
     ],
     "breakpoints": [
@@ -511,25 +536,25 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Every primary action; logo gold with navy text, sheen and 1px rise on hover.",
+      "description": "Every primary action; a drifting gold brand gradient with navy text; faster drift, sheen and 1px rise on hover.",
       "html": "<button class=\"ds-btn-primary\">احجز الآن</button>",
-      "css": ".ds-btn-primary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; background-color: #FFC048; box-shadow: 0 1px 2px rgba(15,23,42,0.1), 0 8px 18px -10px rgba(214,148,20,0.6); cursor: pointer; transition: background-color 0.3s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease; } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%); transform: translateX(-110%); transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background-color: #F5AD22; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15,23,42,0.12), 0 14px 26px -12px rgba(214,148,20,0.7); } .ds-btn-primary:hover::after { transform: translateX(110%); } .ds-btn-primary:active { transform: translateY(0); background-color: #E9A21F; } .ds-btn-primary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 12px; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; background-color: #FFC048; background-image: linear-gradient(110deg, #FFC048 0%, #FFD98A 22%, #F5AD22 48%, #FFC048 72%, #FFE09B 100%); background-size: 260% 100%; animation: dsTravel 7s ease-in-out infinite alternate; box-shadow: 0 1px 2px rgba(15,23,42,0.1), 0 8px 18px -10px rgba(214,148,20,0.6); cursor: pointer; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease, filter 0.25s ease; } @keyframes dsTravel { from { background-position: 0% 50%; } to { background-position: 100% 50%; } } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%); transform: translateX(-110%); transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { animation-duration: 2.4s; filter: saturate(1.08); transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15,23,42,0.12), 0 14px 26px -12px rgba(214,148,20,0.7); } .ds-btn-primary:hover::after { transform: translateX(110%); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-primary { animation: none; } }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary action on white; slate border, gold-mist tint fills from the start side on hover.",
+      "description": "Secondary action on white; white face inside a moving gold-to-navy gradient border, gold-mist tint fills from the start side on hover.",
       "html": "<button class=\"ds-btn-secondary\">التفاصيل</button>",
-      "css": ".ds-btn-secondary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #1E293B; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary:hover { border-color: #FFD272; color: #0F172A; transform: translateY(-1px); } .ds-btn-secondary:hover::before { transform: scaleX(1); } .ds-btn-secondary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 1.5px solid transparent; border-radius: 12px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(110deg, #FFC048, #0F172A 30%, #FFD272 55%, #0F172A 80%, #FFC048) border-box; background-size: 100% 100%, 260% 100%; animation: dsTravelBorder 8s ease-in-out infinite alternate; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #1E293B; cursor: pointer; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } @keyframes dsTravelBorder { from { background-position: 0 0, 0% 50%; } to { background-position: 0 0, 100% 50%; } } .ds-btn-secondary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary:hover { border-color: #FFD272; color: #0F172A; transform: translateY(-1px); } .ds-btn-secondary:hover::before { transform: scaleX(1); } .ds-btn-secondary:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-secondary { animation: none; } }"
     },
     {
       "name": "Light Button",
       "kind": "button",
       "refersTo": "button-light",
-      "description": "Secondary action on a photo or navy band.",
+      "description": "Secondary action on a photo or navy band; white with a faint gold haze drifting across.",
       "html": "<div style=\"background:#0F172A;padding:24px;border-radius:18px\"><button class=\"ds-btn-light\">بوابة الوكلاء B2B</button></div>",
-      "css": ".ds-btn-light { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background: #FFFFFF; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; cursor: pointer; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light:hover { color: #0F172A; transform: translateY(-1px); } .ds-btn-light:hover::before { transform: scaleX(1); } .ds-btn-light:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; }"
+      "css": ".ds-btn-light { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background-color: #FFFFFF; background-image: linear-gradient(110deg, #FFFFFF 0%, #FFF3D6 35%, #FFFFFF 60%, #FFECC2 85%, #FFFFFF 100%); background-size: 260% 100%; animation: dsTravelLight 8s ease-in-out infinite alternate; padding: 14px 24px; font: 700 15px/1.4 Tajawal, system-ui, sans-serif; color: #0F172A; cursor: pointer; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } @keyframes dsTravelLight { from { background-position: 0% 50%; } to { background-position: 100% 50%; } } .ds-btn-light::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFF8E7; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light:hover { color: #0F172A; transform: translateY(-1px); } .ds-btn-light:hover::before { transform: scaleX(1); } .ds-btn-light:focus-visible { outline: 2px solid #0F172A; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-light { animation: none; } }"
     },
     {
       "name": "Field",
@@ -538,6 +563,14 @@
       "description": "Text input, select or textarea with a linked bold label; deep-gold border and soft gold ring on focus.",
       "html": "<div dir=\"rtl\"><label for=\"ds-f1\" class=\"ds-field-label\">الاسم الكامل</label><input id=\"ds-f1\" class=\"ds-field\" placeholder=\"اكتب اسمك\" /></div>",
       "css": ".ds-field-label { display: block; margin-bottom: 6px; font: 700 13px/1.4 Tajawal, system-ui, sans-serif; color: #334155; } .ds-field { width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 12px 16px; font: 400 15px/1.5 Tajawal, system-ui, sans-serif; color: #0F172A; caret-color: #9A6605; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-field::placeholder { color: #94A3B8; } .ds-field:hover { border-color: #94A3B8; } .ds-field:focus { outline: none; border-color: #9A6605; box-shadow: 0 0 0 4px rgba(255,192,72,0.3); }"
+    },
+    {
+      "name": "Searchable Select",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "v-searchable over a native select: field-styled trigger, popup with a search box and a listbox; selected option bold deep gold.",
+      "html": "<div dir=\"rtl\" class=\"ds-ss\"><button type=\"button\" class=\"ds-ss-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"true\"><span>شرم الشيخ</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button><div class=\"ds-ss-panel\"><div class=\"ds-ss-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15z\"/><path d=\"M16 16l5 5\"/></svg><input type=\"search\" placeholder=\"ابحث…\" aria-label=\"ابحث\" /></div><ul class=\"ds-ss-list\" role=\"listbox\"><li class=\"ds-ss-opt is-selected\" role=\"option\" aria-selected=\"true\">شرم الشيخ</li><li class=\"ds-ss-opt is-active\" role=\"option\" aria-selected=\"false\">إسطنبول</li><li class=\"ds-ss-opt\" role=\"option\" aria-selected=\"false\">دبي</li></ul></div></div>",
+      "css": ".ds-ss { position: relative; max-width: 320px; font-family: Tajawal, system-ui, sans-serif; } .ds-ss-trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 12px 16px; font: 400 15px/1.5 Tajawal, system-ui, sans-serif; color: #0F172A; text-align: start; cursor: pointer; transition: border-color 0.15s ease; } .ds-ss-trigger svg { opacity: 0.55; transform: rotate(180deg); transition: transform 0.2s ease; } .ds-ss-trigger:hover { border-color: #94A3B8; } .ds-ss-trigger:focus-visible { outline: none; border-color: #9A6605; box-shadow: 0 0 0 4px rgba(255,192,72,0.3); } .ds-ss-panel { margin-top: 6px; min-width: 14rem; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; box-shadow: 0 2px 4px rgba(15,23,42,0.06), 0 18px 40px -16px rgba(15,23,42,0.28); overflow: hidden; color: #0F172A; } .ds-ss-search { display: flex; align-items: center; gap: 8px; padding: 0.6rem 0.8rem; border-bottom: 1px solid #F1F5F9; color: #94A3B8; } .ds-ss-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 14px Tajawal, system-ui, sans-serif; color: #0F172A; } .ds-ss-search input::placeholder { color: #94A3B8; } .ds-ss-list { max-height: 15rem; overflow-y: auto; padding: 0.35rem; margin: 0; list-style: none; } .ds-ss-opt { padding: 0.55rem 0.75rem; border-radius: 0.6rem; font-size: 14px; cursor: pointer; transition: background-color 0.15s ease; } .ds-ss-opt:hover, .ds-ss-opt.is-active { background: #FFF8E7; } .ds-ss-opt.is-selected { font-weight: 700; color: #7A5104; }"
     },
     {
       "name": "Public Navigation",
@@ -586,23 +619,32 @@
       "description": "Operate-mode navy sidebar rows; the active row is logo gold with navy bold text.",
       "html": "<nav class=\"ds-side\" dir=\"rtl\"><button class=\"ds-side-item is-active\" aria-current=\"page\">الحجوزات</button><button class=\"ds-side-item\">الباقات</button><button class=\"ds-side-item\">الوكلاء B2B</button></nav>",
       "css": ".ds-side { display: flex; flex-direction: column; gap: 2px; width: 288px; padding: 16px 12px; background: #0F172A; font: 400 13px/1.4 Tajawal, system-ui, sans-serif; } .ds-side-item { display: flex; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: #CBD5E1; text-align: start; font: inherit; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-side-item:hover { background: rgba(255,255,255,0.05); color: #FFFFFF; } .ds-side-item.is-active { background: #FFC048; color: #0F172A; font-weight: 700; } .ds-side-item:focus-visible { outline: 2px solid #FFC048; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hero Flight",
+      "kind": "custom",
+      "refersTo": "page-hero",
+      "description": "Decorative plane flying a curved route over a hero photo, drawing a dashed gold contrail; rests between flights, hidden under reduced motion.",
+      "html": "<div class=\"ds-hf\"><svg class=\"ds-hf-svg\" viewBox=\"0 0 800 320\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><path id=\"ds-hf-r\" d=\"M -30 300 C 90 260, 190 150, 310 125 S 490 60, 620 -20\"/><mask id=\"ds-hf-m\" maskUnits=\"userSpaceOnUse\"><path d=\"M -30 300 C 90 260, 190 150, 310 125 S 490 60, 620 -20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" pathLength=\"1\" stroke-dasharray=\"1 1\" stroke-dashoffset=\"1\"><animate attributeName=\"stroke-dashoffset\" values=\"1;0;0\" keyTimes=\"0;0.64;1\" dur=\"14s\" repeatCount=\"indefinite\"/></path></mask></defs><g mask=\"url(#ds-hf-m)\"><path d=\"M -30 300 C 90 260, 190 150, 310 125 S 490 60, 620 -20\" fill=\"none\" stroke=\"#FFC048\" stroke-opacity=\"0.85\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"2 13\"/></g><g><animateMotion dur=\"14s\" repeatCount=\"indefinite\" rotate=\"auto\" keyPoints=\"0;1;1\" keyTimes=\"0;0.64;1\" calcMode=\"linear\"><mpath href=\"#ds-hf-r\"/></animateMotion><g transform=\"translate(-26 -24) scale(2.1)\"><path d=\"M3 12.1 L9.5 11 L13.2 4.5 H15 L13.4 11 H19.2 C21.6 11 21.6 13 19.2 13 H13.4 L15 19.5 H13.2 L9.5 13 L3 11.9 Z\" fill=\"#FFFFFF\"/></g></g></svg></div>",
+      "css": ".ds-hf { position: relative; height: 320px; overflow: hidden; border-radius: 18px; background: linear-gradient(to top, rgba(15,23,42,0.9), rgba(15,23,42,0.45)), #475569; } .ds-hf-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(15,23,42,0.35)); } @media (prefers-reduced-motion: reduce) { .ds-hf-svg { display: none; } }"
     }
   ],
   "narrative": {
     "northStar": "The Well-Run Gulf Travel Desk",
-    "overview": "Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and small, quiet motion.\n\nThe system has two modes. Persuade (public pages) is airy and photographic, with scroll reveal, card lift, a slow zoom on the home hero and on every inner page's photo header, and at most one aurora light band per section. Operate (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.\n\nArabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner, and an earlier teal accent was replaced by the logo gold at the owner's request.",
+    "overview": "Raseel plays the Gulf travel-site convention straight (craft bar: Almosafer): a full-bleed real photograph with a strong search bar, white surfaces, and the logo's own two colours - navy ink and the logo gold, which carries every action. A family should recognise how it works at once. The difference is in the execution: careful Arabic typography, honest prices with aligned figures, a real person one tap away on WhatsApp, and motion that evokes travel: buttons whose brand gradient keeps drifting, slow-zooming photographs, and a small plane that flies across each hero and tracks reading progress under the header.\n\nThe system has two modes. Persuade (public pages) is airy and photographic, with drifting gradient buttons, scroll reveal, card lift, a slow zoom on every hero and background photograph, a plane flight across each hero, and at most one aurora light band per section. Operate (admin, customer dashboard, B2B portal) is the same tokens made dense and still: full-width tables, status chips, shared buttons and fields, colour transitions only.\n\nArabic (RTL) is the primary design and English (LTR) adapts to it. A retro paper/scrapbook world was tried and rejected by the owner, and an earlier teal accent was replaced by the logo gold at the owner's request.",
     "keyCharacteristics": [
       "White paper, navy ink, the logo gold for every action and highlight; text on gold is navy.",
       "Tajawal everywhere, extra-bold headings, bold labels, tabular figures for money.",
       "Full width, edge to edge, with responsive gutters; long text still keeps a measure.",
       "Real photography under navy legibility shades, on the home hero and on every inner page's header; drawn 1.75px line icons.",
       "Soft, offset, navy-tinted shadows; corners of 12 / 14 / 18px.",
-      "Motion is small, eased with `cubic-bezier(0.16, 1, 0.3, 1)`, and switched off under reduced motion."
+      "Motion evokes travel (drifting button gradients, photo zoom, hero and reading-progress flights), is eased with `cubic-bezier(0.16, 1, 0.3, 1)`, and is switched off under reduced motion.",
+      "Every dropdown is searchable (`v-searchable` over the native `<select>`)."
     ],
     "rules": [
       {
         "name": "The Logo Gold Rule",
-        "body": "Every action is the logo gold with navy text. No second action colour exists; secondary actions are white with a slate border.",
+        "body": "Every action is the logo gold with navy text. No second action colour exists; secondary actions are white, framed by a moving gold-to-navy gradient border.",
         "section": "colors"
       },
       {
@@ -632,7 +674,7 @@
       },
       {
         "name": "The Mirror Rule",
-        "body": "Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades and the secondary-button fill change direction under `[dir=\"ltr\"]`.",
+        "body": "Layout is written with logical properties (`start/end`, `ps/pe`, `ms/me`, `border-s`, `inset-inline`) so RTL is primary and LTR mirrors. Directional icons take `flip`; the hero and PageHero shades, the secondary/light button fill and the HeroFlight route change direction under `[dir=\"ltr\"]`, and the ScrollFlight plane always points toward the inline end.",
         "section": "layout"
       },
       {
@@ -652,20 +694,21 @@
       "Do wrap every page in `wrap` and keep long reading text at a measure.",
       "Do put text on gold in navy, use `amber-600` / `amber-700` for gold text and icons on white, and keep prices, phones and amounts tabular and `dir=\"ltr\"`.",
       "Do write layout with logical properties and pass `flip` to directional icons.",
-      "Do keep Persuade effects (`v-reveal`, `lift`, `ken-burns` on the home hero and PageHero photos only, one `aurora` per section) on public pages, and keep Operate surfaces dense and still with `transition-colors` only.",
+      "Do keep Persuade effects (`v-reveal`, `lift`, `ken-burns` on every hero and background photograph, `HeroFlight` in heroes, one `aurora` per section) on public pages, and keep Operate surfaces dense and still with `transition-colors` only.",
       "Do style Operate tables with a `slate-50` header at 13px meta slate and rows divided by `slate-100` with `slate-50` hover.",
+      "Do put `v-searchable` on every `<select>` rather than building a separate custom dropdown.",
       "Do give every icon-only button an `aria-label`, link every label to its control, and put `v-dialog` on every full-screen overlay; tests enforce all three.",
       "Do keep every string bilingual through `langStore.t({ ar, en })` or `tr()`."
     ],
     "donts": [
-      "Don't use gradients, except the navy legibility shades over photos, the gold aurora drift lights and the primary button's hover sheen.",
+      "Don't use gradients, except the navy legibility shades over photos, the gold aurora drift lights, the drifting brand gradients on buttons (gold fill, gold-to-navy border, gold haze) and the primary button's hover sheen.",
       "Don't use glass or `backdrop-blur`, coloured glow shadows, gradient text, pulsing or pinging dots, or `animate-bounce`.",
       "Don't use emoji as icons; use `AppIcon`.",
       "Don't put an eyebrow label above a heading.",
       "Don't reintroduce teal or any second accent colour; the brand is navy and the logo gold.",
       "Don't put white text on gold, or bright `#FFC048` text on white.",
       "Don't fill a section with a wall of identical white icon-tile cards; give one item emphasis, or use a list or split layout.",
-      "Don't use `aurora`, `ken-burns`, `PageHero` or `v-reveal` in admin, the customer dashboard or the B2B portal.",
+      "Don't use `aurora`, `ken-burns`, `PageHero`, `HeroFlight` or `v-reveal` in admin, the customer dashboard or the B2B portal.",
       "Don't use the legacy `glass-panel`, `glass-panel-gold`, `gold-gradient-text` or `gold-border-glow` helpers or the `brand` colour scale in new markup."
     ]
   }
