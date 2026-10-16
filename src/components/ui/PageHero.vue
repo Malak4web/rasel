@@ -8,7 +8,7 @@
       fetchpriority="high"
     />
     <div class="absolute inset-0 page-hero-shade" aria-hidden="true"></div>
-    <HeroFlight box-class="top-[10%] end-[3%] w-[34%] h-[62%]" :seconds="18" />
+    <HeroFlight box-class="top-[12%] end-[2%] w-[30%] h-[56%]" :seconds="18" />
 
     <div class="wrap relative py-14 sm:py-20 lg:py-24 min-h-[300px] sm:min-h-[360px] flex flex-col justify-end">
       <nav class="flex items-center gap-2 text-[13px] text-white/75" :aria-label="langStore.t({ ar: 'مسار الصفحة', en: 'Breadcrumb' })">

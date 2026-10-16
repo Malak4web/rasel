@@ -2,26 +2,38 @@
   <div class="pb-24">
     <!-- ============ HERO ============ -->
     <section>
-      <div class="relative h-[600px] sm:h-[660px] 2xl:h-[720px] overflow-hidden bg-slate-900">
-        <!-- The beach photo with its sea gently moving (a seamless 8s loop rendered from the same
-             photo), under a slow endless ken-burns zoom in and out. The poster is the still photo. -->
+      <div class="hero-frame relative h-[clamp(560px,78vh,780px)] overflow-hidden bg-slate-900">
+        <!-- The beach photo at full resolution with only its sea moving: a box with the photo's exact
+             aspect covers the hero (like object-cover), the sharp still fills it, and a seamless 8s
+             loop of the sea band alone sits over the same rows of the photo, so sky and sand stay
+             crisp and the band's edges blend into the still. A slow endless ken-burns zoom moves the
+             whole box. Under reduced motion only the still shows. -->
         <div class="absolute inset-0 ken-burns">
-          <video
-            class="absolute inset-0 w-full h-full object-cover"
-            src="/media/hero-sea.mp4"
-            poster="/media/hero-sea-poster.jpg"
-            :autoplay="!prefersReducedMotion"
-            muted
-            loop
-            playsinline
-            preload="auto"
-            disablepictureinpicture
-            aria-hidden="true"
-          ></video>
+          <div class="hero-cover">
+            <img
+              src="/media/hero-sea-2560.jpg"
+              alt=""
+              class="absolute inset-0 w-full h-full"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <video
+              v-if="!prefersReducedMotion"
+              class="hero-sea-band"
+              src="/media/hero-sea-band.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              disablepictureinpicture
+              aria-hidden="true"
+            ></video>
+          </div>
         </div>
         <!-- Legibility shade on the reading side only -->
         <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
-        <HeroFlight />
+        <HeroFlight box-class="top-[14%] end-[2%] w-[30%] h-[50%] 2xl:w-[34%]" />
 
         <div class="wrap relative h-full flex flex-col justify-center pb-28">
           <div class="max-w-3xl hero-in">
@@ -442,6 +454,27 @@ const values = [
 </script>
 
 <style scoped>
+/* Cover box with the photo's exact aspect (3000x1994), centred and covering the hero */
+.hero-frame { container-type: size; }
+.hero-cover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * 3000 / 1994));
+  aspect-ratio: 3000 / 1994;
+  transform: translate(-50%, -50%);
+}
+/* The moving sea: rows 858-1656 of the 3000x1994 source; soft edges hide any seam */
+.hero-sea-band {
+  position: absolute;
+  left: 0;
+  top: 43.03%;
+  width: 100%;
+  height: 40.02%;
+  object-fit: fill;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
 /* Shade only where the text sits, so the photo stays bright elsewhere */
 .hero-shade {
   background: linear-gradient(to left, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);

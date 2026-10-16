@@ -1,9 +1,9 @@
 <template>
   <!-- A small plane looping an infinity route inside a box on the open side of a hero photo.
        It never leaves the box: the route is closed and sits within the viewBox margins, and a
-       short dotted gold contrail follows it. Decorative only; hidden on small screens and under
+       short dotted gold contrail follows it. Decorative only; hidden below lg (it would crowd the text) and under
        reduced motion. -->
-  <div class="hero-flight absolute pointer-events-none hidden md:block" :class="[boxClass, isRtl ? '' : 'is-ltr']" aria-hidden="true">
+  <div class="hero-flight absolute pointer-events-none hidden lg:block" :class="[boxClass, isRtl ? '' : 'is-ltr']" aria-hidden="true">
     <svg class="w-full h-full overflow-visible" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" focusable="false">
       <defs>
         <path :id="routeId" :d="ROUTE" />
@@ -37,7 +37,7 @@ import { useLanguageStore } from '../../stores/languageStore'
 
 const props = defineProps({
   // Where the flight box sits inside the hero (logical properties, so it follows RTL/LTR)
-  boxClass: { type: String, default: 'top-[12%] end-[3%] w-[44%] h-[56%]' },
+  boxClass: { type: String, default: 'top-[14%] end-[2%] w-[30%] h-[50%]' },
   // Seconds per loop
   seconds: { type: Number, default: 16 }
 })

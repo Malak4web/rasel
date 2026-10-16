@@ -474,8 +474,8 @@
       },
       {
         "name": "hero-sea",
-        "value": "8s seamless video loop (muted, loop, playsinline), inside the ken-burns wrapper",
-        "purpose": "Home hero: only the sea band of the beach photo moves; poster is the still photo; no autoplay under reduced motion."
+        "value": "2560px still + 2048x544 sea-band video (8s seamless loop, 20fps) placed on the photo rows 43.03%-83.05% inside an aspect-locked cover box, inside the ken-burns wrapper (scale 1.06, 40s)",
+        "purpose": "Home hero: only the sea band of the beach photo moves, at full sharpness; the still shows alone under reduced motion."
       },
       {
         "name": "aurora",

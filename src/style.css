@@ -233,10 +233,10 @@ button.bg-amber-400, a.bg-amber-400 {
    never seems to stop or start) */
 @keyframes kenBurns {
   0% { transform: scale(1) translate3d(0, 0, 0); }
-  50% { transform: scale(1.12) translate3d(-1.6%, -1%, 0); }
+  50% { transform: scale(1.06) translate3d(-0.8%, -0.5%, 0); }
   100% { transform: scale(1) translate3d(0, 0, 0); }
 }
-.ken-burns { animation: kenBurns 36s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 55% 50%; will-change: transform; }
+.ken-burns { animation: kenBurns 40s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 55% 50%; will-change: transform; }
 
 /* Scroll reveal (v-reveal): only elements below the fold are prepared, so content is never hidden without JS */
 .reveal-pending { opacity: 0; translate: 0 18px; }
