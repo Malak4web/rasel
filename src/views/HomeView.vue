@@ -5,8 +5,8 @@
       <div class="relative h-[540px] sm:h-[clamp(560px,78vh,780px)] overflow-hidden bg-slate-900">
         <!-- Real 4K sunset footage of waves on a beach (Mixkit 44496), a seamless 7s loop under the slow
              ken-burns zoom: 2560px wide on tablets and desktops, a sharp portrait crop on phones. The
-             poster is its first frame; under reduced motion only the poster shows. In Arabic the frame is
-             mirrored (owner request). -->
+             poster is its first frame; under reduced motion only the poster shows. The waves always sit
+             opposite the copy (mirrored in English). -->
         <div class="absolute inset-0 ken-burns">
           <video
             v-if="!prefersReducedMotion"
@@ -453,8 +453,8 @@ const values = [
 
 <style scoped>
 .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Arabic: the footage is mirrored (owner request); English shows it as shot */
-:global([dir="rtl"] .hero-media) { transform: scaleX(-1); }
+/* The waves sit opposite the copy: as shot (waves on the left) in Arabic, mirrored in English */
+:global([dir="ltr"] .hero-media) { transform: scaleX(-1); }
 /* Shade only where the text sits: the start side (right in Arabic, left in English), so the sea
    and the plane on the other side stay bright */
 .hero-shade {
