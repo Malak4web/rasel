@@ -10,17 +10,23 @@
         <div class="absolute inset-0 ken-burns">
           <video
             v-if="!prefersReducedMotion"
+            ref="heroVideoRef"
             class="hero-media"
-            :src="heroMedia.video"
             :poster="heroMedia.poster"
             autoplay
             muted
             loop
             playsinline
+            webkit-playsinline
+            disableremoteplayback
             preload="auto"
             disablepictureinpicture
             aria-hidden="true"
-          ></video>
+            @loadedmetadata="ensureHeroPlay"
+            @canplay="ensureHeroPlay"
+          >
+            <source :src="heroMedia.video" type="video/mp4" />
+          </video>
           <img v-else :src="heroMedia.poster" alt="" class="hero-media" fetchpriority="high" />
         </div>
         <!-- Legibility shade on the reading side only -->
@@ -385,7 +391,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
@@ -412,12 +418,65 @@ const destStore = useDestinationsStore()
 const reviewsStore = useReviewsStore()
 const offersStore = useOffersStore()
 
+const heroVideoRef = ref(null)
+
+const removeGestureRetry = () => {
+  if (typeof window === 'undefined') return
+  window.removeEventListener('touchstart', ensureHeroPlay)
+  window.removeEventListener('pointerdown', ensureHeroPlay)
+  window.removeEventListener('click', ensureHeroPlay)
+}
+
+const ensureHeroPlay = () => {
+  const el = heroVideoRef.value
+  if (!el || prefersReducedMotion) return
+  el.muted = true
+  el.defaultMuted = true
+  el.playsInline = true
+  el.setAttribute('muted', '')
+  el.setAttribute('playsinline', '')
+  el.setAttribute('webkit-playsinline', '')
+  const playPromise = el.play?.()
+  if (playPromise && typeof playPromise.then === 'function') {
+    playPromise.then(() => {
+      removeGestureRetry()
+    }).catch(() => {
+      // Safari / iOS Low Power Mode may require first user gesture; keep gesture listeners active
+    })
+  } else if (!el.paused) {
+    removeGestureRetry()
+  }
+}
+
+const onVisibilityChange = () => {
+  if (document.visibilityState === 'visible' && heroVideoRef.value?.paused) {
+    ensureHeroPlay()
+  }
+}
+
 // Catalog data comes from the API
 onMounted(() => {
   if (!packagesStore.loaded) packagesStore.fetchPackages()
   if (!destStore.loaded) destStore.fetchDestinations()
   if (!reviewsStore.loaded) reviewsStore.fetchReviews()
   if (!offersStore.loaded) offersStore.fetchOffers()
+
+  ensureHeroPlay()
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisibilityChange)
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('touchstart', ensureHeroPlay, { passive: true })
+    window.addEventListener('pointerdown', ensureHeroPlay, { passive: true })
+    window.addEventListener('click', ensureHeroPlay, { passive: true })
+  }
+})
+
+onUnmounted(() => {
+  removeGestureRetry()
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', onVisibilityChange)
+  }
 })
 
 const destinationsData = computed(() => destStore.destinations)

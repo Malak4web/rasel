@@ -30,15 +30,20 @@
         <!-- Reel Media -->
         <video
           v-if="offer.reelVideoUrl && !prefersReducedMotion"
-          :src="offer.reelVideoUrl"
           :poster="offer.image"
           autoplay
           muted
           loop
           playsinline
+          webkit-playsinline
+          disableremoteplayback
           preload="metadata"
           class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-        ></video>
+          @loadedmetadata="ensureReelPlay"
+          @canplay="ensureReelPlay"
+        >
+          <source :src="offer.reelVideoUrl" type="video/mp4" />
+        </video>
         <img
           v-else
           :src="offer.image"
@@ -226,6 +231,18 @@ const offersStore = useOffersStore()
 const bookingStore = useBookingStore()
 
 const prefersReducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+const ensureReelPlay = (event) => {
+  const el = event?.target
+  if (!el || prefersReducedMotion) return
+  el.muted = true
+  el.defaultMuted = true
+  el.playsInline = true
+  el.setAttribute('muted', '')
+  el.setAttribute('playsinline', '')
+  el.setAttribute('webkit-playsinline', '')
+  el.play?.().catch(() => {})
+}
 
 const reelOffers = computed(() => {
   const active = offersStore.offers.filter(o => o.active !== false)
