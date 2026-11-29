@@ -1,0 +1,271 @@
+name: Build & Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SSH_HOST: 147.93.88.109
+  SSH_PORT: 65002
+  SSH_USER: u744554560
+  DOMAIN: raseeltravels.com.kw
+  REMOTE_BASE: /home/u744554560/domains/raseeltravels.com.kw
+
+jobs:
+  build-and-deploy:
+    name: Build, Test & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install & test frontend
+        run: |
+          npm ci
+          npm test
+
+      - name: Build frontend SPA
+        run: npm run build
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, pdo_sqlite, sqlite3, fileinfo, openssl, tokenizer
+          coverage: none
+
+      - name: Install & test backend
+        working-directory: backend
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+      - name: Prepare production backend vendor
+        working-directory: backend
+        run: |
+          rm -f .env
+          composer install --no-dev --optimize-autoloader --prefer-dist --no-interaction --no-progress
+
+      - name: Assemble Hostinger deployment structure
+        run: |
+          mkdir -p deploy_stage/backend deploy_stage/public_html
+
+          # Copy Laravel backend (excluding dev/local files and public/)
+          rsync -a \
+            --exclude='.git' \
+            --exclude='node_modules' \
+            --exclude='tests' \
+            --exclude='public' \
+            --exclude='.env' \
+            --exclude='.env.backup' \
+            --exclude='.env.production' \
+            --exclude='.phpunit.cache' \
+            --exclude='.phpunit.result.cache' \
+            --exclude='storage/*.key' \
+            --exclude='storage/pail' \
+            --exclude='storage/backups' \
+            --exclude='database/*.sqlite' \
+            backend/ deploy_stage/backend/
+
+          # Copy built Vite SPA into public_html
+          cp -a dist/. deploy_stage/public_html/
+
+          # Copy favicon from backend/public if not already in dist
+          if [ -f backend/public/favicon.ico ] && [ ! -f deploy_stage/public_html/favicon.ico ]; then
+            cp backend/public/favicon.ico deploy_stage/public_html/favicon.ico
+          fi
+
+          # Generate public_html/index.php pointing to ../backend/
+          cat <<'EOF' > deploy_stage/public_html/index.php
+          <?php
+
+          use Illuminate\Foundation\Application;
+          use Illuminate\Http\Request;
+
+          define('LARAVEL_START', microtime(true));
+
+          if (file_exists($maintenance = __DIR__.'/../backend/storage/framework/maintenance.php')) {
+              require $maintenance;
+          }
+
+          require __DIR__.'/../backend/vendor/autoload.php';
+
+          /** @var Application $app */
+          $app = require_once __DIR__.'/../backend/bootstrap/app.php';
+
+          $app->handleRequest(Request::capture());
+          EOF
+
+          # Generate public_html/.htaccess for Vue SPA + Laravel API same-origin routing
+          cat <<'EOF' > deploy_stage/public_html/.htaccess
+          DirectoryIndex index.html
+
+          <IfModule mod_rewrite.c>
+              <IfModule mod_negotiation.c>
+                  Options -MultiViews -Indexes
+              </IfModule>
+
+              RewriteEngine On
+
+              # Block hidden files/directories except .well-known (SSL)
+              RewriteCond %{REQUEST_URI} !^/\.well-known/
+              RewriteRule "(^|/)\." - [F,L]
+
+              # Preserve Authorization and X-XSRF-Token headers
+              RewriteCond %{HTTP:Authorization} .
+              RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+              RewriteCond %{HTTP:x-xsrf-token} .
+              RewriteRule .* - [E=HTTP_XSRF_TOKEN:%{HTTP:XSRF-Token}]
+
+              # Route Laravel API, Sanctum, health check, and dynamic SEO files to index.php
+              RewriteRule ^(api|sanctum)(/|$) index.php [L]
+              RewriteRule ^(robots\.txt|sitemap\.xml|up)$ index.php [L]
+
+              # Serve existing static files and directories directly
+              RewriteCond %{REQUEST_FILENAME} -f [OR]
+              RewriteCond %{REQUEST_FILENAME} -d
+              RewriteRule ^ - [L]
+
+              # Vue Router HTML5 history mode fallback
+              RewriteRule ^ index.html [L]
+          </IfModule>
+          EOF
+
+      - name: Install sshpass and rsync
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sshpass rsync
+
+      - name: Upload files & run server setup on Hostinger
+        env:
+          SSHPASS: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-p ${SSH_PORT} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+          # Ensure target directories exist and enable maintenance mode if already deployed
+          sshpass -e ssh $SSH_OPTS "${SSH_USER}@${SSH_HOST}" "
+            mkdir -p '${REMOTE_BASE}/backend' '${REMOTE_BASE}/public_html'
+            if [ -f '${REMOTE_BASE}/backend/artisan' ] && [ -f '${REMOTE_BASE}/backend/.env' ]; then
+              php '${REMOTE_BASE}/backend/artisan' down || true
+            fi
+          "
+
+          # Sync backend (preserve .env, storage, and cached files)
+          sshpass -e rsync -az --delete \
+            -e "ssh $SSH_OPTS" \
+            --exclude='.env' \
+            --exclude='storage/***' \
+            --exclude='bootstrap/cache/*.php' \
+            deploy_stage/backend/ \
+            "${SSH_USER}@${SSH_HOST}:${REMOTE_BASE}/backend/"
+
+          # Sync public_html (preserve storage symlink and .well-known)
+          sshpass -e rsync -az --delete \
+            -e "ssh $SSH_OPTS" \
+            --exclude='storage' \
+            --exclude='.well-known' \
+            deploy_stage/public_html/ \
+            "${SSH_USER}@${SSH_HOST}:${REMOTE_BASE}/public_html/"
+
+          # Run first-time setup (.env, key, storage link, migrate, seed) & cache refresh
+          sshpass -e ssh $SSH_OPTS "${SSH_USER}@${SSH_HOST}" bash -s <<REMOTE_EOF
+            set -euo pipefail
+
+            REMOTE_BASE="${REMOTE_BASE}"
+            DOMAIN="${DOMAIN}"
+
+            # Pick PHP >= 8.2 binary
+            PHP_BIN="\$(command -v php)"
+            for candidate in /opt/alt/php83/usr/bin/php /opt/alt/php82/usr/bin/php /usr/local/bin/php php83 php82 php; do
+              if command -v "\$candidate" >/dev/null 2>&1; then
+                if "\$candidate" -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);' 2>/dev/null; then
+                  PHP_BIN="\$(command -v "\$candidate")"
+                  break
+                fi
+              fi
+            done
+            echo "Using PHP: \$PHP_BIN (\$(\$PHP_BIN -v | head -n 1))"
+
+            cd "\${REMOTE_BASE}/backend"
+
+            # Ensure writable storage and cache directories exist
+            mkdir -p \
+              storage/app/private \
+              storage/app/public \
+              storage/framework/cache/data \
+              storage/framework/sessions \
+              storage/framework/testing \
+              storage/framework/views \
+              storage/logs \
+              bootstrap/cache
+            chmod -R 775 storage bootstrap/cache
+
+            # Link public_html/storage -> backend/storage/app/public
+            ln -sfn "\${REMOTE_BASE}/backend/storage/app/public" "\${REMOTE_BASE}/public_html/storage"
+
+            # Create .env on first push if missing
+            if [ ! -f .env ]; then
+              echo "Creating .env from .env.example..."
+              cp .env.example .env
+              sed -i "s|^APP_ENV=.*|APP_ENV=production|" .env
+              sed -i "s|^APP_DEBUG=.*|APP_DEBUG=false|" .env
+              sed -i "s|^APP_URL=.*|APP_URL=https://\${DOMAIN}|" .env
+              sed -i "s|^FRONTEND_URL=.*|FRONTEND_URL=https://\${DOMAIN}|" .env
+              sed -i "s|^SANCTUM_STATEFUL_DOMAINS=.*|SANCTUM_STATEFUL_DOMAINS=\${DOMAIN},www.\${DOMAIN}|" .env
+              sed -i "s|^LOG_LEVEL=.*|LOG_LEVEL=warning|" .env
+              "\$PHP_BIN" artisan key:generate --force
+            elif ! grep -qE '^APP_KEY=base64:.+' .env; then
+              "\$PHP_BIN" artisan key:generate --force
+            fi
+
+            # Run migrations & initial seed if DB_PASSWORD is configured
+            DB_PASS=\$(grep -E '^DB_PASSWORD=' .env | cut -d '=' -f2- | tr -d '"' | tr -d "'")
+            if [ -n "\$DB_PASS" ]; then
+              "\$PHP_BIN" artisan migrate --force
+
+              USER_COUNT=\$("\$PHP_BIN" -r '
+                require "vendor/autoload.php";
+                \$app = require "bootstrap/app.php";
+                \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+                try { echo \Illuminate\Support\Facades\DB::table("users")->count(); } catch (\Throwable \$e) { echo "-1"; }
+              ')
+              if [ "\$USER_COUNT" = "0" ]; then
+                echo "Empty users table detected — running initial database seed..."
+                "\$PHP_BIN" artisan db:seed --force
+              fi
+            else
+              echo "::warning::DB_PASSWORD is empty in \${REMOTE_BASE}/backend/.env — skipping migrate & seed. Fill DB_DATABASE, DB_USERNAME, and DB_PASSWORD in .env on Hostinger, then re-run this workflow."
+            fi
+
+            # Rebuild Laravel caches
+            "\$PHP_BIN" artisan optimize:clear
+            "\$PHP_BIN" artisan config:cache
+            "\$PHP_BIN" artisan route:cache
+            "\$PHP_BIN" artisan view:cache
+            "\$PHP_BIN" artisan event:cache
+
+            # Security check when DB is configured
+            if [ -n "\$DB_PASS" ]; then
+              "\$PHP_BIN" artisan app:check-security
+            fi
+
+            # Bring application back online
+            "\$PHP_BIN" artisan up || true
+          REMOTE_EOF
+
