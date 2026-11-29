@@ -1,8 +1,8 @@
 <template>
-  <!-- Tablets and desktops; on phones WhatsApp lives in the header and the "More" sheet -->
-  <div class="fixed bottom-6 left-6 rtl:left-6 rtl:right-auto z-40 hidden md:flex items-center gap-3">
+  <!-- Floating WhatsApp CTA across mobile and desktop (sits above mobile tab bar on phones) -->
+  <div class="wa-floating fixed left-4 md:left-6 rtl:left-4 rtl:md:left-6 rtl:right-auto z-40 flex items-center gap-3">
     <!-- Popover message bubble -->
-    <div class="hidden sm:flex items-center gap-2 bg-white text-slate-800 border border-slate-200 px-3.5 py-2 rounded-xl shadow-card text-[13px] font-bold">
+    <div class="hidden md:flex items-center gap-2 bg-white text-slate-800 border border-slate-200 px-3.5 py-2 rounded-xl shadow-card text-[13px] font-bold">
       <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
       <span>{{ langStore.t({ ar: 'تحدث معنا واتساب مباشر', en: 'Chat with us on WhatsApp' }) }}</span>
     </div>
@@ -36,3 +36,14 @@ const defaultMessage = computed(() => {
   })
 })
 </script>
+
+<style scoped>
+.wa-floating {
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .wa-floating {
+    bottom: 1.5rem;
+  }
+}
+</style>

@@ -193,6 +193,9 @@
       </div>
     </section>
 
+    <!-- ============ REELS OFFERS ============ -->
+    <ReelsOffersSection />
+
     <!-- ============ DESTINATIONS ============ -->
     <section v-if="destinationsData.length" class="wrap pt-14 md:pt-24">
       <div v-reveal class="mb-8">
@@ -362,6 +365,15 @@
           <button @click="bookingStore.openBookingModal()" class="btn-primary">
             {{ langStore.t({ ar: 'طلب استفسار فوري', en: 'Book An Inquiry' }) }}
           </button>
+          <a
+            :href="closingWhatsAppUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            <AppIcon name="whatsapp" :size="18" />
+            <span>{{ langStore.t({ ar: 'تواصل واتساب', en: 'WhatsApp' }) }}</span>
+          </a>
           <a :href="'tel:' + companyInfo.phone" class="btn-light">
             <AppIcon name="phone" :size="18" class="text-amber-600" />
             <span class="tabular" dir="ltr">{{ companyInfo.phone }}</span>
@@ -379,9 +391,11 @@ import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
 import { useDestinationsStore } from '../stores/destinationsStore'
 import { useReviewsStore } from '../stores/reviewsStore'
+import { useOffersStore } from '../stores/offersStore'
 import { companyInfo } from '../data/travelData.js'
 import { DURATION_OPTIONS, filtersToQuery } from '../utils/packageFilters'
 import HeroFlight from '../components/ui/HeroFlight.vue'
+import ReelsOffersSection from '../components/ReelsOffersSection.vue'
 
 // The hero sea video only plays when the visitor has not asked for reduced motion
 // Phones get the portrait crop (a third of the pixels, sharp at 3x); everything wider the 2560px loop
@@ -396,12 +410,14 @@ const bookingStore = useBookingStore()
 const packagesStore = usePackagesStore()
 const destStore = useDestinationsStore()
 const reviewsStore = useReviewsStore()
+const offersStore = useOffersStore()
 
 // Catalog data comes from the API
 onMounted(() => {
   if (!packagesStore.loaded) packagesStore.fetchPackages()
   if (!destStore.loaded) destStore.fetchDestinations()
   if (!reviewsStore.loaded) reviewsStore.fetchReviews()
+  if (!offersStore.loaded) offersStore.fetchOffers()
 })
 
 const destinationsData = computed(() => destStore.destinations)
@@ -416,6 +432,14 @@ const whatsAppFor = (pkg) => {
   const text = langStore.t({ ar: 'مرحباً، أود الاستفسار وحجز برنامج: ' + title, en: 'Hello, I would like to inquire about and book the package: ' + title })
   return 'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(text)
 }
+
+const closingWhatsAppUrl = computed(() => {
+  const text = langStore.t({
+    ar: 'مرحباً شركة رسيل للسياحة، أود الاستفسار وتصميم برنامج سفر خاص.',
+    en: 'Hello Raseel Travels, I would like to inquire about a customized travel itinerary.'
+  })
+  return 'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(text)
+})
 
 const featuredPackages = computed(() => {
   // Two full rows at most

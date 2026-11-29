@@ -220,6 +220,16 @@ class BookingController extends Controller
         DB::transaction(function () use ($booking, $fields, $wasCancelled, $wasConfirmed) {
             $booking->update($fields);
 
+            $isNowConfirmed = in_array($booking->status, [BookingStatus::Confirmed, BookingStatus::Completed], true);
+
+            if (! $wasConfirmed && $isNowConfirmed && $booking->b2b_agent_id) {
+                $agent = B2bAgent::withTrashed()->find($booking->b2b_agent_id);
+                if ($agent) {
+                    $agent->increment('total_bookings');
+                    $agent->increment('total_revenue_kwd', (float) $booking->total_price_kwd);
+                }
+            }
+
             if (! $wasCancelled && $booking->status === BookingStatus::Cancelled) {
                 if ($booking->refundWalletPayment('إلغاء الحجز')) {
                     $booking->update(['payment_status' => 'مسترد للمحفظة']);

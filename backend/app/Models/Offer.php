@@ -21,10 +21,13 @@ class Offer extends Model
         'original_price_kwd',
         'offer_price_kwd',
         'valid_until',
+        'valid_until_at',
         'cover_image',
+        'reel_video_url',
         'description_ar',
         'description_en',
         'is_active',
+        'is_reel',
     ];
 
     protected function casts(): array
@@ -34,7 +37,9 @@ class Offer extends Model
             'original_price_kwd' => 'decimal:3',
             'offer_price_kwd' => 'decimal:3',
             'valid_until' => 'date',
+            'valid_until_at' => 'datetime',
             'is_active' => 'boolean',
+            'is_reel' => 'boolean',
         ];
     }
 }

@@ -68,5 +68,9 @@ export function useAdminBookings(ctx) {
     report(await bookingStore.updateInquiryStatus(id, newStatus), tr(`تم تحديث حالة الحجز (${id}) إلى ${bookingStatusLabel(newStatus)}`, `Booking (${id}) status updated to ${bookingStatusLabel(newStatus)}`), tr('إدارة الحجوزات', 'Bookings Management'))
   }
 
-  return { bookingSection, bookingStatusFilter, bookingSearch, selectedB2BVoucher, showB2BVoucherModal, filteredInquiries, filteredB2BBookings, changeB2BBookingStatus, viewB2BVoucher, printB2BVoucher, changeInquiryStatus }
+  const markContactMessageHandled = async (msg) => {
+    report(await bookingStore.markContactHandled(msg.id), tr('تم تحديد رسالة التواصل كمقروءة ومعالجة', 'Contact message marked as handled'), tr('رسائل التواصل', 'Contact Messages'))
+  }
+
+  return { bookingSection, bookingStatusFilter, bookingSearch, selectedB2BVoucher, showB2BVoucherModal, filteredInquiries, filteredB2BBookings, changeB2BBookingStatus, viewB2BVoucher, printB2BVoucher, changeInquiryStatus, markContactMessageHandled }
 }

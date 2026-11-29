@@ -7,6 +7,7 @@
       </div>
 
       <button
+        v-if="authStore.can('packages.manage')"
         @click="openPackageDrawer()"
         class="btn-primary btn-sm shrink-0"
       >
@@ -62,32 +63,34 @@
                   >
                     <AppIcon name="external" :size="16" />
                   </router-link>
-                  <button
-                    :aria-label="langStore.t({ ar: 'تعديل', en: 'Edit' })"
-                    :title="langStore.t({ ar: 'تعديل', en: 'Edit' })"
-                    @click="openPackageDrawer(pkg)"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
-                  >
-                    <AppIcon name="edit" :size="16" />
-                  </button>
-                  <button
-                    :aria-label="langStore.t({ ar: 'مميز', en: 'Featured' })"
-                    :title="langStore.t({ ar: 'مميز', en: 'Featured' })"
-                    :aria-pressed="!!pkg.featured"
-                    @click="packagesStore.toggleFeatured(pkg.id).then(r => report(r, langStore.t({ ar: 'تم تحديث حالة التمييز', en: 'Featured status updated' }), langStore.t({ ar: 'البرامج السياحية', en: 'Tour packages' })))"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-slate-100"
-                    :class="pkg.featured ? 'text-gold-dark' : 'text-slate-400 hover:text-slate-700'"
-                  >
-                    <AppIcon name="star" :size="16" :class="pkg.featured && 'fill-current text-gold'" />
-                  </button>
-                  <button
-                    :aria-label="langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' })"
-                    :title="langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' })"
-                    @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' }), langStore.t({ ar: `هل أنت متأكد من حذف البرنامج (${langStore.t(pkg.title)})؟`, en: `Are you sure you want to delete the package (${langStore.t(pkg.title)})?` }), () => packagesStore.deletePackage(pkg.id))"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
-                  >
-                    <AppIcon name="trash" :size="16" />
-                  </button>
+                  <template v-if="authStore.can('packages.manage')">
+                    <button
+                      :aria-label="langStore.t({ ar: 'تعديل', en: 'Edit' })"
+                      :title="langStore.t({ ar: 'تعديل', en: 'Edit' })"
+                      @click="openPackageDrawer(pkg)"
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                    >
+                      <AppIcon name="edit" :size="16" />
+                    </button>
+                    <button
+                      :aria-label="langStore.t({ ar: 'مميز', en: 'Featured' })"
+                      :title="langStore.t({ ar: 'مميز', en: 'Featured' })"
+                      :aria-pressed="!!pkg.featured"
+                      @click="packagesStore.toggleFeatured(pkg.id).then(r => report(r, langStore.t({ ar: 'تم تحديث حالة التمييز', en: 'Featured status updated' }), langStore.t({ ar: 'البرامج السياحية', en: 'Tour packages' })))"
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-slate-100"
+                      :class="pkg.featured ? 'text-gold-dark' : 'text-slate-400 hover:text-slate-700'"
+                    >
+                      <AppIcon name="star" :size="16" :class="pkg.featured && 'fill-current text-gold'" />
+                    </button>
+                    <button
+                      :aria-label="langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' })"
+                      :title="langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' })"
+                      @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف البرنامج السياحي', en: 'Delete tour package' }), langStore.t({ ar: `هل أنت متأكد من حذف البرنامج (${langStore.t(pkg.title)})؟`, en: `Are you sure you want to delete the package (${langStore.t(pkg.title)})?` }), () => packagesStore.deletePackage(pkg.id))"
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                    >
+                      <AppIcon name="trash" :size="16" />
+                    </button>
+                  </template>
                 </div>
               </td>
             </tr>
@@ -102,5 +105,5 @@
 // Admin tab "packages" (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
 
-const { langStore, packagesStore, report, triggerDeleteConfirm, openPackageDrawer } = useAdmin()
+const { langStore, authStore, packagesStore, report, triggerDeleteConfirm, openPackageDrawer } = useAdmin()
 </script>

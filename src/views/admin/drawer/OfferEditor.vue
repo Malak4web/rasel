@@ -27,9 +27,27 @@
       </div>
     </div>
 
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label for="admin-offer-valid-until" class="field-label">{{ langStore.t({ ar: 'ينتهي العرض في (عد تنازلي)', en: 'Offer expires at (Countdown)' }) }}</label>
+        <input id="admin-offer-valid-until" v-model="drawerData.validUntilAt" type="datetime-local" dir="ltr" class="field font-mono text-[13px]" />
+      </div>
+      <div class="flex items-end pb-1">
+        <label for="admin-offer-is-reel" class="flex items-center gap-2.5 h-[46px] px-3.5 w-full rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-sm font-bold text-slate-800">
+          <input id="admin-offer-is-reel" v-model="drawerData.isReel" type="checkbox" class="h-4 w-4 rounded accent-amber-500" />
+          <span>{{ langStore.t({ ar: 'عرض في قسم الريلز (Reels)', en: 'Show in Reels Offers' }) }}</span>
+        </label>
+      </div>
+    </div>
+
     <div>
       <label for="admin-dashboard-field-19" class="field-label">{{ langStore.t({ ar: 'رابط صورة العرض (URL)', en: 'Offer image URL' }) }}</label>
       <input id="admin-dashboard-field-19" v-model="drawerData.image" type="url" class="field font-mono text-[13px]" />
+    </div>
+
+    <div v-if="drawerData.isReel">
+      <label for="admin-offer-reel-video" class="field-label">{{ langStore.t({ ar: 'رابط فيديو الريلز (MP4 URL اختياري)', en: 'Reel video URL (optional MP4)' }) }}</label>
+      <input id="admin-offer-reel-video" v-model="drawerData.reelVideoUrl" type="url" dir="ltr" class="field font-mono text-[13px]" placeholder="/media/hero-beach-phone.mp4" />
     </div>
 
     <div v-if="drawerData.image" class="rounded-2xl overflow-hidden border border-slate-200 h-36 relative bg-slate-50">

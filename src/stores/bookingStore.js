@@ -16,6 +16,15 @@ export const useBookingStore = defineStore('booking', () => {
   const customerBookings = ref([])
   const contactMessages = ref([])
 
+  if (typeof window !== 'undefined') {
+    window.addEventListener('raseel_session_cleared', () => {
+      recentInquiries.value = []
+      customerBookings.value = []
+      contactMessages.value = []
+      error.value = ''
+    })
+  }
+
   const pendingCount = computed(() => recentInquiries.value.filter(i => i.status === 'pending').length)
 
   const openBookingModal = (pkg = null) => {
@@ -49,12 +58,12 @@ export const useBookingStore = defineStore('booking', () => {
 
   const findInquiry = (id) => recentInquiries.value.find(i => i.id === id || String(i.numericId) === String(id))
 
-  // GET /admin/bookings
+  // GET /admin/bookings?is_b2b=0 (individual inquiries only; B2B bookings live in b2bStore)
   const fetchInquiries = async () => {
     loading.value = true
     error.value = ''
     try {
-      const res = await bookingsApi.getAll()
+      const res = await bookingsApi.getAll({ is_b2b: 0 })
       const list = res.data?.data
       recentInquiries.value = Array.isArray(list) ? list.map(normalizeBooking) : []
       return { success: true }

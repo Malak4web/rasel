@@ -48,8 +48,12 @@ class OfferResource extends JsonResource
             'dealPriceKWD' => (float) $this->offer_price_kwd,
             'valid_until' => $this->valid_until ? (is_string($this->valid_until) ? $this->valid_until : $this->valid_until->format('Y-m-d')) : null,
             'validUntil' => $this->valid_until ? (is_string($this->valid_until) ? $this->valid_until : $this->valid_until->format('Y-m-d')) : null,
+            'valid_until_at' => $this->valid_until_at?->toISOString(),
+            'validUntilAt' => $this->valid_until_at?->toISOString(),
             'cover_image' => $this->cover_image,
             'image' => $this->cover_image,
+            'reel_video_url' => $this->reel_video_url,
+            'reelVideoUrl' => $this->reel_video_url,
             'description' => [
                 'ar' => $this->description_ar,
                 'en' => $this->description_en,
@@ -58,6 +62,8 @@ class OfferResource extends JsonResource
             'description_en' => $this->description_en,
             'is_active' => (bool) $this->is_active,
             'active' => (bool) $this->is_active,
+            'is_reel' => (bool) $this->is_reel,
+            'isReel' => (bool) $this->is_reel,
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),
         ];

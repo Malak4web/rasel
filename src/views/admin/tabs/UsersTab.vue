@@ -85,6 +85,7 @@
                     <AppIcon name="edit" :size="16" />
                   </button>
                   <button
+                    v-if="u.id !== authStore.currentUser?.id"
                     @click="toggleUserActiveWithFeedback(u)"
                     class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100"
                   >

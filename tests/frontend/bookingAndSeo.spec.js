@@ -67,6 +67,16 @@ describe('FE-06: no sample inquiries when the table is empty', () => {
     const store = useBookingStore()
     expect(store.recentInquiries).toEqual([])
     await store.fetchInquiries()
+    expect(bookingsApi.getAll).toHaveBeenCalledWith({ is_b2b: 0 })
+    expect(store.recentInquiries).toEqual([])
+  })
+
+  it('clears inquiries and contact messages on raseel_session_cleared', async () => {
+    bookingsApi.getAll.mockResolvedValue({ data: { data: [{ id: 1, booking_code: 'INQ-1', status: 'pending' }] } })
+    const store = useBookingStore()
+    await store.fetchInquiries()
+    expect(store.recentInquiries).toHaveLength(1)
+    window.dispatchEvent(new CustomEvent('raseel_session_cleared'))
     expect(store.recentInquiries).toEqual([])
   })
 })

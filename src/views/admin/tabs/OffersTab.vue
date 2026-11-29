@@ -27,7 +27,16 @@
               <td class="px-4 py-3">
                 <div class="flex items-center gap-3 min-w-[240px]">
                   <img :src="off.image" :alt="langStore.t(off.title)" class="h-11 w-16 shrink-0 rounded-lg object-cover bg-slate-100" />
-                  <span class="font-bold text-slate-900">{{ langStore.t(off.title) }}</span>
+                  <div class="min-w-0">
+                    <span class="block font-bold text-slate-900">{{ langStore.t(off.title) }}</span>
+                    <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                      <span v-if="off.isReel" class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-800">
+                        <AppIcon name="video" :size="11" />
+                        {{ langStore.t({ ar: 'ريلز', en: 'Reel' }) }}
+                      </span>
+                      <OfferCountdown :offer="off" compact />
+                    </div>
+                  </div>
                 </div>
               </td>
               <td class="px-4 py-3 whitespace-nowrap">
@@ -70,6 +79,7 @@
 <script setup>
 // Admin tab "offers" (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
+import OfferCountdown from '../../../components/ui/OfferCountdown.vue'
 
 const { langStore, offersStore, triggerDeleteConfirm, openOfferDrawer } = useAdmin()
 </script>

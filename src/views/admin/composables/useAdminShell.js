@@ -131,10 +131,11 @@ export function useAdminShell(ctx) {
         blogStore.fetchPosts({ admin: authStore.can('blog.manage') }),
         reviewsStore.fetchReviews({ admin: authStore.can('reviews.manage') }),
         faqStore.fetchFaqs({ admin: authStore.can('faq.manage') }),
-        bookingStore.fetchInquiries(),
-        b2bStore.fetchAgents(),
+        authStore.can('bookings.view') ? bookingStore.fetchInquiries() : null,
+        authStore.can('bookings.view') ? bookingStore.fetchContactMessages() : null,
+        authStore.can('b2b.manage') ? b2bStore.fetchAgents() : null,
         authStore.can('bookings.view') ? b2bStore.fetchAdminB2BBookings() : null,
-        seoStore.fetchPagesSeo()
+        authStore.can('seo.manage') ? seoStore.fetchPagesSeo() : null
       ])
       if (route.query.editPkg) handleRouteQuery()
     } catch (err) {

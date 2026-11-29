@@ -136,7 +136,7 @@
               <span class="text-[13px] font-bold text-slate-500 tabular">{{ agentBookingsList.length }} {{ langStore.t({ ar: 'حجز', en: 'bookings' }) }}</span>
             </div>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="text-3xl font-extrabold text-slate-900 tabular">{{ totalAgentProfits }}</span>
+              <span class="text-3xl font-extrabold text-slate-900 tabular">{{ formatKwd(totalAgentProfits) }}</span>
               <span class="text-sm font-bold text-slate-600">{{ langStore.t({ ar: 'د.ك أرباح محققة', en: 'KWD earned profit' }) }}</span>
             </div>
             <p class="mt-2 text-[13px] text-slate-500 leading-relaxed">
@@ -194,7 +194,7 @@
               </div>
               <span
                 class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
-                :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'"
+                :class="bookingBadgeClass(booking.status)"
               >
                 {{ bookingStatusLabel(booking.status) }}
               </span>
@@ -260,7 +260,7 @@
                 <td class="py-3 px-4">
                   <span
                     class="rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
-                    :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'"
+                    :class="bookingBadgeClass(booking.status)"
                   >
                     {{ bookingStatusLabel(booking.status) }}
                   </span>
@@ -305,7 +305,7 @@
             class="surface overflow-hidden flex flex-col transition-colors hover:border-amber-300"
           >
             <div class="relative aspect-[16/9] bg-slate-100">
-              <img :src="pkg.coverImage" :alt="pkg.title?.ar || pkg.title" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+              <img :src="pkg.coverImage" :alt="langStore.t(pkg.title)" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
               <span class="absolute top-3 start-3 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-emerald-700 shadow-card">
                 {{ langStore.t({ ar: 'خصم الشريك', en: 'Partner discount' }) }} {{ currentAgent.commissionRate }}%
               </span>
@@ -313,16 +313,16 @@
 
             <div class="flex flex-1 flex-col p-5">
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-500">
-                <span class="inline-flex items-center gap-1"><AppIcon name="pin" :size="14" /> {{ pkg.destinationName?.ar || pkg.destinationName }}</span>
+                <span class="inline-flex items-center gap-1"><AppIcon name="pin" :size="14" /> {{ langStore.t(pkg.destinationName) }}</span>
                 <span class="inline-flex items-center gap-1"><AppIcon name="clock" :size="14" /> {{ pkg.durationDays }} {{ langStore.t({ ar: 'أيام', en: 'days' }) }}</span>
               </div>
 
               <h3 class="mt-2 text-base font-bold text-slate-900 line-clamp-1">
-                {{ pkg.title?.ar || pkg.title }}
+                {{ langStore.t(pkg.title) }}
               </h3>
 
               <p class="mt-1.5 text-[13px] text-slate-500 line-clamp-2 leading-relaxed">
-                {{ pkg.overview?.ar || pkg.overview }}
+                {{ langStore.t(pkg.overview) }}
               </p>
 
               <div class="mt-auto pt-4">
@@ -380,15 +380,86 @@
 
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between gap-4">
             <div class="space-y-2">
-              <h3 class="text-sm font-bold text-slate-900">{{ langStore.t({ ar: 'الدفع السريع عبر بوابة KNET', en: 'Quick Payment via KNET' }) }}</h3>
+              <h3 class="text-sm font-bold text-slate-900">{{ langStore.t({ ar: 'إرسال إشعار التحويل البنكي والدعم السريع', en: 'Send Bank Transfer Receipt & Support' }) }}</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                {{ langStore.t({ ar: 'يمكنك شحن المحفظة بأي مبلغ مباشرة عن طريق بطاقة السحب الآلي الكويتية (K-Net) وتفعيل الرصيد بلحظات.', en: 'Top up your wallet with any amount directly using a Kuwaiti debit card (K-Net) and have the balance activated in moments.' }) }}
+                {{ langStore.t({ ar: 'أرسل طلب الشحن هنا أو شارك صورة إيصال التحويل البنكي مباشرة مع فريق المالية عبر الواتساب لتسريع الاعتماد.', en: 'Submit your top-up request here or share the bank transfer receipt directly with our finance team via WhatsApp for faster verification.' }) }}
               </p>
             </div>
-            <button @click="showTopupModal = true" class="btn-secondary btn-sm w-full">
-              <AppIcon name="wallet" :size="16" />
-              <span>{{ langStore.t({ ar: 'شحن عبر KNET الآن', en: 'Top Up via KNET Now' }) }}</span>
-            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button @click="showTopupModal = true" class="btn-secondary btn-sm w-full">
+                <AppIcon name="wallet" :size="16" />
+                <span>{{ langStore.t({ ar: 'تقديم طلب شحن', en: 'Submit Top-Up Request' }) }}</span>
+              </button>
+              <a :href="walletReceiptWhatsAppUrl" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-sm w-full">
+                <AppIcon name="whatsapp" :size="16" />
+                <span>{{ langStore.t({ ar: 'إرسال إيصال واتساب', en: 'Send Receipt via WA' }) }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Up Requests History -->
+        <div v-if="b2bStore.topupRequests.length" class="space-y-3 pt-2">
+          <h3 class="text-sm font-extrabold text-slate-900">{{ langStore.t({ ar: 'طلبات شحن المحفظة', en: 'Wallet Top-Up Requests' }) }}</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-start">
+              <thead class="bg-slate-50 text-xs text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'المرجع البنكي', en: 'Transfer Ref' }) }}</th>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'المبلغ', en: 'Amount' }) }}</th>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'الحالة', en: 'Status' }) }}</th>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'التاريخ', en: 'Date' }) }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in b2bStore.topupRequests" :key="r.id" class="border-b border-slate-100 last:border-0">
+                  <td class="py-2.5 px-4 font-mono font-bold text-slate-800">{{ r.transfer_reference }}</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-900 tabular">{{ r.amount_kwd }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+                  <td class="py-2.5 px-4">
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-bold" :class="{ 'bg-amber-50 text-amber-700': r.status === 'pending', 'bg-emerald-50 text-emerald-700': r.status === 'approved', 'bg-red-50 text-red-700': r.status === 'rejected' }">
+                      {{ { pending: langStore.t({ ar: 'قيد المراجعة', en: 'Under review' }), approved: langStore.t({ ar: 'تمت الإضافة', en: 'Credited' }), rejected: langStore.t({ ar: 'مرفوض', en: 'Rejected' }) }[r.status] }}
+                    </span>
+                  </td>
+                  <td class="py-2.5 px-4 text-xs text-slate-500 tabular" dir="ltr">{{ (r.created_at || '').slice(0, 10) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Wallet Ledger Transactions -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-extrabold text-slate-900">{{ langStore.t({ ar: 'سجل حركات المحفظة (كشف الحساب)', en: 'Wallet Transactions Ledger' }) }}</h3>
+          <div v-if="b2bStore.walletTransactions.length" class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-start">
+              <thead class="bg-slate-50 text-xs text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'النوع', en: 'Type' }) }}</th>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'البيان', en: 'Description' }) }}</th>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'المبلغ', en: 'Amount' }) }}</th>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'الرصيد بعد الحركة', en: 'Balance After' }) }}</th>
+                  <th class="py-2.5 px-4 text-start font-bold">{{ langStore.t({ ar: 'التاريخ', en: 'Date' }) }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="tx in b2bStore.walletTransactions" :key="tx.id" class="border-b border-slate-100 last:border-0">
+                  <td class="py-2.5 px-4">
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-bold" :class="tx.type === 'credit' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
+                      {{ tx.type === 'credit' ? langStore.t({ ar: 'إيداع / استرداد', en: 'Credit' }) : langStore.t({ ar: 'خصم حجز', en: 'Debit' }) }}
+                    </span>
+                  </td>
+                  <td class="py-2.5 px-4 text-slate-700">{{ tx.description || '—' }}</td>
+                  <td class="py-2.5 px-4 font-bold tabular" :class="tx.type === 'credit' ? 'text-emerald-700' : 'text-red-700'">
+                    {{ tx.type === 'credit' ? '+' : '-' }}{{ tx.amount_kwd }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}
+                  </td>
+                  <td class="py-2.5 px-4 font-bold text-slate-900 tabular">{{ tx.balance_after_kwd }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+                  <td class="py-2.5 px-4 text-xs text-slate-500 tabular" dir="ltr">{{ (tx.created_at || '').slice(0, 16).replace('T', ' ') }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div v-else class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
+            {{ langStore.t({ ar: 'لا توجد حركات مالية مسجلة في المحفظة حتى الآن.', en: 'No wallet ledger transactions recorded yet.' }) }}
           </div>
         </div>
       </section>
@@ -454,7 +525,7 @@
             <label for="customer-dashboard-field-1" class="field-label">{{ langStore.t({ ar: 'اختر البرنامج السياحي *', en: 'Select Tour Package *' }) }}</label>
             <select v-searchable id="customer-dashboard-field-1" v-model="selectedPkg" required class="field text-sm">
               <option v-for="pkg in packagesStore.packages" :key="pkg.id" :value="pkg">
-                {{ pkg.title?.ar || pkg.title }} — ({{ langStore.t({ ar: 'سعر الجمهور:', en: 'Public price:' }) }} {{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }} | {{ langStore.t({ ar: 'صافيك:', en: 'Your net:' }) }} {{ calculateNetPrice(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }})
+                {{ langStore.t(pkg.title) }} — ({{ langStore.t({ ar: 'سعر الجمهور:', en: 'Public price:' }) }} {{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }} | {{ langStore.t({ ar: 'صافيك:', en: 'Your net:' }) }} {{ calculateNetPrice(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }})
               </option>
             </select>
           </div>
@@ -662,6 +733,7 @@ import { useNotificationStore } from '../../stores/notificationStore'
 import { formatKwd } from '../../utils/pricing'
 import { useB2BBooking } from '../../composables/useB2BBooking'
 import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
+import { companyInfo } from '../../data/travelData'
 import { tr } from '../../i18n'
 
 const router = useRouter()
@@ -708,6 +780,7 @@ onMounted(async () => {
       b2bStore.fetchB2bProfile(),
       b2bStore.fetchCustomerBookings(),
       b2bStore.fetchTopupRequests(),
+      b2bStore.fetchCustomerWallet(),
       packagesStore.fetchPackages()
     ])
   } catch (err) {
@@ -717,6 +790,23 @@ onMounted(async () => {
 
 // Agent bookings list: GET /customer/bookings is already scoped to the signed-in agency by the server
 const agentBookingsList = computed(() => b2bStore.b2bBookings)
+
+const bookingBadgeClass = (status) => ({
+  pending: 'bg-amber-50 text-amber-700',
+  confirmed: 'bg-emerald-50 text-emerald-700',
+  completed: 'bg-slate-100 text-slate-700',
+  cancelled: 'bg-red-50 text-red-700'
+}[status] || 'bg-amber-50 text-amber-700')
+
+const walletReceiptWhatsAppUrl = computed(() => {
+  const company = currentAgent.value?.companyName || ''
+  const code = currentAgent.value?.id || ''
+  const text = langStore.t({
+    ar: `مرحباً فريق رسيل، أود إرسال إشعار تحويل بنكي لشحن محفظة الوكيل ${company} (${code}).`,
+    en: `Hello Raseel team, I would like to share a bank transfer receipt to top up wallet for ${company} (${code}).`
+  })
+  return `https://wa.me/${companyInfo.whatsapp.replace('+', '')}?text=${encodeURIComponent(text)}`
+})
 
 const filteredAgentBookings = computed(() => {
   if (!bookingSearch.value) return agentBookingsList.value
@@ -729,8 +819,12 @@ const filteredAgentBookings = computed(() => {
 })
 
 const totalAgentProfits = computed(() => {
-  return agentBookingsList.value.reduce((acc, curr) => acc + (curr.agentProfitKWD || 0), 0)
+  return agentBookingsList.value
+    .filter(b => b.status !== 'cancelled')
+    .reduce((acc, curr) => acc + (curr.agentProfitKWD || 0), 0)
 })
+
+const defaultTravelDate = () => new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
 
 // Booking form
 const selectedPkg = ref(packagesStore.packages[0] || null)
@@ -738,7 +832,7 @@ const bookingForm = ref({
   leadPassenger: '',
   phone: '',
   passengersCount: 2,
-  travelDate: '2026-11-20'
+  travelDate: defaultTravelDate()
 })
 
 // Quote and payment route shared with the B2B portal (same rounding as the server)
@@ -760,9 +854,9 @@ const openNewBookingModal = (pkg = null) => {
 }
 
 const submitBooking = async () => {
-  if (!hasEnoughBalance.value) {
-    notifyStore.notify(tr(`رصيد المحفظة المتاح (${formatKwd(walletBalance.value)} د.ك) أقل من المطلوب (${formatKwd(quote.value.net)} د.ك). تم تسجيل الحجز بانتظار السداد أو شحن المحفظة.`, `Your available wallet balance (${formatKwd(walletBalance.value)} KWD) is below the required amount (${formatKwd(quote.value.net)} KWD). The booking has been recorded pending payment or a wallet recharge.`), 'warning', 5000, tr('تنبيه الرصيد', 'Balance Alert'))
-  }
+  const enoughBeforeSubmit = hasEnoughBalance.value
+  const walletBeforeSubmit = walletBalance.value
+  const netBeforeSubmit = quote.value.net
 
   const result = await b2bStore.createB2BBooking(bookingPayload(bookingForm.value))
 
@@ -771,7 +865,15 @@ const submitBooking = async () => {
     return
   }
   const newBooking = result.booking
-  notifyStore.notify(tr(`تم تسجيل الحجز برقم (${newBooking.id}) — الحالة: ${bookingStatusLabel(newBooking.status)}`, `Booking recorded with ID (${newBooking.id}) — Status: ${bookingStatusLabel(newBooking.status)}`), 'success', 4000, tr('حجز جديد', 'New Booking'))
+  if (!enoughBeforeSubmit) {
+    notifyStore.notify(tr(`رصيد المحفظة المتاح (${formatKwd(walletBeforeSubmit)} د.ك) أقل من المطلوب (${formatKwd(netBeforeSubmit)} د.ك). تم تسجيل الحجز (${newBooking.id}) بانتظار السداد أو شحن المحفظة.`, `Your available wallet balance (${formatKwd(walletBeforeSubmit)} KWD) is below the required amount (${formatKwd(netBeforeSubmit)} KWD). Booking (${newBooking.id}) was recorded pending payment or wallet recharge.`), 'warning', 5500, tr('تنبيه الرصيد', 'Balance Alert'))
+  } else {
+    notifyStore.notify(tr(`تم تسجيل الحجز برقم (${newBooking.id}) — الحالة: ${bookingStatusLabel(newBooking.status)}`, `Booking recorded with ID (${newBooking.id}) — Status: ${bookingStatusLabel(newBooking.status)}`), 'success', 4000, tr('حجز جديد', 'New Booking'))
+  }
+  bookingForm.value.leadPassenger = ''
+  bookingForm.value.phone = ''
+  bookingForm.value.passengersCount = 2
+  bookingForm.value.travelDate = defaultTravelDate()
   showNewBookingModal.value = false
   viewVoucher(newBooking)
 }

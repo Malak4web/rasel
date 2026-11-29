@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\OfferRequest;
 use App\Http\Resources\OfferResource;
 use App\Models\Offer;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -58,7 +59,7 @@ class OfferController extends Controller
      */
     public function store(OfferRequest $request): JsonResponse
     {
-        $data = $request->validated();
+        $data = $this->syncExpiryFields($request->validated());
 
         if (empty($data['slug'])) {
             $baseSlug = Str::slug($data['title_en'] ?? $data['title_ar'] ?? 'offer');
@@ -93,12 +94,27 @@ class OfferController extends Controller
             return $this->errorResponse('Offer not found.', 404);
         }
 
-        $offer->update($request->validated());
+        $offer->update($this->syncExpiryFields($request->validated()));
 
         return $this->successResponse(
             new OfferResource($offer->fresh()),
             'Offer updated successfully.'
         );
+    }
+
+    /**
+     * Keep legacy valid_until (date) in sync when valid_until_at (datetime) is provided.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function syncExpiryFields(array $data): array
+    {
+        if (! empty($data['valid_until_at']) && empty($data['valid_until'])) {
+            $data['valid_until'] = Carbon::parse($data['valid_until_at'])->format('Y-m-d');
+        }
+
+        return $data;
     }
 
     /**

@@ -17,6 +17,7 @@ export const useB2BStore = defineStore('b2b', () => {
       b2bBookings.value = []
       currentAgent.value = null
       topupRequests.value = []
+      walletTransactions.value = []
     })
   }
   const loading = ref(false)
@@ -303,8 +304,24 @@ export const useB2BStore = defineStore('b2b', () => {
     }
   }
 
-  // ---------------------------------------------------------------- Wallet top-up requests
+  // ---------------------------------------------------------------- Wallet top-up requests & ledger
   const topupRequests = ref([])
+  const walletTransactions = ref([])
+
+  const fetchCustomerWallet = async () => {
+    try {
+      const res = await b2bApi.getWallet()
+      const payload = res.data?.data || res.data || {}
+      const list = payload.transactions || res.data?.transactions || []
+      walletTransactions.value = Array.isArray(list) ? list : []
+      if (currentAgent.value && payload.wallet_balance_kwd !== undefined) {
+        currentAgent.value.walletBalanceKWD = Number(payload.wallet_balance_kwd)
+      }
+      return { success: true, transactions: walletTransactions.value }
+    } catch (err) {
+      return apiFailure(err, tr('تعذر تحميل كشف المحفظة.', 'Could not load wallet transactions.'))
+    }
+  }
 
   const fetchTopupRequests = async ({ admin = false, status } = {}) => {
     try {
@@ -396,12 +413,15 @@ export const useB2BStore = defineStore('b2b', () => {
           agentProfitKWD: Number(created.agent_profit_kwd) || 0,
           status: toBookingStatus(created.status),
           paymentStatus: created.payment_status,
-          createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
+          createdAt: created.created_at?.replace('T', ' ').substring(0, 16) || new Date().toISOString().replace('T', ' ').substring(0, 16)
         }
         b2bBookings.value.unshift(mapped)
 
         // The server is the source of truth for the balance after a wallet payment
-        if (created.payment_status === 'مدفوع من المحفظة') await fetchB2bProfile()
+        if (created.payment_status === 'مدفوع من المحفظة') {
+          await fetchB2bProfile()
+          await fetchCustomerWallet()
+        }
         return { success: true, booking: mapped }
       }
     } catch (err) {
@@ -446,6 +466,9 @@ export const useB2BStore = defineStore('b2b', () => {
       const updated = toB2BBooking(res.data?.data)
       const idx = b2bBookings.value.findIndex(b => b.numericId === updated.numericId)
       if (idx !== -1) b2bBookings.value[idx] = { ...b2bBookings.value[idx], ...updated }
+      if (newStatus === 'cancelled' && registeredAgents.value.length > 0) {
+        await fetchAgents()
+      }
       return { success: true, booking: updated }
     } catch (err) {
       return apiFailure(err, tr('تعذر تحديث حالة الحجز.', 'Could not update the booking status.'))
@@ -474,6 +497,8 @@ export const useB2BStore = defineStore('b2b', () => {
     fetchAgentDocuments,
     downloadAgentDocument,
     topupRequests,
+    walletTransactions,
+    fetchCustomerWallet,
     fetchTopupRequests,
     requestTopup,
     reviewTopup,

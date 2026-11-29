@@ -135,6 +135,16 @@
                 </div>
               </div>
               <div class="flex items-center gap-2">
+                <a
+                  :href="whatsAppFor(pkg)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl border border-slate-300 text-emerald-600 hover:border-emerald-400 hover:bg-emerald-50 transition-colors"
+                  :aria-label="langStore.t({ ar: 'استفسار عبر واتساب الكويت', en: 'Inquire via Kuwait WhatsApp' })"
+                  :title="langStore.t({ ar: 'استفسار عبر واتساب الكويت', en: 'Inquire via Kuwait WhatsApp' })"
+                >
+                  <AppIcon name="whatsapp" :size="19" />
+                </a>
                 <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="btn-secondary btn-sm">
                   {{ langStore.t({ ar: 'التفاصيل', en: 'Details' }) }}
                 </router-link>
@@ -170,12 +180,19 @@ import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
 import { useDestinationsStore } from '../stores/destinationsStore'
+import { companyInfo } from '../data/travelData'
 import { DURATION_OPTIONS, MAX_PRICE, defaultFilters, filtersFromQuery, filtersToQuery, filterPackages } from '../utils/packageFilters'
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const packagesStore = usePackagesStore()
 const destStore = useDestinationsStore()
+
+const whatsAppFor = (pkg) => {
+  const title = langStore.t(pkg.title)
+  const text = langStore.t({ ar: 'مرحباً، أود الاستفسار وحجز برنامج: ' + title, en: 'Hello, I would like to inquire about and book the package: ' + title })
+  return 'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(text)
+}
 
 // Catalog data comes from the API
 onMounted(() => {

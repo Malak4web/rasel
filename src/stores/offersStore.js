@@ -24,6 +24,10 @@ export const useOffersStore = defineStore('offers', () => {
       badge: tagObj,
       description: descObj,
       image: raw.image || raw.cover_image || 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80',
+      validUntil: raw.validUntil || raw.valid_until || null,
+      validUntilAt: raw.validUntilAt || raw.valid_until_at || null,
+      isReel: raw.isReel !== undefined ? Boolean(raw.isReel) : Boolean(raw.is_reel),
+      reelVideoUrl: raw.reelVideoUrl || raw.reel_video_url || '',
       active: raw.is_active !== undefined ? Boolean(raw.is_active) : (raw.active !== undefined ? Boolean(raw.active) : true)
     }
   }
@@ -36,6 +40,8 @@ export const useOffersStore = defineStore('offers', () => {
     const discount = Number(raw.discountPercent || raw.discount_percent || 20)
     const tag = typeof raw.tag === 'string' ? raw.tag : (raw.tag?.ar || raw.badge?.ar || 'عرض خاص')
     const desc = typeof raw.description === 'string' ? raw.description : (raw.description?.ar || '')
+    const validUntilAt = raw.validUntilAt || raw.valid_until_at || null
+    const validUntil = raw.validUntil || raw.valid_until || (validUntilAt ? String(validUntilAt).slice(0, 10) : null)
 
     return {
       title_ar: titleAr,
@@ -48,6 +54,10 @@ export const useOffersStore = defineStore('offers', () => {
       tag_ar: tag,
       tag_en: raw.tag?.en || raw.badge?.en || 'Special Offer',
       cover_image: raw.image || raw.cover_image || 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80',
+      reel_video_url: raw.reelVideoUrl ?? raw.reel_video_url ?? null,
+      valid_until: validUntil || null,
+      valid_until_at: validUntilAt || null,
+      is_reel: raw.isReel !== undefined ? Boolean(raw.isReel) : Boolean(raw.is_reel),
       description_ar: desc,
       description_en: raw.description?.en || desc,
       is_active: raw.active !== undefined ? Boolean(raw.active) : true

@@ -83,6 +83,7 @@ export function useAdminB2B(ctx) {
     selectedAgentForWallet.value = agent
     walletActionType.value = 'add'
     walletAmountInput.value = 250
+    walletReasonInput.value = ''
     showWalletModal.value = true
   }
 

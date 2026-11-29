@@ -36,10 +36,13 @@ class OfferRequest extends FormRequest
                 'tag_ar' => 'nullable|string|max:100',
                 'tag_en' => 'nullable|string|max:100',
                 'valid_until' => 'nullable|date',
+                'valid_until_at' => 'nullable|date',
                 'cover_image' => 'required|string|max:500',
+                'reel_video_url' => 'nullable|string|max:500',
                 'description_ar' => 'nullable|string',
                 'description_en' => 'nullable|string',
                 'is_active' => 'nullable|boolean',
+                'is_reel' => 'nullable|boolean',
             ];
         }
 
@@ -55,10 +58,13 @@ class OfferRequest extends FormRequest
             'tag_ar' => 'nullable|string|max:100',
             'tag_en' => 'nullable|string|max:100',
             'valid_until' => 'nullable|date',
+            'valid_until_at' => 'nullable|date',
             'cover_image' => 'sometimes|required|string|max:500',
+            'reel_video_url' => 'nullable|string|max:500',
             'description_ar' => 'nullable|string',
             'description_en' => 'nullable|string',
             'is_active' => 'nullable|boolean',
+            'is_reel' => 'nullable|boolean',
         ];
     }
 }

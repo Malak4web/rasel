@@ -10,7 +10,10 @@
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2.5">
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ b2bStore.currentAgent?.companyName || langStore.t({ ar: 'وكيل سياحي معتمد', en: 'Authorized Travel Agent' }) }}</h1>
-              <span class="rounded-full px-2.5 py-0.5 text-xs font-bold bg-emerald-50 text-emerald-700">
+              <span
+                class="rounded-full px-2.5 py-0.5 text-xs font-bold"
+                :class="b2bStore.currentAgent?.status === 'approved' ? 'bg-emerald-50 text-emerald-700' : (b2bStore.currentAgent?.status === 'pending' ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-red-700')"
+              >
                 {{ agentStatusLabel(b2bStore.currentAgent?.status) }}
               </span>
             </div>
@@ -39,7 +42,17 @@
             <AppIcon name="arrow" :size="15" flip />
           </router-link>
 
-          <button @click="showNewBookingModal = true" class="btn-primary btn-sm">
+          <a
+            :href="partnerWhatsAppUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp btn-sm"
+          >
+            <AppIcon name="whatsapp" :size="16" />
+            <span>{{ langStore.t({ ar: 'دعم الوكلاء واتساب', en: 'Partner WhatsApp' }) }}</span>
+          </a>
+
+          <button @click="openDirectBooking()" class="btn-primary btn-sm">
             <AppIcon name="plus" :size="17" />
             <span>{{ langStore.t({ ar: 'حجز رحلة جديدة للعميل', en: 'New Client Booking' }) }}</span>
           </button>
@@ -124,7 +137,7 @@
           <div>{{ langStore.t({ ar: 'الأسعار المعروضة أدناه خاصة بحسابك التجاري وتشمل خصم العمولة تلقائياً.', en: 'All prices shown below reflect your wholesale discounted partner tier.' }) }}</div>
           <div class="inline-flex items-center gap-1.5 font-bold text-emerald-700">
             <AppIcon name="check-circle" :size="16" />
-            <span>{{ langStore.t({ ar: 'خصم الشريك الذهبي مفعّل: ', en: 'Gold Partner Discount: ' }) }} {{ commissionRate }}%</span>
+            <span>{{ langStore.t({ ar: 'خصم الشريك مفعّل', en: 'Partner Discount Active' }) }} ({{ b2bStore.currentAgent?.tier || langStore.t({ ar: 'معتمد', en: 'Approved' }) }}): {{ commissionRate }}%</span>
           </div>
         </div>
 
@@ -180,7 +193,7 @@
             <p class="mt-0.5 text-[13px] text-slate-500">{{ langStore.t({ ar: 'متابعة لحظية لحالة الحجوزات وإصدار الفسوح والفواتير', en: 'Real-time booking manifest and billing status' }) }}</p>
           </div>
 
-          <button @click="showNewBookingModal = true" class="btn-primary btn-sm">
+          <button @click="openDirectBooking()" class="btn-primary btn-sm">
             <AppIcon name="plus" :size="16" />
             {{ langStore.t({ ar: 'حجز جديد', en: 'New Booking' }) }}
           </button>
@@ -196,7 +209,7 @@
               </div>
               <span
                 class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
-                :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'"
+                :class="bookingBadgeClass(booking.status)"
               >
                 {{ bookingStatusLabel(booking.status) }}
               </span>
@@ -240,7 +253,7 @@
                 <td class="py-3 px-5">
                   <span
                     class="rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
-                    :class="booking.status === 'confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'"
+                    :class="bookingBadgeClass(booking.status)"
                   >
                     {{ bookingStatusLabel(booking.status) }}
                   </span>
@@ -281,7 +294,7 @@
             <label for="b2bportal-field-1" class="field-label">{{ langStore.t({ ar: 'اختر البرنامج السياحي *', en: 'Select Tour Package *' }) }}</label>
             <select v-searchable id="b2bportal-field-1" v-model="bookingForm.selectedPkg" required class="field">
               <option v-for="pkg in packagesData" :key="pkg.id" :value="pkg">
-                {{ pkg.title.ar }} - ({{ langStore.t({ ar: 'سعر الجمهور:', en: 'Public price:' }) }} {{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }} / {{ langStore.t({ ar: 'صافي الوكيل:', en: 'Agent net:' }) }} {{ calculateNetPrice(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }})
+                {{ langStore.t(pkg.title) }} - ({{ langStore.t({ ar: 'سعر الجمهور:', en: 'Public price:' }) }} {{ pkg.priceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }} / {{ langStore.t({ ar: 'صافي الوكيل:', en: 'Agent net:' }) }} {{ calculateNetPrice(pkg.priceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }})
               </option>
             </select>
           </div>
@@ -340,13 +353,17 @@
 import { ref, computed, onMounted } from 'vue'
 import { useLanguageStore } from '../../stores/languageStore'
 import { useB2BStore } from '../../stores/b2bStore'
+import { useNotificationStore } from '../../stores/notificationStore'
 import { bookingStatusLabel, agentStatusLabel } from '../../utils/statuses'
 import { formatKwd } from '../../utils/pricing'
 import { useB2BBooking } from '../../composables/useB2BBooking'
 import { usePackagesStore } from '../../stores/packagesStore'
+import { companyInfo } from '../../data/travelData'
+import { tr } from '../../i18n'
 
 const langStore = useLanguageStore()
 const b2bStore = useB2BStore()
+const notifyStore = useNotificationStore()
 const packagesStore = usePackagesStore()
 const packagesData = computed(() => packagesStore.packages)
 
@@ -359,6 +376,8 @@ onMounted(async () => {
   await b2bStore.fetchCustomerBookings()
 })
 
+const defaultTravelDate = () => new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
+
 const activeView = ref('catalog')
 const showNewBookingModal = ref(false)
 
@@ -367,7 +386,23 @@ const bookingForm = ref({
   leadPassenger: '',
   passengerPhone: '',
   passengersCount: 2,
-  travelDate: '2026-11-15'
+  travelDate: defaultTravelDate()
+})
+
+const bookingBadgeClass = (status) => ({
+  pending: 'bg-amber-50 text-amber-700',
+  confirmed: 'bg-emerald-50 text-emerald-700',
+  completed: 'bg-slate-100 text-slate-700',
+  cancelled: 'bg-red-50 text-red-700'
+}[status] || 'bg-amber-50 text-amber-700')
+
+const partnerWhatsAppUrl = computed(() => {
+  const company = b2bStore.currentAgent?.companyName || ''
+  const text = langStore.t({
+    ar: `مرحباً فريق دعم الوكلاء B2B في رسيل، معكم ${company}.`,
+    en: `Hello Raseel B2B Partner Support, reaching out from ${company}.`
+  })
+  return `https://wa.me/${companyInfo.whatsapp.replace('+', '')}?text=${encodeURIComponent(text)}`
 })
 
 // Quote and payment route shared with the customer dashboard (same rounding as the server)
@@ -382,8 +417,13 @@ const calculatedAgencyProfit = computed(() => quote.value.profit)
 
 const submitError = ref('')
 
-const openDirectBooking = (pkg) => {
-  bookingForm.value.selectedPkg = pkg
+const openDirectBooking = (pkg = null) => {
+  submitError.value = ''
+  if (pkg) {
+    bookingForm.value.selectedPkg = pkg
+  } else if (!bookingForm.value.selectedPkg && packagesData.value.length > 0) {
+    bookingForm.value.selectedPkg = packagesData.value[0]
+  }
   showNewBookingModal.value = true
 }
 
@@ -395,6 +435,16 @@ const submitB2BBooking = async () => {
     submitError.value = result.message
     return
   }
+  notifyStore.notify(
+    tr(`تم تسجيل الحجز (${result.booking.id}) بنجاح`, `Booking (${result.booking.id}) recorded successfully`),
+    'success',
+    4000,
+    tr('بوابة الوكلاء B2B', 'B2B Partner Portal')
+  )
+  bookingForm.value.leadPassenger = ''
+  bookingForm.value.passengerPhone = ''
+  bookingForm.value.passengersCount = 2
+  bookingForm.value.travelDate = defaultTravelDate()
   showNewBookingModal.value = false
   activeView.value = 'ledger'
 }
