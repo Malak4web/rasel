@@ -40,10 +40,10 @@ class OfferController extends Controller
             }
         }
 
-        $offers = $query->latest('id')->get();
-
-        return $this->successResponse(
-            OfferResource::collection($offers),
+        return $this->respondWithList(
+            $query->latest('id'),
+            $request,
+            OfferResource::class,
             'Offers retrieved successfully.'
         );
     }

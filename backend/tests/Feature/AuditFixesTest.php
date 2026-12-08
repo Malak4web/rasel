@@ -292,4 +292,13 @@ class AuditFixesTest extends TestCase
             ])
             ->assertOk();
     }
+
+    public function test_optional_pagination_returns_meta_when_per_page_is_requested(): void
+    {
+        $this->getJson('/api/v1/packages?per_page=1')
+            ->assertOk()
+            ->assertJsonPath('meta.per_page', 1)
+            ->assertJsonPath('meta.current_page', 1)
+            ->assertJsonCount(1, 'data');
+    }
 }

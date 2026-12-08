@@ -7,6 +7,7 @@ use App\Http\Requests\ReviewRequest;
 use App\Http\Resources\ReviewResource;
 use App\Models\Review;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
@@ -15,12 +16,12 @@ class ReviewController extends Controller
     /**
      * Display a listing of public approved reviews.
      */
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        $reviews = Review::where('is_approved', true)->latest('id')->get();
-
-        return $this->successResponse(
-            ReviewResource::collection($reviews),
+        return $this->respondWithList(
+            Review::where('is_approved', true)->latest('id'),
+            $request,
+            ReviewResource::class,
             'Reviews retrieved successfully.'
         );
     }
@@ -28,12 +29,12 @@ class ReviewController extends Controller
     /**
      * Display a listing of all reviews (Admin).
      */
-    public function adminIndex(): JsonResponse
+    public function adminIndex(Request $request): JsonResponse
     {
-        $reviews = Review::latest('id')->get();
-
-        return $this->successResponse(
-            ReviewResource::collection($reviews),
+        return $this->respondWithList(
+            Review::latest('id'),
+            $request,
+            ReviewResource::class,
             'All reviews retrieved successfully.'
         );
     }

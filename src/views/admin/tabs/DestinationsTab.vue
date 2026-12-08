@@ -15,6 +15,14 @@
       </button>
     </div>
 
+    <div v-if="destStore.error" role="alert" class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-center justify-between gap-3 text-sm font-bold text-red-700">
+      <span>{{ destStore.error }}</span>
+      <button type="button" @click="destStore.fetchDestinations()" class="btn-secondary btn-sm shrink-0">{{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}</button>
+    </div>
+    <div v-else-if="destStore.loading && !destStore.loaded" class="surface py-12 text-center text-sm text-slate-500">
+      {{ langStore.t({ ar: 'جاري تحميل الوجهات...', en: 'Loading destinations...' }) }}
+    </div>
+
     <div v-if="destStore.destinations.length" class="surface overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-start text-sm">

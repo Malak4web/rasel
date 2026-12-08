@@ -30,26 +30,40 @@ export function usePackageDrawer(ctx) {
   const addIncludedItem = () => {
     if (!drawerData.value.newIncludedItem || !drawerData.value.newIncludedItem.trim()) return
     if (!Array.isArray(drawerData.value.includedAr)) drawerData.value.includedAr = []
-    drawerData.value.includedAr.push(drawerData.value.newIncludedItem.trim())
+    if (!Array.isArray(drawerData.value.includedEn)) drawerData.value.includedEn = []
+    const text = drawerData.value.newIncludedItem.trim()
+    drawerData.value.includedAr.push(text)
+    drawerData.value.includedEn.push(drawerData.value.newIncludedItemEn?.trim() || text)
     drawerData.value.newIncludedItem = ''
+    drawerData.value.newIncludedItemEn = ''
   }
 
   const removeIncludedItem = (idx) => {
     if (Array.isArray(drawerData.value.includedAr)) {
       drawerData.value.includedAr.splice(idx, 1)
     }
+    if (Array.isArray(drawerData.value.includedEn)) {
+      drawerData.value.includedEn.splice(idx, 1)
+    }
   }
 
   const addExcludedItem = () => {
     if (!drawerData.value.newExcludedItem || !drawerData.value.newExcludedItem.trim()) return
     if (!Array.isArray(drawerData.value.excludedAr)) drawerData.value.excludedAr = []
-    drawerData.value.excludedAr.push(drawerData.value.newExcludedItem.trim())
+    if (!Array.isArray(drawerData.value.excludedEn)) drawerData.value.excludedEn = []
+    const text = drawerData.value.newExcludedItem.trim()
+    drawerData.value.excludedAr.push(text)
+    drawerData.value.excludedEn.push(drawerData.value.newExcludedItemEn?.trim() || text)
     drawerData.value.newExcludedItem = ''
+    drawerData.value.newExcludedItemEn = ''
   }
 
   const removeExcludedItem = (idx) => {
     if (Array.isArray(drawerData.value.excludedAr)) {
       drawerData.value.excludedAr.splice(idx, 1)
+    }
+    if (Array.isArray(drawerData.value.excludedEn)) {
+      drawerData.value.excludedEn.splice(idx, 1)
     }
   }
 
@@ -138,9 +152,13 @@ export function usePackageDrawer(ctx) {
         overviewAr: pkg.overview?.ar || (typeof pkg.overview === 'string' ? pkg.overview : ''),
         overviewEn: pkg.overview?.en || '',
         includedAr: incList,
+        includedEn: Array.isArray(pkg.included?.en) ? [...pkg.included.en] : [...incList],
         newIncludedItem: '',
+        newIncludedItemEn: '',
         excludedAr: excList,
+        excludedEn: Array.isArray(pkg.excluded?.en) ? [...pkg.excluded.en] : [...excList],
         newExcludedItem: '',
+        newExcludedItemEn: '',
         itinerary: itinList
       }
     } else {
@@ -178,12 +196,24 @@ export function usePackageDrawer(ctx) {
           'جولات وأنشطة سياحية ممتعة مع مرشد محلي خاص',
           'دعم ومتابعة على مدار الساعة 24/7 طوال الرحلة'
         ],
+        includedEn: [
+          '4 nights at a 5-star resort with meals and drinks',
+          'Private VIP airport pickup and drop-off',
+          'Guided sightseeing tours with a local guide',
+          '24/7 traveler support throughout the trip'
+        ],
         newIncludedItem: '',
+        newIncludedItemEn: '',
         excludedAr: [
           'تذاكر الطيران الدولي (يمكن إضافتها عند الحجز حسب الرغبة)',
           'المصاريف الشخصية والأنشطة الاختيارية غير المذكورة'
         ],
+        excludedEn: [
+          'International flights (available upon request)',
+          'Personal expenses and optional activities not listed'
+        ],
         newExcludedItem: '',
+        newExcludedItemEn: '',
         itinerary: [
           {
             day: 1,
@@ -244,11 +274,11 @@ export function usePackageDrawer(ctx) {
       overview: { ar: d.overviewAr, en: d.overviewEn || d.overviewAr },
       included: {
         ar: Array.isArray(d.includedAr) ? d.includedAr : [],
-        en: d.en?.included || (Array.isArray(d.includedAr) ? d.includedAr : [])
+        en: Array.isArray(d.includedEn) && d.includedEn.length > 0 ? d.includedEn : (Array.isArray(d.includedAr) ? d.includedAr : [])
       },
       excluded: {
         ar: Array.isArray(d.excludedAr) ? d.excludedAr : [],
-        en: d.en?.excluded || (Array.isArray(d.excludedAr) ? d.excludedAr : [])
+        en: Array.isArray(d.excludedEn) && d.excludedEn.length > 0 ? d.excludedEn : (Array.isArray(d.excludedAr) ? d.excludedAr : [])
       },
       itinerary: Array.isArray(d.itinerary) ? d.itinerary.map((item, idx) => ({
         day: item.day || idx + 1,

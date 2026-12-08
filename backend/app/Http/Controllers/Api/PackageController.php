@@ -53,10 +53,10 @@ class PackageController extends Controller
             });
         }
 
-        $packages = $query->latest('id')->get();
-
-        return $this->successResponse(
-            PackageResource::collection($packages),
+        return $this->respondWithList(
+            $query->latest('id'),
+            $request,
+            PackageResource::class,
             'Packages retrieved successfully.'
         );
     }

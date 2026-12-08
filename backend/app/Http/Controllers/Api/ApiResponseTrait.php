@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 trait ApiResponseTrait
 {
@@ -12,6 +14,38 @@ trait ApiResponseTrait
     protected function isAdminRoute(): bool
     {
         return request()->is('api/v1/admin/*');
+    }
+
+    /**
+     * Return a resource collection, paginating (1–100 per page) whenever ?per_page= is requested.
+     *
+     * @param  class-string  $resourceClass
+     */
+    protected function respondWithList(Builder $query, Request $request, string $resourceClass, string $message): JsonResponse
+    {
+        if ($request->filled('per_page')) {
+            $perPage = max(1, min(100, $request->integer('per_page', 20)));
+            $paginator = $query->paginate($perPage);
+
+            return $this->successResponse(
+                $resourceClass::collection($paginator->items()),
+                $message,
+                200,
+                [
+                    'meta' => [
+                        'current_page' => $paginator->currentPage(),
+                        'last_page' => $paginator->lastPage(),
+                        'per_page' => $paginator->perPage(),
+                        'total' => $paginator->total(),
+                    ],
+                ]
+            );
+        }
+
+        return $this->successResponse(
+            $resourceClass::collection($query->get()),
+            $message
+        );
     }
 
     /**

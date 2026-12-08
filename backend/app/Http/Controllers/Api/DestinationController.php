@@ -27,10 +27,10 @@ class DestinationController extends Controller
             $query->where('is_featured', $featured);
         }
 
-        $destinations = $query->withCount('packages')->get();
-
-        return $this->successResponse(
-            DestinationResource::collection($destinations),
+        return $this->respondWithList(
+            $query->withCount('packages'),
+            $request,
+            DestinationResource::class,
             'Destinations retrieved successfully.'
         );
     }

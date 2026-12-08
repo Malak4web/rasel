@@ -16,6 +16,14 @@
       </button>
     </div>
 
+    <div v-if="packagesStore.error" role="alert" class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-center justify-between gap-3 text-sm font-bold text-red-700">
+      <span>{{ packagesStore.error }}</span>
+      <button type="button" @click="packagesStore.fetchPackages()" class="btn-secondary btn-sm shrink-0">{{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}</button>
+    </div>
+    <div v-else-if="packagesStore.loading && !packagesStore.loaded" class="surface py-12 text-center text-sm text-slate-500">
+      {{ langStore.t({ ar: 'جاري تحميل البرامج...', en: 'Loading packages...' }) }}
+    </div>
+
     <div v-if="packagesStore.packages.length" class="surface overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-start text-sm">

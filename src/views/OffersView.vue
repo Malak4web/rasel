@@ -22,7 +22,16 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+      <div v-if="offersStore.loading && !offersStore.loaded" class="surface text-center py-16 px-6 text-sm text-slate-500">
+        {{ langStore.t({ ar: 'جاري تحميل العروض...', en: 'Loading offers...' }) }}
+      </div>
+      <div v-else-if="offersStore.error" role="alert" class="surface text-center py-12 px-6 flex flex-col items-center">
+        <p class="text-sm font-bold text-red-700">{{ offersStore.error }}</p>
+        <button type="button" @click="offersStore.fetchOffers()" class="btn-primary btn-sm mt-4">
+          {{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}
+        </button>
+      </div>
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
         <article
           v-for="(offer, i) in specialOffersData"
           :key="offer.id"

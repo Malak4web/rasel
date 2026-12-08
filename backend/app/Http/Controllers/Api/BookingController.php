@@ -48,10 +48,10 @@ class BookingController extends Controller
             });
         }
 
-        $bookings = $query->latest('id')->get();
-
-        return $this->successResponse(
-            BookingResource::collection($bookings),
+        return $this->respondWithList(
+            $query->latest('id'),
+            $request,
+            BookingResource::class,
             'Bookings retrieved successfully.'
         );
     }

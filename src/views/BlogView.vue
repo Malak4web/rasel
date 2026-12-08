@@ -10,7 +10,16 @@
 
     <!-- Posts: the newest one leads, the rest follow in a grid -->
     <section class="wrap pt-12 sm:pt-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+      <div v-if="blogStore.loading && !blogStore.loaded" class="surface text-center py-16 px-6 text-sm text-slate-500">
+        {{ langStore.t({ ar: 'جاري تحميل المقالات...', en: 'Loading articles...' }) }}
+      </div>
+      <div v-else-if="blogStore.error" role="alert" class="surface text-center py-12 px-6 flex flex-col items-center">
+        <p class="text-sm font-bold text-red-700">{{ blogStore.error }}</p>
+        <button type="button" @click="blogStore.fetchPosts()" class="btn-primary btn-sm mt-4">
+          {{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}
+        </button>
+      </div>
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
         <article
           v-for="(post, i) in blogPostsData"
           :key="post.id"

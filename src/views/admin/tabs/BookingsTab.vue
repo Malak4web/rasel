@@ -1,5 +1,9 @@
 <template>
   <section class="space-y-5 animate-fadeIn">
+    <div v-if="bookingStore.error" role="alert" class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-center justify-between gap-3 text-sm font-bold text-red-700">
+      <span>{{ bookingStore.error }}</span>
+      <button type="button" @click="bookingStore.fetchInquiries()" class="btn-secondary btn-sm shrink-0">{{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}</button>
+    </div>
     <!-- Sub-tab Switcher: Travelers Inquiries vs B2B Partner Bookings vs Contact Messages -->
     <div class="flex flex-wrap items-center gap-1 border-b border-slate-200">
       <button
@@ -94,7 +98,7 @@
               <td class="px-4 py-3 text-slate-700">{{ b.destination }}</td>
               <td class="px-4 py-3 text-slate-600 whitespace-nowrap">{{ b.travelersCount || 1 }} {{ langStore.t({ ar: 'أفراد', en: 'travelers' }) }}</td>
               <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">
-                <span v-if="b.totalPriceKWD > 0" class="tabular">{{ b.totalPriceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+                <span v-if="b.totalPriceKWD > 0" class="tabular">{{ formatKwd(b.totalPriceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
                 <span v-else class="text-xs font-medium text-slate-500">{{ langStore.t({ ar: 'حسب العرض', en: 'On quote' }) }}</span>
               </td>
               <td class="px-4 py-3">
@@ -190,9 +194,9 @@
                 <div class="text-slate-900">{{ b.leadPassenger }} ({{ b.passengersCount }} {{ langStore.t({ ar: 'أفراد', en: 'travelers' }) }})</div>
                 <div class="text-xs text-slate-400">{{ b.travelDate }}</div>
               </td>
-              <td class="px-4 py-3 text-slate-400 line-through whitespace-nowrap">{{ b.regularTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
-              <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">{{ b.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
-              <td class="px-4 py-3 font-bold text-emerald-700 whitespace-nowrap">+{{ b.agentProfitKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+              <td class="px-4 py-3 text-slate-400 line-through whitespace-nowrap tabular">{{ formatKwd(b.regularTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+              <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap tabular">{{ formatKwd(b.agentNetTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+              <td class="px-4 py-3 font-bold text-emerald-700 whitespace-nowrap tabular">+{{ formatKwd(b.agentProfitKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
               <td class="px-4 py-3">
                 <div class="space-y-1">
                   <span
@@ -342,6 +346,7 @@
 <script setup>
 // Admin tab "bookings" (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
+import { formatKwd } from '../../../utils/pricing'
 
 const { langStore, authStore, b2bStore, bookingStore, triggerDeleteConfirm, bookingSection, bookingStatusFilter, bookingSearch, filteredInquiries, filteredB2BBookings, changeB2BBookingStatus, viewB2BVoucher, changeInquiryStatus, markContactMessageHandled, bookingStatusLabel } = useAdmin()
 </script>

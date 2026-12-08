@@ -217,7 +217,7 @@
               <!-- Wallet with Quick Top-Up Button -->
               <td class="px-4 py-3">
                 <div class="inline-flex items-center gap-2 whitespace-nowrap">
-                  <span class="font-extrabold text-slate-900 tabular">{{ a.walletBalanceKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+                  <span class="font-extrabold text-slate-900 tabular">{{ formatKwd(a.walletBalanceKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
                   <button
                     @click="openWalletModal(a)"
                     class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
@@ -324,6 +324,7 @@
 <script setup>
 // Admin tab "b2b" (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
+import { formatKwd } from '../../../utils/pricing'
 
 const { langStore, b2bStore, b2bSearchQuery, b2bStatusFilter, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, openWalletModal, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, topupReviewingId, reviewTopupHandler, changeAgentStatus, deleteAgentHandler, openAgentDrawer, agentStatusLabel } = useAdmin()
 </script>

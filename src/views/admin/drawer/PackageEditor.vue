@@ -207,12 +207,20 @@
           <span>{{ langStore.t({ ar: 'ما يشمله البرنامج (المميزات والخدمات المجانية)', en: 'Included (features & complimentary services)' }) }}</span>
         </div>
 
-        <div class="flex gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
           <input
             v-model="drawerData.newIncludedItem"
             type="text"
-            class="field flex-1"
-            :placeholder="langStore.t({ ar: 'مثال: إقامة 4 ليالي بفندق 5 نجوم مع وجبات الإفطار...', en: 'e.g. 4 nights at a 5-star hotel with breakfast...' })"
+            class="field"
+            :placeholder="langStore.t({ ar: 'الميزة بالعربية...', en: 'Feature (Arabic)...' })"
+            @keyup.enter="addIncludedItem"
+          />
+          <input
+            v-model="drawerData.newIncludedItemEn"
+            type="text"
+            dir="ltr"
+            class="field"
+            :placeholder="langStore.t({ ar: 'الميزة بالإنجليزية (اختياري)...', en: 'Feature (English, optional)...' })"
             @keyup.enter="addIncludedItem"
           />
           <button
@@ -228,18 +236,26 @@
           <div
             v-for="(item, idx) in drawerData.includedAr"
             :key="idx"
-            class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200"
+            class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200"
           >
-            <span class="text-emerald-600 font-extrabold">•</span>
+            <span class="hidden sm:inline text-emerald-600 font-extrabold">•</span>
             <input
               v-model="drawerData.includedAr[idx]"
               type="text"
               class="flex-1 bg-transparent text-sm text-slate-800 focus:outline-none"
+              :placeholder="langStore.t({ ar: 'بالعربية', en: 'Arabic' })"
+            />
+            <input
+              v-model="drawerData.includedEn[idx]"
+              type="text"
+              dir="ltr"
+              class="flex-1 bg-white/80 px-2 py-1 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none"
+              placeholder="English translation"
             />
             <button
               type="button"
               @click="removeIncludedItem(idx)"
-              class="p-1.5 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+              class="p-1.5 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors self-end sm:self-center"
               :title="langStore.t({ ar: 'حذف البند', en: 'Delete item' })"
              :aria-label="langStore.t({ ar: 'حذف', en: 'Remove' })">
               <AppIcon name="close" :size="15" />
@@ -255,12 +271,20 @@
           <span>{{ langStore.t({ ar: 'ما لا يشمله البرنامج (المستثنيات والرسوم الإضافية)', en: 'Not included (exclusions & extra fees)' }) }}</span>
         </div>
 
-        <div class="flex gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
           <input
             v-model="drawerData.newExcludedItem"
             type="text"
-            class="field flex-1"
-            :placeholder="langStore.t({ ar: 'مثال: تذاكر الطيران الدولي والمصاريف الشخصية...', en: 'e.g. International flights and personal expenses...' })"
+            class="field"
+            :placeholder="langStore.t({ ar: 'البند بالعربية...', en: 'Exclusion (Arabic)...' })"
+            @keyup.enter="addExcludedItem"
+          />
+          <input
+            v-model="drawerData.newExcludedItemEn"
+            type="text"
+            dir="ltr"
+            class="field"
+            :placeholder="langStore.t({ ar: 'البند بالإنجليزية (اختياري)...', en: 'Exclusion (English, optional)...' })"
             @keyup.enter="addExcludedItem"
           />
           <button
@@ -276,18 +300,26 @@
           <div
             v-for="(item, idx) in drawerData.excludedAr"
             :key="idx"
-            class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200"
+            class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200"
           >
-            <span class="text-red-500 font-extrabold">•</span>
+            <span class="hidden sm:inline text-red-500 font-extrabold">•</span>
             <input
               v-model="drawerData.excludedAr[idx]"
               type="text"
               class="flex-1 bg-transparent text-sm text-slate-800 focus:outline-none"
+              :placeholder="langStore.t({ ar: 'بالعربية', en: 'Arabic' })"
+            />
+            <input
+              v-model="drawerData.excludedEn[idx]"
+              type="text"
+              dir="ltr"
+              class="flex-1 bg-white/80 px-2 py-1 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none"
+              placeholder="English translation"
             />
             <button
               type="button"
               @click="removeExcludedItem(idx)"
-              class="p-1.5 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+              class="p-1.5 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors self-end sm:self-center"
               :title="langStore.t({ ar: 'حذف البند', en: 'Delete item' })"
              :aria-label="langStore.t({ ar: 'حذف', en: 'Remove' })">
               <AppIcon name="close" :size="15" />
@@ -347,9 +379,15 @@
             </div>
           </div>
 
-          <div>
-            <label :for="`itinerary-${idx}-desc-ar`" class="field-label">{{ langStore.t({ ar: 'تفاصيل وجدول أنشطة اليوم بالعربية *', en: 'Day details & activities (Arabic) *' }) }}</label>
-            <textarea :id="`itinerary-${idx}-desc-ar`" v-model="dayItem.descAr" rows="2" class="field" :placeholder="langStore.t({ ar: 'الاستقبال في المطار والانتقال للفندق واستلام الغرف والراحة...', en: 'Airport pickup, hotel transfer, check-in and rest...' })"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label :for="`itinerary-${idx}-desc-ar`" class="field-label">{{ langStore.t({ ar: 'تفاصيل وجدول أنشطة اليوم بالعربية *', en: 'Day details & activities (Arabic) *' }) }}</label>
+              <textarea :id="`itinerary-${idx}-desc-ar`" v-model="dayItem.descAr" rows="2" class="field" :placeholder="langStore.t({ ar: 'الاستقبال في المطار والانتقال للفندق واستلام الغرف والراحة...', en: 'Airport pickup, hotel transfer, check-in and rest...' })"></textarea>
+            </div>
+            <div>
+              <label :for="`itinerary-${idx}-desc-en`" class="field-label">{{ langStore.t({ ar: 'تفاصيل أنشطة اليوم بالإنجليزية', en: 'Day details & activities (English)' }) }}</label>
+              <textarea :id="`itinerary-${idx}-desc-en`" v-model="dayItem.descEn" rows="2" dir="ltr" class="field" placeholder="Airport pickup, hotel transfer, check-in and leisure evening."></textarea>
+            </div>
           </div>
         </div>
       </div>

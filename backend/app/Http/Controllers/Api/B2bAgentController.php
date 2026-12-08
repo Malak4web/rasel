@@ -55,10 +55,10 @@ class B2bAgentController extends Controller
             });
         }
 
-        $agents = $query->latest('id')->get();
-
-        return $this->successResponse(
-            B2bAgentResource::collection($agents),
+        return $this->respondWithList(
+            $query->latest('id'),
+            $request,
+            B2bAgentResource::class,
             'B2B agents retrieved successfully.'
         );
     }

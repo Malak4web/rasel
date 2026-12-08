@@ -20,12 +20,12 @@ class UserController extends Controller
     /**
      * Display a listing of system users (Super Admin only).
      */
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        $users = User::with('agent')->latest('id')->get();
-
-        return $this->successResponse(
-            UserResource::collection($users),
+        return $this->respondWithList(
+            User::with('agent')->latest('id'),
+            $request,
+            UserResource::class,
             'Users retrieved successfully.'
         );
     }

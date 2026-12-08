@@ -235,15 +235,15 @@
             <dl class="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center">
               <div>
                 <dt class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'سعر الجمهور', en: 'Public Price' }) }}</dt>
-                <dd class="mt-0.5 text-[13px] text-slate-400 line-through tabular">{{ booking.regularTotalKWD }}</dd>
+                <dd class="mt-0.5 text-[13px] text-slate-400 line-through tabular">{{ formatKwd(booking.regularTotalKWD) }}</dd>
               </div>
               <div>
                 <dt class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'صافي الوكيل', en: 'Agent Net' }) }}</dt>
-                <dd class="mt-0.5 text-[13px] font-bold text-emerald-700 tabular">{{ booking.agentNetTotalKWD }}</dd>
+                <dd class="mt-0.5 text-[13px] font-bold text-emerald-700 tabular">{{ formatKwd(booking.agentNetTotalKWD) }}</dd>
               </div>
               <div>
                 <dt class="text-[11px] text-slate-500">{{ langStore.t({ ar: 'ربحك المباشر', en: 'Your Profit' }) }}</dt>
-                <dd class="mt-0.5 text-[13px] font-bold text-amber-700 tabular">+{{ booking.agentProfitKWD }}</dd>
+                <dd class="mt-0.5 text-[13px] font-bold text-amber-700 tabular">+{{ formatKwd(booking.agentProfitKWD) }}</dd>
               </div>
             </dl>
             <button
@@ -284,9 +284,9 @@
                   <div>{{ booking.passengersCount }} {{ langStore.t({ ar: 'مسافرين', en: 'passengers' }) }}</div>
                   <div class="text-xs text-slate-400">{{ booking.travelDate }}</div>
                 </td>
-                <td class="py-3 px-4 text-slate-400 line-through whitespace-nowrap">{{ booking.regularTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
-                <td class="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap">{{ booking.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
-                <td class="py-3 px-4 font-bold text-amber-700 whitespace-nowrap">+{{ booking.agentProfitKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+                <td class="py-3 px-4 text-slate-400 line-through whitespace-nowrap tabular">{{ formatKwd(booking.regularTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+                <td class="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap tabular">{{ formatKwd(booking.agentNetTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+                <td class="py-3 px-4 font-bold text-amber-700 whitespace-nowrap tabular">+{{ formatKwd(booking.agentProfitKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
                 <td class="py-3 px-4">
                   <span
                     class="rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"

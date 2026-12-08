@@ -15,6 +15,14 @@
       </button>
     </div>
 
+    <div v-if="reviewsStore.error" role="alert" class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-center justify-between gap-3 text-sm font-bold text-red-700">
+      <span>{{ reviewsStore.error }}</span>
+      <button type="button" @click="reviewsStore.fetchReviews({ admin: true })" class="btn-secondary btn-sm shrink-0">{{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}</button>
+    </div>
+    <div v-else-if="reviewsStore.loading && !reviewsStore.loaded" class="surface py-12 text-center text-sm text-slate-500">
+      {{ langStore.t({ ar: 'جاري تحميل التقييمات...', en: 'Loading reviews...' }) }}
+    </div>
+
     <ul v-if="reviewsStore.reviews.length" class="surface divide-y divide-slate-100 overflow-hidden">
       <li
         v-for="rev in reviewsStore.reviews"

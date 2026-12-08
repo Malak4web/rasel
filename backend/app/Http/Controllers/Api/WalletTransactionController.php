@@ -27,10 +27,10 @@ class WalletTransactionController extends Controller
             $query->where('type', $request->type);
         }
 
-        $transactions = $query->latest('id')->get();
-
-        return $this->successResponse(
-            WalletTransactionResource::collection($transactions),
+        return $this->respondWithList(
+            $query->latest('id'),
+            $request,
+            WalletTransactionResource::class,
             'Wallet transactions retrieved successfully.'
         );
     }

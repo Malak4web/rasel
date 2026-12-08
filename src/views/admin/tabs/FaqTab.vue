@@ -15,6 +15,14 @@
       </button>
     </div>
 
+    <div v-if="faqStore.error" role="alert" class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-center justify-between gap-3 text-sm font-bold text-red-700">
+      <span>{{ faqStore.error }}</span>
+      <button type="button" @click="faqStore.fetchFaqs({ admin: true })" class="btn-secondary btn-sm shrink-0">{{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}</button>
+    </div>
+    <div v-else-if="faqStore.loading && !faqStore.loaded" class="surface py-12 text-center text-sm text-slate-500">
+      {{ langStore.t({ ar: 'جاري تحميل الأسئلة الشائعة...', en: 'Loading FAQs...' }) }}
+    </div>
+
     <ul v-if="faqStore.faqs.length" class="surface divide-y divide-slate-100 overflow-hidden">
       <li
         v-for="faq in faqStore.faqs"

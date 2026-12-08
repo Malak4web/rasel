@@ -33,10 +33,10 @@ class BlogPostController extends Controller
             });
         }
 
-        $posts = $query->latest('id')->get();
-
-        return $this->successResponse(
-            BlogPostResource::collection($posts),
+        return $this->respondWithList(
+            $query->latest('id'),
+            $request,
+            BlogPostResource::class,
             'Blog posts retrieved successfully.'
         );
     }

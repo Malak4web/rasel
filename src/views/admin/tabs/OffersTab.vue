@@ -15,6 +15,14 @@
       </button>
     </div>
 
+    <div v-if="offersStore.error" role="alert" class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-center justify-between gap-3 text-sm font-bold text-red-700">
+      <span>{{ offersStore.error }}</span>
+      <button type="button" @click="offersStore.fetchOffers({ admin: true })" class="btn-secondary btn-sm shrink-0">{{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}</button>
+    </div>
+    <div v-else-if="offersStore.loading && !offersStore.loaded" class="surface py-12 text-center text-sm text-slate-500">
+      {{ langStore.t({ ar: 'جاري تحميل العروض...', en: 'Loading offers...' }) }}
+    </div>
+
     <div v-if="offersStore.offers.length" class="surface overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-start text-sm">
