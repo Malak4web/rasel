@@ -75,6 +75,8 @@ import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useBlogStore } from '../stores/blogStore'
 import { sanitizeHtml } from '../utils/sanitizeHtml'
+import { applyDetailSeo } from '../utils/seoHead'
+import { companyInfo } from '../data/travelData'
 
 const route = useRoute()
 const langStore = useLanguageStore()
@@ -99,10 +101,44 @@ const loadPost = async () => {
 }
 
 watch([post, () => langStore.currentLang], ([current]) => {
-  if (current?.title) {
-    const title = langStore.t(current.title)
-    if (title) document.title = `${title} | ${langStore.t({ ar: 'شركة رسيل للسياحة والسفر', en: 'Raseel Travel & Tourism' })}`
-  }
+  if (!current?.title) return
+  const title = langStore.t(current.title)
+  if (!title) return
+  const summary = current.summary ? langStore.t(current.summary) : ''
+  const pageUrl = `${companyInfo.website}/blog/${current.slug}`
+  applyDetailSeo({
+    title: `${title} | ${langStore.t({ ar: 'شركة رسيل للسياحة والسفر', en: 'Raseel Travel & Tourism' })}`,
+    description: summary,
+    image: current.image,
+    path: `/blog/${current.slug}`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          headline: title,
+          description: summary,
+          image: current.image,
+          datePublished: current.date || current.publishedAt || undefined,
+          author: { '@type': 'Organization', name: current.author || 'Raseel Travels' },
+          publisher: {
+            '@type': 'Organization',
+            name: 'شركة رسيل للسياحة والسفر | Raseel Travels & Tourism',
+            logo: { '@type': 'ImageObject', url: `${companyInfo.website}/logo.png` }
+          },
+          mainEntityOfPage: pageUrl
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: langStore.t({ ar: 'الرئيسية', en: 'Home' }), item: `${companyInfo.website}/` },
+            { '@type': 'ListItem', position: 2, name: langStore.t({ ar: 'المدونة', en: 'Blog' }), item: `${companyInfo.website}/blog` },
+            { '@type': 'ListItem', position: 3, name: title, item: pageUrl }
+          ]
+        }
+      ]
+    }
+  })
 }, { immediate: true })
 
 onMounted(loadPost)

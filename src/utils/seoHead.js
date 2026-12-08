@@ -52,11 +52,49 @@ const setCanonical = (href) => {
   link.setAttribute('href', href)
 }
 
+export const setJsonLd = (id, schema) => {
+  if (typeof document === 'undefined') return
+  const selector = `script[type="application/ld+json"][data-seo-id="${id}"]`
+  let el = document.head.querySelector(selector)
+  if (!schema) {
+    el?.remove()
+    return
+  }
+  if (!el) {
+    el = document.createElement('script')
+    el.setAttribute('type', 'application/ld+json')
+    el.setAttribute('data-seo-id', id)
+    document.head.appendChild(el)
+  }
+  el.textContent = JSON.stringify(schema)
+}
+
+export const applyDetailSeo = ({ title, description, image, path, schema, schemaId = 'page-schema' } = {}) => {
+  if (typeof document === 'undefined') return
+  const base = window.location.origin.replace(/\/$/, '')
+  const url = path ? `${base}${path}` : window.location.href
+
+  if (title) document.title = title
+  if (description) setMeta('name', 'description', description)
+  setMeta('property', 'og:title', title)
+  setMeta('property', 'og:description', description)
+  setMeta('property', 'og:image', image)
+  setMeta('property', 'og:url', url)
+  setMeta('name', 'twitter:title', title)
+  setMeta('name', 'twitter:description', description)
+  setMeta('name', 'twitter:image', image)
+  setCanonical(url)
+  setJsonLd(schemaId, schema || null)
+}
+
 /**
  * Applies the SEO settings edited in the admin panel (meta title/description/keywords, robots, canonical, Open Graph)
  * to the page being shown. Falls back to the global settings for anything a page leaves empty.
  */
 export const applyPageSeo = async (route) => {
+  // Clear any detail-page JSON-LD left from the previous route
+  setJsonLd('page-schema', null)
+
   const identifier = pageIdentifierFor(route.path)
   if (!identifier) return null
 
@@ -68,6 +106,7 @@ export const applyPageSeo = async (route) => {
   const keywords = page?.meta_keywords || global?.meta_keywords
   const indexable = (global?.robots_index ?? true) && (page?.robots_index ?? true)
   const base = (global?.canonical_url || window.location.origin).replace(/\/$/, '')
+  const image = page?.og_image || global?.og_image
 
   if (title) document.title = title
   setMeta('name', 'description', description)
@@ -75,8 +114,11 @@ export const applyPageSeo = async (route) => {
   setMeta('name', 'robots', indexable ? 'index, follow' : 'noindex, nofollow')
   setMeta('property', 'og:title', title)
   setMeta('property', 'og:description', description)
-  setMeta('property', 'og:image', page?.og_image || global?.og_image)
+  setMeta('property', 'og:image', image)
   setMeta('property', 'og:url', base + route.path)
+  setMeta('name', 'twitter:title', title)
+  setMeta('name', 'twitter:description', description)
+  setMeta('name', 'twitter:image', image)
   setCanonical(page?.canonical_url || base + route.path)
 
   return { title, description, keywords, indexable }

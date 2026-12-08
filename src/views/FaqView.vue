@@ -96,9 +96,10 @@
 
 <script setup>
 import PageHero from '../components/ui/PageHero.vue'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useFaqStore } from '../stores/faqStore'
+import { setJsonLd } from '../utils/seoHead'
 
 const langStore = useLanguageStore()
 const faqStore = useFaqStore()
@@ -107,6 +108,22 @@ const faqStore = useFaqStore()
 onMounted(() => {
   if (!faqStore.loaded) faqStore.fetchFaqs()
 })
+
+watch([() => faqStore.faqs, () => langStore.currentLang], ([faqs]) => {
+  if (!Array.isArray(faqs) || !faqs.length) return
+  setJsonLd('page-schema', {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question',
+      name: langStore.t(f.question),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: langStore.t(f.answer)
+      }
+    }))
+  })
+}, { immediate: true })
 const activeFaqKey = ref(null)
 const searchQuery = ref('')
 

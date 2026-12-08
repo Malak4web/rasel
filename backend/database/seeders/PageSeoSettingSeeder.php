@@ -120,7 +120,7 @@ class PageSeoSettingSeeder extends Seeder
                 'path' => '/contact',
                 'page_name_ar' => 'تواصل معنا',
                 'meta_title' => 'اتصل بشركة رسيل للسياحة والسفر | خدمة عملاء 24/7 في الكويت',
-                'meta_description' => 'يسعدنا تواصلكم على مدار الساعة عبر الهاتف +965 22284645 أو الواتساب، أو زيارة مقرنا في مدينة الكويت لتخطيط رحلتكم القادمة.',
+                'meta_description' => 'يسعدنا تواصلكم على مدار الساعة عبر الهاتف +965 22284645 أو الواتساب، أو زيارة مقرنا في مجمع السيمفوني، شارع سالم المبارك، السالمية، الكويت.',
                 'meta_keywords' => 'رقم رسيل للسياحة, عنوان سفريات رسيل, حجز واتساب الكويت',
                 'canonical_url' => 'https://raseeltravels.com.kw/contact',
                 'og_image' => 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80',

@@ -58,10 +58,15 @@
             <AppIcon name="mail" :size="18" class="text-gold" />
             <span dir="ltr">{{ companyInfo.email }}</span>
           </a>
-          <div class="flex items-start gap-3">
-            <AppIcon name="pin" :size="18" class="mt-0.5 text-gold" />
-            <span>{{ langStore.t({ ar: 'دولة الكويت - خدمة جميع العملاء والوكلاء', en: 'State of Kuwait' }) }}</span>
-          </div>
+          <a
+            :href="companyInfo.mapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-start gap-3 hover:text-white transition-colors"
+          >
+            <AppIcon name="pin" :size="18" class="mt-0.5 shrink-0 text-gold" />
+            <span class="leading-relaxed">{{ langStore.t(companyInfo.address) }}</span>
+          </a>
           <div class="flex items-center gap-3 pt-2">
             <a :href="companyInfo.instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="h-10 w-10 flex items-center justify-center rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white transition-colors">
               <AppIcon name="instagram" :size="19" />

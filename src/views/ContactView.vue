@@ -111,7 +111,7 @@
             </span>
             <div class="min-w-0">
               <h3 class="font-bold text-slate-900">{{ langStore.t({ ar: 'مقر الشركة وفروعنا', en: 'Agency Office & Location' }) }}</h3>
-              <p class="mt-0.5 text-[13px] text-slate-500">{{ langStore.t({ ar: 'دولة الكويت - خدمة جميع العملاء والوكلاء', en: 'State of Kuwait' }) }}</p>
+              <p class="mt-1 text-[13px] text-slate-600 leading-relaxed">{{ langStore.t(companyInfo.address) }}</p>
               <a :href="'mailto:' + companyInfo.email" class="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-slate-800 hover:text-amber-700 transition-colors break-all">
                 <AppIcon name="mail" :size="16" class="text-slate-400" />
                 {{ companyInfo.email }}
@@ -123,10 +123,7 @@
         <div v-reveal>
           <h2 class="text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'موقعنا بدولة الكويت', en: 'Kuwait Headquarters' }) }}</h2>
           <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
-            {{ langStore.t({
-              ar: 'يسرنا استقبالكم في مقرنا بدولة الكويت لترتيب كافة حجوزاتكم وبرامج السفر العائلية وشهر العسل والرحلات الجماعية.',
-              en: 'We welcome you at our Kuwait headquarters to arrange all your family holidays, honeymoon packages, and group tours.'
-            }) }}
+            {{ langStore.t(companyInfo.address) }}
           </p>
 
           <!-- Clean Map Embed -->
@@ -141,7 +138,7 @@
               <span class="h-12 w-12 rounded-full bg-white shadow-card flex items-center justify-center text-amber-600">
                 <AppIcon name="pin" :size="24" />
               </span>
-              <span class="font-bold text-slate-900">{{ langStore.t({ ar: 'دولة الكويت - خدمة جميع العملاء والوكلاء', en: 'State of Kuwait' }) }}</span>
+              <span class="font-bold text-slate-900">{{ langStore.t(companyInfo.addressShort) }}</span>
               <span class="link-arrow">
                 {{ langStore.t({ ar: 'فتح الموقع في خرائط جوجل', en: 'Open in Google Maps' }) }}
                 <AppIcon name="external" :size="15" />
@@ -150,7 +147,7 @@
             <iframe
               class="relative"
               :title="langStore.t({ ar: 'موقع شركة رسيل على الخريطة', en: 'Raseel Travels location on the map' })"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d111244.64694936353!2d47.90481284897095!3d29.375858999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf9c83ce45d983%3A0x6d9f826071efdb2b!2sKuwait%20City!5e0!3m2!1sen!2skw!4v1700000000000!5m2!1sen!2skw"
+              :src="companyInfo.mapsEmbedUrl"
               width="100%"
               height="100%"
               style="border:0;"
@@ -182,8 +179,8 @@ import { useBookingStore } from '../stores/bookingStore'
 import { useNotificationStore } from '../stores/notificationStore'
 import { companyInfo } from '../data/travelData'
 
-// Same place as the embedded map (Kuwait City)
-const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Kuwait+City'
+// Official office location: Symphony Style Mall, Salmiya, Kuwait
+const mapsUrl = companyInfo.mapsUrl
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()

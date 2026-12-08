@@ -399,6 +399,7 @@ import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
 import { useAuthStore } from '../stores/authStore'
 import { companyInfo } from '../data/travelData'
+import { applyDetailSeo } from '../utils/seoHead'
 
 const route = useRoute()
 const langStore = useLanguageStore()
@@ -439,10 +440,49 @@ const packageTitleString = computed(() => {
   return pkg.value.title[langStore.currentLang] || pkg.value.title.ar || pkg.value.title.en || ''
 })
 
-watch([packageTitleString, () => langStore.currentLang], ([title]) => {
-  if (title) {
-    document.title = `${title} | ${langStore.t({ ar: 'شركة رسيل للسياحة والسفر', en: 'Raseel Travel & Tourism' })}`
-  }
+watch([pkg, packageTitleString, () => langStore.currentLang], ([current, title]) => {
+  if (!current || !title) return
+  const fullTitle = `${title} | ${langStore.t({ ar: 'شركة رسيل للسياحة والسفر', en: 'Raseel Travel & Tourism' })}`
+  const overview = typeof current.overview === 'object' ? langStore.t(current.overview) : (current.overview || '')
+  const pageUrl = `${companyInfo.website}/packages/${current.slug || current.id}`
+  applyDetailSeo({
+    title: fullTitle,
+    description: overview,
+    image: current.coverImage,
+    path: `/packages/${current.slug || current.id}`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'TouristTrip',
+          name: title,
+          description: overview,
+          image: current.coverImage,
+          url: pageUrl,
+          provider: {
+            '@type': 'TravelAgency',
+            name: 'شركة رسيل للسياحة والسفر | Raseel Travels & Tourism',
+            url: companyInfo.website
+          },
+          offers: {
+            '@type': 'Offer',
+            price: Number(current.priceKWD || 0),
+            priceCurrency: 'KWD',
+            availability: 'https://schema.org/InStock',
+            url: pageUrl
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: langStore.t({ ar: 'الرئيسية', en: 'Home' }), item: `${companyInfo.website}/` },
+            { '@type': 'ListItem', position: 2, name: langStore.t({ ar: 'البرامج السياحية', en: 'Packages' }), item: `${companyInfo.website}/packages` },
+            { '@type': 'ListItem', position: 3, name: title, item: pageUrl }
+          ]
+        }
+      ]
+    }
+  })
 }, { immediate: true })
 
 const whatsAppUrl = computed(() => 'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(langStore.t({
