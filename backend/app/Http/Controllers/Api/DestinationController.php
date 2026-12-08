@@ -118,11 +118,10 @@ class DestinationController extends Controller
 
         try {
             $destination->delete();
-        } catch (QueryException $e) {
+        } catch (QueryException) {
             return $this->errorResponse(
                 'Cannot delete destination because it has associated packages.',
-                422,
-                ['error' => $e->getMessage()]
+                422
             );
         }
 

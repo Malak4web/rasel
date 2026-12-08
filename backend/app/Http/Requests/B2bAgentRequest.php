@@ -7,6 +7,7 @@ use App\Models\B2bAgent;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class B2bAgentRequest extends FormRequest
 {
@@ -70,16 +71,23 @@ class B2bAgentRequest extends FormRequest
                 'agent_code' => 'nullable|string|max:50|unique:b2b_agents,agent_code',
                 'company_name' => 'required|string|max:255',
                 'contact_person' => 'required|string|max:255',
-                'email' => 'required|email|max:191|unique:b2b_agents,email',
+                'email' => [
+                    'required',
+                    'email',
+                    'max:191',
+                    'unique:b2b_agents,email',
+                    Rule::when($this->filled('login_password'), 'unique:users,email'),
+                ],
                 'phone' => 'required|string|max:50',
                 'country' => 'nullable|string|max:100',
                 'city' => 'nullable|string|max:100',
                 'license_number' => 'nullable|string|max:100',
                 'cr_number' => 'nullable|string|max:100',
                 'tier' => 'nullable|string|max:50',
-                'commission_rate' => 'nullable|numeric|min:1|max:60',
+                'commission_rate' => 'sometimes|required|numeric|min:0|max:60',
                 'wallet_balance_kwd' => 'nullable|numeric|min:0',
-                'status' => ['nullable', Rule::enum(AgentStatus::class)],
+                'status' => ['sometimes', 'required', Rule::enum(AgentStatus::class)],
+                'login_password' => ['nullable', 'string', Password::min(8)->letters()->numbers()],
             ];
         }
 
@@ -93,9 +101,9 @@ class B2bAgentRequest extends FormRequest
             'license_number' => 'nullable|string|max:100',
             'cr_number' => 'nullable|string|max:100',
             'tier' => 'nullable|string|max:50',
-            'commission_rate' => 'nullable|numeric|min:1|max:60',
+            'commission_rate' => 'sometimes|required|numeric|min:0|max:60',
             // wallet_balance_kwd is intentionally absent: balances change only through ledger entries (adjustWallet).
-            'status' => ['nullable', Rule::enum(AgentStatus::class)],
+            'status' => ['sometimes', 'required', Rule::enum(AgentStatus::class)],
         ];
     }
 }

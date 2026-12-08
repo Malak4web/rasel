@@ -68,7 +68,7 @@
               </span>
               <AppIcon name="chevron" :size="18" flip class="text-slate-300" />
             </router-link>
-            <button type="button" class="more-row w-full text-red-600" @click="closeMore(); authStore.logout()">
+            <button type="button" class="more-row w-full text-red-600" @click="handleLogout">
               <AppIcon name="logout" :size="20" />
               <span class="flex-1 text-start font-bold">{{ langStore.t({ ar: 'تسجيل الخروج', en: 'Sign out' }) }}</span>
             </button>
@@ -108,7 +108,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useAuthStore } from '../stores/authStore'
@@ -120,12 +120,18 @@ defineProps({
 })
 
 const route = useRoute()
+const router = useRouter()
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const authStore = useAuthStore()
 
 const moreOpen = ref(false)
 const closeMore = () => { moreOpen.value = false }
+const handleLogout = async () => {
+  closeMore()
+  await authStore.logout()
+  if (route.meta.requiresAuth) router.push('/login')
+}
 watch(() => route.fullPath, closeMore)
 
 const startTabs = [

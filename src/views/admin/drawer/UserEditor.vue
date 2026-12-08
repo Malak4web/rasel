@@ -24,9 +24,25 @@
 
     <div>
       <label for="admin-dashboard-field-65" class="field-label">{{ langStore.t({ ar: 'الدور والصلاحية *', en: 'Role & permissions *' }) }}</label>
-      <select v-searchable id="admin-dashboard-field-65" v-model="drawerData.role" class="field font-bold">
+      <select
+        v-searchable
+        id="admin-dashboard-field-65"
+        v-model="drawerData.role"
+        :disabled="drawerMode === 'edit' && drawerTargetId === authStore.currentUserId"
+        class="field font-bold disabled:opacity-60"
+      >
         <option v-for="r in Object.values(authStore.ROLES)" :key="r.id" :value="r.id">
           {{ langStore.t({ ar: r.nameAr, en: r.nameEn }) }}
+        </option>
+      </select>
+    </div>
+
+    <div v-if="drawerData.role === 'customer'">
+      <label for="user-drawer-agent-id" class="field-label">{{ langStore.t({ ar: 'ربط بوكالة سياحية B2B (اختياري)', en: 'Link to B2B Travel Agency (optional)' }) }}</label>
+      <select id="user-drawer-agent-id" v-model="drawerData.agentNumericId" class="field">
+        <option value="">{{ langStore.t({ ar: 'بدون وكالة (عميل مباشر)', en: 'No agency (direct customer)' }) }}</option>
+        <option v-for="ag in b2bStore.registeredAgents" :key="ag.numericId || ag.id" :value="ag.numericId">
+          {{ ag.companyName }} ({{ ag.agentCode || ag.id }})
         </option>
       </select>
     </div>
@@ -37,5 +53,5 @@
 // Drawer editor "user" (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
 
-const { langStore, authStore, drawerMode, drawerData } = useAdmin()
+const { langStore, authStore, b2bStore, drawerMode, drawerTargetId, drawerData } = useAdmin()
 </script>

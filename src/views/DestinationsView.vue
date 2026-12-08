@@ -58,7 +58,16 @@
 
     <!-- Destinations Showcase -->
     <div class="wrap pt-8 sm:pt-12">
-      <div v-if="destinationsData.length === 0" class="surface text-center py-16 px-6 flex flex-col items-center">
+      <div v-if="(destStore.loading && !destStore.loaded) || (packagesStore.loading && !packagesStore.loaded)" class="surface text-center py-16 px-6 text-sm text-slate-500">
+        {{ langStore.t({ ar: 'جاري تحميل الوجهات السياحية...', en: 'Loading destinations...' }) }}
+      </div>
+      <div v-else-if="destStore.error" role="alert" class="surface text-center py-12 px-6 flex flex-col items-center">
+        <p class="text-sm font-bold text-red-700">{{ destStore.error }}</p>
+        <button type="button" @click="destStore.fetchDestinations()" class="btn-primary btn-sm mt-4">
+          {{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}
+        </button>
+      </div>
+      <div v-else-if="destinationsData.length === 0" class="surface text-center py-16 px-6 flex flex-col items-center">
         <span class="h-14 w-14 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center">
           <AppIcon name="search" :size="24" />
         </span>
@@ -207,7 +216,7 @@ const destinationsData = computed(() => {
 const getPackagesForDestination = (destId) => {
   const effectiveMax = maxPrice.value < MAX_PRICE ? maxPrice.value : null
   const matching = packagesStore.packages.filter((p) => {
-    if (p.destinationId !== destId) return false
+    if (String(p.destinationId) !== String(destId)) return false
     if (effectiveMax !== null && Number(p.priceKWD) > Number(effectiveMax)) return false
     return true
   })

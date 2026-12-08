@@ -40,7 +40,7 @@
             <li><router-link to="/admin" class="footer-link">{{ langStore.t({ ar: 'لوحة الإدارة والإحصائيات', en: 'Admin Analytics' }) }}</router-link></li>
             <li><router-link to="/blog" class="footer-link">{{ langStore.t({ ar: 'المدونة وأدلة السفر', en: 'Travel Blog' }) }}</router-link></li>
             <li><router-link to="/faq" class="footer-link">{{ langStore.t({ ar: 'الأسئلة الشائعة', en: 'FAQs' }) }}</router-link></li>
-            <li><router-link to="/policies" class="footer-link">{{ langStore.t({ ar: 'سياسة الإلغاء والاسترداد', en: 'Cancellation Policy' }) }}</router-link></li>
+            <li><router-link to="/policies?tab=cancellation" class="footer-link">{{ langStore.t({ ar: 'سياسة الإلغاء والاسترداد', en: 'Cancellation Policy' }) }}</router-link></li>
           </ul>
         </div>
 
@@ -81,9 +81,9 @@
           }) }}
         </div>
         <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          <router-link to="/policies" class="footer-link">{{ langStore.t({ ar: 'الشروط والأحكام', en: 'Terms & Conditions' }) }}</router-link>
-          <router-link to="/policies" class="footer-link">{{ langStore.t({ ar: 'سياسة الخصوصية', en: 'Privacy Policy' }) }}</router-link>
-          <router-link to="/policies" class="footer-link">{{ langStore.t({ ar: 'سياسة الاسترداد', en: 'Refund Policy' }) }}</router-link>
+          <router-link to="/policies?tab=terms" class="footer-link">{{ langStore.t({ ar: 'الشروط والأحكام', en: 'Terms & Conditions' }) }}</router-link>
+          <router-link to="/policies?tab=privacy" class="footer-link">{{ langStore.t({ ar: 'سياسة الخصوصية', en: 'Privacy Policy' }) }}</router-link>
+          <router-link to="/policies?tab=cancellation" class="footer-link">{{ langStore.t({ ar: 'سياسة الاسترداد', en: 'Refund Policy' }) }}</router-link>
         </div>
       </div>
     </div>

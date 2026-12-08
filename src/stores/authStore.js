@@ -85,13 +85,42 @@ const apiError = (err, fallback) => ({
   errors: err?.response?.data?.errors || {}
 })
 
+const readSessionUser = () => {
+  try {
+    const raw = sessionStorage.getItem(USER_KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
+
 export const useAuthStore = defineStore('auth', () => {
   // Session: the token is the credential; the cached user is only for rendering until /auth/me confirms it.
-  const token = ref(localStorage.getItem(TOKEN_KEY) || '')
-  const user = ref(token.value ? getStored(USER_KEY, null) : null)
+  const token = ref(localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '')
+  const user = ref(token.value ? (getStored(USER_KEY, null) || readSessionUser()) : null)
   const sessionVerified = ref(false)
 
-  onSync(USER_KEY, (val) => { user.value = val })
+  onSync(USER_KEY, (val) => {
+    user.value = val
+    if (!val) {
+      token.value = ''
+      sessionVerified.value = false
+    } else if (!token.value) {
+      token.value = localStorage.getItem(TOKEN_KEY) || ''
+    }
+  })
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', (e) => {
+      if (e.key === TOKEN_KEY) {
+        token.value = e.newValue || ''
+        if (!e.newValue) {
+          user.value = null
+          sessionVerified.value = false
+        }
+      }
+    })
+  }
 
   const clearSession = () => {
     token.value = ''
@@ -99,6 +128,8 @@ export const useAuthStore = defineStore('auth', () => {
     sessionVerified.value = false
     localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(USER_KEY)
+    sessionStorage.removeItem(TOKEN_KEY)
+    sessionStorage.removeItem(USER_KEY)
     // Legacy keys from the pre-API demo session
     localStorage.removeItem('raseel_auth_logged_in')
     localStorage.removeItem('raseel_admin_user_id')
@@ -109,12 +140,21 @@ export const useAuthStore = defineStore('auth', () => {
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('raseel_session_cleared'))
   }
 
-  const setSession = (newToken, mappedUser) => {
+  const setSession = (newToken, mappedUser, remember = true) => {
     token.value = newToken
     user.value = mappedUser
     sessionVerified.value = true
-    localStorage.setItem(TOKEN_KEY, newToken)
-    setStored(USER_KEY, mappedUser)
+    if (remember) {
+      sessionStorage.removeItem(TOKEN_KEY)
+      sessionStorage.removeItem(USER_KEY)
+      localStorage.setItem(TOKEN_KEY, newToken)
+      setStored(USER_KEY, mappedUser)
+    } else {
+      localStorage.removeItem(TOKEN_KEY)
+      localStorage.removeItem(USER_KEY)
+      sessionStorage.setItem(TOKEN_KEY, newToken)
+      sessionStorage.setItem(USER_KEY, JSON.stringify(mappedUser))
+    }
   }
 
   if (typeof window !== 'undefined') {
@@ -135,10 +175,11 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   // POST /auth/login. Only the server decides; there is no offline or demo fallback.
-  const login = async (emailOrObj, passwordArg = '') => {
+  const login = async (emailOrObj, passwordArg = '', rememberArg = true) => {
     const isObj = typeof emailOrObj === 'object' && emailOrObj !== null
     const email = (isObj ? emailOrObj.email : emailOrObj) || ''
     const password = (isObj ? emailOrObj.password : passwordArg) || ''
+    const remember = isObj && emailOrObj.remember !== undefined ? Boolean(emailOrObj.remember) : Boolean(rememberArg)
 
     try {
       const res = await authApi.login({ email: email.trim().toLowerCase(), password })
@@ -150,7 +191,7 @@ export const useAuthStore = defineStore('auth', () => {
         return { success: false, message: tr('استجابة غير متوقعة من الخادم.', 'Unexpected response from the server.') }
       }
 
-      setSession(issuedToken, mapped)
+      setSession(issuedToken, mapped, remember)
       return { success: true, user: mapped, token: issuedToken }
     } catch (err) {
       if (!err.response) {
@@ -216,6 +257,11 @@ export const useAuthStore = defineStore('auth', () => {
     const payload = {}
     for (const key of ['name', 'email', 'phone', 'role', 'avatar', 'password', 'active']) {
       if (fields[key] !== undefined && fields[key] !== '') payload[key] = fields[key]
+    }
+    if (fields.agent_id !== undefined) {
+      payload.agent_id = fields.agent_id === '' ? null : fields.agent_id
+    } else if (fields.agentNumericId !== undefined) {
+      payload.agent_id = fields.agentNumericId === '' ? null : fields.agentNumericId
     }
     return payload
   }

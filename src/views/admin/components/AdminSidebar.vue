@@ -1,7 +1,7 @@
 <template>
   <aside
-    class="fixed inset-y-0 right-0 z-50 w-72 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shrink-0"
-    :class="sidebarOpen ? 'translate-x-0' : 'translate-x-full'"
+    class="fixed inset-y-0 start-0 z-50 w-72 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shrink-0"
+    :class="sidebarOpen ? 'translate-x-0' : (langStore.isRtl ? 'translate-x-full' : '-translate-x-full')"
   >
     <!-- Brand & Header -->
     <div class="px-5 pt-5 pb-4 border-b border-white/10">

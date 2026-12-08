@@ -89,12 +89,21 @@ const safeContent = computed(() => {
 
 const postLoading = ref(true)
 const post = computed(() => blogStore.getPostBySlug(route.params.slug) || null)
+let loadSeq = 0
 
 const loadPost = async () => {
+  const seq = ++loadSeq
   postLoading.value = true
   await blogStore.fetchPostBySlug(route.params.slug)
-  postLoading.value = false
+  if (seq === loadSeq) postLoading.value = false
 }
+
+watch([post, () => langStore.currentLang], ([current]) => {
+  if (current?.title) {
+    const title = langStore.t(current.title)
+    if (title) document.title = `${title} | ${langStore.t({ ar: 'شركة رسيل للسياحة والسفر', en: 'Raseel Travel & Tourism' })}`
+  }
+}, { immediate: true })
 
 onMounted(loadPost)
 watch(() => route.params.slug, loadPost)

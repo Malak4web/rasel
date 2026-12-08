@@ -244,6 +244,15 @@
                     <AppIcon name="ticket" :size="14" />
                     <span>{{ langStore.t({ ar: 'القسيمة', en: 'Voucher' }) }}</span>
                   </button>
+                  <button
+                    v-if="authStore.can('bookings.delete')"
+                    :aria-label="langStore.t({ ar: 'حذف حجز الوكيل', en: 'Delete agent booking' })"
+                    :title="langStore.t({ ar: 'حذف حجز الوكيل (مع استرداد المحفظة)', en: 'Delete agent booking (refunds wallet)' })"
+                    @click="triggerDeleteConfirm(langStore.t({ ar: 'حذف حجز وكيل B2B', en: 'Delete B2B booking' }), langStore.t({ ar: `هل أنت متأكد من حذف الحجز (${b.id})؟ سيتم استرداد المبلغ للمحفظة تلقائياً إن كان مدفوعاً منها.`, en: `Are you sure you want to delete booking (${b.id})? Any wallet payment will be refunded automatically.` }), () => b2bStore.deleteB2BBooking(b.id))"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                  >
+                    <AppIcon name="trash" :size="15" />
+                  </button>
                 </div>
               </td>
             </tr>
@@ -309,7 +318,7 @@
               </td>
               <td class="px-4 py-3 text-end">
                 <button
-                  v-if="!msg.handled_at"
+                  v-if="!msg.handled_at && authStore.can('bookings.manage')"
                   @click="markContactMessageHandled(msg)"
                   class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
                 >

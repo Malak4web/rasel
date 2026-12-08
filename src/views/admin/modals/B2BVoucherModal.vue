@@ -60,19 +60,22 @@
         <div class="rounded-xl border border-slate-200 divide-y divide-slate-100">
           <div class="flex justify-between gap-3 px-4 py-3 text-slate-600">
             <span>{{ langStore.t({ ar: 'سعر البيع الرسمي للجمهور:', en: 'Official public price:' }) }}</span>
-            <span class="font-bold tabular">{{ selectedB2BVoucher.regularTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+            <span class="font-bold tabular">{{ formatKwd(selectedB2BVoucher.regularTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
           </div>
           <div class="flex justify-between gap-3 px-4 py-3 bg-slate-50 text-slate-900 font-bold">
             <span>{{ langStore.t({ ar: 'صافي الوكيل المستحق:', en: 'Agent net due:' }) }}</span>
-            <span class="text-lg font-extrabold text-amber-700 tabular">{{ selectedB2BVoucher.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+            <span class="text-lg font-extrabold text-amber-700 tabular">{{ formatKwd(selectedB2BVoucher.agentNetTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
           </div>
           <div class="flex justify-between gap-3 px-4 py-3 text-emerald-700 font-bold">
             <span>{{ langStore.t({ ar: 'ربح الوكالة المحقق:', en: 'Agency profit earned:' }) }}</span>
-            <span class="tabular">+{{ selectedB2BVoucher.agentProfitKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+            <span class="tabular">+{{ formatKwd(selectedB2BVoucher.agentProfitKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
           </div>
           <div class="flex flex-wrap justify-between gap-3 px-4 py-3 text-[13px] font-bold text-slate-900">
             <span>{{ langStore.t({ ar: 'حالة الحجز والسداد:', en: 'Booking & payment status:' }) }}</span>
-            <span class="rounded-full px-2.5 py-0.5 text-xs font-bold bg-emerald-50 text-emerald-700">{{ bookingStatusLabel(selectedB2BVoucher.status) }} • {{ selectedB2BVoucher.paymentStatus }}</span>
+            <span
+              class="rounded-full px-2.5 py-0.5 text-xs font-bold"
+              :class="selectedB2BVoucher.status === 'cancelled' ? 'bg-red-50 text-red-700' : (selectedB2BVoucher.status === 'pending' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700')"
+            >{{ bookingStatusLabel(selectedB2BVoucher.status) }} • {{ selectedB2BVoucher.paymentStatus }}</span>
           </div>
         </div>
 
@@ -88,6 +91,7 @@
 <script setup>
 // Admin modal (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
+import { formatKwd } from '../../../utils/pricing'
 
 const { langStore, selectedB2BVoucher, showB2BVoucherModal, printB2BVoucher, bookingStatusLabel } = useAdmin()
 </script>

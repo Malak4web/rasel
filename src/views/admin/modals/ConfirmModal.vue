@@ -25,9 +25,11 @@
         </button>
         <button
           @click="executeConfirmAction"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 px-4 py-2.5 text-sm font-bold text-white transition-colors"
+          :disabled="confirmBusy"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 px-4 py-2.5 text-sm font-bold text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          <AppIcon name="trash" :size="16" />
+          <AppIcon v-if="confirmBusy" name="refresh" :size="16" class="animate-spin" />
+          <AppIcon v-else name="trash" :size="16" />
           {{ langStore.t({ ar: 'تأكيد الحذف', en: 'Confirm delete' }) }}
         </button>
       </div>
@@ -39,5 +41,5 @@
 // Admin modal (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
 
-const { langStore, confirmDialog, executeConfirmAction } = useAdmin()
+const { langStore, confirmDialog, confirmBusy, executeConfirmAction } = useAdmin()
 </script>

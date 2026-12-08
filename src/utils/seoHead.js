@@ -15,11 +15,15 @@ const cache = new Map()
 
 const fetchSettings = async (identifier) => {
   if (!cache.has(identifier)) {
-    // Any failure (network, 404, missing client) just means "no stored settings"; navigation never breaks.
-    cache.set(identifier, Promise.resolve()
+    // Only cache successful responses so transient network failures recover on the next navigation.
+    const promise = Promise.resolve()
       .then(() => seoApi.getByRoute(identifier))
       .then(res => res.data?.data || null)
-      .catch(() => null))
+      .catch(() => {
+        cache.delete(identifier)
+        return null
+      })
+    cache.set(identifier, promise)
   }
   return cache.get(identifier)
 }

@@ -18,10 +18,10 @@
               </span>
             </div>
             <div class="mt-1.5 text-[13px] text-slate-500 flex flex-wrap gap-x-3 gap-y-1">
-              <span>{{ langStore.t({ ar: 'رقم الترخيص: ', en: 'License: ' }) }} <strong class="text-slate-900 font-mono">{{ b2bStore.currentAgent?.licenseNumber || 'TR-KW-44912' }}</strong></span>
-              <span class="text-slate-300" aria-hidden="true">•</span>
-              <span>{{ langStore.t({ ar: 'فئة الشريك: ', en: 'Tier: ' }) }} <strong class="text-slate-900">{{ b2bStore.currentAgent?.tier || 'Gold Partner' }}</strong></span>
-              <span class="text-slate-300" aria-hidden="true">•</span>
+              <span v-if="b2bStore.currentAgent?.licenseNumber">{{ langStore.t({ ar: 'رقم الترخيص: ', en: 'License: ' }) }} <strong class="text-slate-900 font-mono">{{ b2bStore.currentAgent.licenseNumber }}</strong></span>
+              <span v-if="b2bStore.currentAgent?.licenseNumber" class="text-slate-300" aria-hidden="true">•</span>
+              <span v-if="b2bStore.currentAgent?.tier">{{ langStore.t({ ar: 'فئة الشريك: ', en: 'Tier: ' }) }} <strong class="text-slate-900">{{ b2bStore.currentAgent.tier }}</strong></span>
+              <span v-if="b2bStore.currentAgent?.tier" class="text-slate-300" aria-hidden="true">•</span>
               <span>{{ langStore.t({ ar: 'نسبة العمولة والخصم: ', en: 'Commission: ' }) }} <strong class="text-emerald-700 tabular">{{ commissionRate }}%</strong></span>
             </div>
           </div>
@@ -30,7 +30,7 @@
         <div class="flex flex-wrap items-center gap-3">
           <div class="pe-4 me-1 border-e border-slate-200">
             <div class="text-[13px] text-slate-500">{{ langStore.t({ ar: 'رصيد المحفظة الائتمانية', en: 'Credit Balance' }) }}</div>
-            <div class="text-xl font-extrabold text-slate-900 tabular">{{ b2bStore.currentAgent?.walletBalanceKWD || 0 }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</div>
+            <div class="text-xl font-extrabold text-slate-900 tabular">{{ formatKwd(b2bStore.currentAgent?.walletBalanceKWD || 0) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</div>
           </div>
 
           <router-link
@@ -52,7 +52,7 @@
             <span>{{ langStore.t({ ar: 'دعم الوكلاء واتساب', en: 'Partner WhatsApp' }) }}</span>
           </a>
 
-          <button @click="openDirectBooking()" class="btn-primary btn-sm">
+          <button @click="openDirectBooking()" :disabled="!isAgentApproved" class="btn-primary btn-sm" :class="!isAgentApproved ? 'opacity-50 cursor-not-allowed' : ''">
             <AppIcon name="plus" :size="17" />
             <span>{{ langStore.t({ ar: 'حجز رحلة جديدة للعميل', en: 'New Client Booking' }) }}</span>
           </button>
@@ -61,6 +61,35 @@
     </div>
 
     <div class="wrap pt-6 space-y-6">
+      <!-- Non-approved agency status alert -->
+      <div
+        v-if="b2bStore.currentAgent && !isAgentApproved"
+        role="alert"
+        class="rounded-2xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        :class="b2bStore.currentAgent.status === 'pending' ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-red-50 border-red-200 text-red-900'"
+      >
+        <div class="flex items-start gap-3">
+          <AppIcon name="alert" :size="22" class="shrink-0 mt-0.5" />
+          <div>
+            <h2 class="font-extrabold text-base">
+              {{ b2bStore.currentAgent.status === 'suspended'
+                ? langStore.t({ ar: 'حساب الوكالة موقوف حالياً', en: 'Your Agency Account Is Currently Suspended' })
+                : (b2bStore.currentAgent.status === 'rejected'
+                  ? langStore.t({ ar: 'لم يتم اعتماد طلب الوكالة', en: 'Your Agency Application Was Not Approved' })
+                  : langStore.t({ ar: 'حساب الوكالة قيد المراجعة والاعتماد', en: 'Your Agency Account Is Pending Approval' })) }}
+            </h2>
+            <p class="mt-1 text-sm opacity-90">
+              {{ b2bStore.currentAgent.status === 'suspended'
+                ? langStore.t({ ar: 'لا يمكنك إجراء حجوزات جديدة أو طلبات شحن حالياً. يرجى التواصل مع إدارة رسيل عبر الواتساب لإعادة تفعيل الحساب.', en: 'You cannot place new bookings or top-up requests right now. Please contact Raseel support on WhatsApp to reactivate your account.' })
+                : langStore.t({ ar: 'يمكنك تصفح المنصة حالياً، وسيتم تفعيل الحجز الفوري وشحن المحفظة فور اعتماد حسابك. للاستفسار تواصل معنا عبر الواتساب.', en: 'You can browse the portal now; instant booking and wallet recharges will be enabled once your account is approved. Contact us on WhatsApp for assistance.' }) }}
+            </p>
+          </div>
+        </div>
+        <a :href="partnerWhatsAppUrl" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-sm shrink-0">
+          <AppIcon name="whatsapp" :size="16" />
+          <span>{{ langStore.t({ ar: 'تواصل معنا الآن', en: 'Contact Us Now' }) }}</span>
+        </a>
+      </div>
       <!-- 5 Steps Workflow Ribbon -->
       <section class="surface px-5 py-4">
         <h2 class="text-[13px] font-bold text-slate-900 mb-3 flex items-center gap-2">
@@ -135,7 +164,7 @@
       <div v-if="activeView === 'catalog'" class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px] text-slate-500">
           <div>{{ langStore.t({ ar: 'الأسعار المعروضة أدناه خاصة بحسابك التجاري وتشمل خصم العمولة تلقائياً.', en: 'All prices shown below reflect your wholesale discounted partner tier.' }) }}</div>
-          <div class="inline-flex items-center gap-1.5 font-bold text-emerald-700">
+          <div v-if="isAgentApproved" class="inline-flex items-center gap-1.5 font-bold text-emerald-700">
             <AppIcon name="check-circle" :size="16" />
             <span>{{ langStore.t({ ar: 'خصم الشريك مفعّل', en: 'Partner Discount Active' }) }} ({{ b2bStore.currentAgent?.tier || langStore.t({ ar: 'معتمد', en: 'Approved' }) }}): {{ commissionRate }}%</span>
           </div>
@@ -176,7 +205,9 @@
 
               <button
                 @click="openDirectBooking(pkg)"
+                :disabled="!isAgentApproved"
                 class="btn-primary btn-sm w-full mt-4"
+                :class="!isAgentApproved ? 'opacity-50 cursor-not-allowed' : ''"
               >
                 {{ langStore.t({ ar: 'إدخال حجز للعميل الآن', en: 'Book for Passenger' }) }}
               </button>
@@ -193,7 +224,7 @@
             <p class="mt-0.5 text-[13px] text-slate-500">{{ langStore.t({ ar: 'متابعة لحظية لحالة الحجوزات وإصدار الفسوح والفواتير', en: 'Real-time booking manifest and billing status' }) }}</p>
           </div>
 
-          <button @click="openDirectBooking()" class="btn-primary btn-sm">
+          <button @click="openDirectBooking()" :disabled="!isAgentApproved" class="btn-primary btn-sm" :class="!isAgentApproved ? 'opacity-50 cursor-not-allowed' : ''">
             <AppIcon name="plus" :size="16" />
             {{ langStore.t({ ar: 'حجز جديد', en: 'New Booking' }) }}
           </button>
@@ -218,8 +249,8 @@
               {{ booking.leadPassenger }} · {{ booking.passengersCount }} {{ langStore.t({ ar: 'مسافرين', en: 'passengers' }) }} · {{ booking.travelDate }}
             </div>
             <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-[13px]">
-              <span><span class="text-slate-500">{{ langStore.t({ ar: 'صافي الوكيل', en: 'Net Total' }) }}:</span> <b class="text-slate-900 tabular">{{ booking.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</b></span>
-              <span class="font-bold text-emerald-700 tabular">+{{ booking.agentProfitKWD }}</span>
+              <span><span class="text-slate-500">{{ langStore.t({ ar: 'صافي الوكيل', en: 'Net Total' }) }}:</span> <b class="text-slate-900 tabular">{{ formatKwd(booking.agentNetTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</b></span>
+              <span class="font-bold text-emerald-700 tabular">+{{ formatKwd(booking.agentProfitKWD) }}</span>
             </div>
             <div class="text-xs text-slate-500">{{ langStore.t({ ar: 'حالة السداد', en: 'Payment' }) }}: {{ booking.paymentStatus }}</div>
           </li>
@@ -248,8 +279,8 @@
                   <div>{{ booking.passengersCount }} {{ langStore.t({ ar: 'مسافرين', en: 'passengers' }) }}</div>
                   <div class="text-xs text-slate-500">{{ booking.travelDate }}</div>
                 </td>
-                <td class="py-3 px-5 font-extrabold text-slate-900 whitespace-nowrap">{{ booking.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
-                <td class="py-3 px-5 font-bold text-emerald-700 whitespace-nowrap">+{{ booking.agentProfitKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+                <td class="py-3 px-5 font-extrabold text-slate-900 whitespace-nowrap tabular">{{ formatKwd(booking.agentNetTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
+                <td class="py-3 px-5 font-bold text-emerald-700 whitespace-nowrap tabular">+{{ formatKwd(booking.agentProfitKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</td>
                 <td class="py-3 px-5">
                   <span
                     class="rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
@@ -319,7 +350,7 @@
 
             <div>
               <label for="b2bportal-field-5" class="field-label">{{ langStore.t({ ar: 'تاريخ بدء الرحلة *', en: 'Trip Start Date *' }) }}</label>
-              <input id="b2bportal-field-5" v-model="bookingForm.travelDate" required type="date" class="field" />
+              <input id="b2bportal-field-5" v-model="bookingForm.travelDate" :min="todayDate" required type="date" class="field" />
             </div>
           </div>
 
@@ -339,9 +370,26 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-primary w-full">
-            <AppIcon name="check" :size="17" />
-            {{ langStore.t({ ar: 'تأكيد الحجز في نظام B2B وإصدار الفاتورة', en: 'Confirm B2B Booking & Issue Voucher' }) }}
+          <div
+            v-if="!hasEnoughBalance"
+            role="alert"
+            class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs font-bold text-amber-900 flex items-start gap-2"
+          >
+            <AppIcon name="alert" :size="16" class="shrink-0 mt-0.5 text-amber-600" />
+            <span>
+              {{ langStore.t({
+                ar: `تنبيه: رصيد محفظتك الحالي (${formatKwd(walletBalance)} د.ك) أقل من الصافي المطلوب (${formatKwd(calculatedNetRequired)} د.ك). سيتم تسجيل الحجز بحالة «قيد الانتظار» للتحويل البنكي أو لحين شحن المحفظة.`,
+                en: `Notice: Your current wallet balance (${formatKwd(walletBalance)} KWD) is below the required net amount (${formatKwd(calculatedNetRequired)} KWD). This booking will be created as Pending for bank transfer or wallet recharge.`
+              }) }}
+            </span>
+          </div>
+
+          <button type="submit" :disabled="submittingBooking || !isAgentApproved || !bookingForm.selectedPkg" class="btn-primary w-full" :class="(submittingBooking || !isAgentApproved) ? 'opacity-60 cursor-not-allowed' : ''">
+            <AppIcon v-if="submittingBooking" name="refresh" :size="17" class="animate-spin" />
+            <AppIcon v-else name="check" :size="17" />
+            {{ hasEnoughBalance
+              ? langStore.t({ ar: 'تأكيد الحجز والخصم الفوري من المحفظة', en: 'Confirm Booking & Pay from Wallet' })
+              : langStore.t({ ar: 'إرسال الحجز (قيد انتظار التحويل البنكي)', en: 'Submit Booking (Pending Bank Transfer)' }) }}
           </button>
         </form>
       </div>
@@ -405,8 +453,11 @@ const partnerWhatsAppUrl = computed(() => {
   return `https://wa.me/${companyInfo.whatsapp.replace('+', '')}?text=${encodeURIComponent(text)}`
 })
 
+const todayDate = new Date().toISOString().slice(0, 10)
+const isAgentApproved = computed(() => b2bStore.currentAgent?.status === 'approved')
+
 // Quote and payment route shared with the customer dashboard (same rounding as the server)
-const { commissionRate, quote, netPriceFor: calculateNetPrice, profitFor: calculateProfit, bookingPayload } = useB2BBooking({
+const { commissionRate, quote, hasEnoughBalance, walletBalance, netPriceFor: calculateNetPrice, profitFor: calculateProfit, bookingPayload } = useB2BBooking({
   agent: () => b2bStore.currentAgent,
   pkg: () => bookingForm.value.selectedPkg,
   guests: () => bookingForm.value.passengersCount
@@ -416,8 +467,10 @@ const calculatedNetRequired = computed(() => quote.value.net)
 const calculatedAgencyProfit = computed(() => quote.value.profit)
 
 const submitError = ref('')
+const submittingBooking = ref(false)
 
 const openDirectBooking = (pkg = null) => {
+  if (!isAgentApproved.value) return
   submitError.value = ''
   if (pkg) {
     bookingForm.value.selectedPkg = pkg
@@ -428,19 +481,32 @@ const openDirectBooking = (pkg = null) => {
 }
 
 const submitB2BBooking = async () => {
+  if (submittingBooking.value || !isAgentApproved.value || !bookingForm.value.selectedPkg) return
   submitError.value = ''
+  submittingBooking.value = true
+  const enoughBeforeSubmit = hasEnoughBalance.value
   const result = await b2bStore.createB2BBooking(bookingPayload({ ...bookingForm.value, phone: bookingForm.value.passengerPhone }))
+  submittingBooking.value = false
 
   if (!result.success) {
     submitError.value = result.message
     return
   }
-  notifyStore.notify(
-    tr(`تم تسجيل الحجز (${result.booking.id}) بنجاح`, `Booking (${result.booking.id}) recorded successfully`),
-    'success',
-    4000,
-    tr('بوابة الوكلاء B2B', 'B2B Partner Portal')
-  )
+  if (!enoughBeforeSubmit) {
+    notifyStore.notify(
+      tr(`تم تسجيل الحجز (${result.booking.id}) بحالة قيد الانتظار لعدم كفاية رصيد المحفظة. يرجى التحويل البنكي أو شحن المحفظة.`, `Booking (${result.booking.id}) was created as Pending due to insufficient wallet balance. Please complete a bank transfer or top up your wallet.`),
+      'warning',
+      5500,
+      tr('بوابة الوكلاء B2B', 'B2B Partner Portal')
+    )
+  } else {
+    notifyStore.notify(
+      tr(`تم تسجيل الحجز (${result.booking.id}) وتأكيده من المحفظة بنجاح`, `Booking (${result.booking.id}) confirmed from wallet successfully`),
+      'success',
+      4000,
+      tr('بوابة الوكلاء B2B', 'B2B Partner Portal')
+    )
+  }
   bookingForm.value.leadPassenger = ''
   bookingForm.value.passengerPhone = ''
   bookingForm.value.passengersCount = 2

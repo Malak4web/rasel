@@ -166,11 +166,14 @@ class BookingController extends Controller
                     $agent->debitWallet($netPrice, "سداد حجز {$booking->booking_code} ({$agent->company_name})", $booking->id);
                     $booking->update(['status' => BookingStatus::Confirmed, 'payment_status' => 'مدفوع من المحفظة']);
                 } catch (InsufficientWalletBalanceException) {
-                    $booking->update(['payment_status' => 'في انتظار التحويل (رصيد المحفظة غير كافٍ)']);
+                    $booking->update([
+                        'payment_method' => 'bank_transfer',
+                        'payment_status' => 'في انتظار التحويل (رصيد المحفظة غير كافٍ)',
+                    ]);
                 }
             }
 
-            if ($booking->status === BookingStatus::Confirmed && $agent) {
+            if (in_array($booking->status, [BookingStatus::Confirmed, BookingStatus::Completed], true) && $agent) {
                 $agent->increment('total_bookings');
                 $agent->increment('total_revenue_kwd', $totalPrice);
             }
@@ -213,32 +216,52 @@ class BookingController extends Controller
             'payment_status' => 'nullable|string|max:100',
         ]);
 
-        $wasCancelled = $booking->status === BookingStatus::Cancelled;
-        // Completed trips also counted in the agency's stats
-        $wasConfirmed = in_array($booking->status, [BookingStatus::Confirmed, BookingStatus::Completed], true);
+        $error = DB::transaction(function () use ($id, $fields) {
+            $locked = Booking::whereKey($id)->lockForUpdate()->first();
+            if (! $locked) {
+                return [404, 'Booking not found.'];
+            }
 
-        DB::transaction(function () use ($booking, $fields, $wasCancelled, $wasConfirmed) {
-            $booking->update($fields);
+            $wasCancelled = $locked->status === BookingStatus::Cancelled;
+            // Completed trips also counted in the agency's stats
+            $wasConfirmed = in_array($locked->status, [BookingStatus::Confirmed, BookingStatus::Completed], true);
+            $nextStatus = isset($fields['status']) ? BookingStatus::from($fields['status']) : $locked->status;
 
-            $isNowConfirmed = in_array($booking->status, [BookingStatus::Confirmed, BookingStatus::Completed], true);
+            // A booking whose wallet payment was already refunded cannot be confirmed/completed without re-charging.
+            if (
+                in_array($nextStatus, [BookingStatus::Confirmed, BookingStatus::Completed], true)
+                && ! $wasConfirmed
+                && $locked->refundTransaction()->exists()
+            ) {
+                return [422, 'Cannot confirm a booking whose wallet payment was refunded.'];
+            }
 
-            if (! $wasConfirmed && $isNowConfirmed && $booking->b2b_agent_id) {
-                $agent = B2bAgent::withTrashed()->find($booking->b2b_agent_id);
+            $locked->update($fields);
+
+            $isNowConfirmed = in_array($locked->status, [BookingStatus::Confirmed, BookingStatus::Completed], true);
+
+            if (! $wasConfirmed && $isNowConfirmed && $locked->b2b_agent_id) {
+                $agent = B2bAgent::withTrashed()->find($locked->b2b_agent_id);
                 if ($agent) {
                     $agent->increment('total_bookings');
-                    $agent->increment('total_revenue_kwd', (float) $booking->total_price_kwd);
+                    $agent->increment('total_revenue_kwd', (float) $locked->total_price_kwd);
+                }
+            } elseif ($wasConfirmed && ! $isNowConfirmed && $locked->b2b_agent_id) {
+                $this->reverseAgentStats($locked);
+            }
+
+            if (! $wasCancelled && $locked->status === BookingStatus::Cancelled) {
+                if ($locked->refundWalletPayment('إلغاء الحجز')) {
+                    $locked->update(['payment_status' => 'مسترد للمحفظة']);
                 }
             }
 
-            if (! $wasCancelled && $booking->status === BookingStatus::Cancelled) {
-                if ($booking->refundWalletPayment('إلغاء الحجز')) {
-                    $booking->update(['payment_status' => 'مسترد للمحفظة']);
-                }
-                if ($wasConfirmed) {
-                    $this->reverseAgentStats($booking);
-                }
-            }
+            return null;
         });
+
+        if ($error !== null) {
+            return $this->errorResponse($error[1], $error[0]);
+        }
 
         return $this->successResponse(
             new BookingResource($booking->fresh(['package', 'b2bAgent'])),
@@ -278,10 +301,11 @@ class BookingController extends Controller
 
     private function reverseAgentStats(Booking $booking): void
     {
-        $agent = $booking->b2b_agent_id ? B2bAgent::withTrashed()->find($booking->b2b_agent_id) : null;
+        $agent = $booking->b2b_agent_id ? B2bAgent::withTrashed()->whereKey($booking->b2b_agent_id)->lockForUpdate()->first() : null;
         if ($agent && $agent->total_bookings > 0) {
-            $agent->decrement('total_bookings');
-            $agent->decrement('total_revenue_kwd', (float) $booking->total_price_kwd);
+            $agent->total_bookings = max(0, $agent->total_bookings - 1);
+            $agent->total_revenue_kwd = max(0.0, round((float) $agent->total_revenue_kwd - (float) $booking->total_price_kwd, 3));
+            $agent->save();
         }
     }
 

@@ -82,16 +82,46 @@
 
           <!-- Quick Booking CTA Button -->
           <div class="flex flex-wrap items-center gap-2">
-            <button @click="openNewBookingModal()" class="btn-primary btn-sm">
+            <button @click="openNewBookingModal()" :disabled="!isAgentApproved" class="btn-primary btn-sm" :class="!isAgentApproved ? 'opacity-50 cursor-not-allowed' : ''">
               <AppIcon name="plus" :size="17" />
               <span>{{ langStore.t({ ar: 'حجز رحلة جديدة للعميل', en: 'New Client Booking' }) }}</span>
             </button>
 
-            <button @click="showTopupModal = true" class="btn-secondary btn-sm">
+            <button @click="showTopupModal = true" :disabled="!isAgentApproved" class="btn-secondary btn-sm" :class="!isAgentApproved ? 'opacity-50 cursor-not-allowed' : ''">
               <AppIcon name="wallet" :size="17" />
               {{ langStore.t({ ar: 'شحن المحفظة', en: 'Top Up Wallet' }) }}
             </button>
           </div>
+        </div>
+
+        <!-- Non-approved agency status alert -->
+        <div
+          v-if="currentAgent.status && !isAgentApproved"
+          role="alert"
+          class="rounded-2xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          :class="currentAgent.status === 'pending' ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-red-50 border-red-200 text-red-900'"
+        >
+          <div class="flex items-start gap-3">
+            <AppIcon name="alert" :size="22" class="shrink-0 mt-0.5" />
+            <div>
+              <h2 class="font-extrabold text-base">
+                {{ currentAgent.status === 'suspended'
+                  ? langStore.t({ ar: 'حسابك موقوف حالياً', en: 'Your Account Is Currently Suspended' })
+                  : (currentAgent.status === 'rejected'
+                    ? langStore.t({ ar: 'لم يتم اعتماد حساب الوكالة', en: 'Your Agency Account Was Not Approved' })
+                    : langStore.t({ ar: 'حساب الوكالة قيد المراجعة والاعتماد', en: 'Your Agency Account Is Pending Approval' })) }}
+              </h2>
+              <p class="mt-1 text-sm opacity-90">
+                {{ currentAgent.status === 'suspended'
+                  ? langStore.t({ ar: 'تم إيقاف إمكانية الحجز وشحن المحفظة مؤقتاً. يرجى التواصل مع إدارة رسيل عبر الواتساب لمراجعة حالة الحساب.', en: 'Booking and wallet recharges are temporarily disabled. Please contact Raseel management on WhatsApp to review your account.' })
+                  : langStore.t({ ar: 'سيتم تفعيل الحجز وطلبات شحن المحفظة فور اعتماد حسابك. يمكنك التواصل معنا عبر الواتساب لأي استفسار.', en: 'Booking and wallet top-up requests will be enabled once your account is approved. Reach out on WhatsApp for any inquiries.' }) }}
+              </p>
+            </div>
+          </div>
+          <a :href="walletReceiptWhatsAppUrl" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-sm shrink-0">
+            <AppIcon name="whatsapp" :size="16" />
+            <span>{{ langStore.t({ ar: 'تواصل معنا الآن', en: 'Contact Us Now' }) }}</span>
+          </a>
         </div>
 
         <!-- KEY FIGURES (COMMISSION, WALLET, BOOKINGS) -->
@@ -103,7 +133,7 @@
               <span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-700 whitespace-nowrap">{{ langStore.t({ ar: 'حصرية لحسابك', en: 'Exclusive to your account' }) }}</span>
             </div>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="text-3xl font-extrabold text-amber-700 tabular">{{ currentAgent.commissionRate }}%</span>
+              <span class="text-3xl font-extrabold text-amber-700 tabular">{{ currentAgent.commissionRate ?? 0 }}%</span>
               <span class="text-sm font-bold text-slate-600">{{ langStore.t({ ar: 'خصم صافي مباشر', en: 'Direct net discount' }) }}</span>
             </div>
             <p class="mt-2 text-[13px] text-slate-500 leading-relaxed">
@@ -115,13 +145,13 @@
           <div class="p-5 border-t md:border-t-0 md:border-s border-slate-200">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[13px] font-bold text-slate-500">{{ langStore.t({ ar: 'رصيد المحفظة الائتمانية', en: 'Credit Wallet Balance' }) }}</span>
-              <button @click="showTopupModal = true" class="inline-flex items-center gap-1 text-[13px] font-bold text-amber-600 hover:text-amber-700 transition-colors">
+              <button v-if="isAgentApproved" @click="showTopupModal = true" class="inline-flex items-center gap-1 text-[13px] font-bold text-amber-600 hover:text-amber-700 transition-colors">
                 <AppIcon name="plus" :size="14" />
                 {{ langStore.t({ ar: 'طلب شحن', en: 'Request top up' }) }}
               </button>
             </div>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="text-3xl font-extrabold text-emerald-700 tabular">{{ currentAgent.walletBalanceKWD }}</span>
+              <span class="text-3xl font-extrabold text-emerald-700 tabular">{{ formatKwd(currentAgent.walletBalanceKWD ?? 0) }}</span>
               <span class="text-sm font-bold text-slate-600">{{ langStore.t({ ar: 'دينار كويتي (KWD)', en: 'Kuwaiti Dinar (KWD)' }) }}</span>
             </div>
             <p class="mt-2 text-[13px] text-slate-500 leading-relaxed">
@@ -506,7 +536,7 @@
     </main>
 
     <!-- ==================== MODAL 1: NEW BOOKING ENGINE ==================== -->
-    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+    <div v-if="showNewBookingModal" v-dialog="() => (showNewBookingModal = false)" @click.self="showNewBookingModal = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
       <div class="phone-sheet relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-5 border-b border-slate-100">
           <div>
@@ -550,7 +580,7 @@
 
             <div>
               <label for="customer-dashboard-field-5" class="field-label">{{ langStore.t({ ar: 'تاريخ بدء الرحلة *', en: 'Trip Start Date *' }) }}</label>
-              <input id="customer-dashboard-field-5" v-model="bookingForm.travelDate" required type="date" class="field" />
+              <input id="customer-dashboard-field-5" v-model="bookingForm.travelDate" :min="todayDate" required type="date" class="field" />
             </div>
           </div>
 
@@ -561,7 +591,7 @@
               <span class="font-bold text-slate-900 tabular whitespace-nowrap">{{ formatKwd(calculatedTotalPublic) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
             <div class="flex justify-between gap-3 font-bold text-amber-700">
-              <span>{{ langStore.t({ ar: 'نسبة عمولة الوكالة المعتمدة', en: 'Approved agency commission' }) }} ({{ currentAgent.commissionRate }}%):</span>
+              <span>{{ langStore.t({ ar: 'نسبة عمولة الوكالة المعتمدة', en: 'Approved agency commission' }) }} ({{ currentAgent.commissionRate ?? 0 }}%):</span>
               <span class="tabular whitespace-nowrap">+{{ formatKwd(calculatedAgencyProfit) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
             <div class="flex justify-between gap-3 border-t border-slate-200 pt-2 text-base font-extrabold text-emerald-700">
@@ -570,16 +600,33 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-primary w-full">
-            <AppIcon name="check" :size="17" />
-            {{ langStore.t({ ar: 'تأكيد الحجز وإصدار قسيمة السفر الفورية', en: 'Confirm Booking & Issue Instant Voucher' }) }}
+          <div
+            v-if="!hasEnoughBalance"
+            role="alert"
+            class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs font-bold text-amber-900 flex items-start gap-2"
+          >
+            <AppIcon name="alert" :size="16" class="shrink-0 mt-0.5 text-amber-600" />
+            <span>
+              {{ langStore.t({
+                ar: `تنبيه: رصيد محفظتك الحالي (${formatKwd(walletBalance)} د.ك) أقل من الصافي المطلوب (${formatKwd(calculatedNetRequired)} د.ك). سيتم تسجيل الحجز بحالة «قيد الانتظار» للتحويل البنكي أو لحين شحن المحفظة.`,
+                en: `Notice: Your current wallet balance (${formatKwd(walletBalance)} KWD) is below the required net amount (${formatKwd(calculatedNetRequired)} KWD). This booking will be created as Pending for bank transfer or wallet recharge.`
+              }) }}
+            </span>
+          </div>
+
+          <button type="submit" :disabled="submittingBooking || !selectedPkg || !isAgentApproved" class="btn-primary w-full" :class="(submittingBooking || !selectedPkg || !isAgentApproved) ? 'opacity-60 cursor-not-allowed' : ''">
+            <AppIcon v-if="submittingBooking" name="refresh" :size="17" class="animate-spin" />
+            <AppIcon v-else name="check" :size="17" />
+            {{ hasEnoughBalance
+              ? langStore.t({ ar: 'تأكيد الحجز وإصدار قسيمة السفر الفورية', en: 'Confirm Booking & Issue Instant Voucher' })
+              : langStore.t({ ar: 'إرسال الحجز (قيد انتظار التحويل البنكي)', en: 'Submit Booking (Pending Bank Transfer)' }) }}
           </button>
         </form>
       </div>
     </div>
 
     <!-- ==================== MODAL 2: OFFICIAL VOUCHER & INVOICE ==================== -->
-    <div v-if="showVoucherModal && activeVoucher" v-dialog="() => (showVoucherModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+    <div v-if="showVoucherModal && activeVoucher" v-dialog="() => (showVoucherModal = false)" @click.self="showVoucherModal = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
       <div class="phone-sheet relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl text-slate-900 printable-voucher">
         <div class="flex items-center justify-between gap-4 px-6 pt-6 pb-5 border-b border-slate-100">
           <div class="flex items-center gap-3 min-w-0">
@@ -634,15 +681,15 @@
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm">
             <div class="flex justify-between gap-3 text-slate-600">
               <span>{{ langStore.t({ ar: 'سعر البيع الرسمي للجمهور:', en: 'Official public selling price:' }) }}</span>
-              <span class="font-bold tabular whitespace-nowrap">{{ activeVoucher.regularTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+              <span class="font-bold tabular whitespace-nowrap">{{ formatKwd(activeVoucher.regularTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
             <div class="flex justify-between gap-3 font-bold text-emerald-700">
               <span>{{ langStore.t({ ar: 'سعر الوكيل الصافي بعد الخصم:', en: 'Agent net price after discount:' }) }}</span>
-              <span class="tabular whitespace-nowrap">{{ activeVoucher.agentNetTotalKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+              <span class="tabular whitespace-nowrap">{{ formatKwd(activeVoucher.agentNetTotalKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
             <div class="flex justify-between gap-3 font-bold text-amber-700">
               <span>{{ langStore.t({ ar: 'ربح الوكالة:', en: 'Agency profit:' }) }}</span>
-              <span class="tabular whitespace-nowrap">+{{ activeVoucher.agentProfitKWD }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
+              <span class="tabular whitespace-nowrap">+{{ formatKwd(activeVoucher.agentProfitKWD) }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</span>
             </div>
             <div class="flex justify-between gap-3 border-t border-slate-200 pt-2 font-extrabold text-slate-900">
               <span>{{ langStore.t({ ar: 'حالة السداد:', en: 'Payment status:' }) }}</span>
@@ -659,7 +706,7 @@
     </div>
 
     <!-- ==================== MODAL 3: TOPUP WALLET REQUEST ==================== -->
-    <div v-if="showTopupModal" v-dialog="() => (showTopupModal = false)" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
+    <div v-if="showTopupModal" v-dialog="() => (showTopupModal = false)" @click.self="showTopupModal = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-fadeIn phone-sheet-host">
       <div class="phone-sheet relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl text-slate-900">
         <div class="flex items-center justify-between gap-4 px-6 pt-6 pb-5 border-b border-slate-100">
           <h3 class="text-lg font-extrabold text-slate-900">{{ langStore.t({ ar: 'شحن رصيد المحفظة الائتمانية', en: 'Top Up Credit Wallet' }) }}</h3>
@@ -845,7 +892,12 @@ const calculatedTotalPublic = computed(() => quote.value.total)
 const calculatedNetRequired = computed(() => quote.value.net)
 const calculatedAgencyProfit = computed(() => quote.value.profit)
 
+const todayDate = new Date().toISOString().slice(0, 10)
+const isAgentApproved = computed(() => currentAgent.value?.status === 'approved')
+const submittingBooking = ref(false)
+
 const openNewBookingModal = (pkg = null) => {
+  if (!isAgentApproved.value) return
   if (pkg) selectedPkg.value = pkg
   else if (!selectedPkg.value && packagesStore.packages.length > 0) {
     selectedPkg.value = packagesStore.packages[0]
@@ -854,11 +906,14 @@ const openNewBookingModal = (pkg = null) => {
 }
 
 const submitBooking = async () => {
+  if (submittingBooking.value || !selectedPkg.value || !isAgentApproved.value) return
+  submittingBooking.value = true
   const enoughBeforeSubmit = hasEnoughBalance.value
   const walletBeforeSubmit = walletBalance.value
   const netBeforeSubmit = quote.value.net
 
   const result = await b2bStore.createB2BBooking(bookingPayload(bookingForm.value))
+  submittingBooking.value = false
 
   if (!result.success) {
     notifyStore.notify(result.message, 'error', 5000, tr('حجز جديد', 'New Booking'))

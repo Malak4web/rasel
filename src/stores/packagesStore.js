@@ -8,11 +8,11 @@ export const usePackagesStore = defineStore('packages', () => {
   const preparePackagePayload = (data) => {
     const titleAr = data.titleAr || data.title?.ar || (typeof data.title === 'string' ? data.title : '')
     const titleEn = data.titleEn || data.title?.en || titleAr
-    const durationDays = Number(data.durationDays || data.duration?.days) || 5
-    const durationNights = Number(data.durationNights || data.duration?.nights) || Math.max(1, durationDays - 1)
-    const priceKWD = Number(data.priceKWD || data.price?.kwd) || 150
-    const priceUSD = Number(data.priceUSD || data.price?.usd) || Math.round(priceKWD * 3.3)
-    const priceEGP = Number(data.priceEGP || data.price?.egp) || Math.round(priceKWD * 155)
+    const durationDays = Number(data.durationDays ?? data.duration?.days ?? 5)
+    const durationNights = Number(data.durationNights ?? data.duration?.nights ?? Math.max(0, durationDays - 1))
+    const priceKWD = Number(data.priceKWD ?? data.price?.kwd ?? 150)
+    const priceUSD = Number(data.priceUSD ?? data.price?.usd ?? Math.round(priceKWD * 3.3))
+    const priceEGP = Number(data.priceEGP ?? data.price?.egp ?? Math.round(priceKWD * 155))
 
     let destId = data.destination_id || data.destinationId
     if (typeof destId === 'string' && !destId.match(/^\d+$/)) {
@@ -40,9 +40,9 @@ export const usePackagesStore = defineStore('packages', () => {
       price_kwd: priceKWD,
       price_usd: priceUSD,
       price_egp: priceEGP,
-      b2b_discount_percent: Number(data.b2bDiscountPercent || data.b2b_discount_percent) || 15,
-      rating: Number(data.rating) || 5.0,
-      reviews_count: Number(data.reviewsCount || data.reviews_count) || 1,
+      b2b_discount_percent: Number(data.b2bDiscountPercent ?? data.b2b_discount_percent ?? 15),
+      rating: Number(data.rating ?? 5.0),
+      reviews_count: Number(data.reviewsCount ?? data.reviews_count ?? 0),
       badge_ar: data.badgeAr || data.badge?.ar || 'مميز',
       badge_en: data.badgeEn || data.badge?.en || 'Featured',
       featured: data.featured !== undefined ? Boolean(data.featured) : true,
@@ -50,8 +50,8 @@ export const usePackagesStore = defineStore('packages', () => {
       gallery: Array.isArray(data.gallery) && data.gallery.length > 0 ? data.gallery : [data.coverImage || 'https://images.unsplash.com/photo-1544885935-98dd03b09034?auto=format&fit=crop&w=1200&q=80'],
       overview_ar: data.overviewAr || data.overview?.ar || '',
       overview_en: data.overviewEn || data.overview?.en || '',
-      included: data.included || { ar: data.includedAr || [], en: data.includedAr || [] },
-      excluded: data.excluded || { ar: data.excludedAr || [], en: data.excludedAr || [] },
+      included: data.included || { ar: data.includedAr || [], en: data.includedEn || data.includedAr || [] },
+      excluded: data.excluded || { ar: data.excludedAr || [], en: data.excludedEn || data.excludedAr || [] },
       itinerary
     }
   }

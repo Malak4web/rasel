@@ -16,7 +16,7 @@
     </div>
 
     <!-- Roles reference -->
-    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200">
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200">
       <li
         v-for="role in Object.values(authStore.ROLES)"
         :key="role.id"

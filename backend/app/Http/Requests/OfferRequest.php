@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Offer;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class OfferRequest extends FormRequest
 {
@@ -21,7 +23,8 @@ class OfferRequest extends FormRequest
      */
     public function rules(): array
     {
-        $id = $this->route('id') ?? $this->route('offer');
+        $ref = $this->route('id') ?? $this->route('offer');
+        $id = is_numeric($ref) ? (int) $ref : Offer::where('slug', $ref)->value('id');
 
         if ($this->isMethod('POST')) {
             return [
@@ -49,7 +52,7 @@ class OfferRequest extends FormRequest
         return [
             'title_ar' => 'sometimes|required|string|max:255',
             'title_en' => 'sometimes|required|string|max:255',
-            'slug' => 'nullable|string|max:191|unique:offers,slug,' . $id,
+            'slug' => ['sometimes', 'required', 'string', 'max:191', Rule::unique('offers', 'slug')->ignore($id)],
             'original_price_kwd' => 'sometimes|required|numeric|min:0',
             'offer_price_kwd' => 'sometimes|required|numeric|min:0',
             'discount_percent' => 'nullable|numeric|min:0|max:100',

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\B2bAgent;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class WalletAdjustmentRequest extends FormRequest
 {
@@ -34,12 +36,20 @@ class WalletAdjustmentRequest extends FormRequest
      */
     public function rules(): array
     {
+        $ref = $this->route('id') ?? $this->route('b2b_agent');
+        $agentId = is_numeric($ref) ? (int) $ref : B2bAgent::where('agent_code', $ref)->value('id');
+
         return [
             'amount_kwd' => 'required|numeric|min:0.001',
             'amount' => 'required|numeric|min:0.001',
             'type' => 'nullable|in:credit,debit',
             'description' => 'nullable|string|max:255',
-            'reference_booking_id' => 'nullable|exists:bookings,id',
+            'reference_booking_id' => [
+                'nullable',
+                Rule::exists('bookings', 'id')
+                    ->where('b2b_agent_id', $agentId)
+                    ->whereNull('deleted_at'),
+            ],
         ];
     }
 }

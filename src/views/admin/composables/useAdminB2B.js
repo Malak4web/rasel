@@ -26,6 +26,8 @@ export function useAdminB2B(ctx) {
   const walletAmountInput = ref(250)
 
   const walletReasonInput = ref('')
+  const walletSubmitting = ref(false)
+  const topupReviewingId = ref(null)
 
   const pendingAgents = computed(() => {
     return b2bStore.registeredAgents.filter(a => a.status === 'pending')
@@ -88,6 +90,7 @@ export function useAdminB2B(ctx) {
   }
 
   const saveWalletBalance = async () => {
+    if (walletSubmitting.value) return
     const agent = selectedAgentForWallet.value
     if (!agent) return
     const amount = Number(walletAmountInput.value)
@@ -99,18 +102,23 @@ export function useAdminB2B(ctx) {
       notifyStore.notify(tr('سبب الحركة مطلوب لكشف الحساب', 'A reason is required for the account statement'), 'warning', 3500, tr('رصيد المحفظة', 'Wallet Balance'))
       return
     }
-    const result = await b2bStore.adjustWallet(agent.id, {
-      type: walletActionType.value === 'add' ? 'credit' : 'debit',
-      amount,
-      description: walletReasonInput.value.trim()
-    })
-    if (!result.success) {
-      notifyStore.notify(result.message, 'error', 5000, tr('رصيد المحفظة', 'Wallet Balance'))
-      return
+    walletSubmitting.value = true
+    try {
+      const result = await b2bStore.adjustWallet(agent.id, {
+        type: walletActionType.value === 'add' ? 'credit' : 'debit',
+        amount,
+        description: walletReasonInput.value.trim()
+      })
+      if (!result.success) {
+        notifyStore.notify(result.message, 'error', 5000, tr('رصيد المحفظة', 'Wallet Balance'))
+        return
+      }
+      notifyStore.notify(tr(`تم تسجيل الحركة. الرصيد الحالي للوكيل (${agent.companyName}): ${result.balance} د.ك`, `Transaction recorded. Current balance for (${agent.companyName}): ${result.balance} KWD`), 'success', 4000, tr('رصيد المحفظة', 'Wallet Balance'))
+      walletReasonInput.value = ''
+      showWalletModal.value = false
+    } finally {
+      walletSubmitting.value = false
     }
-    notifyStore.notify(tr(`تم تسجيل الحركة. الرصيد الحالي للوكيل (${agent.companyName}): ${result.balance} د.ك`, `Transaction recorded. Current balance for (${agent.companyName}): ${result.balance} KWD`), 'success', 4000, tr('رصيد المحفظة', 'Wallet Balance'))
-    walletReasonInput.value = ''
-    showWalletModal.value = false
   }
 
   const agentDocuments = ref({})
@@ -132,15 +140,21 @@ export function useAdminB2B(ctx) {
   const pendingTopups = computed(() => b2bStore.topupRequests.filter(r => r.status === 'pending'))
 
   const reviewTopupHandler = async (request, approve) => {
-    const result = await b2bStore.reviewTopup(request.id, approve)
-    if (!result.success) {
-      notifyStore.notify(result.message, 'error', 5000, tr('طلبات الشحن', 'Top-up Requests'))
-      return
+    if (topupReviewingId.value !== null) return
+    topupReviewingId.value = request.id
+    try {
+      const result = await b2bStore.reviewTopup(request.id, approve)
+      if (!result.success) {
+        notifyStore.notify(result.message, 'error', 5000, tr('طلبات الشحن', 'Top-up Requests'))
+        return
+      }
+      notifyStore.notify(
+        approve ? tr(`تم اعتماد شحن ${request.amount_kwd} د.ك لـ ${request.company_name} وإضافته لكشف الحساب`, `Top-up of ${request.amount_kwd} KWD for ${request.company_name} approved and added to the account statement`) : tr(`تم رفض طلب الشحن (${request.transfer_reference})`, `Top-up request (${request.transfer_reference}) rejected`),
+        approve ? 'success' : 'info', 4000, tr('طلبات الشحن', 'Top-up Requests')
+      )
+    } finally {
+      topupReviewingId.value = null
     }
-    notifyStore.notify(
-      approve ? tr(`تم اعتماد شحن ${request.amount_kwd} د.ك لـ ${request.company_name} وإضافته لكشف الحساب`, `Top-up of ${request.amount_kwd} KWD for ${request.company_name} approved and added to the account statement`) : tr(`تم رفض طلب الشحن (${request.transfer_reference})`, `Top-up request (${request.transfer_reference}) rejected`),
-      approve ? 'success' : 'info', 4000, tr('طلبات الشحن', 'Top-up Requests')
-    )
   }
 
   const changeAgentStatus = async (agentId, status) => {
@@ -163,5 +177,5 @@ export function useAdminB2B(ctx) {
     if (tab === 'b2b' && authStore.can('b2b.manage')) b2bStore.fetchTopupRequests({ admin: true, status: 'pending' })
   }, { immediate: true })
 
-  return { b2bSearchQuery, b2bStatusFilter, showCommissionModal, selectedAgentForCommission, tempCommissionRate, showWalletModal, selectedAgentForWallet, walletActionType, walletAmountInput, walletReasonInput, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, saveCommissionRate, openWalletModal, saveWalletBalance, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, reviewTopupHandler, changeAgentStatus, deleteAgentHandler }
+  return { b2bSearchQuery, b2bStatusFilter, showCommissionModal, selectedAgentForCommission, tempCommissionRate, showWalletModal, selectedAgentForWallet, walletActionType, walletAmountInput, walletReasonInput, walletSubmitting, topupReviewingId, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, saveCommissionRate, openWalletModal, saveWalletBalance, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, reviewTopupHandler, changeAgentStatus, deleteAgentHandler }
 }

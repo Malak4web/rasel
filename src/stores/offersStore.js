@@ -5,9 +5,10 @@ import { useResource } from './helpers/resource.js'
 // Offers come from the API only (no bundled sample data, no localStorage copy).
 export const useOffersStore = defineStore('offers', () => {
   const normalizeOffer = (raw) => {
-    const price = Number(raw.offerPriceKWD || raw.dealPriceKWD || raw.offer_price_kwd || 120)
-    const original = Number(raw.originalPriceKWD || raw.original_price_kwd || Math.round(price * 1.3))
-    const discount = Number(raw.discountPercent || raw.discount_percent || (raw.discount ? parseInt(raw.discount) : Math.round((1 - price / original) * 100)) || 20)
+    const price = Number(raw.offerPriceKWD ?? raw.dealPriceKWD ?? raw.offer_price_kwd ?? 120)
+    const original = Number(raw.originalPriceKWD ?? raw.original_price_kwd ?? Math.round(price * 1.3))
+    const computedDiscount = original > 0 ? Math.round((1 - price / original) * 100) : 0
+    const discount = Number(raw.discountPercent ?? raw.discount_percent ?? (raw.discount ? parseInt(raw.discount) : computedDiscount))
     const tagObj = raw.tag || raw.badge || { ar: raw.tag_ar || 'عرض خاص', en: raw.tag_en || 'Special Offer' }
     const descObj = raw.description || { ar: raw.description_ar || 'عرض سياحي استثنائي شامل كافة الخدمات والتفاصيل من رسيل للسياحة.', en: raw.description_en || 'Exclusive travel package deal with full amenities.' }
     const titleObj = raw.title && typeof raw.title === 'object' ? raw.title : { ar: raw.title_ar || raw.title || 'عرض خاص', en: raw.title_en || raw.title || 'Special Offer' }
@@ -35,9 +36,9 @@ export const useOffersStore = defineStore('offers', () => {
   const prepareOfferPayload = (raw) => {
     const titleAr = raw.titleAr || (typeof raw.title === 'string' ? raw.title : (raw.title?.ar || raw.title_ar || ''))
     const titleEn = raw.titleEn || (raw.title?.en || raw.title_en || titleAr)
-    const price = Number(raw.offerPriceKWD || raw.dealPriceKWD || raw.offer_price_kwd || 120)
-    const original = Number(raw.originalPriceKWD || raw.original_price_kwd || Math.round(price * 1.3))
-    const discount = Number(raw.discountPercent || raw.discount_percent || 20)
+    const price = Number(raw.offerPriceKWD ?? raw.dealPriceKWD ?? raw.offer_price_kwd ?? 120)
+    const original = Number(raw.originalPriceKWD ?? raw.original_price_kwd ?? Math.round(price * 1.3))
+    const discount = Number(raw.discountPercent ?? raw.discount_percent ?? 0)
     const tag = typeof raw.tag === 'string' ? raw.tag : (raw.tag?.ar || raw.badge?.ar || 'عرض خاص')
     const desc = typeof raw.description === 'string' ? raw.description : (raw.description?.ar || '')
     const validUntilAt = raw.validUntilAt || raw.valid_until_at || null

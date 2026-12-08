@@ -61,7 +61,7 @@
 
       <div>
         <label for="admin-dashboard-field-60" class="field-label !text-emerald-800">{{ langStore.t({ ar: 'نسبة الخصم / العمولة (%) *', en: 'Discount / commission rate (%) *' }) }}</label>
-        <input id="admin-dashboard-field-60" v-model.number="drawerData.commissionRate" type="number" min="1" max="50" class="field !bg-emerald-50 !border-emerald-300 font-extrabold text-emerald-800 font-mono" />
+        <input id="admin-dashboard-field-60" v-model.number="drawerData.commissionRate" type="number" min="0" max="60" class="field !bg-emerald-50 !border-emerald-300 font-extrabold text-emerald-800 font-mono" />
       </div>
 
       <div>
@@ -75,11 +75,26 @@
     <div>
       <label for="admin-dashboard-field-61" class="field-label">{{ langStore.t({ ar: 'حالة الحساب', en: 'Account status' }) }}</label>
       <select v-searchable id="admin-dashboard-field-61" v-model="drawerData.status" class="field font-bold">
-        <option value="معتمد">{{ langStore.t({ ar: 'معتمد (مفعل بالكامل)', en: 'Approved (fully active)' }) }}</option>
-        <option value="قيد المراجعة">{{ langStore.t({ ar: 'قيد المراجعة (معلق)', en: 'Under review (pending)' }) }}</option>
-        <option value="موقوف">{{ langStore.t({ ar: 'موقوف مؤقتاً', en: 'Temporarily suspended' }) }}</option>
-        <option value="مرفوض">{{ langStore.t({ ar: 'مرفوض', en: 'Rejected' }) }}</option>
+        <option value="approved">{{ langStore.t({ ar: 'معتمد (مفعل بالكامل)', en: 'Approved (fully active)' }) }}</option>
+        <option value="pending">{{ langStore.t({ ar: 'قيد المراجعة (معلق)', en: 'Under review (pending)' }) }}</option>
+        <option value="suspended">{{ langStore.t({ ar: 'موقوف مؤقتاً', en: 'Temporarily suspended' }) }}</option>
+        <option value="rejected">{{ langStore.t({ ar: 'مرفوض', en: 'Rejected' }) }}</option>
       </select>
+    </div>
+
+    <div v-if="drawerMode !== 'edit'">
+      <label for="agent-drawer-login-password" class="field-label">
+        {{ langStore.t({ ar: 'كلمة مرور حساب الدخول للبوابة (اختياري — 8 أحرف وأرقام على الأقل)', en: 'Portal login password (optional — min 8 chars with letters & numbers)' }) }}
+      </label>
+      <input
+        id="agent-drawer-login-password"
+        v-model="drawerData.loginPassword"
+        type="password"
+        autocomplete="new-password"
+        dir="ltr"
+        class="field font-mono"
+        :placeholder="langStore.t({ ar: 'اتركه فارغاً لإنشاء الوكالة بدون حساب دخول حالياً', en: 'Leave blank to create agency without a login account' })"
+      />
     </div>
   </div>
 </template>

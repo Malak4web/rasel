@@ -25,6 +25,19 @@ class OfferController extends Controller
         // ?all=1 used to reveal hidden items to anyone; only the admin route lists them now.
         if (! $this->isAdminRoute()) {
             $query->where('is_active', true);
+
+            if (! $request->boolean('include_expired')) {
+                $now = Carbon::now();
+                $today = $now->toDateString();
+                $query->where(function ($q) use ($now, $today) {
+                    $q->where(function ($sub) use ($now) {
+                        $sub->whereNotNull('valid_until_at')->where('valid_until_at', '>=', $now);
+                    })->orWhere(function ($sub) use ($today) {
+                        $sub->whereNull('valid_until_at')
+                            ->where(fn ($d) => $d->whereNull('valid_until')->orWhere('valid_until', '>=', $today));
+                    });
+                });
+            }
         }
 
         $offers = $query->latest('id')->get();
@@ -44,7 +57,16 @@ class OfferController extends Controller
             ->orWhere('id', is_numeric($idOrSlug) ? (int) $idOrSlug : 0)
             ->first();
 
-        if (! $offer || (! $this->isAdminRoute() && ! $offer->is_active)) {
+        $isExpired = false;
+        if ($offer && ! $this->isAdminRoute()) {
+            if ($offer->valid_until_at) {
+                $isExpired = Carbon::parse($offer->valid_until_at)->isPast();
+            } elseif ($offer->valid_until) {
+                $isExpired = Carbon::parse($offer->valid_until)->endOfDay()->isPast();
+            }
+        }
+
+        if (! $offer || (! $this->isAdminRoute() && (! $offer->is_active || $isExpired))) {
             return $this->errorResponse('Offer not found.', 404);
         }
 

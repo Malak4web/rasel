@@ -19,8 +19,8 @@ export function useAgentDrawer(ctx) {
         licenseNumber: agent.licenseNumber || '',
         crNumber: agent.crNumber || '',
         tier: agent.tier || 'Gold Partner',
-        commissionRate: agent.commissionRate || 15,
-        walletBalanceKWD: agent.walletBalanceKWD || 0,
+        commissionRate: agent.commissionRate ?? 15,
+        walletBalanceKWD: agent.walletBalanceKWD ?? 0,
         status: agent.status || 'approved'
       }
     } else {
@@ -38,7 +38,8 @@ export function useAgentDrawer(ctx) {
         tier: 'Gold Partner',
         commissionRate: 15,
         walletBalanceKWD: 500,
-        status: 'approved'
+        status: 'approved',
+        loginPassword: ''
       }
     }
     activeDrawer.value = 'agent'
@@ -61,7 +62,7 @@ export function useAgentDrawer(ctx) {
         licenseNumber: d.licenseNumber,
         crNumber: d.crNumber,
         tier: d.tier,
-        commissionRate: Number(d.commissionRate) || 15,
+        commissionRate: Number(d.commissionRate ?? 15),
         status: d.status
       })
       if (!updated.success) {
@@ -80,9 +81,10 @@ export function useAgentDrawer(ctx) {
         licenseNumber: d.licenseNumber,
         crNumber: d.crNumber,
         tier: d.tier,
-        commissionRate: Number(d.commissionRate) || 15,
-        walletBalanceKWD: Number(d.walletBalanceKWD) || 0,
-        status: d.status
+        commissionRate: Number(d.commissionRate ?? 15),
+        walletBalanceKWD: Number(d.walletBalanceKWD ?? 0),
+        status: d.status,
+        loginPassword: d.loginPassword || undefined
       })
       if (!created.success) {
         notifyStore.notify(created.message, 'error', 5000, tr('إدارة الوكلاء والعملاء', 'Agents & Clients'))

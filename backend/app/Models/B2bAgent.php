@@ -102,7 +102,7 @@ class B2bAgent extends Model
         }
 
         return DB::transaction(function () use ($type, $amount, $description, $referenceBookingId) {
-            $balance = round((float) static::whereKey($this->getKey())->lockForUpdate()->value('wallet_balance_kwd'), 3);
+            $balance = round((float) static::withTrashed()->whereKey($this->getKey())->lockForUpdate()->value('wallet_balance_kwd'), 3);
 
             if ($type === 'debit' && $amount > $balance) {
                 throw new InsufficientWalletBalanceException($balance, $amount);

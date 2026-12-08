@@ -49,10 +49,6 @@
                 <span>{{ langStore.t({ ar: 'اقرأ الدليل كاملاً', en: 'Read Full Guide' }) }}</span>
                 <AppIcon name="arrow" :size="16" flip />
               </router-link>
-
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold" dir="ltr">
-                SEO Optimized
-              </span>
             </div>
           </div>
         </article>

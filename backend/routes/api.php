@@ -46,7 +46,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/blog-posts/{slug}', [BlogPostController::class, 'show']);
 
     Route::get('/reviews', [ReviewController::class, 'index']);
-    Route::post('/reviews', [ReviewController::class, 'store']);
+    Route::post('/reviews', [ReviewController::class, 'store'])->middleware('throttle:10,1');
 
     Route::get('/faqs', [FaqController::class, 'index']);
     Route::get('/faqs/{id}', [FaqController::class, 'show']);
@@ -61,7 +61,7 @@ Route::prefix('v1')->group(function () {
     Route::post('/contact-messages', [ContactMessageController::class, 'store'])->middleware('throttle:10,1');
 
     // Public B2B agent self-registration
-    Route::post('/b2b/register', [B2bAgentController::class, 'register']);
+    Route::post('/b2b/register', [B2bAgentController::class, 'register'])->middleware('throttle:5,1');
 
     // =========================================================================
     // 3. Customer & B2B Portal Routes (role: customer)
@@ -71,6 +71,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/b2b-profile', [B2bAgentController::class, 'profile']);
         Route::get('/wallet', [WalletTransactionController::class, 'customerTransactions']);
         Route::get('/bookings', [BookingController::class, 'customerBookings']);
+        Route::get('/bookings/{id}', [BookingController::class, 'show']);
         Route::post('/bookings', [BookingController::class, 'store']);
         // No payment gateway yet: agencies file a bank-transfer top-up request that staff approve.
         Route::get('/wallet/topup-requests', [WalletTopupRequestController::class, 'customerIndex']);
@@ -82,7 +83,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/profile', [B2bAgentController::class, 'profile']);
         Route::get('/wallet', [WalletTransactionController::class, 'customerTransactions']);
         Route::get('/bookings', [BookingController::class, 'customerBookings']);
+        Route::get('/bookings/{id}', [BookingController::class, 'show']);
         Route::post('/bookings', [BookingController::class, 'store']);
+        Route::get('/wallet/topup-requests', [WalletTopupRequestController::class, 'customerIndex']);
+        Route::post('/wallet/topup-requests', [WalletTopupRequestController::class, 'store']);
     });
 
     // =========================================================================
@@ -118,6 +122,8 @@ Route::prefix('v1')->group(function () {
         });
         Route::middleware('permission:bookings.view')->group(function () {
             Route::get('/contact-messages', [ContactMessageController::class, 'index']);
+        });
+        Route::middleware('permission:bookings.manage')->group(function () {
             Route::patch('/contact-messages/{id}/handled', [ContactMessageController::class, 'markHandled']);
         });
         // Deleting a booking moves money (refunds) and removes records: managers only.

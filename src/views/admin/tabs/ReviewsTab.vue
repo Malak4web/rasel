@@ -25,7 +25,7 @@
           <img :src="rev.avatar" alt="User" class="h-10 w-10 shrink-0 rounded-full object-cover border border-slate-200" />
           <div class="min-w-0">
             <h4 class="font-bold text-slate-900 text-sm">{{ rev.name }}</h4>
-            <div class="text-[13px] text-slate-500 truncate">{{ rev.location }} • {{ rev.trip }}</div>
+            <div class="text-[13px] text-slate-500 truncate">{{ rev.country || rev.location }} • {{ rev.trip }}</div>
           </div>
         </div>
 
@@ -34,7 +34,7 @@
             <AppIcon name="star" :size="14" class="fill-current text-gold" />
             <span>{{ rev.rating }}.0</span>
           </div>
-          <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">"{{ rev.comment }}"</p>
+          <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">"{{ langStore.t(rev.comment) }}"</p>
         </div>
 
         <div class="flex shrink-0 items-center gap-1.5">

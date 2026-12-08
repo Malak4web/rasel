@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { seoApi } from '../services/api.js'
 import { apiFailure } from './helpers/resource.js'
+import { tr } from '../i18n'
 
 const initialGlobalSeo = {
   siteName: 'شركة رسيل للسياحة والسفر | Raseel Travels',
@@ -216,7 +217,7 @@ export const useSeoStore = defineStore('seo', () => {
       loaded.value = true
       return { success: true }
     } catch (err) {
-      const failure = apiFailure(err, 'تعذر تحميل إعدادات السيو.')
+      const failure = apiFailure(err, tr('تعذر تحميل إعدادات السيو.', 'Could not load SEO settings.'))
       error.value = failure.message
       return failure
     } finally {
@@ -237,7 +238,7 @@ export const useSeoStore = defineStore('seo', () => {
       applyPageRow(res.data?.data)
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر حفظ سيو الصفحة.')
+      return apiFailure(err, tr('تعذر حفظ سيو الصفحة.', 'Could not save page SEO settings.'))
     }
   }
 
@@ -258,7 +259,7 @@ export const useSeoStore = defineStore('seo', () => {
       applyGlobalRow(res.data?.data)
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر حفظ إعدادات السيو العامة.')
+      return apiFailure(err, tr('تعذر حفظ إعدادات السيو العامة.', 'Could not save global SEO settings.'))
     }
   }
 
@@ -269,7 +270,7 @@ export const useSeoStore = defineStore('seo', () => {
       applyGlobalRow(res.data?.data)
       return { success: true }
     } catch (err) {
-      return apiFailure(err, 'تعذر حفظ ملف robots.txt.')
+      return apiFailure(err, tr('تعذر حفظ ملف robots.txt.', 'Could not save robots.txt.'))
     }
   }
 

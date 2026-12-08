@@ -34,7 +34,7 @@ class WalletTopupRequest extends Model
 
     public function agent(): BelongsTo
     {
-        return $this->belongsTo(B2bAgent::class, 'b2b_agent_id');
+        return $this->belongsTo(B2bAgent::class, 'b2b_agent_id')->withTrashed();
     }
 
     public function walletTransaction(): BelongsTo

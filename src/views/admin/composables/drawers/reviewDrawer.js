@@ -13,10 +13,10 @@ export function useReviewDrawer(ctx) {
         // Existing English texts: kept when only the Arabic fields are edited (FE-09)
         en: { comment: rev.comment?.en || rev.comment_en || '' },
         name: rev.name || '',
-        location: rev.location || 'الكويت',
+        location: rev.country || rev.location || 'الكويت',
         trip: rev.trip || 'عطلة عائلية',
         rating: rev.rating || 5,
-        comment: rev.comment || '',
+        comment: typeof rev.comment === 'object' && rev.comment !== null ? (rev.comment.ar || rev.comment.en || '') : (rev.comment || ''),
         avatar: rev.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'
       }
     } else {
@@ -44,7 +44,7 @@ export function useReviewDrawer(ctx) {
     if (drawerMode.value === 'edit') {
       const saved = await reviewsStore.updateReview(drawerTargetId.value, {
         name: d.name,
-        location: d.location,
+        country: d.location,
         trip: d.trip,
         rating: d.rating,
         comment: { ar: d.comment, en: enOr(d, 'comment', d.comment) }
@@ -57,7 +57,7 @@ export function useReviewDrawer(ctx) {
     } else {
       const saved = await reviewsStore.addReview({
         name: d.name,
-        location: d.location,
+        country: d.location,
         trip: d.trip,
         rating: d.rating,
         comment: { ar: d.comment, en: enOr(d, 'comment', d.comment) },

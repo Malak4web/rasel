@@ -71,10 +71,10 @@
               <AppIcon name="info" :size="17" />
             </button>
             <span
-              v-if="bookingStore.pendingCount + b2bStore.pendingAgentsCount > 0"
+              v-if="pendingAlertsCount > 0"
               class="absolute -top-1.5 -end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white tabular"
             >
-              {{ bookingStore.pendingCount + b2bStore.pendingAgentsCount }}
+              {{ pendingAlertsCount }}
             </span>
           </div>
 
@@ -174,6 +174,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { createAdminContext } from './adminContext'
 import LanguageToggle from '../../components/LanguageToggle.vue'
 import AnalyticsTab from './tabs/AnalyticsTab.vue'
@@ -199,4 +200,11 @@ const tabIcons = { analytics: 'chart', bookings: 'ticket', b2b: 'briefcase', pac
 
 // All dashboard state lives in ./composables and is shared with the tab/editor/modal components
 const { langStore, b2bStore, bookingStore, authStore, notifyStore, sidebarOpen, activeTab, isTabRestricted, goToAllowedHome, kuwaitTime, currentTabTitle, handleLogout } = createAdminContext()
+
+const pendingAlertsCount = computed(() => {
+  const pendingB2B = b2bStore.b2bBookings.filter(b => b.status === 'pending').length
+  const unhandledContact = bookingStore.contactMessages.filter(m => !m.handled_at).length
+  const pendingTopups = b2bStore.topupRequests.filter(r => r.status === 'pending').length
+  return bookingStore.pendingCount + pendingB2B + unhandledContact + b2bStore.pendingAgentsCount + pendingTopups
+})
 </script>

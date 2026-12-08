@@ -88,7 +88,18 @@
         </button>
       </div>
 
-      <div v-if="filteredPackages.length > 0" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+      <div v-if="packagesStore.loading && !packagesStore.loaded" class="surface text-center py-16 px-6 text-sm text-slate-500">
+        {{ langStore.t({ ar: 'جاري تحميل البرامج السياحية...', en: 'Loading travel packages...' }) }}
+      </div>
+
+      <div v-else-if="packagesStore.error" role="alert" class="surface text-center py-12 px-6 flex flex-col items-center">
+        <p class="text-sm font-bold text-red-700">{{ packagesStore.error }}</p>
+        <button type="button" @click="packagesStore.fetchPackages()" class="btn-primary btn-sm mt-4">
+          {{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}
+        </button>
+      </div>
+
+      <div v-else-if="filteredPackages.length > 0" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
         <article
           v-for="(pkg, i) in filteredPackages"
           :key="pkg.id"

@@ -39,14 +39,22 @@ export function useAdminFeedback(ctx) {
     }
   }
 
+  const confirmBusy = ref(false)
+
   const executeConfirmAction = async () => {
-    if (confirmDialog.value.action) {
-      const result = await confirmDialog.value.action()
-      // Callbacks that already notify themselves return nothing
-      if (result !== undefined) report(result, tr('تم حذف السجل من النظام', 'The record was deleted from the system'), tr('تأكيد الحذف', 'Delete confirmed'), 'warning')
+    if (confirmBusy.value) return
+    confirmBusy.value = true
+    try {
+      if (confirmDialog.value.action) {
+        const result = await confirmDialog.value.action()
+        // Callbacks that already notify themselves return nothing
+        if (result !== undefined) report(result, tr('تم حذف السجل من النظام', 'The record was deleted from the system'), tr('تأكيد الحذف', 'Delete confirmed'), 'warning')
+      }
+      confirmDialog.value.show = false
+    } finally {
+      confirmBusy.value = false
     }
-    confirmDialog.value.show = false
   }
 
-  return { confirmDialog, report, enOr, triggerDeleteConfirm, executeConfirmAction }
+  return { confirmDialog, confirmBusy, report, enOr, triggerDeleteConfirm, executeConfirmAction }
 }

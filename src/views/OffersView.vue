@@ -72,12 +72,12 @@
                   <AppIcon name="whatsapp" :size="19" />
                 </a>
                 <button
-                  :disabled="isOfferExpired(offer)"
+                  :disabled="isOfferExpired(offer, nowTick)"
                   @click="bookingStore.openBookingModal({ title: offer.title })"
                   class="btn-primary btn-sm"
-                  :class="isOfferExpired(offer) ? 'opacity-50 cursor-not-allowed' : ''"
+                  :class="isOfferExpired(offer, nowTick) ? 'opacity-50 cursor-not-allowed' : ''"
                 >
-                  {{ isOfferExpired(offer) ? langStore.t({ ar: 'انتهى العرض', en: 'Offer Expired' }) : langStore.t({ ar: 'اغتنم العرض الآن', en: 'Claim Offer' }) }}
+                  {{ isOfferExpired(offer, nowTick) ? langStore.t({ ar: 'انتهى العرض', en: 'Offer Expired' }) : langStore.t({ ar: 'اغتنم العرض الآن', en: 'Claim Offer' }) }}
                 </button>
               </div>
             </div>
@@ -92,7 +92,7 @@
 import PageHero from '../components/ui/PageHero.vue'
 import OfferCountdown from '../components/ui/OfferCountdown.vue'
 import ReelsOffersSection from '../components/ReelsOffersSection.vue'
-import { computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useOffersStore } from '../stores/offersStore'
@@ -103,9 +103,16 @@ const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const offersStore = useOffersStore()
 
+const nowTick = ref(Date.now())
+let tickTimer = null
+
 // Catalog data comes from the API
 onMounted(() => {
   if (!offersStore.loaded) offersStore.fetchOffers()
+  tickTimer = setInterval(() => { nowTick.value = Date.now() }, 1000)
+})
+onUnmounted(() => {
+  if (tickTimer) clearInterval(tickTimer)
 })
 
 const specialOffersData = computed(() => offersStore.offers)

@@ -80,19 +80,12 @@ export function usePackageDrawer(ctx) {
       drawerMode.value = 'edit'
       drawerTargetId.value = pkg.id
 
-      // Extract included
+      // Extract included (never fabricate sample items when editing an existing package)
       let incList = []
       if (Array.isArray(pkg.included?.ar)) incList = [...pkg.included.ar]
       else if (Array.isArray(pkg.included)) incList = [...pkg.included]
       else if (pkg.included && typeof pkg.included === 'object') {
         incList = Array.isArray(pkg.included['ar']) ? [...pkg.included['ar']] : []
-      }
-      if (incList.length === 0) {
-        incList = [
-          'إقامة فاخرة تشمل وجبة الإفطار اليومية',
-          'استقبال وتوديع خاص VIP من وإلى المطار',
-          'مرشد سياحي مرافق ودعم على مدار الساعة 24/7'
-        ]
       }
 
       // Extract excluded
@@ -101,12 +94,6 @@ export function usePackageDrawer(ctx) {
       else if (Array.isArray(pkg.excluded)) excList = [...pkg.excluded]
       else if (pkg.excluded && typeof pkg.excluded === 'object') {
         excList = Array.isArray(pkg.excluded['ar']) ? [...pkg.excluded['ar']] : []
-      }
-      if (excList.length === 0) {
-        excList = [
-          'تذاكر الطيران الدولي (يمكن طلب إضافتها حسب الرغبة)',
-          'المصاريف الشخصية والأنشطة الاختيارية غير المذكورة'
-        ]
       }
 
       // Extract itinerary
@@ -119,23 +106,6 @@ export function usePackageDrawer(ctx) {
           descAr: item.description?.ar || item.desc?.ar || (typeof item.description === 'string' ? item.description : (typeof item.desc === 'string' ? item.desc : '')),
           descEn: item.description?.en || item.desc?.en || ''
         }))
-      } else {
-        itinList = [
-          {
-            day: 1,
-            titleAr: 'الوصول والاستقبال الفاخر',
-            titleEn: 'Arrival & VIP Reception',
-            descAr: 'الوصول لمطار الوجهة، استقبال VIP والانتقال للمنتجع واستلام الغرف والراحة.',
-            descEn: 'Airport arrival, VIP private transfer, hotel check-in and leisure evening.'
-          },
-          {
-            day: 2,
-            titleAr: 'جولة المعالم والأنشطة الرئيسية',
-            titleEn: 'City Highlights & Sightseeing',
-            descAr: 'جولة سياحية استثنائية لزيارة أهم المعالم السياحية والتقاط أجمل الصور التذكارية.',
-            descEn: 'Full guided sightseeing tour of prominent tourist landmarks.'
-          }
-        ]
       }
 
       // Extract gallery
@@ -151,14 +121,14 @@ export function usePackageDrawer(ctx) {
         destination: pkg.destinationName?.ar || (typeof pkg.destinationName === 'string' ? pkg.destinationName : ''),
         destinationEn: pkg.destinationName?.en || '',
         destinationId: pkg.destinationId || '',
-        durationDays: pkg.durationDays || 5,
-        durationNights: pkg.durationNights || Math.max(1, (pkg.durationDays || 5) - 1),
-        priceKWD: pkg.priceKWD || 145,
-        priceUSD: pkg.priceUSD || Math.round((pkg.priceKWD || 145) * 3.3),
-        priceEGP: pkg.priceEGP || Math.round((pkg.priceKWD || 145) * 155),
-        b2bDiscountPercent: pkg.b2bDiscountPercent || 15,
-        rating: pkg.rating || 5.0,
-        reviewsCount: pkg.reviewsCount || 100,
+        durationDays: pkg.durationDays ?? 5,
+        durationNights: pkg.durationNights ?? Math.max(0, (pkg.durationDays ?? 5) - 1),
+        priceKWD: pkg.priceKWD ?? 145,
+        priceUSD: pkg.priceUSD ?? Math.round((pkg.priceKWD ?? 145) * 3.3),
+        priceEGP: pkg.priceEGP ?? Math.round((pkg.priceKWD ?? 145) * 155),
+        b2bDiscountPercent: pkg.b2bDiscountPercent ?? 15,
+        rating: pkg.rating ?? 5.0,
+        reviewsCount: pkg.reviewsCount ?? 0,
         badgeAr: pkg.badge?.ar || (typeof pkg.badge === 'string' ? pkg.badge : 'الأكثر طلباً'),
         badgeEn: pkg.badge?.en || 'Popular',
         featured: pkg.featured !== undefined ? pkg.featured : true,
@@ -249,11 +219,11 @@ export function usePackageDrawer(ctx) {
     }
     const targetDestId = matchedDest.id
 
-    const daysCount = Number(d.durationDays) || 5
-    const nightsCount = Number(d.durationNights) || Math.max(1, daysCount - 1)
-    const priceKWD = Number(d.priceKWD) || 150
-    const priceUSD = Number(d.priceUSD) || Math.round(priceKWD * 3.3)
-    const priceEGP = Number(d.priceEGP) || Math.round(priceKWD * 155)
+    const daysCount = Number(d.durationDays ?? 5)
+    const nightsCount = Number(d.durationNights ?? Math.max(0, daysCount - 1))
+    const priceKWD = Number(d.priceKWD ?? 150)
+    const priceUSD = Number(d.priceUSD ?? Math.round(priceKWD * 3.3))
+    const priceEGP = Number(d.priceEGP ?? Math.round(priceKWD * 155))
 
     const payload = {
       title: { ar: d.titleAr, en: d.titleEn || d.titleAr },
@@ -264,9 +234,9 @@ export function usePackageDrawer(ctx) {
       priceKWD,
       priceUSD,
       priceEGP,
-      b2bDiscountPercent: Number(d.b2bDiscountPercent) || 15,
-      rating: Number(d.rating) || 5.0,
-      reviewsCount: Number(d.reviewsCount) || 1,
+      b2bDiscountPercent: Number(d.b2bDiscountPercent ?? 15),
+      rating: Number(d.rating ?? 5.0),
+      reviewsCount: Number(d.reviewsCount ?? 0),
       badge: { ar: d.badgeAr || 'مميز', en: d.badgeEn || d.badgeAr || 'Featured' },
       featured: d.featured !== undefined ? d.featured : true,
       coverImage: d.coverImage || 'https://images.unsplash.com/photo-1544885935-98dd03b09034?auto=format&fit=crop&w=1200&q=80',

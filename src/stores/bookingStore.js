@@ -44,7 +44,7 @@ export const useBookingStore = defineStore('booking', () => {
     customerName: b.customer_name || b.customerName || '',
     phone: b.customer_phone || b.customerPhone || '',
     email: b.customer_email || b.customerEmail || '',
-    destination: b.package_name || b.packageName || b.package?.title?.ar || 'رحلة مخصصة',
+    destination: b.package_name || b.packageName || (b.package?.title ? tr(b.package.title.ar, b.package.title.en) : tr('رحلة مخصصة', 'Custom Trip')),
     packageId: b.package_id || b.packageId,
     travelersCount: Number(b.guests_count || b.guestsCount) || 1,
     travelDate: b.travel_date || b.travelDate || '',

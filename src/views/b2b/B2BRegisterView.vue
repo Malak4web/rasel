@@ -21,8 +21,8 @@
             en: 'Our B2B partnership team is reviewing your commercial license to activate your wholesale pricing tier within 24 hours.'
           }) }}
         </p>
-        <router-link to="/b2b" class="btn-primary mt-7">
-          {{ langStore.t({ ar: 'الانتقال لبوابة الوكلاء', en: 'Go to Partner Portal' }) }}
+        <router-link to="/login" class="btn-primary mt-7">
+          {{ langStore.t({ ar: 'تسجيل الدخول لمتابعة حالة طلبك', en: 'Sign In to Track Your Application' }) }}
           <AppIcon name="arrow" :size="17" flip />
         </router-link>
       </div>

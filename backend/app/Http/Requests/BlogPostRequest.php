@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\BlogPost;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class BlogPostRequest extends FormRequest
 {
@@ -21,7 +23,8 @@ class BlogPostRequest extends FormRequest
      */
     public function rules(): array
     {
-        $id = $this->route('id') ?? $this->route('blog_post');
+        $ref = $this->route('id') ?? $this->route('blog_post');
+        $id = is_numeric($ref) ? (int) $ref : BlogPost::where('slug', $ref)->value('id');
 
         if ($this->isMethod('POST')) {
             return [
@@ -45,7 +48,7 @@ class BlogPostRequest extends FormRequest
         return [
             'title_ar' => 'sometimes|required|string|max:255',
             'title_en' => 'sometimes|required|string|max:255',
-            'slug' => 'nullable|string|max:191|unique:blog_posts,slug,' . $id,
+            'slug' => ['sometimes', 'required', 'string', 'max:191', Rule::unique('blog_posts', 'slug')->ignore($id)],
             'category_ar' => 'nullable|string|max:100',
             'category_en' => 'nullable|string|max:100',
             'author_name' => 'nullable|string|max:100',

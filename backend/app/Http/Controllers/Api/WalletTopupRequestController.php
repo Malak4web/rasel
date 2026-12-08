@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\AgentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\WalletTopupRequest;
 use Illuminate\Http\JsonResponse;
@@ -94,7 +95,14 @@ class WalletTopupRequestController extends Controller
             ];
 
             if ($approve) {
-                $tx = $topup->agent->creditWallet(
+                $agent = $topup->agent;
+                if (! $agent || $agent->trashed()) {
+                    return [422, 'Cannot approve top-up request for a deleted agency.', $topup];
+                }
+                if ($agent->status !== AgentStatus::Approved) {
+                    return [422, 'Cannot approve top-up request for an agency that is not approved.', $topup];
+                }
+                $tx = $agent->creditWallet(
                     (float) $topup->amount_kwd,
                     "شحن محفظة - تحويل بنكي {$topup->transfer_reference}"
                 );
@@ -110,8 +118,10 @@ class WalletTopupRequestController extends Controller
             return $this->errorResponse($message, $status);
         }
 
-        return $this->successResponse($topup->fresh('agent')->toApiArray(), $message, 200, [
-            'wallet_balance_kwd' => (float) $topup->agent->fresh()->wallet_balance_kwd,
+        $freshTopup = $topup->fresh('agent');
+
+        return $this->successResponse($freshTopup->toApiArray(), $message, 200, [
+            'wallet_balance_kwd' => (float) ($freshTopup->agent?->wallet_balance_kwd ?? 0),
         ]);
     }
 }

@@ -9,7 +9,7 @@
 
     <Footer v-if="showPublicChrome" />
     <QuickBookingModal v-if="showPublicChrome" />
-    <WhatsAppFloatingButton v-if="showPublicChrome" />
+    <WhatsAppFloatingButton v-if="showPublicChrome" :class="hasActionBar ? 'hidden md:flex' : ''" />
     <!-- Phones: app-style bottom tabs (pages with their own bottom action bar hide them) -->
     <MobileTabBar v-if="showPublicChrome" :hidden="hasActionBar" />
 
@@ -78,9 +78,8 @@ const showPublicChrome = computed(() => route.meta.layout !== 'app')
 // Package details carry their own sticky booking bar on phones instead of the tabs
 const hasActionBar = computed(() => route.name === 'PackageDetail')
 
-// Pages with their own layout take the title from the route; switching language re-titles them right away
-// (public pages get their title from the SEO settings on navigation)
+// Switching language re-titles the page right away
 watch(() => langStore.currentLang, () => {
-  if (route.meta.layout === 'app' && route.meta.title) document.title = langStore.t(route.meta.title)
+  if (route.meta.title) document.title = langStore.t(route.meta.title)
 })
 </script>

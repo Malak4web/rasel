@@ -57,7 +57,7 @@ class Booking extends Model
 
     public function b2bAgent(): BelongsTo
     {
-        return $this->belongsTo(B2bAgent::class, 'b2b_agent_id');
+        return $this->belongsTo(B2bAgent::class, 'b2b_agent_id')->withTrashed();
     }
 
     public function user(): BelongsTo
@@ -75,10 +75,13 @@ class Booking extends Model
 
     /**
      * The credit that gave the wallet payment back, once the booking was cancelled or removed.
+     * Scoped to refund entries so a manual wallet credit referencing this booking cannot block a real refund.
      */
     public function refundTransaction(): HasOne
     {
-        return $this->hasOne(WalletTransaction::class, 'reference_booking_id')->where('type', 'credit');
+        return $this->hasOne(WalletTransaction::class, 'reference_booking_id')
+            ->where('type', 'credit')
+            ->where('description', 'like', 'استرداد حجز %');
     }
 
     /**
@@ -115,7 +118,7 @@ class Booking extends Model
         for ($attempt = 0; $attempt < $maxAttempts; $attempt++) {
             $code = $prefix.strtoupper(Str::random(8));
 
-            if (! static::where('booking_code', $code)->exists()) {
+            if (! static::withTrashed()->where('booking_code', $code)->exists()) {
                 return $code;
             }
         }

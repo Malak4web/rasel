@@ -99,13 +99,26 @@ class B2bAgentController extends Controller
 
         // An opening balance is recorded as a ledger credit, never written straight into the column.
         $openingBalance = round((float) ($data['wallet_balance_kwd'] ?? 0), 3);
-        unset($data['wallet_balance_kwd']);
+        $loginPassword = $data['login_password'] ?? null;
+        unset($data['wallet_balance_kwd'], $data['login_password']);
 
-        $agent = DB::transaction(function () use ($data, $openingBalance) {
+        $agent = DB::transaction(function () use ($data, $openingBalance, $loginPassword) {
             $agent = B2bAgent::create($data);
 
             if ($openingBalance > 0) {
                 $agent->creditWallet($openingBalance, 'رصيد افتتاحي');
+            }
+
+            if (! empty($loginPassword)) {
+                User::create([
+                    'name' => $agent->contact_person,
+                    'email' => $agent->email,
+                    'phone' => $agent->phone,
+                    'role' => 'customer',
+                    'password' => Hash::make($loginPassword),
+                    'agent_id' => $agent->id,
+                    'active' => true,
+                ]);
             }
 
             return $agent;
@@ -192,8 +205,8 @@ class B2bAgentController extends Controller
 
     private function nextAgentCode(): string
     {
-        $next = (B2bAgent::max('id') ?? 0) + 901;
-        while (B2bAgent::where('agent_code', 'AGT-'.$next)->exists()) {
+        $next = (B2bAgent::withTrashed()->max('id') ?? 0) + 901;
+        while (B2bAgent::withTrashed()->where('agent_code', 'AGT-'.$next)->exists()) {
             $next++;
         }
 

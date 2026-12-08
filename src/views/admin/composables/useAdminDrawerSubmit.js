@@ -1,6 +1,10 @@
+import { ref } from 'vue'
+
 // Admin dashboard: submit (split out of AdminDashboardView.vue)
 export function useAdminDrawerSubmit(ctx) {
   const { activeDrawer, drawerData, closeDrawer, saveAgent, saveDestination, saveOffer, saveBlog, saveReview, saveFaq, savePackage, saveUser, savePageSeo } = ctx
+
+  const drawerSubmitting = ref(false)
 
   // Each drawer type saves through its own saver (see ./drawers); the drawer closes only on success
   const savers = {
@@ -16,9 +20,16 @@ export function useAdminDrawerSubmit(ctx) {
   }
 
   const submitActiveDrawer = async () => {
+    if (drawerSubmitting.value) return
     const save = savers[activeDrawer.value]
-    if (save && await save(drawerData.value)) closeDrawer()
+    if (!save) return
+    drawerSubmitting.value = true
+    try {
+      if (await save(drawerData.value)) closeDrawer()
+    } finally {
+      drawerSubmitting.value = false
+    }
   }
 
-  return { submitActiveDrawer }
+  return { drawerSubmitting, submitActiveDrawer }
 }

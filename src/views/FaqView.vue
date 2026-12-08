@@ -22,32 +22,41 @@
           />
         </div>
 
+        <!-- Loading / Error -->
+        <div v-if="faqStore.loading && !faqStore.loaded" class="mt-6 py-10 text-center text-sm text-slate-500">
+          {{ langStore.t({ ar: 'جاري تحميل الأسئلة الشائعة...', en: 'Loading FAQs...' }) }}
+        </div>
+        <div v-else-if="faqStore.error" role="alert" class="mt-6 rounded-2xl bg-red-50 border border-red-200 p-4 flex items-center justify-between gap-3 text-sm text-red-700 font-bold">
+          <span>{{ faqStore.error }}</span>
+          <button type="button" @click="faqStore.fetchFaqs()" class="btn-secondary btn-sm shrink-0">{{ langStore.t({ ar: 'إعادة المحاولة', en: 'Retry' }) }}</button>
+        </div>
+
         <!-- Accordion List -->
-        <ul class="mt-6 border-t border-slate-200">
+        <ul v-else class="mt-6 border-t border-slate-200">
           <li
             v-for="(faq, index) in filteredFaqs"
-            :key="index"
+            :key="faq.id ?? index"
             v-reveal="index % 3"
             class="border-b border-slate-200"
           >
             <h2>
               <button
-                :id="'faq-q-' + index"
+                :id="'faq-q-' + (faq.id ?? index)"
                 type="button"
-                @click="toggleIndex(index)"
-                :aria-expanded="activeIndex === index ? 'true' : 'false'"
-                :aria-controls="'faq-a-' + index"
+                @click="toggleFaq(faq.id ?? index)"
+                :aria-expanded="activeFaqKey === (faq.id ?? index) ? 'true' : 'false'"
+                :aria-controls="'faq-a-' + (faq.id ?? index)"
                 class="group w-full py-5 text-start flex items-start justify-between gap-4 transition-colors"
               >
                 <span class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 min-w-0">
                   <span class="shrink-0 self-start px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mt-0.5">
                     {{ langStore.t(faq.category) }}
                   </span>
-                  <span class="text-base sm:text-[17px] font-bold leading-snug transition-colors" :class="activeIndex === index ? 'text-amber-700' : 'text-slate-900 group-hover:text-amber-700'">{{ langStore.t(faq.question) }}</span>
+                  <span class="text-base sm:text-[17px] font-bold leading-snug transition-colors" :class="activeFaqKey === (faq.id ?? index) ? 'text-amber-700' : 'text-slate-900 group-hover:text-amber-700'">{{ langStore.t(faq.question) }}</span>
                 </span>
                 <span
                   class="h-8 w-8 shrink-0 rounded-full flex items-center justify-center transition-all duration-300"
-                  :class="activeIndex === index ? 'bg-amber-400 text-slate-900 rotate-180' : 'bg-slate-100 text-slate-500 group-hover:bg-amber-50 group-hover:text-amber-600'"
+                  :class="activeFaqKey === (faq.id ?? index) ? 'bg-amber-400 text-slate-900 rotate-180' : 'bg-slate-100 text-slate-500 group-hover:bg-amber-50 group-hover:text-amber-600'"
                 >
                   <AppIcon name="chevron-down" :size="17" />
                 </span>
@@ -55,10 +64,10 @@
             </h2>
 
             <div
-              v-show="activeIndex === index"
-              :id="'faq-a-' + index"
+              v-show="activeFaqKey === (faq.id ?? index)"
+              :id="'faq-a-' + (faq.id ?? index)"
               role="region"
-              :aria-labelledby="'faq-q-' + index"
+              :aria-labelledby="'faq-q-' + (faq.id ?? index)"
               class="pb-6 text-[15px] sm:text-base text-slate-600 leading-[1.85] max-w-3xl"
             >
               {{ langStore.t(faq.answer) }}
@@ -98,11 +107,11 @@ const faqStore = useFaqStore()
 onMounted(() => {
   if (!faqStore.loaded) faqStore.fetchFaqs()
 })
-const activeIndex = ref(0)
+const activeFaqKey = ref(null)
 const searchQuery = ref('')
 
-const toggleIndex = (idx) => {
-  activeIndex.value = activeIndex.value === idx ? -1 : idx
+const toggleFaq = (key) => {
+  activeFaqKey.value = activeFaqKey.value === key ? null : key
 }
 
 const filteredFaqs = computed(() => {

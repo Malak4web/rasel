@@ -8,7 +8,7 @@ export const DESTINATION_SORT_OPTIONS = [
 
 export const getDestinationMinPrice = (destId, packages = [], maxPrice = null) => {
   const matching = packages.filter((p) => {
-    if (p.destinationId !== destId) return false
+    if (String(p.destinationId) !== String(destId)) return false
     const price = Number(p.priceKWD)
     if (Number.isNaN(price)) return false
     if (maxPrice !== null && maxPrice !== undefined && price > Number(maxPrice)) return false

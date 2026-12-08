@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Destination;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class DestinationRequest extends FormRequest
 {
@@ -21,7 +23,8 @@ class DestinationRequest extends FormRequest
      */
     public function rules(): array
     {
-        $id = $this->route('id') ?? $this->route('destination');
+        $ref = $this->route('id') ?? $this->route('destination');
+        $id = is_numeric($ref) ? (int) $ref : Destination::where('slug', $ref)->value('id');
 
         if ($this->isMethod('POST')) {
             return [
@@ -44,7 +47,7 @@ class DestinationRequest extends FormRequest
         return [
             'name_ar' => 'sometimes|required|string|max:255',
             'name_en' => 'sometimes|required|string|max:255',
-            'slug' => 'nullable|string|max:191|unique:destinations,slug,' . $id,
+            'slug' => ['sometimes', 'required', 'string', 'max:191', Rule::unique('destinations', 'slug')->ignore($id)],
             'country_ar' => 'sometimes|required|string|max:255',
             'country_en' => 'sometimes|required|string|max:255',
             'title_ar' => 'nullable|string|max:255',

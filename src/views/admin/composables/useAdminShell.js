@@ -62,14 +62,14 @@ export function useAdminShell(ctx) {
     } else {
       ensureAllowedTab()
     }
-    if (route.query.editPkg) {
+    if (route.query.editPkg && authStore.can('packages.manage')) {
       const target = packagesStore.packages.find(p => String(p.id) === String(route.query.editPkg) || p.slug === route.query.editPkg)
       // Packages may still be loading; onMounted calls this again once they are
       if (!target) return
       activeTab.value = 'packages'
       ctx.openPackageDrawer(target)
       consumeDeepLink()
-    } else if (route.query.addPkg) {
+    } else if (route.query.addPkg && authStore.can('packages.manage')) {
       activeTab.value = 'packages'
       ctx.openPackageDrawer(null)
       consumeDeepLink()
@@ -112,8 +112,8 @@ export function useAdminShell(ctx) {
     router.replace({ query: { ...rest, tab } })
   }
 
-  const handleLogout = () => {
-    authStore.logout()
+  const handleLogout = async () => {
+    await authStore.logout()
     notifyStore.notify(tr('تم تسجيل الخروج بنجاح', 'Signed out successfully'), 'info', 3000)
     router.push('/login')
   }
@@ -133,7 +133,8 @@ export function useAdminShell(ctx) {
         faqStore.fetchFaqs({ admin: authStore.can('faq.manage') }),
         authStore.can('bookings.view') ? bookingStore.fetchInquiries() : null,
         authStore.can('bookings.view') ? bookingStore.fetchContactMessages() : null,
-        authStore.can('b2b.manage') ? b2bStore.fetchAgents() : null,
+        (authStore.can('b2b.manage') || authStore.can('users.manage')) ? b2bStore.fetchAgents() : null,
+        authStore.can('b2b.manage') ? b2bStore.fetchTopupRequests({ admin: true, status: 'pending' }) : null,
         authStore.can('bookings.view') ? b2bStore.fetchAdminB2BBookings() : null,
         authStore.can('seo.manage') ? seoStore.fetchPagesSeo() : null
       ])

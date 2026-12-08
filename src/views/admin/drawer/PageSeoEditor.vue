@@ -18,6 +18,13 @@
       <label for="admin-dashboard-field-68" class="field-label">{{ langStore.t({ ar: 'الكلمات المفتاحية (Meta Keywords)', en: 'Meta keywords' }) }}</label>
       <input id="admin-dashboard-field-68" v-model="drawerData.keywords" type="text" class="field" />
     </div>
+
+    <div class="flex items-center gap-2.5 pt-1">
+      <input id="page-seo-robots-index" v-model="drawerData.index" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+      <label for="page-seo-robots-index" class="text-sm font-bold text-slate-700 cursor-pointer">
+        {{ langStore.t({ ar: 'السماح لمحركات البحث بفهرسة هذه الصفحة (Index, Follow)', en: 'Allow search engines to index this page (Index, Follow)' }) }}
+      </label>
+    </div>
   </div>
 </template>
 

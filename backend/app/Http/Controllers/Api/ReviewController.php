@@ -12,8 +12,6 @@ class ReviewController extends Controller
 {
     use ApiResponseTrait;
 
-    private const MODERATOR_ROLES = ['super_admin', 'operations_manager', 'content_editor'];
-
     /**
      * Display a listing of public approved reviews.
      */
@@ -47,9 +45,9 @@ class ReviewController extends Controller
     {
         $data = $request->validated();
 
-        // Moderation flags are decided by staff only; a public submission always waits for review.
+        // Moderation flags are decided by staff with reviews.manage only; public submissions always wait for review.
         $user = $request->user();
-        $isModerator = $user && in_array($user->role, self::MODERATOR_ROLES, true);
+        $isModerator = $user !== null && $user->can('reviews.manage');
         if (! $isModerator) {
             $data['is_approved'] = false;
             $data['is_featured'] = false;

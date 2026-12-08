@@ -43,10 +43,10 @@ export const useB2BStore = defineStore('b2b', () => {
       email: raw.email || '',
       status: toAgentStatus(raw.status) || 'pending',
       tier: raw.tier || 'Gold Partner',
-      commissionRate: Number(raw.commissionRate !== undefined ? raw.commissionRate : raw.commission_rate) || 15,
-      walletBalanceKWD: Number(raw.walletBalanceKWD !== undefined ? raw.walletBalanceKWD : raw.wallet_balance_kwd) || 0,
-      totalBookings: Number(raw.totalBookings !== undefined ? raw.totalBookings : raw.total_bookings) || 0,
-      totalRevenueKWD: Number(raw.totalRevenueKWD !== undefined ? raw.totalRevenueKWD : raw.total_revenue_kwd) || 0,
+      commissionRate: Number(raw.commissionRate ?? raw.commission_rate ?? 15),
+      walletBalanceKWD: Number(raw.walletBalanceKWD ?? raw.wallet_balance_kwd ?? 0),
+      totalBookings: Number(raw.totalBookings ?? raw.total_bookings ?? 0),
+      totalRevenueKWD: Number(raw.totalRevenueKWD ?? raw.total_revenue_kwd ?? 0),
       createdAt: raw.createdAt || raw.created_at?.substring(0, 10) || new Date().toISOString().substring(0, 10)
     }
   }
@@ -57,7 +57,11 @@ export const useB2BStore = defineStore('b2b', () => {
     try {
       const res = await b2bApi.getProfile()
       const payload = res.data?.data || res.data
-      const rawAgent = payload.agent || payload
+      const rawAgent = payload && Object.prototype.hasOwnProperty.call(payload, 'agent') ? payload.agent : payload
+      if (!rawAgent) {
+        currentAgent.value = null
+        return null
+      }
       if (rawAgent) {
         const normalized = normalizeAgent(rawAgent)
         if (payload.wallet_balance_kwd !== undefined) {
@@ -112,9 +116,9 @@ export const useB2BStore = defineStore('b2b', () => {
         b2bBookings.value = list.map(b => ({
           id: b.booking_code || b.bookingCode || `B2B-${b.id}`,
           numericId: b.id,
-          agentId: currentAgent.value?.id || b.b2b_agent_id || b.b2bAgentId,
-          agentCompany: currentAgent.value?.companyName || 'وكيل معتمد',
-          packageName: b.package_name || b.packageName || b.package?.title?.ar || 'برنامج سياحي فاخر',
+          agentId: b.agentId || b.b2b_agent?.agent_code || currentAgent.value?.id || b.b2b_agent_id || b.b2bAgentId,
+          agentCompany: b.b2b_agent?.company_name || b.b2bAgent?.company_name || currentAgent.value?.companyName || tr('وكيل معتمد', 'Authorized Agent'),
+          packageName: b.package_name || b.packageName || (b.package?.title ? tr(b.package.title.ar, b.package.title.en) : tr('برنامج سياحي فاخر', 'Tour Package')),
           leadPassenger: b.customer_name || b.customerName || '',
           passengersCount: Number(b.guests_count || b.guestsCount) || 1,
           travelDate: b.travel_date || b.travelDate || '',
@@ -122,7 +126,7 @@ export const useB2BStore = defineStore('b2b', () => {
           agentNetTotalKWD: Number(b.net_price_kwd || b.netPriceKWD) || 0,
           agentProfitKWD: Number(b.agent_profit_kwd || b.agentProfitKWD) || (Number(b.total_price_kwd || 0) - Number(b.net_price_kwd || 0)),
           status: toBookingStatus(b.status) || 'pending',
-          paymentStatus: b.payment_status || b.paymentStatus || 'مدفوع من المحفظة',
+          paymentStatus: b.payment_status || b.paymentStatus || '',
           createdAt: b.created_at?.substring(0, 16) || new Date().toISOString().substring(0, 16)
         }))
       }
@@ -231,6 +235,9 @@ export const useB2BStore = defineStore('b2b', () => {
     try {
       const payload = toAgentPayload({ tier: 'Standard', status: 'approved', ...agentData })
       if (Number(agentData.walletBalanceKWD) > 0) payload.wallet_balance_kwd = Number(agentData.walletBalanceKWD)
+      if (agentData.loginPassword && String(agentData.loginPassword).trim()) {
+        payload.login_password = String(agentData.loginPassword).trim()
+      }
       const res = await b2bApi.create(payload)
       const created = normalizeAgent(res.data?.data || res.data)
       registeredAgents.value.unshift(created)
@@ -402,9 +409,10 @@ export const useB2BStore = defineStore('b2b', () => {
       if (created) {
         const mapped = {
           id: created.booking_code || created.bookingCode || `B2B-${created.id}`,
+          numericId: created.id,
           agentId: agentId,
-          agentCompany: agent?.companyName || 'وكيل معتمد',
-          packageName: created.package_name || bookingData.packageName || 'برنامج سياحي فاخر',
+          agentCompany: agent?.companyName || tr('وكيل معتمد', 'Authorized Agent'),
+          packageName: created.package_name || bookingData.packageName || tr('برنامج سياحي فاخر', 'Tour Package'),
           leadPassenger: created.customer_name || bookingData.leadPassenger,
           passengersCount: Number(created.guests_count) || Number(bookingData.passengersCount) || 2,
           travelDate: created.travel_date || bookingData.travelDate,
@@ -412,7 +420,7 @@ export const useB2BStore = defineStore('b2b', () => {
           agentNetTotalKWD: Number(created.net_price_kwd) || 0,
           agentProfitKWD: Number(created.agent_profit_kwd) || 0,
           status: toBookingStatus(created.status),
-          paymentStatus: created.payment_status,
+          paymentStatus: created.payment_status || '',
           createdAt: created.created_at?.replace('T', ' ').substring(0, 16) || new Date().toISOString().replace('T', ' ').substring(0, 16)
         }
         b2bBookings.value.unshift(mapped)
@@ -435,7 +443,7 @@ export const useB2BStore = defineStore('b2b', () => {
     numericId: b.id,
     agentId: b.agentId || b.b2b_agent?.agent_code,
     agentCompany: b.b2b_agent?.company_name || b.b2bAgent?.company_name || '',
-    packageName: b.package_name || b.package?.title?.ar || '',
+    packageName: b.package_name || (b.package?.title ? tr(b.package.title.ar, b.package.title.en) : ''),
     leadPassenger: b.customer_name || '',
     passengersCount: Number(b.guests_count) || 1,
     travelDate: b.travel_date || '',
@@ -466,12 +474,25 @@ export const useB2BStore = defineStore('b2b', () => {
       const updated = toB2BBooking(res.data?.data)
       const idx = b2bBookings.value.findIndex(b => b.numericId === updated.numericId)
       if (idx !== -1) b2bBookings.value[idx] = { ...b2bBookings.value[idx], ...updated }
-      if (newStatus === 'cancelled' && registeredAgents.value.length > 0) {
+      if (['cancelled', 'confirmed', 'completed', 'pending'].includes(newStatus) && registeredAgents.value.length > 0) {
         await fetchAgents()
       }
       return { success: true, booking: updated }
     } catch (err) {
       return apiFailure(err, tr('تعذر تحديث حالة الحجز.', 'Could not update the booking status.'))
+    }
+  }
+
+  // DELETE /admin/bookings/{id}; refunds wallet payment & reverses stats on server.
+  const deleteB2BBooking = async (bookingId) => {
+    const booking = b2bBookings.value.find(b => b.id === bookingId || String(b.numericId) === String(bookingId))
+    try {
+      await bookingsApi.delete(booking?.numericId || bookingId)
+      b2bBookings.value = b2bBookings.value.filter(b => b.id !== bookingId && String(b.numericId) !== String(bookingId))
+      if (registeredAgents.value.length > 0) await fetchAgents()
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, tr('تعذر حذف الحجز.', 'Could not delete the booking.'))
     }
   }
 
@@ -507,6 +528,7 @@ export const useB2BStore = defineStore('b2b', () => {
     deleteAgent,
     createB2BBooking,
     fetchAdminB2BBookings,
-    updateBookingStatus
+    updateBookingStatus,
+    deleteB2BBooking
   }
 })

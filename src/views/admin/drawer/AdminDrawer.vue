@@ -10,8 +10,8 @@
       class="absolute inset-0 bg-slate-900/50 transition-opacity animate-fadeIn"
     ></div>
 
-    <!-- Slide-Over Panel (From the Left / Side) -->
-    <div class="fixed inset-y-0 left-0 max-w-2xl w-full bg-white shadow-2xl flex flex-col border-r border-slate-200 z-50 animate-fadeIn">
+    <!-- Slide-Over Panel (End edge: left in RTL, right in LTR) -->
+    <div class="fixed inset-y-0 end-0 max-w-2xl w-full bg-white shadow-2xl flex flex-col border-s border-slate-200 z-50 animate-fadeIn">
       <!-- Drawer Header -->
       <div class="px-5 sm:px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-4">
         <div class="flex items-center gap-3 min-w-0">
@@ -66,14 +66,18 @@
       <div class="px-5 sm:px-6 py-4 border-t border-slate-200 bg-white flex items-center gap-3">
         <button
           @click="submitActiveDrawer"
+          :disabled="drawerSubmitting"
           type="button"
           class="btn-primary btn-sm flex-1"
+          :class="drawerSubmitting ? 'opacity-60 cursor-not-allowed' : ''"
         >
-          <AppIcon name="check" :size="17" />
+          <AppIcon v-if="drawerSubmitting" name="refresh" :size="17" class="animate-spin" />
+          <AppIcon v-else name="check" :size="17" />
           <span>{{ drawerMode === 'edit' ? langStore.t({ ar: 'حفظ التعديلات فورياً', en: 'Save changes' }) : langStore.t({ ar: 'حفظ ونشر العنصر', en: 'Save & publish' }) }}</span>
         </button>
         <button
           @click="closeDrawer"
+          :disabled="drawerSubmitting"
           type="button"
           class="btn-secondary btn-sm"
         >
@@ -100,5 +104,5 @@ import PageSeoEditor from './PageSeoEditor.vue'
 // Header icon per editor (AppIcon names)
 const drawerIcons = { destination: 'globe', offer: 'tag', blog: 'pen', review: 'star', faq: 'question', package: 'box', agent: 'briefcase', user: 'user', pageSeo: 'search' }
 
-const { langStore, activeDrawer, drawerMode, drawerMeta, closeDrawer, submitActiveDrawer } = useAdmin()
+const { langStore, activeDrawer, drawerMode, drawerMeta, drawerSubmitting, closeDrawer, submitActiveDrawer } = useAdmin()
 </script>

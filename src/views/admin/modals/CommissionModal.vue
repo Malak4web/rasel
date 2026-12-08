@@ -31,14 +31,14 @@
               v-model.number="tempCommissionRate"
               type="number"
               min="1"
-              max="50"
+              max="60"
               class="field !w-28 font-extrabold font-mono text-center"
             />
             <input
               v-model.number="tempCommissionRate"
               type="range"
-              min="5"
-              max="35"
+              min="1"
+              max="60"
               class="flex-1 accent-amber-500"
             />
           </div>

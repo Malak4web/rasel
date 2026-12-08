@@ -51,7 +51,7 @@
             </router-link>
 
             <button
-              @click="authStore.logout()"
+              @click="handleLogout"
               class="hover:text-red-600 transition-colors"
               :title="langStore.t({ ar: 'تسجيل الخروج', en: 'Sign out' })"
             >
@@ -132,7 +132,7 @@
             >
               <AppIcon name="whatsapp" :size="21" />
             </a>
-            <button @click="langStore.toggleLanguage" class="h-10 px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 sm:hidden">
+            <button @click="langStore.toggleLanguage" class="h-10 px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 lg:hidden">
               {{ langStore.currentLang === 'ar' ? 'EN' : 'عربي' }}
             </button>
             <button @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen" aria-controls="mobile-menu" :aria-label="mobileMenuOpen ? langStore.t({ ar: 'إغلاق القائمة', en: 'Close menu' }) : langStore.t({ ar: 'فتح القائمة', en: 'Open menu' })" class="hidden md:flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors">
@@ -185,14 +185,24 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useAuthStore } from '../stores/authStore'
 import { companyInfo } from '../data/travelData'
 
+const route = useRoute()
+const router = useRouter()
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
 const authStore = useAuthStore()
+
+const handleLogout = async () => {
+  await authStore.logout()
+  if (route.meta.requiresAuth) {
+    router.push('/login')
+  }
+}
 
 const mobileMenuOpen = ref(false)
 const isScrolled = ref(false)

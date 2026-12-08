@@ -54,7 +54,7 @@ describe('LoginView (SEC-01)', () => {
     await wrapper.find('form').trigger('submit')
     await flushPromises()
     expect(login).toHaveBeenCalledTimes(1)
-    expect(login).toHaveBeenCalledWith('someone@raseel.com', 'typed-secret')
+    expect(login).toHaveBeenCalledWith('someone@raseel.com', 'typed-secret', true)
     expect(wrapper.text()).toContain('Invalid credentials.')
   })
 })

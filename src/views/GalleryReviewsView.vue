@@ -49,10 +49,10 @@
           class="group relative rounded-2xl overflow-hidden bg-slate-200"
           :class="pIdx === 0 ? 'col-span-2 row-span-2' : (pIdx === galleryPhotos.length - 1 ? 'col-span-2' : '')"
         >
-          <img :src="photo.url" :alt="photo.caption" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+          <img :src="photo.url" :alt="langStore.t(photo.caption)" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div class="absolute inset-0 tile-shade" aria-hidden="true"></div>
           <figcaption class="absolute bottom-0 inset-x-0 p-3 sm:p-4 text-white font-bold" :class="pIdx === 0 ? 'text-base sm:text-lg' : 'text-[13px] sm:text-sm'">
-            {{ photo.caption }}
+            {{ langStore.t(photo.caption) }}
           </figcaption>
         </figure>
       </div>
@@ -71,8 +71,8 @@
           v-reveal="i % 3"
           class="lift flex flex-col rounded-2xl bg-slate-50 border border-transparent p-6"
         >
-          <div class="flex gap-0.5 text-gold" :aria-label="langStore.t({ ar: '5 من 5', en: '5 of 5' })">
-            <AppIcon v-for="s in 5" :key="s" name="star" :size="17" class="fill-current" />
+          <div class="flex gap-0.5" :aria-label="langStore.t({ ar: `${Math.min(5, Math.max(1, Math.round(rev.rating || 5)))} من 5`, en: `${Math.min(5, Math.max(1, Math.round(rev.rating || 5)))} of 5` })">
+            <AppIcon v-for="s in 5" :key="s" name="star" :size="17" :class="s <= Math.round(rev.rating || 5) ? 'text-gold fill-current' : 'text-slate-300'" />
           </div>
           <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-slate-700">
             "{{ langStore.t(rev.comment) }}"
@@ -112,14 +112,14 @@ onMounted(() => {
 const reviewsData = computed(() => reviewsStore.reviews.filter(r => r.approved !== false))
 
 const galleryPhotos = [
-  { url: 'https://images.unsplash.com/photo-1544885935-98dd03b09034?auto=format&fit=crop&w=600&q=80', caption: 'منتجعات البحر الأحمر - شرم الشيخ' },
-  { url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80', caption: 'سحر البوسفور - إسطنبول' },
-  { url: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=600&q=80', caption: 'كروز النيل ومعابد الأقصر' },
-  { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80', caption: 'شواطئ الغردقة الفيروزية' },
-  { url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80', caption: 'برج خليفة ووسط مدينة دبي' },
-  { url: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80', caption: 'طبيعة جبال القوقاز - جورجيا' },
-  { url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80', caption: 'رحلات بحرية ويخوت خاصة' },
-  { url: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80', caption: 'استرخاء في منتجعات 5 نجوم' }
+  { url: 'https://images.unsplash.com/photo-1544885935-98dd03b09034?auto=format&fit=crop&w=600&q=80', caption: { ar: 'منتجعات البحر الأحمر - شرم الشيخ', en: 'Red Sea Resorts - Sharm El Sheikh' } },
+  { url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80', caption: { ar: 'سحر البوسفور - إسطنبول', en: 'Bosphorus Views - Istanbul' } },
+  { url: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=600&q=80', caption: { ar: 'كروز النيل ومعابد الأقصر', en: 'Nile Cruise & Luxor Temples' } },
+  { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80', caption: { ar: 'شواطئ الغردقة الفيروزية', en: 'Turquoise Beaches - Hurghada' } },
+  { url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80', caption: { ar: 'برج خليفة ووسط مدينة دبي', en: 'Burj Khalifa & Downtown Dubai' } },
+  { url: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80', caption: { ar: 'طبيعة جبال القوقاز - جورجيا', en: 'Caucasus Mountains - Georgia' } },
+  { url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80', caption: { ar: 'رحلات بحرية ويخوت خاصة', en: 'Private Yacht & Sea Excursions' } },
+  { url: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80', caption: { ar: 'استرخاء في منتجعات 5 نجوم', en: '5-Star Resort Getaways' } }
 ]
 </script>
 

@@ -169,4 +169,14 @@ router.afterEach((to) => {
   if (!to.meta.requiresAuth) applyPageSeo(to)
 })
 
+// Redirect away from protected routes immediately if the server rejects the session with 401
+if (typeof window !== 'undefined') {
+  window.addEventListener('raseel_unauthorized', () => {
+    const current = router.currentRoute.value
+    if (current?.meta?.requiresAuth && current.path !== '/login') {
+      router.replace({ path: '/login', query: { redirect: current.fullPath } })
+    }
+  })
+}
+
 export default router

@@ -129,15 +129,18 @@ const notifyStore = useNotificationStore()
 const isSubmitted = ref(false)
 const submittedId = ref('')
 
-const form = ref({
+const defaultForm = () => ({
   customerName: '',
   phone: '',
   email: '',
   packageId: '',
+  destination: '',
   travelersCount: 2,
   travelDate: '',
   notes: ''
 })
+
+const form = ref(defaultForm())
 
 const selectedPackageTitle = computed(() => {
   if (bookingStore.selectedPackage) {
@@ -147,11 +150,25 @@ const selectedPackageTitle = computed(() => {
 })
 
 watch(() => bookingStore.selectedPackage, (newPkg) => {
-  if (newPkg) form.value.packageId = newPkg.slug || ''
+  if (newPkg) {
+    form.value.packageId = newPkg.slug || ''
+    form.value.destination = newPkg.slug ? '' : langStore.t(newPkg.title)
+  } else {
+    form.value.packageId = ''
+    form.value.destination = ''
+  }
 })
 
 watch(() => bookingStore.isModalOpen, (open) => {
-  if (open && !packagesStore.loaded) packagesStore.fetchPackages()
+  if (open) {
+    if (!packagesStore.loaded) packagesStore.fetchPackages()
+    isSubmitted.value = false
+    submitError.value = ''
+  } else {
+    isSubmitted.value = false
+    submitError.value = ''
+    form.value = defaultForm()
+  }
 })
 
 const submitting = ref(false)
@@ -161,7 +178,11 @@ const handleSubmit = async () => {
   if (submitting.value) return
   submitError.value = ''
   submitting.value = true
-  const result = await bookingStore.submitInquiry(form.value)
+  const payload = {
+    ...form.value,
+    destination: form.value.packageId ? '' : (form.value.destination || selectedPackageTitle.value || '')
+  }
+  const result = await bookingStore.submitInquiry(payload)
   submitting.value = false
   if (!result.success) {
     submitError.value = result.message

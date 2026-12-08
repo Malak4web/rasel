@@ -106,12 +106,12 @@
               </a>
               <button
                 type="button"
-                :disabled="isOfferExpired(offer)"
+                :disabled="isOfferExpired(offer, nowTick)"
                 @click="bookingStore.openBookingModal({ title: offer.title })"
                 class="h-10 px-3.5 rounded-xl text-xs font-extrabold transition-colors"
-                :class="isOfferExpired(offer) ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-amber-400 hover:bg-amber-300 text-slate-900'"
+                :class="isOfferExpired(offer, nowTick) ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-amber-400 hover:bg-amber-300 text-slate-900'"
               >
-                {{ isOfferExpired(offer) ? langStore.t({ ar: 'منتهي', en: 'Expired' }) : langStore.t({ ar: 'احجز العرض', en: 'Claim' }) }}
+                {{ isOfferExpired(offer, nowTick) ? langStore.t({ ar: 'منتهي', en: 'Expired' }) : langStore.t({ ar: 'احجز العرض', en: 'Claim' }) }}
               </button>
             </div>
           </div>
@@ -130,7 +130,6 @@
         <div class="relative aspect-[9/14] max-h-[65vh] bg-black">
           <video
             v-if="activeReel.reelVideoUrl"
-            ref="modalVideoRef"
             :src="activeReel.reelVideoUrl"
             :poster="activeReel.image"
             autoplay
@@ -202,12 +201,12 @@
               </a>
               <button
                 type="button"
-                :disabled="isOfferExpired(activeReel)"
+                :disabled="isOfferExpired(activeReel, nowTick)"
                 @click="claimFromModal(activeReel)"
                 class="btn-primary btn-sm"
-                :class="isOfferExpired(activeReel) ? 'opacity-50 cursor-not-allowed' : ''"
+                :class="isOfferExpired(activeReel, nowTick) ? 'opacity-50 cursor-not-allowed' : ''"
               >
-                {{ isOfferExpired(activeReel) ? langStore.t({ ar: 'انتهى العرض', en: 'Expired' }) : langStore.t({ ar: 'احجز الآن', en: 'Book Now' }) }}
+                {{ isOfferExpired(activeReel, nowTick) ? langStore.t({ ar: 'انتهى العرض', en: 'Expired' }) : langStore.t({ ar: 'احجز الآن', en: 'Book Now' }) }}
               </button>
             </div>
           </div>
@@ -218,7 +217,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useOffersStore } from '../stores/offersStore'
 import { useBookingStore } from '../stores/bookingStore'
@@ -229,6 +228,11 @@ import OfferCountdown from './ui/OfferCountdown.vue'
 const langStore = useLanguageStore()
 const offersStore = useOffersStore()
 const bookingStore = useBookingStore()
+
+const nowTick = ref(Date.now())
+let tickTimer = null
+onMounted(() => { tickTimer = setInterval(() => { nowTick.value = Date.now() }, 1000) })
+onUnmounted(() => { if (tickTimer) clearInterval(tickTimer) })
 
 const prefersReducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 

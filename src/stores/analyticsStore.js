@@ -35,7 +35,11 @@ export const useAnalyticsStore = defineStore('analytics', () => {
   const monthlyBookings = ref([])
   // Month names are resolved on read so they follow the language toggle
   const monthlyData = computed(() => monthlyBookings.value.map(m => ({ key: m.month, month: monthLabel(m.month), count: m.count })))
-  const topPackages = ref([])
+  const rawTopPackages = ref([])
+  const topPackages = computed(() => rawTopPackages.value.map(p => ({
+    name: p.title ? tr(p.title.ar || p.slug, p.title.en || p.title.ar || p.slug) : p.slug,
+    bookings: p.bookings
+  })))
   const trafficTrackingConnected = ref(false)
 
   const monthlyMax = computed(() => Math.max(1, ...monthlyData.value.map(m => m.count)))
@@ -57,7 +61,7 @@ export const useAnalyticsStore = defineStore('analytics', () => {
       }
       bookingsByStatus.value = data.bookings_by_status || {}
       monthlyBookings.value = data.monthly_bookings || []
-      topPackages.value = (data.top_packages || []).map(p => ({ name: p.title?.ar || p.slug, bookings: p.bookings }))
+      rawTopPackages.value = data.top_packages || []
       trafficTrackingConnected.value = Boolean(data.traffic_tracking_connected)
       loaded.value = true
       return { success: true }

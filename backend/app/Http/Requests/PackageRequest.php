@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Package;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PackageRequest extends FormRequest
 {
@@ -21,7 +23,8 @@ class PackageRequest extends FormRequest
      */
     public function rules(): array
     {
-        $id = $this->route('id') ?? $this->route('package');
+        $ref = $this->route('id') ?? $this->route('package');
+        $id = is_numeric($ref) ? (int) $ref : Package::where('slug', $ref)->value('id');
 
         if ($this->isMethod('POST')) {
             return [
@@ -59,7 +62,7 @@ class PackageRequest extends FormRequest
         return [
             'title_ar' => 'sometimes|required|string|max:255',
             'title_en' => 'sometimes|required|string|max:255',
-            'slug' => 'nullable|string|max:191|unique:packages,slug,' . $id,
+            'slug' => ['sometimes', 'required', 'string', 'max:191', Rule::unique('packages', 'slug')->ignore($id)],
             'destination_id' => 'sometimes|required|exists:destinations,id',
             'duration_days' => 'sometimes|required|integer|min:1',
             'duration_nights' => 'sometimes|required|integer|min:0',

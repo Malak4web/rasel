@@ -13,11 +13,12 @@
             <div class="text-[13px] text-slate-600">{{ langStore.t({ ar: 'المبلغ:', en: 'Amount:' }) }} <strong class="text-slate-900 tabular">{{ r.amount_kwd }} {{ langStore.t({ ar: 'د.ك', en: 'KWD' }) }}</strong> · {{ langStore.t({ ar: 'مرجع التحويل:', en: 'Transfer reference:' }) }} <span class="font-mono">{{ r.transfer_reference }}</span></div>
           </div>
           <div class="flex items-center gap-2">
-            <button @click="reviewTopupHandler(r, true)" class="btn-primary btn-sm !py-2">
-              <AppIcon name="check" :size="15" />
+            <button @click="reviewTopupHandler(r, true)" :disabled="topupReviewingId !== null" class="btn-primary btn-sm !py-2 disabled:opacity-60 disabled:cursor-not-allowed">
+              <AppIcon v-if="topupReviewingId === r.id" name="refresh" :size="15" class="animate-spin" />
+              <AppIcon v-else name="check" :size="15" />
               {{ langStore.t({ ar: 'اعتماد وإضافة الرصيد', en: 'Approve & add balance' }) }}
             </button>
-            <button @click="reviewTopupHandler(r, false)" class="btn-secondary btn-sm !py-2">{{ langStore.t({ ar: 'رفض', en: 'Reject' }) }}</button>
+            <button @click="reviewTopupHandler(r, false)" :disabled="topupReviewingId !== null" class="btn-secondary btn-sm !py-2 disabled:opacity-60 disabled:cursor-not-allowed">{{ langStore.t({ ar: 'رفض', en: 'Reject' }) }}</button>
           </div>
         </li>
       </ul>
@@ -324,5 +325,5 @@
 // Admin tab "b2b" (split out of AdminDashboardView.vue)
 import { useAdmin } from '../adminContext'
 
-const { langStore, b2bStore, b2bSearchQuery, b2bStatusFilter, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, openWalletModal, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, reviewTopupHandler, changeAgentStatus, deleteAgentHandler, openAgentDrawer, agentStatusLabel } = useAdmin()
+const { langStore, b2bStore, b2bSearchQuery, b2bStatusFilter, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, openWalletModal, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, topupReviewingId, reviewTopupHandler, changeAgentStatus, deleteAgentHandler, openAgentDrawer, agentStatusLabel } = useAdmin()
 </script>

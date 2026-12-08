@@ -117,10 +117,10 @@ class BookingRequest extends FormRequest
                 'guests_count' => 'nullable|integer|min:1',
                 'travel_date' => 'nullable|date',
                 'total_price_kwd' => 'nullable|numeric|min:0',
-                'payment_method' => 'nullable|string|max:100',
+                'payment_method' => 'nullable|string|in:wallet,bank_transfer,inquiry,cash,card',
                 'notes' => 'nullable|string',
                 'is_b2b' => 'nullable|boolean',
-                'b2b_agent_id' => 'nullable|exists:b2b_agents,id',
+                'b2b_agent_id' => ['nullable', Rule::exists('b2b_agents', 'id')->whereNull('deleted_at')],
                 'status' => ['nullable', Rule::enum(BookingStatus::class)],
                 'payment_status' => 'nullable|string|max:100',
             ];

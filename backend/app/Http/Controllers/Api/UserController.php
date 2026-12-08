@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -55,12 +57,12 @@ class UserController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:191|unique:users,email',
-            'password' => 'required|string|min:6',
+            'password' => ['required', 'string', Password::min(8)->letters()->numbers()],
             'role' => 'required|in:super_admin,operations_manager,booking_agent,content_editor,seo_specialist,customer',
             'phone' => 'nullable|string|max:50',
             'avatar' => 'nullable|string|max:500',
-            'agent_id' => 'nullable|exists:b2b_agents,id',
-            'active' => 'nullable|boolean',
+            'agent_id' => ['nullable', Rule::exists('b2b_agents', 'id')->whereNull('deleted_at')],
+            'active' => 'sometimes|boolean',
         ]);
 
         if ($validator->fails()) {
@@ -69,11 +71,17 @@ class UserController extends Controller
 
         $data = $validator->validated();
         $data['password'] = Hash::make($data['password']);
+        if (($data['role'] ?? null) !== 'customer') {
+            $data['agent_id'] = null;
+        }
+        if (! array_key_exists('active', $data) || $data['active'] === null) {
+            $data['active'] = true;
+        }
 
         $user = User::create($data);
 
         return $this->successResponse(
-            new UserResource($user),
+            new UserResource($user->load('agent')),
             'User created successfully.',
             201
         );
@@ -95,12 +103,12 @@ class UserController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'sometimes|required|string|max:255',
             'email' => 'sometimes|required|email|max:191|unique:users,email,'.$id,
-            'password' => 'nullable|string|min:6',
-            'role' => 'nullable|in:super_admin,operations_manager,booking_agent,content_editor,seo_specialist,customer',
+            'password' => ['nullable', 'string', Password::min(8)->letters()->numbers()],
+            'role' => 'sometimes|required|in:super_admin,operations_manager,booking_agent,content_editor,seo_specialist,customer',
             'phone' => 'nullable|string|max:50',
             'avatar' => 'nullable|string|max:500',
-            'agent_id' => 'nullable|exists:b2b_agents,id',
-            'active' => 'nullable|boolean',
+            'agent_id' => ['nullable', Rule::exists('b2b_agents', 'id')->whereNull('deleted_at')],
+            'active' => 'sometimes|required|boolean',
         ]);
 
         if ($validator->fails()) {
@@ -109,8 +117,15 @@ class UserController extends Controller
 
         $data = $validator->validated();
 
-        if ($user->is($request->user()) && (($data['active'] ?? true) === false || (isset($data['role']) && $data['role'] !== $user->role))) {
+        $deactivatingSelf = array_key_exists('active', $data) && ! filter_var($data['active'], FILTER_VALIDATE_BOOLEAN);
+        $changingOwnRole = isset($data['role']) && $data['role'] !== $user->role;
+        if ($user->is($request->user()) && ($deactivatingSelf || $changingOwnRole)) {
             return $this->errorResponse('You cannot deactivate your own account or change your own role.', 422);
+        }
+
+        $effectiveRole = $data['role'] ?? $user->role;
+        if ($effectiveRole !== 'customer') {
+            $data['agent_id'] = null;
         }
 
         if (! empty($data['password'])) {
@@ -138,10 +153,13 @@ class UserController extends Controller
             return $this->errorResponse('User not found.', 404);
         }
 
+        Gate::authorize('delete', $user);
+
         if ($request->user() && $request->user()->id === $user->id) {
             return $this->errorResponse('You cannot delete your own account.', 422);
         }
 
+        $user->tokens()->delete();
         $user->delete();
 
         return $this->successResponse(

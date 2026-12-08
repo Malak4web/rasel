@@ -121,11 +121,19 @@
 
 <script setup>
 import PageHero from '../components/ui/PageHero.vue'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 
+const route = useRoute()
 const langStore = useLanguageStore()
-const activeTab = ref('cancellation')
+const validTabs = ['cancellation', 'terms', 'privacy']
+const resolveTab = (t) => (validTabs.includes(t) ? t : 'cancellation')
+const activeTab = ref(resolveTab(route.query.tab))
+
+watch(() => route.query.tab, (nextTab) => {
+  if (nextTab) activeTab.value = resolveTab(nextTab)
+})
 
 // The three policy sections (labels unchanged from the former tab buttons)
 const sections = [

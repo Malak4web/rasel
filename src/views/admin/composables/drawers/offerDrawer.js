@@ -28,9 +28,9 @@ export function useOfferDrawer(ctx) {
         // Existing English texts: kept when only the Arabic fields are edited (FE-09)
         en: { title: off.title?.en || '', badge: off.badge?.en || off.tag?.en || '', description: off.description?.en || '' },
         titleAr: off.title?.ar || off.title || '',
-        dealPriceKWD: off.dealPriceKWD || off.offerPriceKWD || 120,
-        originalPriceKWD: off.originalPriceKWD || 150,
-        discountPercent: off.discountPercent || 20,
+        dealPriceKWD: off.dealPriceKWD ?? off.offerPriceKWD ?? 120,
+        originalPriceKWD: off.originalPriceKWD ?? 150,
+        discountPercent: off.discountPercent ?? 0,
         badge: off.badge?.ar || off.badge || off.tag?.ar || off.tag || 'عرض خاص',
         descriptionAr: off.description?.ar || off.description || 'عرض سياحي مميز لفترة محدودة من شركة رسيل للسياحة.',
         image: off.image || 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80',

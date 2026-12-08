@@ -238,8 +238,12 @@ const performRedirect = (user) => {
     if (user.agentId) {
       b2bStore.setCurrentAgent(user.agentId)
     }
-    notifyStore.notify(tr(`مرحباً بك في لوحة تحكم حسابك الخاصة! تم تفعيل نسبة خصم الوكيل.`, `Welcome to your account dashboard! Your agent discount rate is active.`), 'success', 3500, user.name)
-    targetUrl = '/customer/dashboard'
+    notifyStore.notify(tr(`مرحباً بك في لوحة تحكم حسابك الخاصة!`, `Welcome to your account dashboard!`), 'success', 3500, user.name)
+    if (redirectTarget && (redirectTarget.startsWith('/b2b') || redirectTarget.startsWith('/customer'))) {
+      targetUrl = redirectTarget
+    } else {
+      targetUrl = '/customer/dashboard'
+    }
   } else if (user) {
     // Staff / Admin roles: verify allowed landing tab
     const allowed = allowedTabsFor(authStore.can)
@@ -282,7 +286,7 @@ const handleFormLogin = async () => {
   isLoading.value = true
 
   try {
-    const res = await authStore.login(email.value, password.value)
+    const res = await authStore.login(email.value, password.value, rememberMe.value)
     isLoading.value = false
 
     if (!res || !res.success) {
@@ -298,10 +302,12 @@ const handleFormLogin = async () => {
   }
 }
 
-onMounted(() => {
-  // If user is already logged in and there is a redirect target, bounce immediately
-  if (authStore.isLoggedIn && authStore.currentUser && route.query.redirect) {
-    performRedirect(authStore.currentUser)
+onMounted(async () => {
+  // Only auto-redirect if the server confirms the session is still valid
+  if (authStore.isLoggedIn && route.query.redirect) {
+    if (await authStore.ensureSession() && authStore.currentUser) {
+      performRedirect(authStore.currentUser)
+    }
   }
 })
 </script>

@@ -418,11 +418,13 @@ const openLightbox = (url) => {
 
 const pkgLoading = ref(true)
 const pkg = computed(() => packagesStore.getPackageBySlug(route.params.slug) || null)
+let loadSeq = 0
 
 const loadPackage = async () => {
+  const seq = ++loadSeq
   pkgLoading.value = true
   await packagesStore.fetchPackageBySlug(route.params.slug)
-  pkgLoading.value = false
+  if (seq === loadSeq) pkgLoading.value = false
 }
 
 onMounted(() => {
@@ -436,6 +438,12 @@ const packageTitleString = computed(() => {
   if (typeof pkg.value.title === 'string') return pkg.value.title
   return pkg.value.title[langStore.currentLang] || pkg.value.title.ar || pkg.value.title.en || ''
 })
+
+watch([packageTitleString, () => langStore.currentLang], ([title]) => {
+  if (title) {
+    document.title = `${title} | ${langStore.t({ ar: 'شركة رسيل للسياحة والسفر', en: 'Raseel Travel & Tourism' })}`
+  }
+}, { immediate: true })
 
 const whatsAppUrl = computed(() => 'https://wa.me/' + companyInfo.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(langStore.t({
   ar: 'مرحباً، أود الاستفسار وحجز برنامج: ' + packageTitleString.value,
@@ -458,14 +466,6 @@ const allGalleryPhotos = computed(() => {
     })
   }
   return list
-})
-
-const previewGalleryList = computed(() => {
-  if (!pkg.value) return []
-  if (Array.isArray(pkg.value.gallery) && pkg.value.gallery.length > 0) {
-    return pkg.value.gallery
-  }
-  return pkg.value.coverImage ? [pkg.value.coverImage] : []
 })
 
 const includedItems = computed(() => {

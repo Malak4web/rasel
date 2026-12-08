@@ -29,7 +29,7 @@ class WalletTransaction extends Model
 
     public function b2bAgent(): BelongsTo
     {
-        return $this->belongsTo(B2bAgent::class, 'b2b_agent_id');
+        return $this->belongsTo(B2bAgent::class, 'b2b_agent_id')->withTrashed();
     }
 
     public function booking(): BelongsTo

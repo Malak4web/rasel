@@ -96,8 +96,11 @@
               <td class="px-4 py-3 font-mono text-[13px] font-bold text-amber-700" dir="ltr">{{ p.path }}</td>
               <td class="px-4 py-3 text-slate-600 max-w-xs truncate">{{ p.title }}</td>
               <td class="px-4 py-3">
-                <span class="rounded-full px-2.5 py-0.5 text-xs font-bold bg-emerald-50 text-emerald-700 whitespace-nowrap">
-                  Index, Follow
+                <span
+                  class="rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap"
+                  :class="p.index !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'"
+                >
+                  {{ p.index !== false ? 'Index, Follow' : 'Noindex, Nofollow' }}
                 </span>
               </td>
               <td class="px-4 py-3 text-end">

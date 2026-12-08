@@ -215,7 +215,7 @@
         <router-link
           v-for="(dest, i) in destinationsData.slice(0, 5)"
           :key="dest.id"
-          to="/destinations"
+          :to="{ path: '/packages', query: { destination: dest.id } }"
           class="group relative rounded-2xl overflow-hidden bg-slate-200 min-h-[168px] sm:min-h-[220px]"
           :class="i === 0 ? 'col-span-2 lg:row-span-2 max-sm:min-h-[230px]' : (i === 3 && destinationsData.length === 4 ? 'col-span-2' : '')"
         >
@@ -335,8 +335,8 @@
 
       <div class="swipe-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <figure v-for="(rev, i) in reviewsData" :key="rev.id" v-reveal="i % 3" class="lift flex flex-col rounded-2xl bg-slate-50 border border-transparent p-6">
-          <div class="flex gap-0.5 text-gold" :aria-label="langStore.t({ ar: '5 من 5', en: '5 of 5' })">
-            <AppIcon v-for="s in 5" :key="s" name="star" :size="17" class="fill-current" />
+          <div class="flex gap-0.5" :aria-label="langStore.t({ ar: `${Math.min(5, Math.max(1, Math.round(rev.rating || 5)))} من 5`, en: `${Math.min(5, Math.max(1, Math.round(rev.rating || 5)))} of 5` })">
+            <AppIcon v-for="s in 5" :key="s" name="star" :size="17" :class="s <= Math.round(rev.rating || 5) ? 'text-gold fill-current' : 'text-slate-300'" />
           </div>
           <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-slate-700">“{{ langStore.t(rev.comment) }}”</blockquote>
           <figcaption class="mt-5 flex items-center justify-between gap-3">

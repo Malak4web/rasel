@@ -14,6 +14,7 @@ export function useUserDrawer(ctx) {
         email: user.email || '',
         phone: user.phone || '',
         role: user.role || 'booking_agent',
+        agentNumericId: user.agentNumericId || '',
         password: ''
       }
     } else {
@@ -24,6 +25,7 @@ export function useUserDrawer(ctx) {
         email: '',
         phone: '+965 ',
         role: 'booking_agent',
+        agentNumericId: '',
         password: ''
       }
     }
@@ -40,7 +42,14 @@ export function useUserDrawer(ctx) {
       notifyStore.notify(tr('يرجى إدخال كلمة مرور للحساب الجديد', 'Please enter a password for the new account'), 'warning', 3500, tr('حقل مطلوب', 'Required Field'))
       return false
     }
-    const fields = { name: d.name, email: d.email, phone: d.phone, role: d.role, password: d.password }
+    const fields = {
+      name: d.name,
+      email: d.email,
+      phone: d.phone,
+      role: d.role,
+      password: d.password,
+      agent_id: d.role === 'customer' ? (d.agentNumericId || null) : null
+    }
     const result = drawerMode.value === 'edit'
       ? await authStore.updateUser(drawerTargetId.value, fields)
       : await authStore.addUser(fields)

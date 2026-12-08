@@ -2,17 +2,20 @@
 
 namespace App\Policies;
 
+use App\Enums\AgentStatus;
 use App\Models\User;
 use App\Models\WalletTopupRequest;
 
 class WalletTopupRequestPolicy
 {
     /**
-     * Only agency accounts have a wallet to top up.
+     * Only approved agency accounts may request a wallet top-up.
      */
     public function create(User $user): bool
     {
-        return $user->isCustomer() && $user->agent_id !== null;
+        return $user->isCustomer()
+            && $user->agent_id !== null
+            && $user->agent?->status === AgentStatus::Approved;
     }
 
     public function view(User $user, WalletTopupRequest $request): bool

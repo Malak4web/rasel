@@ -14,10 +14,10 @@ export const apiClient = axios.create({
   timeout: 15000
 })
 
-// 2. Request Interceptor: Injects Bearer token from localStorage
+// 2. Request Interceptor: Injects Bearer token from localStorage or sessionStorage
 apiClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('raseel_token')
+    const token = localStorage.getItem('raseel_token') || sessionStorage.getItem('raseel_token')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
@@ -40,6 +40,8 @@ apiClient.interceptors.response.use(
       // Clear token upon unauthenticated response
       localStorage.removeItem('raseel_token')
       localStorage.removeItem('raseel_auth_user')
+      sessionStorage.removeItem('raseel_token')
+      sessionStorage.removeItem('raseel_auth_user')
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('raseel_unauthorized', { detail: error.response?.data }))
       }
