@@ -477,16 +477,25 @@ const onVisibilityChange = () => {
 
 // Stagger below-the-fold mount & API fetches across frames so no single long task blocks TBT.
 onMounted(() => {
+  const onIdle = (fn, timeout = 250) => {
+    if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(fn, { timeout })
+      mountTimers.push(() => window.cancelIdleCallback?.(id))
+    } else {
+      const id = setTimeout(fn, timeout)
+      mountTimers.push(() => clearTimeout(id))
+    }
+  }
   const defer = (fn, ms) => {
     const id = setTimeout(fn, ms)
-    mountTimers.push(id)
+    mountTimers.push(() => clearTimeout(id))
   }
 
   if (!destStore.loaded) destStore.fetchDestinations()
-  defer(() => { showBelowFold.value = true }, 120)
-  defer(() => { if (!packagesStore.loaded) packagesStore.fetchPackages() }, 220)
-  defer(() => { if (!reviewsStore.loaded) reviewsStore.fetchReviews() }, 380)
-  defer(() => { if (!offersStore.loaded) offersStore.fetchOffers() }, 520)
+  onIdle(() => { showBelowFold.value = true }, 220)
+  defer(() => { if (!packagesStore.loaded) packagesStore.fetchPackages() }, 300)
+  defer(() => { if (!reviewsStore.loaded) reviewsStore.fetchReviews() }, 480)
+  defer(() => { if (!offersStore.loaded) offersStore.fetchOffers() }, 650)
 
   if (!prefersReducedMotion && typeof window !== 'undefined') {
     const enableVideo = () => {
@@ -509,7 +518,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   if (heroVideoTimer) clearTimeout(heroVideoTimer)
-  mountTimers.forEach(clearTimeout)
+  mountTimers.forEach(cancel => cancel())
   mountTimers = []
   removeGestureRetry()
   if (typeof document !== 'undefined') {
