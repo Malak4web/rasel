@@ -47,7 +47,7 @@ function build(select) {
 
   // The label stays linked to the select; it also names the trigger
   if (select.id) {
-    const label = [...document.getElementsByTagName('label')].find(l => l.htmlFor === select.id)
+    const label = document.querySelector(`label[for="${CSS.escape ? CSS.escape(select.id) : select.id}"]`)
     if (label) {
       label.id ||= `${select.id}-label`
       trigger.setAttribute('aria-labelledby', `${label.id} ${id}-value`)
@@ -175,12 +175,10 @@ function build(select) {
 export const searchableSelectDirective = {
   mounted(el) {
     if (el.tagName !== 'SELECT' || el.multiple) return
-    // Defer custom dropdown DOM build to the next macrotask to avoid blocking initial mount / forced reflow
-    el._ssTimer = setTimeout(() => {
-      if (!el.isConnected) return
-      el._ss = build(el)
-      el._ss.sync()
-    }, 0)
+    el._ss = build(el)
+    el._ss.sync()
+    // v-model sets the selected option after this hook runs
+    queueMicrotask(() => el._ss?.sync())
   },
   // Options and the bound value can change after mount (data loaded from the API, v-model)
   updated(el) {
@@ -188,11 +186,9 @@ export const searchableSelectDirective = {
     queueMicrotask(() => { el._ss.sync(); el._ss.render() })
   },
   beforeUnmount(el) {
-    if (el._ssTimer) clearTimeout(el._ssTimer)
     el._ss?.close(false)
   },
   unmounted(el) {
-    if (el._ssTimer) clearTimeout(el._ssTimer)
     // The inserted trigger/popup are ours to remove
     el._ss?.wrap.remove()
     el.classList.remove('ss-native')
