@@ -47,7 +47,8 @@ function build(select) {
 
   // The label stays linked to the select; it also names the trigger
   if (select.id) {
-    const label = document.querySelector(`label[for="${CSS.escape ? CSS.escape(select.id) : select.id}"]`)
+    const escapedId = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(select.id) : select.id
+    const label = document.querySelector(`label[for="${escapedId}"]`)
     if (label) {
       label.id ||= `${select.id}-label`
       trigger.setAttribute('aria-labelledby', `${label.id} ${id}-value`)
