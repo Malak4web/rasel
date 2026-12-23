@@ -417,8 +417,8 @@ import { useOffersStore } from '../stores/offersStore'
 import { companyInfo } from '../data/companyInfo.js'
 import { optimizeImageUrl } from '../utils/imageUrl.js'
 import { DURATION_OPTIONS, filtersToQuery } from '../utils/packageFilters'
-import HeroFlight from '../components/ui/HeroFlight.vue'
 
+const HeroFlight = defineAsyncComponent(() => import('../components/ui/HeroFlight.vue'))
 const ReelsOffersSection = defineAsyncComponent(() => import('../components/ReelsOffersSection.vue'))
 
 // The hero sea video loads lazily after initial paint so the preloaded WebP poster delivers instant LCP.
@@ -483,10 +483,10 @@ onMounted(() => {
   }
 
   if (!destStore.loaded) destStore.fetchDestinations()
-  defer(() => { showBelowFold.value = true }, 40)
-  defer(() => { if (!packagesStore.loaded) packagesStore.fetchPackages() }, 80)
-  defer(() => { if (!reviewsStore.loaded) reviewsStore.fetchReviews() }, 180)
-  defer(() => { if (!offersStore.loaded) offersStore.fetchOffers() }, 260)
+  defer(() => { showBelowFold.value = true }, 80)
+  defer(() => { if (!packagesStore.loaded) packagesStore.fetchPackages() }, 160)
+  defer(() => { if (!reviewsStore.loaded) reviewsStore.fetchReviews() }, 320)
+  defer(() => { if (!offersStore.loaded) offersStore.fetchOffers() }, 450)
 
   if (!prefersReducedMotion && typeof window !== 'undefined') {
     const enableVideo = () => {

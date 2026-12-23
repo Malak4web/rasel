@@ -60,11 +60,11 @@ import { useRoute } from 'vue-router'
 import { useLanguageStore } from './stores/languageStore'
 import { useNotificationStore } from './stores/notificationStore'
 import Navbar from './components/Navbar.vue'
-import WhatsAppFloatingButton from './components/WhatsAppFloatingButton.vue'
-import MobileTabBar from './components/MobileTabBar.vue'
 
 const Footer = defineAsyncComponent(() => import('./components/Footer.vue'))
 const QuickBookingModal = defineAsyncComponent(() => import('./components/QuickBookingModal.vue'))
+const WhatsAppFloatingButton = defineAsyncComponent(() => import('./components/WhatsAppFloatingButton.vue'))
+const MobileTabBar = defineAsyncComponent(() => import('./components/MobileTabBar.vue'))
 
 const route = useRoute()
 const langStore = useLanguageStore()

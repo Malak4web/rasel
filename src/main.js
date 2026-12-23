@@ -18,4 +18,7 @@ app.component('AppIcon', AppIcon)
 app.directive('reveal', revealDirective)
 app.directive('searchable', searchableSelectDirective)
 
-app.mount('#app')
+// Yield one macrotask between module evaluation and DOM mount so initial boot doesn't form a single Long Task
+setTimeout(() => {
+  app.mount('#app')
+}, 0)
