@@ -2,12 +2,13 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/authStore'
 import { applyPageSeo } from '../utils/seoHead'
 import { useLanguageStore } from '../stores/languageStore'
+import HomeView from '../views/HomeView.vue'
 
 const routes = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('../views/HomeView.vue'),
+    component: HomeView,
     meta: { title: { ar: 'الرئيسية | شركة رسيل للسياحة والسفر', en: 'Home | Raseel Travel & Tourism' } }
   },
   {

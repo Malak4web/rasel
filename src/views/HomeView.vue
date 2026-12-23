@@ -8,8 +8,17 @@
              poster is its first frame; under reduced motion only the poster shows. The waves always sit
              opposite the copy (mirrored in English). -->
         <div class="absolute inset-0 ken-burns">
+          <img
+            :src="heroMedia.poster"
+            :width="heroMedia.width"
+            :height="heroMedia.height"
+            alt=""
+            class="hero-media"
+            fetchpriority="high"
+            decoding="sync"
+          />
           <video
-            v-if="!prefersReducedMotion"
+            v-if="heroVideoReady && !prefersReducedMotion"
             ref="heroVideoRef"
             class="hero-media"
             :poster="heroMedia.poster"
@@ -19,7 +28,7 @@
             playsinline
             webkit-playsinline
             disableremoteplayback
-            preload="auto"
+            preload="none"
             disablepictureinpicture
             aria-hidden="true"
             @loadedmetadata="ensureHeroPlay"
@@ -27,7 +36,6 @@
           >
             <source :src="heroMedia.video" type="video/mp4" />
           </video>
-          <img v-else :src="heroMedia.poster" alt="" class="hero-media" fetchpriority="high" />
         </div>
         <!-- Legibility shade on the reading side only -->
         <div class="absolute inset-0 hero-shade" aria-hidden="true"></div>
@@ -114,7 +122,7 @@
     </section>
 
     <!-- ============ FEATURED PACKAGES ============ -->
-    <section class="wrap pt-12 md:pt-20">
+    <section class="wrap pt-12 md:pt-20 cv-auto">
       <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
         <div>
           <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
@@ -138,9 +146,12 @@
         >
           <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="relative block aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden" :aria-label="langStore.t(pkg.title)">
             <img
-              :src="pkg.coverImage"
+              :src="optimizeImageUrl(pkg.coverImage, 640, 75)"
               :alt="langStore.t(pkg.title)"
+              width="640"
+              height="480"
               loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             />
             <span v-if="pkg.badge" class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-card">
@@ -203,7 +214,7 @@
     <ReelsOffersSection />
 
     <!-- ============ DESTINATIONS ============ -->
-    <section v-if="destinationsData.length" class="wrap pt-14 md:pt-24">
+    <section v-if="destinationsData.length" class="wrap pt-14 md:pt-24 cv-auto">
       <div v-reveal class="mb-8">
         <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
           {{ langStore.t({ ar: 'اكتشف أجمل بقاع العالم مع رسيل', en: 'Discover the World’s Finest Spots' }) }}
@@ -219,7 +230,7 @@
           class="group relative rounded-2xl overflow-hidden bg-slate-200 min-h-[168px] sm:min-h-[220px]"
           :class="i === 0 ? 'col-span-2 lg:row-span-2 max-sm:min-h-[230px]' : (i === 3 && destinationsData.length === 4 ? 'col-span-2' : '')"
         >
-          <img :src="dest.image" :alt="langStore.t(dest.name)" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+          <img :src="optimizeImageUrl(dest.image, i === 0 ? 800 : 480, 75)" :alt="langStore.t(dest.name)" :width="i === 0 ? 800 : 480" :height="i === 0 ? 560 : 320" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div class="absolute inset-0 tile-shade" aria-hidden="true"></div>
           <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white">
             <h3 class="font-extrabold" :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'">{{ langStore.t(dest.name) }}</h3>
@@ -234,7 +245,7 @@
     </section>
 
     <!-- ============ B2B ============ -->
-    <section class="wrap pt-14 md:pt-24">
+    <section class="wrap pt-14 md:pt-24 cv-auto">
       <div v-reveal class="aurora grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden bg-amber-50 border border-amber-100" style="--aurora-opacity: 0.45">
         <div class="p-6 sm:p-12 space-y-5">
           <div>
@@ -274,9 +285,12 @@
         </div>
         <div class="relative min-h-[260px] lg:min-h-full">
           <img
-            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80"
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&fm=webp&w=800&q=75"
+            width="800"
+            height="533"
             alt=""
             loading="lazy"
+            decoding="async"
             class="absolute inset-0 w-full h-full object-cover ken-burns"
           />
         </div>
@@ -284,7 +298,7 @@
     </section>
 
     <!-- ============ VALUES ============ -->
-    <section class="wrap pt-14 md:pt-24">
+    <section class="wrap pt-14 md:pt-24 cv-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div v-reveal class="lg:col-span-4">
           <h2 class="text-2xl sm:text-[2rem] font-extrabold leading-tight text-slate-900">
@@ -325,7 +339,7 @@
     </section>
 
     <!-- ============ REVIEWS ============ -->
-    <section v-if="reviewsData.length" class="wrap pt-14 md:pt-24">
+    <section v-if="reviewsData.length" class="wrap pt-14 md:pt-24 cv-auto">
       <div v-reveal class="mb-8">
         <h2 class="text-2xl sm:text-[2rem] font-extrabold text-slate-900">
           {{ langStore.t({ ar: 'ماذا يقول عملاؤنا في الكويت والخليج؟', en: 'What Our Travelers Say' }) }}
@@ -354,7 +368,7 @@
     </section>
 
     <!-- ============ CLOSING CTA ============ -->
-    <section class="wrap pt-14 md:pt-24">
+    <section class="wrap pt-14 md:pt-24 cv-auto">
       <div v-reveal class="aurora rounded-3xl bg-slate-900 px-6 py-9 sm:px-12 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8" style="--aurora-opacity: 0.28">
         <div class="text-center md:text-start">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
@@ -391,25 +405,28 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, defineAsyncComponent } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { usePackagesStore } from '../stores/packagesStore'
 import { useDestinationsStore } from '../stores/destinationsStore'
 import { useReviewsStore } from '../stores/reviewsStore'
 import { useOffersStore } from '../stores/offersStore'
-import { companyInfo } from '../data/travelData.js'
+import { companyInfo } from '../data/companyInfo.js'
+import { optimizeImageUrl } from '../utils/imageUrl.js'
 import { DURATION_OPTIONS, filtersToQuery } from '../utils/packageFilters'
 import HeroFlight from '../components/ui/HeroFlight.vue'
-import ReelsOffersSection from '../components/ReelsOffersSection.vue'
 
-// The hero sea video only plays when the visitor has not asked for reduced motion
-// Phones get the portrait crop (a third of the pixels, sharp at 3x); everything wider the 2560px loop
+const ReelsOffersSection = defineAsyncComponent(() => import('../components/ReelsOffersSection.vue'))
+
+// The hero sea video loads lazily after initial paint so the preloaded WebP poster delivers instant LCP.
 const isPhone = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 639px)').matches
 const heroMedia = isPhone
-  ? { video: '/media/hero-beach-phone.mp4', poster: '/media/hero-beach-phone-poster.jpg' }
-  : { video: '/media/hero-beach-2560.mp4', poster: '/media/hero-beach-poster.jpg' }
+  ? { video: '/media/hero-beach-phone.mp4', poster: '/media/hero-beach-phone-poster.webp', width: 720, height: 997 }
+  : { video: '/media/hero-beach-2560.mp4', poster: '/media/hero-beach-poster.webp', width: 1440, height: 810 }
 const prefersReducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const heroVideoReady = ref(false)
+let heroVideoTimer = null
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
@@ -461,7 +478,15 @@ onMounted(() => {
   if (!reviewsStore.loaded) reviewsStore.fetchReviews()
   if (!offersStore.loaded) offersStore.fetchOffers()
 
-  ensureHeroPlay()
+  if (!prefersReducedMotion && typeof window !== 'undefined') {
+    const enableVideo = () => {
+      heroVideoTimer = setTimeout(() => {
+        heroVideoReady.value = true
+      }, 2800)
+    }
+    if (document.readyState === 'complete') enableVideo()
+    else window.addEventListener('load', enableVideo, { once: true })
+  }
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', onVisibilityChange)
   }
@@ -473,6 +498,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (heroVideoTimer) clearTimeout(heroVideoTimer)
   removeGestureRetry()
   if (typeof document !== 'undefined') {
     document.removeEventListener('visibilitychange', onVisibilityChange)
@@ -546,13 +572,8 @@ const values = [
 :global([dir="ltr"] .hero-shade) {
   background: linear-gradient(to right, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
 }
-/* Opening: headline then search settle in once on load */
-.hero-in { animation: heroIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.search-in { animation: heroIn 0.9s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
-@keyframes heroIn {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* Hero text and search render immediately (no opacity: 0 delay on LCP) */
+.hero-in, .search-in { opacity: 1; }
 @media (max-width: 767px) {
   .hero-shade, :global([dir="ltr"] .hero-shade) {
     background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.48) 45%, rgba(15, 23, 42, 0.22) 100%);

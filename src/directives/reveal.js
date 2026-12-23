@@ -1,21 +1,25 @@
-// v-reveal: fades and lifts an element into place the first time it scrolls into view.
-// v-reveal="index" staggers siblings (80ms each, capped). Elements already on screen at load,
-// browsers without IntersectionObserver and reduced-motion users get no animation at all.
+// v-reveal: fades and lifts below-the-fold elements into place when they scroll into view.
+// Uses IntersectionObserver without calling getBoundingClientRect() in mounted(), avoiding forced reflows.
 let observer = null
 
 const getObserver = () => {
   if (observer || typeof IntersectionObserver === 'undefined') return observer
   observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue
       const el = entry.target
-      el.classList.add('reveal-in')
-      el.classList.remove('reveal-pending')
-      observer.unobserve(el)
-      // Drop the helper classes once settled so hover transforms stay snappy
-      setTimeout(() => el.classList.remove('reveal-in'), 1400)
+      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
+        if (el.classList.contains('reveal-pending')) {
+          el.classList.add('reveal-in')
+          el.classList.remove('reveal-pending')
+          setTimeout(() => el.classList.remove('reveal-in'), 1400)
+        }
+        observer.unobserve(el)
+      } else if (!el.dataset.revealArmed) {
+        el.dataset.revealArmed = '1'
+        el.classList.add('reveal-pending')
+      }
     }
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 })
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0.01 })
   return observer
 }
 
@@ -24,10 +28,8 @@ export const revealDirective = {
     if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     const io = getObserver()
     if (!io) return
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return
     const index = Number(binding.value) || 0
     el.style.setProperty('--reveal-delay', `${Math.min(index, 6) * 80}ms`)
-    el.classList.add('reveal-pending')
     io.observe(el)
   },
   unmounted(el) {

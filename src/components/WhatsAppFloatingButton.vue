@@ -25,7 +25,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
-import { companyInfo } from '../data/travelData'
+import { companyInfo } from '../data/companyInfo'
 
 const langStore = useLanguageStore()
 

@@ -65,8 +65,8 @@ export default {
         '2xl': '0 6px 12px -4px rgba(15, 23, 42, 0.08), 0 28px 48px -18px rgba(15, 23, 42, 0.24)',
       },
       fontFamily: {
-        sans: ['Tajawal', 'system-ui', 'sans-serif'],
-        display: ['Tajawal', 'system-ui', 'sans-serif'],
+        sans: ['Tajawal', 'Tajawal Fallback', 'system-ui', 'sans-serif'],
+        display: ['Tajawal', 'Tajawal Fallback', 'system-ui', 'sans-serif'],
       }
     },
   },

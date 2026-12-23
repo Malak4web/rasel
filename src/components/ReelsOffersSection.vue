@@ -27,28 +27,14 @@
         class="group relative aspect-[9/16] rounded-3xl overflow-hidden bg-slate-900 border border-slate-200 shadow-card cursor-pointer"
         @click="openReelModal(offer)"
       >
-        <!-- Reel Media -->
-        <video
-          v-if="offer.reelVideoUrl && !prefersReducedMotion"
-          :poster="offer.image"
-          autoplay
-          muted
-          loop
-          playsinline
-          webkit-playsinline
-          disableremoteplayback
-          preload="metadata"
-          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-          @loadedmetadata="ensureReelPlay"
-          @canplay="ensureReelPlay"
-        >
-          <source :src="offer.reelVideoUrl" type="video/mp4" />
-        </video>
+        <!-- Reel Media (poster image on grid cards; full video streams when opened in modal) -->
         <img
-          v-else
-          :src="offer.image"
+          :src="optimizeImageUrl(offer.image, 480, 75)"
           :alt="langStore.t(offer.title)"
+          width="360"
+          height="640"
           loading="lazy"
+          decoding="async"
           class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
         />
 
@@ -221,7 +207,8 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useLanguageStore } from '../stores/languageStore'
 import { useOffersStore } from '../stores/offersStore'
 import { useBookingStore } from '../stores/bookingStore'
-import { companyInfo } from '../data/travelData'
+import { companyInfo } from '../data/companyInfo'
+import { optimizeImageUrl } from '../utils/imageUrl'
 import { isOfferExpired } from '../utils/offerTimer'
 import OfferCountdown from './ui/OfferCountdown.vue'
 

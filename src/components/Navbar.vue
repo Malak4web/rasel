@@ -77,7 +77,7 @@
       <div class="wrap">
         <div class="flex items-center justify-between h-16 md:h-[76px] gap-6">
           <router-link to="/" class="flex-shrink-0" :title="langStore.t({ ar: 'الرئيسية - شركة رسيل للسياحة', en: 'Home - Raseel Travels' })">
-            <img src="/logo-on-light.png" alt="Raseel Travels Logo" class="h-9 md:h-11 w-auto object-contain" />
+            <img src="/logo-on-light.webp" alt="Raseel Travels Logo" width="113" height="44" decoding="async" class="h-9 md:h-11 w-auto object-contain" />
           </router-link>
 
           <nav class="hidden xl:flex items-center gap-1 flex-1 justify-center" :aria-label="langStore.t({ ar: 'القائمة الرئيسية', en: 'Main navigation' })">
@@ -189,7 +189,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useAuthStore } from '../stores/authStore'
-import { companyInfo } from '../data/travelData'
+import { companyInfo } from '../data/companyInfo'
 
 const route = useRoute()
 const router = useRouter()

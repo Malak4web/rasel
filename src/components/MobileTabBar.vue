@@ -112,7 +112,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useLanguageStore } from '../stores/languageStore'
 import { useBookingStore } from '../stores/bookingStore'
 import { useAuthStore } from '../stores/authStore'
-import { companyInfo } from '../data/travelData'
+import { companyInfo } from '../data/companyInfo'
 
 defineProps({
   // Pages with their own bottom action bar (package details) hide the tabs

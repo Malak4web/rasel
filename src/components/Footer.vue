@@ -4,7 +4,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-9 md:gap-10 pb-10 md:pb-12 border-b border-slate-800">
         <!-- Brand -->
         <div class="col-span-2 md:col-span-1 lg:col-span-5 space-y-5">
-          <img src="/logo.png" alt="Raseel Travels" class="h-12 w-auto object-contain" />
+          <img src="/logo.webp" alt="Raseel Travels" width="123" height="48" loading="lazy" decoding="async" class="h-12 w-auto object-contain" />
           <p class="text-[15px] leading-relaxed text-slate-400 max-w-md">
             {{ langStore.t({
               ar: 'في شركة رسيل للسياحة والسفر، نؤمن أن السفر ليس مجرد تذكرة، بل تجربة متكاملة تبدأ من أول اتصال وتنتهي بعودة مليئة بأجمل الذكريات. نوفر باقات سياحية راقية وبوابة حجز B2B للشركاء والوكلاء.',
@@ -97,7 +97,7 @@
 
 <script setup>
 import { useLanguageStore } from '../stores/languageStore'
-import { companyInfo } from '../data/travelData'
+import { companyInfo } from '../data/companyInfo'
 
 const langStore = useLanguageStore()
 </script>
