@@ -483,10 +483,10 @@ onMounted(() => {
   }
 
   if (!destStore.loaded) destStore.fetchDestinations()
-  defer(() => { showBelowFold.value = true }, 80)
-  defer(() => { if (!packagesStore.loaded) packagesStore.fetchPackages() }, 160)
-  defer(() => { if (!reviewsStore.loaded) reviewsStore.fetchReviews() }, 320)
-  defer(() => { if (!offersStore.loaded) offersStore.fetchOffers() }, 450)
+  defer(() => { showBelowFold.value = true }, 120)
+  defer(() => { if (!packagesStore.loaded) packagesStore.fetchPackages() }, 220)
+  defer(() => { if (!reviewsStore.loaded) reviewsStore.fetchReviews() }, 380)
+  defer(() => { if (!offersStore.loaded) offersStore.fetchOffers() }, 520)
 
   if (!prefersReducedMotion && typeof window !== 'undefined') {
     const enableVideo = () => {

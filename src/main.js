@@ -18,7 +18,10 @@ app.component('AppIcon', AppIcon)
 app.directive('reveal', revealDirective)
 app.directive('searchable', searchableSelectDirective)
 
-// Yield one macrotask between module evaluation and DOM mount so initial boot doesn't form a single Long Task
-setTimeout(() => {
-  app.mount('#app')
-}, 0)
+// Let the browser paint the inline hero shell before Vue mounts so initial frames stay under 50ms
+const mountApp = () => app.mount('#app')
+if (typeof requestAnimationFrame === 'function') {
+  requestAnimationFrame(() => setTimeout(mountApp, 0))
+} else {
+  setTimeout(mountApp, 0)
+}
