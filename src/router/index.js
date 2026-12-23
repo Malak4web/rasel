@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/authStore'
+import { applyPageSeo } from '../utils/seoHead'
 import { useLanguageStore } from '../stores/languageStore'
 import HomeView from '../views/HomeView.vue'
 
@@ -164,11 +165,9 @@ router.beforeEach(async (to) => {
   return true
 })
 
-// SEO settings from the admin panel override the static route titles on public pages (lazy-loaded off critical path)
+// SEO settings from the admin panel override the static route titles on public pages
 router.afterEach((to) => {
-  if (!to.meta.requiresAuth) {
-    import('../utils/seoHead').then(({ applyPageSeo }) => applyPageSeo(to))
-  }
+  if (!to.meta.requiresAuth) applyPageSeo(to)
 })
 
 // Redirect away from protected routes immediately if the server rejects the session with 401
