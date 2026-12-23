@@ -9,20 +9,6 @@ export default defineConfig({
       process.env.VITEST ? { template: { transformAssetUrls: { includeAbsolute: false } } } : {}
     ),
   ],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/vue') || id.includes('node_modules/@vue') || id.includes('node_modules/pinia')) {
-            return 'vue-vendor'
-          }
-          if (id.includes('node_modules/axios')) {
-            return 'http-vendor'
-          }
-        },
-      },
-    },
-  },
   server: {
     // Dev only: forward API calls to the Laravel server so the browser stays same-origin.
     proxy: {
