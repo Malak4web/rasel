@@ -25,11 +25,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Allow assigning custom roles beyond the original 6 enum values.
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('role', 64)->default('customer')->change();
-        });
-
         $now = now();
         $configRoles = config('permissions.roles', []);
         $allPermissions = config('permissions.all', []);
@@ -108,6 +103,12 @@ return new class extends Migration
                 'updated_at' => $now,
             ],
         ]);
+
+        // Allow custom roles while keeping DB-level integrity via foreign key to roles.slug.
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('role', 64)->default('customer')->change();
+            $table->foreign('role')->references('slug')->on('roles')->cascadeOnUpdate()->restrictOnDelete();
+        });
     }
 
     /**
@@ -115,6 +116,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['role']);
+        });
+
         Schema::dropIfExists('roles');
     }
 };

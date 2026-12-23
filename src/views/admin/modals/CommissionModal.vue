@@ -46,7 +46,7 @@
             <input id="admin-dashboard-field-69"
               v-model.number="tempCommissionRate"
               type="number"
-              min="0"
+              min="1"
               max="60"
               step="0.5"
               class="field !w-28 font-extrabold font-mono text-center"
@@ -54,7 +54,7 @@
             <input
               v-model.number="tempCommissionRate"
               type="range"
-              min="0"
+              min="1"
               max="60"
               step="0.5"
               class="flex-1 accent-amber-500"

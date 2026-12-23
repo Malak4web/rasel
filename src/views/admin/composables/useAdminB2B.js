@@ -84,8 +84,8 @@ export function useAdminB2B(ctx) {
   const saveCommissionRate = async () => {
     if (commissionSubmitting.value || !selectedAgentForCommission.value) return
     const rate = Number(tempCommissionRate.value)
-    if (Number.isNaN(rate) || rate < 0 || rate > 60) {
-      notifyStore.notify(tr('يرجى إدخال نسبة صحيحة بين 0% و 60%', 'Please enter a valid rate between 0% and 60%'), 'warning', 3500, tr('التحكم في النسب', 'Commission Control'))
+    if (Number.isNaN(rate) || rate < 1 || rate > 60) {
+      notifyStore.notify(tr('يرجى إدخال نسبة صحيحة بين 1% و 60%', 'Please enter a valid rate between 1% and 60%'), 'warning', 3500, tr('التحكم في النسب', 'Commission Control'))
       return
     }
     commissionSubmitting.value = true
