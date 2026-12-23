@@ -252,11 +252,23 @@ class B2bAgentController extends Controller
         Gate::authorize('update', $agent);
 
         $newRate = (float) $request->commission_rate;
-        $agent->update(['commission_rate' => $newRate]);
+        $updates = ['commission_rate' => $newRate];
+
+        if ($request->boolean('approve')) {
+            $updates['status'] = AgentStatus::Approved;
+        }
+
+        if ($request->filled('tier')) {
+            $updates['tier'] = $request->input('tier');
+        }
+
+        $agent->update($updates);
 
         return $this->successResponse(
             new B2bAgentResource($agent->fresh()),
-            'Commission rate updated successfully.',
+            $request->boolean('approve')
+                ? 'Agent approved with custom commission rate successfully.'
+                : 'Commission rate updated successfully.',
             200,
             ['commission_rate' => $newRate]
         );

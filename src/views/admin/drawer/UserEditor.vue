@@ -31,7 +31,7 @@
         :disabled="drawerMode === 'edit' && drawerTargetId === authStore.currentUserId"
         class="field font-bold disabled:opacity-60"
       >
-        <option v-for="r in Object.values(authStore.ROLES)" :key="r.id" :value="r.id">
+        <option v-for="r in authStore.allRoles" :key="r.slug || r.id" :value="r.slug || r.id">
           {{ langStore.t({ ar: r.nameAr, en: r.nameEn }) }}
         </option>
       </select>

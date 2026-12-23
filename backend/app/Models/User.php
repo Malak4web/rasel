@@ -126,7 +126,16 @@ class User extends Authenticatable
     }
 
     /**
-     * Permissions granted by this user's role (config/permissions.php). Inactive users get none.
+     * Role definition record (system or custom).
+     */
+    public function roleRecord(): BelongsTo
+    {
+        return $this->belongsTo(Role::class, 'role', 'slug');
+    }
+
+    /**
+     * Permissions granted by this user's role (roles table, falling back to config/permissions.php).
+     * Inactive users get none.
      *
      * @return list<string>
      */
@@ -140,7 +149,7 @@ class User extends Authenticatable
             return config('permissions.all', []);
         }
 
-        return config("permissions.roles.{$this->role}", []);
+        return Role::permissionsFor($this->role);
     }
 
     public function hasPermission(string $permission): bool

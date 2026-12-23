@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AgentDocumentController;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\B2bAgentController;
+use App\Http\Controllers\Api\B2bTierController;
 use App\Http\Controllers\Api\BlogPostController;
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\ContactMessageController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\PackageController;
 use App\Http\Controllers\Api\PageSeoSettingController;
 use App\Http\Controllers\Api\ReviewController;
+use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\WalletTopupRequestController;
 use App\Http\Controllers\Api\WalletTransactionController;
@@ -102,6 +104,11 @@ Route::prefix('v1')->group(function () {
             Route::post('/users', [UserController::class, 'store']);
             Route::put('/users/{id}', [UserController::class, 'update']);
             Route::delete('/users/{id}', [UserController::class, 'destroy']);
+
+            Route::get('/roles', [RoleController::class, 'index']);
+            Route::post('/roles', [RoleController::class, 'store']);
+            Route::put('/roles/{id}', [RoleController::class, 'update']);
+            Route::delete('/roles/{id}', [RoleController::class, 'destroy']);
         });
 
         // --- Analytics & revenue (super_admin, operations_manager) ---
@@ -149,6 +156,11 @@ Route::prefix('v1')->group(function () {
             Route::get('/wallet-topup-requests', [WalletTopupRequestController::class, 'adminIndex']);
             Route::post('/wallet-topup-requests/{id}/approve', [WalletTopupRequestController::class, 'approve']);
             Route::post('/wallet-topup-requests/{id}/reject', [WalletTopupRequestController::class, 'reject']);
+
+            Route::get('/b2b-tiers', [B2bTierController::class, 'index']);
+            Route::post('/b2b-tiers', [B2bTierController::class, 'store']);
+            Route::put('/b2b-tiers/{id}', [B2bTierController::class, 'update']);
+            Route::delete('/b2b-tiers/{id}', [B2bTierController::class, 'destroy']);
         });
 
         // --- Packages: view (also reservations staff) / manage ---

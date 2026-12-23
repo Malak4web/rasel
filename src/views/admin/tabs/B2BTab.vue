@@ -67,22 +67,18 @@
 
           <div class="flex flex-wrap items-center gap-2 xl:shrink-0">
             <button
-              @click="approveAgentHandler(ag.id, 'Gold Partner', 15)"
-              class="btn-primary btn-sm !py-2"
+              v-for="(tier, idx) in activeTiers"
+              :key="tier.id"
+              @click="approveAgentHandler(ag.id, tier.name, tier.commissionRate)"
+              :class="idx === 0 ? 'btn-primary btn-sm !py-2' : 'btn-secondary btn-sm !py-2'"
             >
-              <AppIcon name="check" :size="15" />
-              {{ langStore.t({ ar: 'اعتماد كشريك ذهبي (15%)', en: 'Approve as Gold Partner (15%)' }) }}
+              <AppIcon v-if="idx === 0" name="check" :size="15" />
+              {{ langStore.t({ ar: tier.labelAr, en: tier.labelEn }) }} ({{ tier.commissionRate }}%)
             </button>
             <button
-              @click="approveAgentHandler(ag.id, 'Silver Partner', 12)"
+              @click="openCommissionModal(ag, { approve: true })"
               class="btn-secondary btn-sm !py-2"
-            >
-              {{ langStore.t({ ar: 'فضي (12%)', en: 'Silver (12%)' }) }}
-            </button>
-            <button
-              @click="openCommissionModal(ag)"
-              class="btn-secondary btn-sm !py-2"
-              :title="langStore.t({ ar: 'تخصيص نسبة محددة', en: 'Set a custom rate' })"
+              :title="langStore.t({ ar: 'اعتماد وتخصيص نسبة محددة', en: 'Approve with a custom rate' })"
             >
               <AppIcon name="pen" :size="15" />
               {{ langStore.t({ ar: 'تخصيص النسبة', en: 'Custom rate' }) }}
@@ -90,6 +86,78 @@
           </div>
         </li>
       </ul>
+    </div>
+
+    <!-- Commission / Credit Tier Programs CRUD -->
+    <div class="surface overflow-hidden">
+      <div class="flex flex-col gap-3 px-4 py-3.5 border-b border-slate-200 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">
+            {{ langStore.t({ ar: 'برامج الاعتمادات والنسب (فئات الشركاء)', en: 'Commission & accreditation tier programs' }) }}
+          </h3>
+          <p class="mt-0.5 text-xs text-slate-500">
+            {{ langStore.t({ ar: 'إنشاء وتعديل وحذف برامج الاعتماد (الذهبي، الفضي، البلاتيني...) وتحديد النسبة الافتراضية لكل برنامج', en: 'Create, edit and delete partner tiers (Gold, Silver, Platinum...) and configure each tier\'s default rate' }) }}
+          </p>
+        </div>
+        <button @click="openTierDrawer(null)" class="btn-secondary btn-sm shrink-0">
+          <AppIcon name="plus" :size="15" />
+          <span>{{ langStore.t({ ar: 'إضافة برنامج اعتماد جديد', en: 'Add new tier program' }) }}</span>
+        </button>
+      </div>
+
+      <div v-if="b2bStore.tiers.length === 0" class="px-4 py-6 text-center text-sm text-slate-400">
+        {{ langStore.t({ ar: 'لا توجد برامج اعتماد مضافة بعد.', en: 'No tier programs added yet.' }) }}
+      </div>
+
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px bg-slate-200">
+        <div
+          v-for="tier in b2bStore.tiers"
+          :key="tier.id"
+          class="bg-white p-4 flex flex-col justify-between gap-3"
+          :class="!tier.active ? 'opacity-65' : ''"
+        >
+          <div class="space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span class="rounded-full px-2.5 py-0.5 text-xs font-bold border" :class="tierBadgeClass(tier.badgeColor)">
+                  {{ langStore.t({ ar: tier.labelAr, en: tier.labelEn }) }}
+                </span>
+                <span v-if="!tier.active" class="rounded-full px-2 py-0.5 text-[11px] font-bold bg-slate-100 text-slate-500">
+                  {{ langStore.t({ ar: 'معطل', en: 'Inactive' }) }}
+                </span>
+              </div>
+              <span class="text-lg font-extrabold text-amber-700 tabular shrink-0">{{ tier.commissionRate }}%</span>
+            </div>
+            <p v-if="tier.descriptionAr || tier.descriptionEn" class="text-xs text-slate-500 leading-relaxed line-clamp-2">
+              {{ langStore.t({ ar: tier.descriptionAr || tier.descriptionEn, en: tier.descriptionEn || tier.descriptionAr }) }}
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-500 font-bold tabular">
+              {{ langStore.t({ ar: `${tier.agentsCount} وكيل`, en: `${tier.agentsCount} agent(s)` }) }}
+            </span>
+            <div class="flex items-center gap-1">
+              <button
+                @click="openTierDrawer(tier)"
+                :title="langStore.t({ ar: 'تعديل البرنامج', en: 'Edit tier' })"
+                :aria-label="langStore.t({ ar: `تعديل ${tier.labelAr}`, en: `Edit ${tier.labelEn}` })"
+                class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              >
+                <AppIcon name="edit" :size="15" />
+              </button>
+              <button
+                @click="deleteTierHandler(tier)"
+                :title="langStore.t({ ar: 'حذف البرنامج', en: 'Delete tier' })"
+                :aria-label="langStore.t({ ar: `حذف ${tier.labelAr}`, en: `Delete ${tier.labelEn}` })"
+                class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+              >
+                <AppIcon name="trash" :size="15" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Main Customers & Agents Control Panel -->
@@ -326,5 +394,17 @@
 import { useAdmin } from '../adminContext'
 import { formatKwd } from '../../../utils/pricing'
 
-const { langStore, b2bStore, b2bSearchQuery, b2bStatusFilter, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, openWalletModal, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, topupReviewingId, reviewTopupHandler, changeAgentStatus, deleteAgentHandler, openAgentDrawer, agentStatusLabel } = useAdmin()
+const { langStore, b2bStore, b2bSearchQuery, b2bStatusFilter, activeTiers, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, openWalletModal, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, topupReviewingId, reviewTopupHandler, changeAgentStatus, deleteAgentHandler, openAgentDrawer, openTierDrawer, deleteTierHandler, agentStatusLabel } = useAdmin()
+
+const tierBadgeClass = (color) => {
+  const map = {
+    amber: 'bg-amber-50 text-amber-800 border-amber-200',
+    slate: 'bg-slate-100 text-slate-700 border-slate-200',
+    emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    purple: 'bg-purple-50 text-purple-800 border-purple-200',
+    blue: 'bg-blue-50 text-blue-800 border-blue-200',
+    rose: 'bg-rose-50 text-rose-800 border-rose-200'
+  }
+  return map[color] || map.amber
+}
 </script>

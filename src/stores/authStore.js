@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { getStored, setStored, onSync } from '../utils/syncStorage.js'
-import { authApi, usersApi } from '../services/api.js'
+import { authApi, usersApi, rolesApi } from '../services/api.js'
 import { tr } from '../i18n'
 
 // Display labels per role. What each role may do comes from the server (user.permissions).
@@ -58,21 +58,41 @@ const GUEST_ROLE = { id: 'guest', nameAr: 'زائر', nameEn: 'Guest', badgeClas
 const TOKEN_KEY = 'raseel_token'
 const USER_KEY = 'raseel_auth_user'
 
-// Map an API user (+ optional agent) to the shape the views use.
-export const mapApiUser = (apiUser, apiAgent = null) => {
+const ROLE_BADGE_CLASSES = {
+  slate: 'bg-slate-900 text-white border-slate-900',
+  amber: 'bg-amber-100 text-amber-800 border-amber-200',
+  emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  blue: 'bg-blue-100 text-blue-800 border-blue-200',
+  purple: 'bg-purple-100 text-purple-800 border-purple-200',
+  rose: 'bg-rose-100 text-rose-800 border-rose-200'
+}
+
+export const badgeClassForColor = (color) => ROLE_BADGE_CLASSES[color] || 'bg-slate-100 text-slate-700 border-slate-200'
+
+// Map an API user (+ optional agent / roleMeta) to the shape the views use.
+export const mapApiUser = (apiUser, apiAgent = null, apiRoleMeta = null) => {
   if (!apiUser) return null
   const agent = apiAgent || apiUser.agent || null
+  const roleMeta = apiRoleMeta || apiUser.role_meta || null
   return {
     id: apiUser.id,
     name: apiUser.name,
     email: apiUser.email,
     phone: apiUser.phone,
     role: apiUser.role,
+    roleMeta: roleMeta ? {
+      slug: roleMeta.slug,
+      nameAr: roleMeta.nameAr || roleMeta.name_ar || roleMeta.slug,
+      nameEn: roleMeta.nameEn || roleMeta.name_en || roleMeta.slug,
+      badgeColor: roleMeta.badgeColor || roleMeta.badge_color || 'slate',
+      badgeClass: badgeClassForColor(roleMeta.badgeColor || roleMeta.badge_color || 'slate'),
+      description: tr(roleMeta.descriptionAr || roleMeta.description_ar || '', roleMeta.descriptionEn || roleMeta.description_en || '')
+    } : null,
     avatar: apiUser.avatar || DEFAULT_AVATAR,
     agentId: agent?.agent_code || agent?.agentCode || agent?.id || apiUser.agent_id || null,
     agentNumericId: apiUser.agent_id || null,
     active: Boolean(apiUser.active),
-    // Granted by the server (backend/config/permissions.php); the ROLES table above is only for labels.
+    // Granted by the server (roles table / backend/config/permissions.php); the ROLES table above is only for fallback labels.
     permissions: Array.isArray(apiUser.permissions) ? apiUser.permissions : [],
     lastLogin: apiUser.last_login_at ? apiUser.last_login_at.replace('T', ' ').substring(0, 16) : tr('لم يسجل دخول بعد', 'Never signed in'),
     createdAt: apiUser.created_at ? apiUser.created_at.substring(0, 10) : ''
@@ -162,10 +182,59 @@ export const useAuthStore = defineStore('auth', () => {
     window.addEventListener('raseel_unauthorized', clearSession)
   }
 
+  const roles = ref([])
+  const availablePermissions = ref([])
+
+  const normalizeRole = (raw) => {
+    if (!raw) return null
+    const badgeColor = raw.badgeColor || raw.badge_color || 'slate'
+    return {
+      id: raw.id,
+      slug: raw.slug,
+      nameAr: raw.nameAr || raw.name_ar || raw.slug,
+      nameEn: raw.nameEn || raw.name_en || raw.slug,
+      descriptionAr: raw.descriptionAr ?? raw.description_ar ?? '',
+      descriptionEn: raw.descriptionEn ?? raw.description_en ?? '',
+      get description () { return tr(this.descriptionAr, this.descriptionEn) },
+      badgeColor,
+      badgeClass: badgeClassForColor(badgeColor),
+      permissions: Array.isArray(raw.permissions) ? raw.permissions : [],
+      isSystem: Boolean(raw.isSystem ?? raw.is_system),
+      usersCount: Number(raw.users_count ?? 0)
+    }
+  }
+
+  const allRoles = computed(() => {
+    if (roles.value.length > 0) return roles.value
+    return Object.values(ROLES).map(r => ({
+      ...r,
+      slug: r.id,
+      isSystem: true,
+      permissions: [],
+      usersCount: 0
+    }))
+  })
+
+  const getRoleMeta = (roleSlug) => {
+    if (!roleSlug) return GUEST_ROLE
+    const fromServer = roles.value.find(r => r.slug === roleSlug)
+    if (fromServer) return fromServer
+    if (user.value?.role === roleSlug && user.value?.roleMeta) return user.value.roleMeta
+    if (ROLES[roleSlug]) return ROLES[roleSlug]
+    return {
+      id: roleSlug,
+      slug: roleSlug,
+      nameAr: roleSlug,
+      nameEn: roleSlug,
+      badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+      description: ''
+    }
+  }
+
   const isLoggedIn = computed(() => Boolean(token.value && user.value))
   const currentUser = computed(() => user.value)
   const currentUserId = computed(() => user.value?.id ?? null)
-  const currentRole = computed(() => (user.value && ROLES[user.value.role]) || GUEST_ROLE)
+  const currentRole = computed(() => (user.value ? getRoleMeta(user.value.role) : GUEST_ROLE))
   const isCustomer = computed(() => user.value?.role === 'customer')
   const isStaff = computed(() => Boolean(user.value) && user.value.role !== 'customer')
 
@@ -185,7 +254,11 @@ export const useAuthStore = defineStore('auth', () => {
       const res = await authApi.login({ email: email.trim().toLowerCase(), password })
       const payload = res.data || {}
       const issuedToken = payload.token || payload.data?.token
-      const mapped = mapApiUser({ ...(payload.user || payload.data?.user), permissions: payload.permissions || payload.data?.permissions }, payload.data?.agent)
+      const mapped = mapApiUser(
+        { ...(payload.user || payload.data?.user), permissions: payload.permissions || payload.data?.permissions },
+        payload.data?.agent,
+        payload.role_meta || payload.data?.role_meta
+      )
 
       if (!issuedToken || !mapped) {
         return { success: false, message: tr('استجابة غير متوقعة من الخادم.', 'Unexpected response from the server.') }
@@ -217,7 +290,13 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const res = await authApi.me()
       const apiUser = res.data?.user || res.data?.data?.user
-      const mapped = apiUser ? mapApiUser({ ...apiUser, permissions: res.data?.permissions || res.data?.data?.permissions }, res.data?.data?.agent) : null
+      const mapped = apiUser
+        ? mapApiUser(
+          { ...apiUser, permissions: res.data?.permissions || res.data?.data?.permissions },
+          res.data?.data?.agent,
+          res.data?.role_meta || res.data?.data?.role_meta
+        )
+        : null
       if (!mapped) {
         clearSession()
         return null
@@ -306,8 +385,71 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  // ---------------------------------------------------------------- Custom Roles & Permissions (RBAC)
+  const fetchRoles = async () => {
+    try {
+      const res = await rolesApi.getAll()
+      const list = res.data?.data || []
+      roles.value = list.map(normalizeRole)
+      if (Array.isArray(res.data?.available_permissions)) {
+        availablePermissions.value = res.data.available_permissions
+      }
+      return { success: true, roles: roles.value }
+    } catch (err) {
+      return apiError(err, tr('تعذر تحميل الأدوار والصلاحيات.', 'Could not load roles and permissions.'))
+    }
+  }
+
+  const toRolePayload = (fields) => ({
+    slug: fields.slug || undefined,
+    name_ar: fields.nameAr,
+    name_en: fields.nameEn,
+    description_ar: fields.descriptionAr || null,
+    description_en: fields.descriptionEn || null,
+    badge_color: fields.badgeColor || 'slate',
+    permissions: Array.isArray(fields.permissions) ? fields.permissions : []
+  })
+
+  const createRole = async (fields) => {
+    try {
+      const res = await rolesApi.create(toRolePayload(fields))
+      const created = normalizeRole(res.data?.data)
+      roles.value.push(created)
+      return { success: true, role: created }
+    } catch (err) {
+      return apiError(err, tr('تعذر إنشاء الدور والصلاحية.', 'Could not create the role.'))
+    }
+  }
+
+  const updateRole = async (id, fields) => {
+    try {
+      const res = await rolesApi.update(id, toRolePayload(fields))
+      const updated = normalizeRole(res.data?.data)
+      const idx = roles.value.findIndex(r => r.id === id)
+      if (idx !== -1) roles.value[idx] = updated
+      return { success: true, role: updated }
+    } catch (err) {
+      return apiError(err, tr('تعذر تحديث الدور والصلاحية.', 'Could not update the role.'))
+    }
+  }
+
+  const deleteRole = async (id) => {
+    try {
+      await rolesApi.delete(id)
+      roles.value = roles.value.filter(r => r.id !== id)
+      return { success: true }
+    } catch (err) {
+      return apiError(err, tr('تعذر حذف الدور.', 'Could not delete the role.'))
+    }
+  }
+
   return {
     ROLES,
+    roles,
+    allRoles,
+    availablePermissions,
+    getRoleMeta,
+    badgeClassForColor,
     token,
     users,
     isLoggedIn,
@@ -327,6 +469,10 @@ export const useAuthStore = defineStore('auth', () => {
     addUser,
     updateUser,
     toggleUserActive,
-    deleteUser
+    deleteUser,
+    fetchRoles,
+    createRole,
+    updateRole,
+    deleteRole
   }
 })

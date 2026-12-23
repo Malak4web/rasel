@@ -17,6 +17,12 @@ export function useAdminB2B(ctx) {
 
   const tempCommissionRate = ref(15)
 
+  const commissionApproveMode = ref(false)
+
+  const tempCommissionTier = ref('')
+
+  const commissionSubmitting = ref(false)
+
   const showWalletModal = ref(false)
 
   const selectedAgentForWallet = ref(null)
@@ -63,22 +69,73 @@ export function useAdminB2B(ctx) {
     })
   })
 
-  const openCommissionModal = (agent) => {
+  const activeTiers = computed(() => b2bStore.tiers.filter(t => t.active))
+
+  const openCommissionModal = (agent, options = {}) => {
     selectedAgentForCommission.value = agent
-    tempCommissionRate.value = agent.commissionRate || 15
+    tempCommissionRate.value = Number(agent.commissionRate ?? 15)
+    commissionApproveMode.value = Boolean(options.approve)
+    tempCommissionTier.value = options.approve
+      ? (agent.tier && agent.tier !== 'Standard' ? agent.tier : 'Custom')
+      : (agent.tier || '')
     showCommissionModal.value = true
   }
 
   const saveCommissionRate = async () => {
-    if (selectedAgentForCommission.value) {
-      const result = await b2bStore.adjustCommissionRate(selectedAgentForCommission.value.id, tempCommissionRate.value)
+    if (commissionSubmitting.value || !selectedAgentForCommission.value) return
+    const rate = Number(tempCommissionRate.value)
+    if (Number.isNaN(rate) || rate < 0 || rate > 60) {
+      notifyStore.notify(tr('يرجى إدخال نسبة صحيحة بين 0% و 60%', 'Please enter a valid rate between 0% and 60%'), 'warning', 3500, tr('التحكم في النسب', 'Commission Control'))
+      return
+    }
+    commissionSubmitting.value = true
+    try {
+      const agent = selectedAgentForCommission.value
+      const options = commissionApproveMode.value
+        ? { approve: true, tier: tempCommissionTier.value || 'Custom' }
+        : {}
+      const result = await b2bStore.adjustCommissionRate(agent.id, rate, options)
       if (!result.success) {
         notifyStore.notify(result.message, 'error', 5000, tr('التحكم في النسب', 'Commission Control'))
         return
       }
-      notifyStore.notify(tr(`تم تحديث النسبة المخصصة لـ (${selectedAgentForCommission.value.companyName}) إلى ${tempCommissionRate.value}% بنجاح`, `Custom rate for (${selectedAgentForCommission.value.companyName}) updated to ${tempCommissionRate.value}%`), 'success', 3500, tr('التحكم في النسب', 'Commission Control'))
+      if (commissionApproveMode.value) {
+        notifyStore.notify(
+          tr(`تم اعتماد الوكيل (${agent.companyName}) وتخصيص نسبة ${rate}% له بنجاح`, `Agent (${agent.companyName}) approved with custom rate ${rate}%`),
+          'success',
+          4000,
+          tr('بوابة الوكلاء B2B', 'B2B Agents Portal')
+        )
+      } else {
+        notifyStore.notify(
+          tr(`تم تحديث النسبة المخصصة لـ (${agent.companyName}) إلى ${rate}% بنجاح`, `Custom rate for (${agent.companyName}) updated to ${rate}%`),
+          'success',
+          3500,
+          tr('التحكم في النسب', 'Commission Control')
+        )
+      }
+      showCommissionModal.value = false
+    } finally {
+      commissionSubmitting.value = false
     }
-    showCommissionModal.value = false
+  }
+
+  const deleteTierHandler = (tier) => {
+    triggerDeleteConfirm(
+      tr(`حذف برنامج الاعتماد (${tier.labelAr || tier.name})`, `Delete tier (${tier.labelEn || tier.name})`),
+      tr(`هل أنت متأكد من حذف هذا البرنامج؟ لا يمكن حذفه إذا كان مرتبطاً بوكلاء حاليين.`, `Are you sure you want to delete this tier? It cannot be deleted while agents are assigned to it.`),
+      async () => {
+        const result = await b2bStore.deleteTier(tier.id)
+        notifyStore.notify(
+          result.success
+            ? tr(`تم حذف برنامج الاعتماد (${tier.labelAr || tier.name}) بنجاح`, `Tier (${tier.labelEn || tier.name}) deleted successfully`)
+            : result.message,
+          result.success ? 'info' : 'error',
+          4000,
+          tr('برامج الاعتمادات والنسب', 'Commission Tiers')
+        )
+      }
+    )
   }
 
   const openWalletModal = (agent) => {
@@ -174,8 +231,11 @@ export function useAdminB2B(ctx) {
   }
 
   watch(activeTab, (tab) => {
-    if (tab === 'b2b' && authStore.can('b2b.manage')) b2bStore.fetchTopupRequests({ admin: true, status: 'pending' })
+    if (tab === 'b2b' && authStore.can('b2b.manage')) {
+      b2bStore.fetchTopupRequests({ admin: true, status: 'pending' })
+      b2bStore.fetchTiers()
+    }
   }, { immediate: true })
 
-  return { b2bSearchQuery, b2bStatusFilter, showCommissionModal, selectedAgentForCommission, tempCommissionRate, showWalletModal, selectedAgentForWallet, walletActionType, walletAmountInput, walletReasonInput, walletSubmitting, topupReviewingId, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, saveCommissionRate, openWalletModal, saveWalletBalance, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, reviewTopupHandler, changeAgentStatus, deleteAgentHandler }
+  return { b2bSearchQuery, b2bStatusFilter, activeTiers, showCommissionModal, selectedAgentForCommission, tempCommissionRate, commissionApproveMode, tempCommissionTier, commissionSubmitting, showWalletModal, selectedAgentForWallet, walletActionType, walletAmountInput, walletReasonInput, walletSubmitting, topupReviewingId, pendingAgents, approveAgentHandler, filteredAgents, openCommissionModal, saveCommissionRate, deleteTierHandler, openWalletModal, saveWalletBalance, agentDocuments, loadAgentDocuments, downloadDocument, pendingTopups, reviewTopupHandler, changeAgentStatus, deleteAgentHandler }
 }

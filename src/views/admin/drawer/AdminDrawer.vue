@@ -55,8 +55,14 @@
         <!-- AGENT / CUSTOMER DRAWER FORM -->
         <AgentEditor v-if="activeDrawer === 'agent'" />
 
+        <!-- B2B TIER PROGRAM DRAWER FORM -->
+        <TierEditor v-if="activeDrawer === 'tier'" />
+
         <!-- 7. USER DRAWER FORM -->
         <UserEditor v-if="activeDrawer === 'user'" />
+
+        <!-- CUSTOM ROLE & PERMISSIONS DRAWER FORM -->
+        <RoleEditor v-if="activeDrawer === 'role'" />
 
         <!-- 8. PAGE SEO DRAWER FORM -->
         <PageSeoEditor v-if="activeDrawer === 'pageSeo'" />
@@ -98,11 +104,13 @@ import ReviewEditor from './ReviewEditor.vue'
 import FaqEditor from './FaqEditor.vue'
 import PackageEditor from './PackageEditor.vue'
 import AgentEditor from './AgentEditor.vue'
+import TierEditor from './TierEditor.vue'
 import UserEditor from './UserEditor.vue'
+import RoleEditor from './RoleEditor.vue'
 import PageSeoEditor from './PageSeoEditor.vue'
 
 // Header icon per editor (AppIcon names)
-const drawerIcons = { destination: 'globe', offer: 'tag', blog: 'pen', review: 'star', faq: 'question', package: 'box', agent: 'briefcase', user: 'user', pageSeo: 'search' }
+const drawerIcons = { destination: 'globe', offer: 'tag', blog: 'pen', review: 'star', faq: 'question', package: 'box', agent: 'briefcase', tier: 'tag', user: 'user', role: 'shield', pageSeo: 'search' }
 
 const { langStore, activeDrawer, drawerMode, drawerMeta, drawerSubmitting, closeDrawer, submitActiveDrawer } = useAdmin()
 </script>

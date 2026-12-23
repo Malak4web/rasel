@@ -52,10 +52,20 @@ export function useAdminDrawer(ctx) {
         title: isEdit ? tr('تعديل بيانات المستخدم الإداري', 'Edit Admin User') : tr('إضافة مستخدم إداري جديد', 'Add New Admin User'),
         subtitle: tr('تحديد البريد والدور والصلاحيات ضمن نظام RBAC', 'Set email, role and permissions within the RBAC system')
       },
+      role: {
+        icon: '🛡️',
+        title: isEdit ? tr('تعديل الدور والصلاحيات', 'Edit Role & Permissions') : tr('إنشاء دور / صلاحية جديدة', 'Create New Role & Permissions'),
+        subtitle: tr('تحديد الصلاحيات الدقيقة الممنوحة لهذا الدور داخل لوحة التحكم', 'Choose the exact permissions granted to this role across the dashboard')
+      },
       agent: {
         icon: '💼',
         title: isEdit ? tr('تعديل بيانات الوكيل / العميل', 'Edit Agent / Client') : tr('إضافة وكيل / عميل سياحي جديد', 'Add New Agent / Travel Client'),
         subtitle: tr('التحكم في بيانات الشريك، الترخيص، نسبة الخصم المعتمدة ورصيد المحفظة', 'Manage partner details, license, approved discount rate and wallet balance')
+      },
+      tier: {
+        icon: '🏅',
+        title: isEdit ? tr('تعديل برنامج الاعتماد والنسبة', 'Edit Commission Tier Program') : tr('إضافة برنامج اعتماد ونسبة جديد', 'Add New Commission Tier Program'),
+        subtitle: tr('إعداد فئة الشريك، النسبة الافتراضية، لون الشارة والوصف', 'Configure partner tier name, default commission rate, badge color and description')
       },
       pageSeo: {
         icon: '🌐',

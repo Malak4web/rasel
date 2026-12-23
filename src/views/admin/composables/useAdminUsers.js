@@ -18,5 +18,17 @@ export function useAdminUsers(ctx) {
     notifyStore.notify(result.success ? tr(`تم حذف حساب ${u.name}`, `Account ${u.name} deleted`) : result.message, result.success ? 'success' : 'error', 4000, tr('نظام المستخدمين RBAC', 'RBAC User System'))
   }
 
-  return { toggleUserActiveWithFeedback, deleteUserWithFeedback }
+  const deleteRoleWithFeedback = async (role) => {
+    const result = await authStore.deleteRole(role.id)
+    notifyStore.notify(
+      result.success
+        ? tr(`تم حذف الدور (${role.nameAr}) بنجاح`, `Role (${role.nameEn}) deleted successfully`)
+        : result.message,
+      result.success ? 'info' : 'error',
+      4000,
+      tr('إدارة الصلاحيات RBAC', 'RBAC Permissions')
+    )
+  }
+
+  return { toggleUserActiveWithFeedback, deleteUserWithFeedback, deleteRoleWithFeedback }
 }

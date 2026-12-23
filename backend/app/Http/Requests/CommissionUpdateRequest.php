@@ -32,7 +32,9 @@ class CommissionUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'commission_rate' => 'required|numeric|min:1|max:60',
+            'commission_rate' => 'required|numeric|min:0|max:60',
+            'approve' => 'sometimes|boolean',
+            'tier' => 'sometimes|nullable|string|max:100',
         ];
     }
 }

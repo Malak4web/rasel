@@ -83,7 +83,7 @@ class B2bAgentRequest extends FormRequest
                 'city' => 'nullable|string|max:100',
                 'license_number' => 'nullable|string|max:100',
                 'cr_number' => 'nullable|string|max:100',
-                'tier' => 'nullable|string|max:50',
+                'tier' => 'nullable|string|max:100',
                 'commission_rate' => 'sometimes|required|numeric|min:0|max:60',
                 'wallet_balance_kwd' => 'nullable|numeric|min:0',
                 'status' => ['sometimes', 'required', Rule::enum(AgentStatus::class)],
@@ -100,7 +100,7 @@ class B2bAgentRequest extends FormRequest
             'city' => 'nullable|string|max:100',
             'license_number' => 'nullable|string|max:100',
             'cr_number' => 'nullable|string|max:100',
-            'tier' => 'nullable|string|max:50',
+            'tier' => 'nullable|string|max:100',
             'commission_rate' => 'sometimes|required|numeric|min:0|max:60',
             // wallet_balance_kwd is intentionally absent: balances change only through ledger entries (adjustWallet).
             'status' => ['sometimes', 'required', Rule::enum(AgentStatus::class)],

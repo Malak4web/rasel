@@ -71,6 +71,13 @@ export const usersApi = {
   delete: (id) => apiClient.delete(`/admin/users/${id}`)
 }
 
+export const rolesApi = {
+  getAll: () => apiClient.get('/admin/roles'),
+  create: (data) => apiClient.post('/admin/roles', data),
+  update: (id, data) => apiClient.put(`/admin/roles/${id}`, data),
+  delete: (id) => apiClient.delete(`/admin/roles/${id}`)
+}
+
 export const packagesApi = {
   getAll: (params) => apiClient.get('/packages', { params }),
   getBySlug: (slug) => apiClient.get(`/packages/${slug}`),
@@ -107,7 +114,15 @@ export const b2bApi = {
   getById: (id) => apiClient.get(`/admin/b2b-agents/${id}`),
   create: (data) => apiClient.post('/admin/b2b-agents', data),
   update: (id, data) => apiClient.put(`/admin/b2b-agents/${id}`, data),
-  updateCommission: (id, commissionRate) => apiClient.put(`/admin/b2b-agents/${id}/commission`, { commission_rate: commissionRate }),
+  updateCommission: (id, commissionRate, options = {}) => apiClient.put(`/admin/b2b-agents/${id}/commission`, {
+    commission_rate: commissionRate,
+    ...(options.approve ? { approve: true } : {}),
+    ...(options.tier ? { tier: options.tier } : {})
+  }),
+  getTiers: (params) => apiClient.get('/admin/b2b-tiers', { params }),
+  createTier: (data) => apiClient.post('/admin/b2b-tiers', data),
+  updateTier: (id, data) => apiClient.put(`/admin/b2b-tiers/${id}`, data),
+  deleteTier: (id) => apiClient.delete(`/admin/b2b-tiers/${id}`),
   topUpWallet: (id, data) => apiClient.post(`/admin/b2b-agents/${id}/wallet`, data),
   delete: (id) => apiClient.delete(`/admin/b2b-agents/${id}`),
   getWalletTransactions: () => apiClient.get('/admin/wallet-transactions')

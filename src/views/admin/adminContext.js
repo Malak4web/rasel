@@ -8,6 +8,7 @@ import { useAdminUsers } from './composables/useAdminUsers'
 import { useAdminSeo } from './composables/useAdminSeo'
 import { useAdminDrawer } from './composables/useAdminDrawer'
 import { useAgentDrawer } from './composables/drawers/agentDrawer'
+import { useTierDrawer } from './composables/drawers/tierDrawer'
 import { useDestinationDrawer } from './composables/drawers/destinationDrawer'
 import { useOfferDrawer } from './composables/drawers/offerDrawer'
 import { useBlogDrawer } from './composables/drawers/blogDrawer'
@@ -15,6 +16,7 @@ import { useReviewDrawer } from './composables/drawers/reviewDrawer'
 import { useFaqDrawer } from './composables/drawers/faqDrawer'
 import { usePackageDrawer } from './composables/drawers/packageDrawer'
 import { useUserDrawer } from './composables/drawers/userDrawer'
+import { useRoleDrawer } from './composables/drawers/roleDrawer'
 import { usePageSeoDrawer } from './composables/drawers/pageSeoDrawer'
 import { useAdminDrawerSubmit } from './composables/useAdminDrawerSubmit'
 
@@ -34,6 +36,7 @@ export function createAdminContext() {
   Object.assign(ctx, useAdminSeo(ctx))
   Object.assign(ctx, useAdminDrawer(ctx))
   Object.assign(ctx, useAgentDrawer(ctx))
+  Object.assign(ctx, useTierDrawer(ctx))
   Object.assign(ctx, useDestinationDrawer(ctx))
   Object.assign(ctx, useOfferDrawer(ctx))
   Object.assign(ctx, useBlogDrawer(ctx))
@@ -41,6 +44,7 @@ export function createAdminContext() {
   Object.assign(ctx, useFaqDrawer(ctx))
   Object.assign(ctx, usePackageDrawer(ctx))
   Object.assign(ctx, useUserDrawer(ctx))
+  Object.assign(ctx, useRoleDrawer(ctx))
   Object.assign(ctx, usePageSeoDrawer(ctx))
   Object.assign(ctx, useAdminDrawerSubmit(ctx))
   provide(ADMIN_CONTEXT, ctx)

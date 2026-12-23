@@ -134,7 +134,9 @@ export function useAdminShell(ctx) {
         authStore.can('bookings.view') ? bookingStore.fetchInquiries() : null,
         authStore.can('bookings.view') ? bookingStore.fetchContactMessages() : null,
         (authStore.can('b2b.manage') || authStore.can('users.manage')) ? b2bStore.fetchAgents() : null,
+        authStore.can('b2b.manage') ? b2bStore.fetchTiers() : null,
         authStore.can('b2b.manage') ? b2bStore.fetchTopupRequests({ admin: true, status: 'pending' }) : null,
+        authStore.can('users.manage') ? authStore.fetchRoles() : null,
         authStore.can('bookings.view') ? b2bStore.fetchAdminB2BBookings() : null,
         authStore.can('seo.manage') ? seoStore.fetchPagesSeo() : null
       ])
@@ -158,7 +160,10 @@ export function useAdminShell(ctx) {
 
   watch(activeTab, (tab) => {
     if (tab === 'analytics' && authStore.can('analytics.view')) analyticsStore.fetchAnalytics()
-    if (tab === 'users' && authStore.can('users.manage')) authStore.fetchUsers()
+    if (tab === 'users' && authStore.can('users.manage')) {
+      authStore.fetchUsers()
+      authStore.fetchRoles()
+    }
   }, { immediate: true })
 
   return { sidebarOpen, allowedTabs, isTabAllowed, activeTab, isTabRestricted, ensureAllowedTab, goToAllowedHome, kuwaitTime, updateClock, handleRouteQuery, consumeDeepLink, currentTabTitle, selectTab, handleLogout }

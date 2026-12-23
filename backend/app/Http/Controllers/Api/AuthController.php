@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\RoleResource;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -59,18 +61,23 @@ class AuthController extends Controller
 
         $user->update(['last_login_at' => now()]);
 
+        $roleRecord = Role::where('slug', $user->role)->first();
+        $roleMeta = $roleRecord ? (new RoleResource($roleRecord))->resolve() : null;
+
         return response()->json([
             'success' => true,
             'message' => 'Login successful',
             'token' => $token,
             'token_type' => 'Bearer',
             'user' => $user,
+            'role_meta' => $roleMeta,
             'permissions' => $user->permissions(),
             'data' => [
                 'token' => $token,
                 'token_type' => 'Bearer',
                 'user' => $user,
                 'agent' => $user->agent,
+                'role_meta' => $roleMeta,
                 'permissions' => $user->permissions(),
             ],
         ], 200);
@@ -113,13 +120,18 @@ class AuthController extends Controller
             $user->load('agent');
         }
 
+        $roleRecord = Role::where('slug', $user->role)->first();
+        $roleMeta = $roleRecord ? (new RoleResource($roleRecord))->resolve() : null;
+
         return response()->json([
             'success' => true,
             'user' => $user,
+            'role_meta' => $roleMeta,
             'permissions' => $user->permissions(),
             'data' => [
                 'user' => $user,
                 'agent' => $user->agent,
+                'role_meta' => $roleMeta,
                 'permissions' => $user->permissions(),
             ],
         ], 200);

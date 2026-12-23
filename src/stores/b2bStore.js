@@ -9,6 +9,7 @@ export const useB2BStore = defineStore('b2b', () => {
   const registeredAgents = ref([])
   const b2bBookings = ref([])
   const currentAgent = ref(null)
+  const tiers = ref([])
 
   // Signing out (or a 401) wipes whatever the previous account loaded.
   if (typeof window !== 'undefined') {
@@ -16,6 +17,7 @@ export const useB2BStore = defineStore('b2b', () => {
       registeredAgents.value = []
       b2bBookings.value = []
       currentAgent.value = null
+      tiers.value = []
       topupRequests.value = []
       walletTransactions.value = []
     })
@@ -257,9 +259,9 @@ export const useB2BStore = defineStore('b2b', () => {
     }
   }
 
-  const updateCommission = async (agentId, newRate) => {
+  const updateCommission = async (agentId, newRate, options = {}) => {
     try {
-      const res = await b2bApi.updateCommission(apiIdFor(agentId), Number(newRate))
+      const res = await b2bApi.updateCommission(apiIdFor(agentId), Number(newRate), options)
       return { success: true, agent: applyServerAgent(res.data?.data || res.data) }
     } catch (err) {
       return apiFailure(err, tr('تعذر تحديث نسبة العمولة.', 'Could not update the commission rate.'))
@@ -267,6 +269,86 @@ export const useB2BStore = defineStore('b2b', () => {
   }
 
   const adjustCommissionRate = updateCommission
+
+  // ---------------------------------------------------------------- B2B Commission Tiers CRUD
+  const normalizeTier = (raw) => {
+    if (!raw) return null
+    return {
+      id: raw.id,
+      name: raw.name || '',
+      labelAr: raw.labelAr || raw.label_ar || raw.name || '',
+      labelEn: raw.labelEn || raw.label_en || raw.name || '',
+      commissionRate: Number(raw.commissionRate ?? raw.commission_rate ?? 10),
+      badgeColor: raw.badgeColor || raw.badge_color || 'amber',
+      descriptionAr: raw.descriptionAr ?? raw.description_ar ?? '',
+      descriptionEn: raw.descriptionEn ?? raw.description_en ?? '',
+      sortOrder: Number(raw.sortOrder ?? raw.sort_order ?? 0),
+      active: raw.active !== undefined ? Boolean(raw.active) : true,
+      agentsCount: Number(raw.agents_count ?? 0)
+    }
+  }
+
+  const toTierPayload = (fields) => ({
+    name: fields.name || fields.labelEn || fields.labelAr,
+    label_ar: fields.labelAr,
+    label_en: fields.labelEn,
+    commission_rate: Number(fields.commissionRate ?? 10),
+    badge_color: fields.badgeColor || 'amber',
+    description_ar: fields.descriptionAr || null,
+    description_en: fields.descriptionEn || null,
+    sort_order: Number(fields.sortOrder ?? 0),
+    active: fields.active !== undefined ? Boolean(fields.active) : true
+  })
+
+  const fetchTiers = async () => {
+    try {
+      const res = await b2bApi.getTiers()
+      const list = res.data?.data || res.data
+      if (Array.isArray(list)) {
+        tiers.value = list.map(normalizeTier)
+      }
+      return { success: true, tiers: tiers.value }
+    } catch (err) {
+      return apiFailure(err, tr('تعذر تحميل برامج الاعتمادات والنسب.', 'Could not load commission tiers.'))
+    }
+  }
+
+  const createTier = async (fields) => {
+    try {
+      const res = await b2bApi.createTier(toTierPayload(fields))
+      const created = normalizeTier(res.data?.data || res.data)
+      tiers.value.push(created)
+      tiers.value.sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)
+      return { success: true, tier: created }
+    } catch (err) {
+      return apiFailure(err, tr('تعذر إنشاء برنامج الاعتماد.', 'Could not create the commission tier.'))
+    }
+  }
+
+  const updateTier = async (id, fields) => {
+    try {
+      const res = await b2bApi.updateTier(id, toTierPayload(fields))
+      const updated = normalizeTier(res.data?.data || res.data)
+      const idx = tiers.value.findIndex(t => t.id === id)
+      if (idx !== -1) tiers.value[idx] = updated
+      tiers.value.sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)
+      // Refresh agents in case tier name changed
+      if (registeredAgents.value.length > 0) await fetchAgents()
+      return { success: true, tier: updated }
+    } catch (err) {
+      return apiFailure(err, tr('تعذر تحديث برنامج الاعتماد.', 'Could not update the commission tier.'))
+    }
+  }
+
+  const deleteTier = async (id) => {
+    try {
+      await b2bApi.deleteTier(id)
+      tiers.value = tiers.value.filter(t => t.id !== id)
+      return { success: true }
+    } catch (err) {
+      return apiFailure(err, tr('تعذر حذف برنامج الاعتماد.', 'Could not delete the commission tier.'))
+    }
+  }
 
   // POST /admin/b2b-agents/{id}/wallet. Sends the movement (type + amount + reason); the server
   // applies it under a row lock and returns the resulting balance, so concurrent admins can't overwrite each other.
@@ -499,11 +581,16 @@ export const useB2BStore = defineStore('b2b', () => {
   return {
     currentAgent,
     registeredAgents,
+    tiers,
     b2bBookings,
     pendingAgentsCount,
     loading,
     fetchB2bProfile,
     fetchAgents,
+    fetchTiers,
+    createTier,
+    updateTier,
+    deleteTier,
     fetchCustomerBookings,
     setCurrentAgent,
     getAgentBookings,

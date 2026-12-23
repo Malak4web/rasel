@@ -51,11 +51,13 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <div>
         <label for="admin-dashboard-field-59" class="field-label">{{ langStore.t({ ar: 'فئة الشريك', en: 'Partner tier' }) }}</label>
-        <select v-searchable id="admin-dashboard-field-59" v-model="drawerData.tier" class="field font-bold">
-          <option value="Gold Partner">Gold Partner</option>
-          <option value="Silver Partner">Silver Partner</option>
-          <option value="Platinum VIP">Platinum VIP</option>
-          <option value="Standard">Standard</option>
+        <select v-searchable id="admin-dashboard-field-59" v-model="drawerData.tier" @change="onTierChange" class="field font-bold">
+          <option v-for="t in tierOptions" :key="t.name" :value="t.name">
+            {{ langStore.t({ ar: t.labelAr, en: t.labelEn }) }} ({{ t.commissionRate }}%)
+          </option>
+          <option v-if="drawerData.tier && !tierOptions.some(t => t.name === drawerData.tier)" :value="drawerData.tier">
+            {{ drawerData.tier }}
+          </option>
         </select>
       </div>
 
@@ -101,7 +103,24 @@
 
 <script setup>
 // Drawer editor "agent" (split out of AdminDashboardView.vue)
+import { computed } from 'vue'
 import { useAdmin } from '../adminContext'
 
-const { langStore, drawerMode, drawerData } = useAdmin()
+const { langStore, b2bStore, drawerMode, drawerData } = useAdmin()
+
+const fallbackTiers = [
+  { name: 'Platinum VIP', labelAr: 'شريك بلاتيني VIP', labelEn: 'Platinum VIP', commissionRate: 18 },
+  { name: 'Gold Partner', labelAr: 'شريك ذهبي', labelEn: 'Gold Partner', commissionRate: 15 },
+  { name: 'Silver Partner', labelAr: 'شريك فضي', labelEn: 'Silver Partner', commissionRate: 12 },
+  { name: 'Standard', labelAr: 'قياسي', labelEn: 'Standard', commissionRate: 10 }
+]
+
+const tierOptions = computed(() => (b2bStore.tiers.length > 0 ? b2bStore.tiers : fallbackTiers))
+
+const onTierChange = () => {
+  const matched = tierOptions.value.find(t => t.name === drawerData.value.tier)
+  if (matched && drawerMode.value === 'add') {
+    drawerData.value.commissionRate = matched.commissionRate
+  }
+}
 </script>
