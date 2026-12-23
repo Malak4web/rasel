@@ -122,6 +122,7 @@
     </section>
 
     <!-- ============ FEATURED PACKAGES ============ -->
+    <template v-if="showBelowFold">
     <section class="wrap pt-12 md:pt-20 cv-auto">
       <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
         <div>
@@ -146,10 +147,10 @@
         >
           <router-link :to="'/packages/' + (pkg.slug || pkg.id)" class="relative block aspect-[4/3] 2xl:aspect-[16/10] overflow-hidden" :aria-label="langStore.t(pkg.title)">
             <img
-              :src="optimizeImageUrl(pkg.coverImage, 640, 75)"
+              :src="optimizeImageUrl(pkg.coverImage, 480, 70)"
               :alt="langStore.t(pkg.title)"
-              width="640"
-              height="480"
+              width="480"
+              height="360"
               loading="lazy"
               decoding="async"
               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
@@ -230,7 +231,7 @@
           class="group relative rounded-2xl overflow-hidden bg-slate-200 min-h-[168px] sm:min-h-[220px]"
           :class="i === 0 ? 'col-span-2 lg:row-span-2 max-sm:min-h-[230px]' : (i === 3 && destinationsData.length === 4 ? 'col-span-2' : '')"
         >
-          <img :src="optimizeImageUrl(dest.image, i === 0 ? 800 : 480, 75)" :alt="langStore.t(dest.name)" :width="i === 0 ? 800 : 480" :height="i === 0 ? 560 : 320" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+          <img :src="optimizeImageUrl(dest.image, i === 0 ? 640 : 400, 70)" :alt="langStore.t(dest.name)" :width="i === 0 ? 640 : 400" :height="i === 0 ? 448 : 267" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div class="absolute inset-0 tile-shade" aria-hidden="true"></div>
           <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white">
             <h3 class="font-extrabold" :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'">{{ langStore.t(dest.name) }}</h3>
@@ -285,9 +286,9 @@
         </div>
         <div class="relative min-h-[260px] lg:min-h-full">
           <img
-            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&fm=webp&w=800&q=75"
-            width="800"
-            height="533"
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&fm=webp&w=640&q=70"
+            width="640"
+            height="427"
             alt=""
             loading="lazy"
             decoding="async"
@@ -401,6 +402,7 @@
         </div>
       </div>
     </section>
+    </template>
   </div>
 </template>
 
@@ -422,11 +424,13 @@ const ReelsOffersSection = defineAsyncComponent(() => import('../components/Reel
 // The hero sea video loads lazily after initial paint so the preloaded WebP poster delivers instant LCP.
 const isPhone = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 639px)').matches
 const heroMedia = isPhone
-  ? { video: '/media/hero-beach-phone.mp4', poster: '/media/hero-beach-phone-poster.webp', width: 720, height: 997 }
-  : { video: '/media/hero-beach-2560.mp4', poster: '/media/hero-beach-poster.webp', width: 1440, height: 810 }
+  ? { video: '/media/hero-beach-phone.mp4', poster: '/media/hero-beach-phone-poster.webp', width: 640, height: 886 }
+  : { video: '/media/hero-beach-2560.mp4', poster: '/media/hero-beach-poster.webp', width: 1280, height: 720 }
 const prefersReducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 const heroVideoReady = ref(false)
+const showBelowFold = ref(false)
 let heroVideoTimer = null
+let mountTimers = []
 
 const langStore = useLanguageStore()
 const bookingStore = useBookingStore()
@@ -471,18 +475,24 @@ const onVisibilityChange = () => {
   }
 }
 
-// Catalog data comes from the API
+// Stagger below-the-fold mount & API fetches across frames so no single long task blocks TBT.
 onMounted(() => {
-  if (!packagesStore.loaded) packagesStore.fetchPackages()
-  if (!destStore.loaded) destStore.fetchDestinations()
-  if (!reviewsStore.loaded) reviewsStore.fetchReviews()
-  if (!offersStore.loaded) offersStore.fetchOffers()
+  const defer = (fn, ms) => {
+    const id = setTimeout(fn, ms)
+    mountTimers.push(id)
+  }
+
+  defer(() => { showBelowFold.value = true }, 40)
+  defer(() => { if (!packagesStore.loaded) packagesStore.fetchPackages() }, 80)
+  defer(() => { if (!destStore.loaded) destStore.fetchDestinations() }, 160)
+  defer(() => { if (!reviewsStore.loaded) reviewsStore.fetchReviews() }, 240)
+  defer(() => { if (!offersStore.loaded) offersStore.fetchOffers() }, 320)
 
   if (!prefersReducedMotion && typeof window !== 'undefined') {
     const enableVideo = () => {
       heroVideoTimer = setTimeout(() => {
         heroVideoReady.value = true
-      }, 2800)
+      }, 3000)
     }
     if (document.readyState === 'complete') enableVideo()
     else window.addEventListener('load', enableVideo, { once: true })
@@ -499,6 +509,8 @@ onMounted(() => {
 
 onUnmounted(() => {
   if (heroVideoTimer) clearTimeout(heroVideoTimer)
+  mountTimers.forEach(clearTimeout)
+  mountTimers = []
   removeGestureRetry()
   if (typeof document !== 'undefined') {
     document.removeEventListener('visibilitychange', onVisibilityChange)
